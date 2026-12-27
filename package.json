@@ -18,11 +18,13 @@
     "test:dotnet": "npm --prefix src/whatsapp-sidecar run build && dotnet restore TuttiBot.slnx --locked-mode && dotnet test TuttiBot.slnx --no-restore",
     "test:performance": "dotnet run -c Release --project tests/TuttiBot.Performance",
     "pretest": "playwright install chromium",
-    "test": "node --test scripts/*.test.mjs tools/tests/*.test.mjs && npm run check:design-system && npm run check:contrast && npm run check:designs && npm run check:journeys && npm --prefix src/tutti-bot-web test && npm --prefix src/whatsapp-sidecar test && npm run test:dotnet && playwright test",
-    "build:journeys": "npm run build && dotnet build tests/TuttiBot.TestHost"
+    "test": "node --test scripts/*.test.mjs tools/tests/*.test.mjs tests/fakes/*.test.mjs && npm run check:design-system && npm run check:contrast && npm run check:designs && npm run check:journeys && npm --prefix src/tutti-bot-web test && npm --prefix src/whatsapp-sidecar test && npm run test:dotnet && playwright test",
+    "build:journeys": "npm run build && dotnet build tests/TuttiBot.TestHost",
+    "fetch:model": "node scripts/fetch-model.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.1"
+    "@playwright/test": "^1.66.1",
+    "selfsigned": "^5.5.0"
   }
 }
