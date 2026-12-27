@@ -22,7 +22,8 @@ The test scenarios for every acceptance criterion are in [tests.md](tests.md).
 500), `GoalStatus` (`Active`, `Paused`, `Done`), `FollowUpOn` and dated `GoalNote`s. A bot has at most 10
 active goals. A goal or note written from a tainted wake-up carries `untrusted` until the owner confirms it,
 and a research-time prompt leaves it out. `POST /api/bots/{id}/goals/{goalId}/confirm` clears the mark of the
-goal and its notes. The Goals design has no confirm control yet.
+goal and its notes. The control is the [unconfirmed goal mock](../../../mocks/pages/goals/untrusted.html)
+([ADR 0023](../../../adr/0023-choices-the-delivery-plan-makes.md)).
 
 **Application.** `CreateBot`, `UpdateBot`, `PauseBot`, `ResumeBot`, `DeleteBot`, `SaveGoal`. Purpose and the
 agents file change only through `UpdateBot`, which only an owner API request can call: no action kind writes

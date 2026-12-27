@@ -181,8 +181,10 @@
       "route": "/bots/{bot}/goals",
       "requirements": [
         "L2-003",
+        "L2-009",
         "L2-034",
         "L2-041",
+        "L2-052",
         "L2-065",
         "L2-066"
       ],
@@ -193,6 +195,7 @@
         "error",
         "change-waiting",
         "progress",
+        "untrusted",
         "offline",
         "focus"
       ],
@@ -203,6 +206,7 @@
         "error": "Goals/error",
         "change-waiting": "Goals/change-waiting",
         "progress": "Goals/progress",
+        "untrusted": "derived from Records/untrusted and Goals/default",
         "offline": "Goals/offline",
         "focus": "Goals/focus"
       },
@@ -226,6 +230,11 @@
         ],
         "progress": [
           "L2-003"
+        ],
+        "untrusted": [
+          "L2-003",
+          "L2-009",
+          "L2-052"
         ],
         "offline": [
           "L2-041",
@@ -1780,10 +1789,12 @@
       "opens_from": "bot-profile",
       "requirements": [
         "L2-001",
+        "L2-023",
         "L2-040"
       ],
       "states": [
         "default",
+        "default-bot",
         "busy",
         "failed"
       ],
@@ -1792,6 +1803,7 @@
       },
       "design": {
         "default": "Bot Profile/delete",
+        "default-bot": "derived from Bot Profile/delete",
         "busy": "Bot Profile/deleting",
         "failed": "Bot Profile/delete-failed"
       },
@@ -1799,6 +1811,10 @@
         "default": [
           "L2-001",
           "L2-040"
+        ],
+        "default-bot": [
+          "L2-001",
+          "L2-023"
         ],
         "busy": [
           "L2-001"
@@ -2282,21 +2298,59 @@
       "title": "Life event",
       "opens_from": "records",
       "requirements": [
-        "L2-023"
+        "L2-023",
+        "L2-052"
       ],
       "states": [
-        "default"
+        "default",
+        "untrusted"
       ],
       "not_applicable": {
-        "busy": "A read-only drawer with no action in it that waits.",
-        "invalid": "A read-only drawer with no inputs."
+        "busy": "Confirm record takes effect at once and a toast reports it: notifications/records-toast/success.",
+        "invalid": "The drawer has no inputs."
       },
       "design": {
-        "default": "Records/event"
+        "default": "Records/event",
+        "untrusted": "derived from Records/untrusted"
       },
       "state_requirements": {
         "default": [
           "L2-023"
+        ],
+        "untrusted": [
+          "L2-023",
+          "L2-052"
+        ]
+      }
+    },
+    {
+      "id": "entity",
+      "kind": "dialog",
+      "title": "Entity",
+      "opens_from": "records",
+      "requirements": [
+        "L2-023",
+        "L2-052"
+      ],
+      "states": [
+        "default",
+        "untrusted"
+      ],
+      "not_applicable": {
+        "busy": "Confirm record takes effect at once and a toast reports it: notifications/records-toast/success.",
+        "invalid": "The drawer has no inputs."
+      },
+      "design": {
+        "default": "derived from Records/event",
+        "untrusted": "derived from Records/untrusted"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-023"
+        ],
+        "untrusted": [
+          "L2-023",
+          "L2-052"
         ]
       }
     },

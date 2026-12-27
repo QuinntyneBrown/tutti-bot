@@ -26,3 +26,4 @@ Each record was proposed by an agent to settle what [the architecture](../archit
 | [0020](0020-embedding-model.md) | all-MiniLM-L6-v2 with ONNX Runtime |
 | [0021](0021-choices-the-detailed-designs-make.md) | Choices the detailed designs make |
 | [0022](0022-choices-made-building-the-skeleton.md) | Choices made building the skeleton |
+| [0023](0023-choices-the-delivery-plan-makes.md) | Choices the delivery plan makes |

@@ -105,6 +105,11 @@ Each flow was compared with the acceptance criteria that have something to see.
 | Policy, settings, health, setup and sign-in | L2-027, L2-034, L2-049 to L2-051, L2-053, L2-070, L2-075 | None |
 | Every screen | L2-041, L2-043, L2-044, L2-058, L2-059, L2-064 to L2-067 | Approval counts that disagreed between screens |
 
+The delivery plan found states the designs do not draw: confirming an unconfirmed goal, entity or life
+event, opening an entity, a target price when watching something, deleting the default bot and naming the
+checked CLI. The [static mocks](mocks/README.md#derived-states) add them
+([ADR 0023](adr/0023-choices-the-delivery-plan-makes.md)); the Magic Patterns file does not have them yet.
+
 A design shows what the owner sees. It does not show that a rule is enforced: timing, security,
 storage and delivery criteria still need the implementation's tests.
 

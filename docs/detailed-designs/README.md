@@ -184,5 +184,5 @@ parent. Each criterion has one scenario in that feature's `tests.md`. `npm run c
 | Routes of the Tutti permission for workflows and schedules | `<TO SUPPLY>`; Full release |
 | Performance on the reference computer, Windows and Intel Macs | not measured |
 | Recall quality, and text in other languages | 8 synthetic questions only ([ADR 0020](../adr/0020-embedding-model.md)) |
-| Controls on the screen designs for confirming a marked goal, and for the owner number and default bot | not in [designs.md](../designs.md) yet |
+| Controls for confirming a marked goal, entity or life event, and for the owner number and default bot | in the [mocks](../mocks/README.md), not in the Magic Patterns file |
 | Code signing of release packages | `<TO SUPPLY>`; without it macOS may ask again for Keychain access after an upgrade |

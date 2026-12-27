@@ -50,8 +50,9 @@ the key the files are unreadable.
    says nothing ran. 5 wrong codes within 10 minutes pause WhatsApp approvals for 10 minutes.
 4. `Name: text` goes to that bot; otherwise the default bot gets the whole text.
 
-**Which account is linked.** The owner enters the owner number and chooses the default bot on the Channels
-screen, which saves them with `PUT /api/settings/whatsapp { ownerNumber, defaultBotId }`. The sidecar may link a second account for the bots, and then hears the owner number. It may instead
+**Which account is linked.** The owner enters the owner number on the Channels screen, which saves it with
+`PUT /api/settings/whatsapp { ownerNumber }`, and chooses the default bot on the Settings screen
+([ADR 0023](../../../adr/0023-choices-the-delivery-plan-makes.md)). The sidecar may link a second account for the bots, and then hears the owner number. It may instead
 link the owner's own account; then only the owner's chat with their own number counts (`fromMe` and `chat`
 equal to the owner number). Which to use is the owner's choice.
 
