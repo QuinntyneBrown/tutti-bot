@@ -6,6 +6,8 @@ public sealed class ActionsModule : IServiceModule
 {
     public void AddServices(IServiceCollection services)
     {
+        services.AddSingleton<IActionKind, MessageOwnerKind>();
+        services.AddSingleton<ActionKindRegistry>();
         services.AddSingleton<IActionHandler, MessageOwnerHandler>();
         services.AddSingleton<ActionGate>();
     }

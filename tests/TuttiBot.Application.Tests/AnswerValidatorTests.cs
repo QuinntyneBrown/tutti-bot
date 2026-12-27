@@ -26,5 +26,7 @@ public sealed class AnswerValidatorTests
     [InlineData("""{"actions":[]}""")]
     [InlineData("""{"actions":[],"more":false,"extra":1}""")]
     [InlineData("""{"actions":[{"kind":"a","values":1,"reason":"r"}],"more":false}""")]
+    [InlineData("""{"actions":[{"kind":"\ud800","values":{},"reason":"r"}],"more":false}""")] // Traces to: L2-033
+    [InlineData("""{"actions":[{"kind":"a","values":{},"reason":"\ud800"}],"more":false}""")]
     public void Anything_else_is_refused(string? output) => Assert.Null(validator.Parse(output));
 }

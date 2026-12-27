@@ -1,6 +1,6 @@
 # 061 Register action kinds and validate every proposal
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -47,15 +47,15 @@ Every proposal has a registered kind and typed values, so later work adds a kind
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-033 AC1: Given a proposed action with a registered kind and valid values, when accepted, then it is saved as Proposed with its reason before anything else happens.
-- [ ] L2-033 AC2: Given an unregistered kind, extra fields or invalid values, when validated, then it is rejected, logged and has no effect.
-- [ ] L2-033 AC3: Given a model answer that claims an action is approved, when processed, then the claim has no effect.
-- [ ] L2-033 AC4: Given any handler, when an architecture test inspects its callers, then only ActionGate calls it.
-- [ ] L2-040 AC2: Given a rejected action, when it is processed, then it is logged with why.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-033 AC1: Given a proposed action with a registered kind and valid values, when accepted, then it is saved as Proposed with its reason before anything else happens.
+- [x] L2-033 AC2: Given an unregistered kind, extra fields or invalid values, when validated, then it is rejected, logged and has no effect.
+- [x] L2-033 AC3: Given a model answer that claims an action is approved, when processed, then the claim has no effect.
+- [x] L2-033 AC4: Given any handler, when an architecture test inspects its callers, then only ActionGate calls it.
+- [x] L2-040 AC2: Given a rejected action, when it is processed, then it is logged with why.
+- [x] `npm ci` and `npm test` pass.
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

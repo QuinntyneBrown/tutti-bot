@@ -33,7 +33,7 @@ public sealed class AnswerValidator
                 .ToList();
             return new AgentAnswer(actions, document.RootElement.GetProperty("more").GetBoolean());
         }
-        catch (JsonException)
+        catch (Exception e) when (e is JsonException or InvalidOperationException) // lone surrogates
         {
             return null;
         }

@@ -35,15 +35,15 @@ policy and whether it is an outside action or runs on an unrestricted agent
 | `email.send` | `to`, `subject`, `body`, `attachments` | ask | yes | no |
 | `account.signup`, `money.spend` | details, price | ask | yes | no |
 
-**Gate.** `ActionGate.Validate` checks each proposal. The step's transaction saves each valid one as `Proposed`
-with its reason. `ActionGate.Decide` then decides each in one transaction:
+**Gate.** The step's transaction saves each proposal as `Proposed` with its reason. `ActionGate.Decide` then
+checks and decides each in one transaction:
 
 1. policy = the bot's override, else the default, else `ask`;
 2. if the wake-up is tainted and the kind is outside, unrestricted, `research.run` or `goal.change`, the result
    is `ask` whatever the policy says;
 3. run: `Proposed → Running`; ask: `Proposed → Waiting` with an `Approval` and a notice.
 
-An unregistered kind or invalid values are written to `action_log` with why, and nothing else happens. Text in
+An unregistered kind or invalid values move the proposal to `action_log` with why, and nothing else happens. Text in
 the answer about approval has no field to land in. Only `ActionGate` calls handlers.
 
 **States.** `ActionState` allows exactly these moves; `TryTransition` is a compare-and-set update, so a

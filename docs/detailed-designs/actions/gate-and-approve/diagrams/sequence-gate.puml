@@ -16,11 +16,11 @@ end box
 box "Backend — TuttiBot.Infrastructure" #FFF4E5
   database "tutti-bot.db" as db
 end box
-runner -> gate : Proposal
+runner -> db : Save Proposed with reason
+runner -> gate : Decide
 alt unknown kind or invalid values
   gate -> db : Log rejection (L2-033)
 else valid
-  gate -> db : Save Proposed with reason
   gate -> gate : Policy and taint (L2-034)
   alt run
     gate -> db : Proposed to Running
