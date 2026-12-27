@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TuttiBot.Domain/TuttiBot.Domain.csproj" />
+    <Project Path="src/TuttiBot.Application/TuttiBot.Application.csproj" />
+    <Project Path="src/TuttiBot.Infrastructure/TuttiBot.Infrastructure.csproj" />
+    <Project Path="src/TuttiBot.Host/TuttiBot.Host.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TuttiBot.Application.Tests/TuttiBot.Application.Tests.csproj" />
+    <Project Path="tests/TuttiBot.Architecture.Tests/TuttiBot.Architecture.Tests.csproj" />
+    <Project Path="tests/TuttiBot.Domain.Tests/TuttiBot.Domain.Tests.csproj" />
+    <Project Path="tests/TuttiBot.Host.Tests/TuttiBot.Host.Tests.csproj" />
+    <Project Path="tests/TuttiBot.Infrastructure.Tests/TuttiBot.Infrastructure.Tests.csproj" />
+    <Project Path="tests/TuttiBot.Performance/TuttiBot.Performance.csproj" />
+    <Project Path="tests/TuttiBot.TestHost/TuttiBot.TestHost.csproj" />
+    <Project Path="tests/TuttiBot.Testing/TuttiBot.Testing.csproj" />
+  </Folder>
+</Solution>

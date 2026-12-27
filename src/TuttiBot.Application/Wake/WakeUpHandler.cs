@@ -1,0 +1,136 @@
+using Microsoft.Extensions.Logging;
+using TuttiBot.Application.Actions;
+using TuttiBot.Application.Bots;
+using TuttiBot.Application.Changes;
+using TuttiBot.Application.Chat;
+using TuttiBot.Application.Engine;
+using TuttiBot.Application.Think;
+using TuttiBot.Domain.Actions;
+using TuttiBot.Domain.Bots;
+using TuttiBot.Domain.Chat;
+using TuttiBot.Domain.Engine;
+using TuttiBot.Domain.Wake;
+
+namespace TuttiBot.Application.Wake;
+
+/// <summary>Handles one wake-up of one bot from its last saved stage, step by step.</summary>
+public sealed partial class WakeUpHandler(
+    IWakeStore wakes,
+    IBotStore bots,
+    IChatStore chats,
+    IEngineRequestStore requests,
+    RequestSignals signals,
+    Thinker thinker,
+    ActionGate gate,
+    ChangeFeed changes,
+    ICrashPoint crash,
+    TimeProvider clock,
+    ILogger<WakeUpHandler> logger)
+{
+    public async Task HandleAsync(Guid wakeUpId, CancellationToken stopping)
+    {
+        while (true)
+        {
+            var wakeUp = wakes.Find(wakeUpId);
+            if (wakeUp is null || wakeUp.State is WakeState.Done or WakeState.Held || bots.Find(wakeUp.BotId) is not { } bot)
+            {
+                return;
+            }
+
+            if (bot.Status != BotStatus.Active)
+            {
+                wakes.SetState(wakeUp.Id, WakeState.Held, HeldReason.Paused);
+                return;
+            }
+
+            if (wakeUp.State == WakeState.Pending)
+            {
+                wakes.SetState(wakeUp.Id, WakeState.Handling);
+            }
+
+            // Actions a stop left undecided are decided before anything new is asked.
+            gate.Decide(wakeUp.Id);
+            if (!wakeUp.More)
+            {
+                break;
+            }
+
+            if (wakeUp.StepCount >= bot.Limits.StepsPerWakeUp)
+            {
+                Say(bot, "I stopped here: the step limit was reached.");
+                break;
+            }
+
+            if (!await StepAsync(bot, wakeUp, stopping))
+            {
+                return;
+            }
+        }
+
+        wakes.SetState(wakeUpId, WakeState.Done);
+        changes.Publish("work", wakes.Find(wakeUpId)?.BotId);
+    }
+
+    /// <summary>One thinking step. False when the wake-up is now held or already ended.</summary>
+    private async Task<bool> StepAsync(Bot bot, WakeUp wakeUp, CancellationToken stopping)
+    {
+        var step = wakeUp.StepCount + 1;
+        var request = requests.FindStep(wakeUp.Id, step) ?? Ask(bot, wakeUp, step, attempt: 1);
+        if (request is null)
+        {
+            return false;
+        }
+
+        crash.Reach("after-think-request");
+        request = await signals.WhenEndedAsync(request.Id, stopping);
+        if (request.State == RequestState.Succeeded && thinker.Read(request.Result) is { } answer)
+        {
+            var actions = answer.Actions.Select((proposal, ordinal) => new BotAction(
+                Guid.NewGuid(), bot.Id, wakeUp.Id, step, ordinal, proposal.Kind, proposal.Values.GetRawText(),
+                proposal.Reason, ActionState.Proposed)).ToList();
+            wakes.SaveStep(wakeUp, step, request.Id, answer.More, actions);
+            crash.Reach("after-step-saved");
+            return true;
+        }
+
+        if (request.Attempt == 1)
+        {
+            LogRetry(logger, request.Id);
+            return Ask(bot, wakeUp, step, attempt: 2) is not null;
+        }
+
+        LogGaveUp(logger, request.Id);
+        Say(bot, "I couldn’t get a usable answer for that. The job in Tutti shows why.");
+        wakes.SetState(wakeUp.Id, WakeState.Done);
+        return false;
+    }
+
+    private EngineRequest? Ask(Bot bot, WakeUp wakeUp, int step, int attempt)
+    {
+        var today = DateOnly.FromDateTime(clock.GetLocalNow().DateTime);
+        if (!wakes.TryReserveCall(bot.Id, today, bot.Limits.DailyCalls))
+        {
+            wakes.SetState(wakeUp.Id, WakeState.Held, HeldReason.DailyLimit, today);
+            Say(bot, "I’ve reached today’s limit, so I’ll answer after midnight.");
+            return null;
+        }
+
+        var request = thinker.Ask(bot, wakeUp, step, attempt);
+        requests.Add(request);
+        signals.SendNow();
+        changes.Publish("work", bot.Id);
+        return request;
+    }
+
+    private void Say(Bot bot, string text)
+    {
+        chats.Add(new Message(Guid.NewGuid(), bot.Id, Sender.Host, MessageChannel.Ui, text, clock.GetUtcNow()));
+        changes.Publish("messages", bot.Id);
+    }
+
+    [LoggerMessage(1, LogLevel.Warning, "Asking again after request {RequestId} gave no usable answer")]
+    private static partial void LogRetry(ILogger logger, Guid requestId);
+
+    [LoggerMessage(2, LogLevel.Warning, "No usable answer after request {RequestId}")]
+    private static partial void LogGaveUp(ILogger logger, Guid requestId);
+}

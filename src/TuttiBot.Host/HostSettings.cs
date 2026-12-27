@@ -1,0 +1,17 @@
+namespace TuttiBot.Host;
+
+/// <summary>What the command line and the tests set.</summary>
+public sealed record HostSettings
+{
+    public const int DefaultPort = 7420;
+
+    public required string DataFolder { get; init; }
+
+    /// <summary>0 takes a free port, on 127.0.0.1 only.</summary>
+    public int Port { get; init; } = DefaultPort;
+
+    public string UiFolder { get; init; } = Path.Combine(AppContext.BaseDirectory, "wwwroot");
+
+    /// <summary>How often unfinished jobs are read.</summary>
+    public TimeSpan PollInterval { get; init; } = TimeSpan.FromSeconds(2);
+}

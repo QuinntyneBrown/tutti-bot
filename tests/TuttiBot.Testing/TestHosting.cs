@@ -1,0 +1,48 @@
+using Microsoft.Extensions.DependencyInjection;
+using TuttiBot.Application;
+using TuttiBot.Application.Memory;
+using TuttiBot.Application.Secrets;
+using TuttiBot.Application.Settings;
+using TuttiBot.Host;
+
+namespace TuttiBot.Testing;
+
+/// <summary>Composes the real host with a test double behind each outside adapter.</summary>
+public static class TestHosting
+{
+    public static async Task<RunningHost> StartAsync(
+        HostSettings settings, Uri? tutti = null, string? token = null, ICrashPoint? crash = null)
+    {
+        var pump = new ClockPump();
+        var secrets = new InMemorySecretStore();
+        if (token is not null)
+        {
+            secrets.Set(SecretNames.TuttiToken, token);
+        }
+
+        try
+        {
+            var app = await TuttiBotHost.StartAsync(settings, services =>
+            {
+                services.AddSingleton<TimeProvider>(pump.Clock);
+                services.AddSingleton<ISecretStore>(secrets);
+                services.AddSingleton<IEmbeddingModel, FakeEmbeddingModel>();
+                if (crash is not null)
+                {
+                    services.AddSingleton(crash);
+                }
+            });
+            if (tutti is not null)
+            {
+                app.Services.GetRequiredService<ISettingStore>().Set(SettingKeys.EngineAddress, tutti.ToString());
+            }
+
+            return RunningHost.Around(app, pump);
+        }
+        catch
+        {
+            pump.Dispose();
+            throw;
+        }
+    }
+}

@@ -1,0 +1,56 @@
+using Microsoft.Data.Sqlite;
+using TuttiBot.Application.Bots;
+using TuttiBot.Application.Chat;
+using TuttiBot.Domain.Chat;
+using TuttiBot.Domain.Wake;
+
+namespace TuttiBot.Infrastructure.Data;
+
+public sealed class SqliteChatStore(Database database) : IChatStore
+{
+    private const string Columns = "SELECT id, bot_id, sender, channel, text, at, untrusted, too_long FROM messages";
+
+    public void Add(Message message, WakeUp? wakeUp = null) => database.InTransaction(connection =>
+    {
+        Insert(connection, message, actionId: null);
+        if (wakeUp is not null)
+        {
+            SqliteWakeStore.Insert(connection, wakeUp);
+        }
+    });
+
+    public IReadOnlyList<Message> Page(BotScope scope, Guid? before, int limit)
+    {
+        var page = database.Query(
+            Columns + " WHERE bot_id = $bot AND meeting_id IS NULL"
+            + " AND ($before IS NULL OR rowid < (SELECT rowid FROM messages WHERE id = $before AND bot_id = $bot))"
+            + " ORDER BY rowid DESC LIMIT $limit",
+            Read, ("$bot", scope.BotId), ("$before", before), ("$limit", limit));
+        page.Reverse();
+        return page;
+    }
+
+    public Message? Find(BotScope scope, Guid id) => database.Query(
+        Columns + " WHERE id = $id AND bot_id = $bot", Read, ("$id", id), ("$bot", scope.BotId)).SingleOrDefault();
+
+    /// <summary>Saves a message in its bot's conversation, once for each action.</summary>
+    internal static void Insert(SqliteConnection connection, Message message, Guid? actionId)
+    {
+        connection.Execute(
+            "INSERT INTO conversations (id, bot_id, quiet_since) VALUES ($id, $bot, $at) "
+            + "ON CONFLICT (bot_id) WHERE meeting_id IS NULL DO UPDATE SET quiet_since = $at",
+            ("$id", Guid.NewGuid()), ("$bot", message.BotId), ("$at", message.At));
+        connection.Execute(
+            "INSERT INTO messages (id, conversation_id, bot_id, sender, channel, text, at, untrusted, too_long, action_id) "
+            + "SELECT $id, id, $bot, $sender, $channel, $text, $at, $untrusted, $long, $action "
+            + "FROM conversations WHERE bot_id = $bot AND meeting_id IS NULL "
+            + "ON CONFLICT (action_id) DO NOTHING",
+            ("$id", message.Id), ("$bot", message.BotId), ("$sender", message.Sender), ("$channel", message.Channel),
+            ("$text", message.Text), ("$at", message.At), ("$untrusted", message.Untrusted), ("$long", message.TooLong),
+            ("$action", actionId));
+    }
+
+    private static Message Read(SqliteDataReader r) => new(
+        r.Id(0), r.Id(1), Enum.Parse<Sender>(r.GetString(2)), Enum.Parse<MessageChannel>(r.GetString(3)), r.GetString(4),
+        Database.Time(r.GetString(5)), r.GetBoolean(6), r.GetBoolean(7));
+}

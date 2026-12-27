@@ -1,0 +1,72 @@
+using TuttiBot.Application.Changes;
+using TuttiBot.Domain.Engine;
+
+namespace TuttiBot.Application.Engine;
+
+/// <summary>Reads each unfinished job until it ends, also after a restart (L2-030, L2-061).</summary>
+public sealed class EngineFollower(
+    IEngineRequestStore requests,
+    IEngineClient engine,
+    EngineStatus status,
+    RequestSignals signals,
+    ChangeFeed changes)
+{
+    public async Task FollowAsync(CancellationToken cancellation)
+    {
+        foreach (var request in requests.Accepted())
+        {
+            try
+            {
+                var job = await engine.GetJobAsync(request.JobId!.Value, cancellation);
+                status.Report(EngineState.Connected);
+                Apply(request, job);
+            }
+            catch (EngineUnavailableException failure)
+            {
+                status.Report(failure.State);
+                return;
+            }
+            catch (EngineRefusedException)
+            {
+                // Tutti no longer lists the job for this client.
+                requests.Save(request with { State = RequestState.Failed, JobStatus = JobStatus.Failed });
+                signals.Ended(request.Id);
+            }
+        }
+    }
+
+    private void Apply(EngineRequest request, JobDetail job)
+    {
+        if (!JobProgress.Accepts(request.JobStatus, request.JobAttempt, job.Status, job.Attempt))
+        {
+            return;
+        }
+
+        var state = job.Status switch
+        {
+            JobStatus.Succeeded => RequestState.Succeeded,
+            JobStatus.Failed => RequestState.Failed,
+            JobStatus.Cancelled => RequestState.Cancelled,
+            _ => RequestState.Accepted,
+        };
+        var next = request with
+        {
+            State = state,
+            JobStatus = job.Status,
+            JobAttempt = job.Attempt,
+            WaitingMessage = job.Waiting?.Message,
+            Result = job.Output,
+        };
+        if (next == request)
+        {
+            return;
+        }
+
+        requests.Save(next);
+        changes.Publish("work", request.BotId);
+        if (next.Ended)
+        {
+            signals.Ended(request.Id);
+        }
+    }
+}

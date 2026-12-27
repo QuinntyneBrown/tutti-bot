@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/TuttiBot.Host/TuttiBot.Host.csproj" />
+    <ProjectReference Include="../TuttiBot.Testing/TuttiBot.Testing.csproj" />
+  </ItemGroup>
+
+</Project>

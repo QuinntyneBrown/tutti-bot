@@ -7,3 +7,7 @@ out-tsc/
 coverage/
 .DS_Store
 docs/mocks/.cache/
+bin/
+obj/
+/models/
+*.user

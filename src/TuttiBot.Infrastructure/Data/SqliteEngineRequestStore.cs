@@ -1,0 +1,47 @@
+using Microsoft.Data.Sqlite;
+using TuttiBot.Application.Engine;
+using TuttiBot.Domain.Engine;
+
+namespace TuttiBot.Infrastructure.Data;
+
+public sealed class SqliteEngineRequestStore(Database database) : IEngineRequestStore
+{
+    private const string Columns =
+        "SELECT id, bot_id, purpose, body, key, state, wake_up_id, step, attempt, job_id, first_sent_at, next_try_at, "
+        + "send_failures, job_status, job_attempt, waiting_message, result FROM engine_requests";
+
+    public void Add(EngineRequest request) => database.Execute(
+        "INSERT INTO engine_requests (id, bot_id, purpose, body, key, state, wake_up_id, step, attempt, job_status) "
+        + "VALUES ($id, $bot, $purpose, $body, $key, $state, $wake, $step, $attempt, $status)",
+        ("$id", request.Id), ("$bot", request.BotId), ("$purpose", request.Purpose), ("$body", request.Body),
+        ("$key", request.Key), ("$state", request.State), ("$wake", request.WakeUpId), ("$step", request.Step),
+        ("$attempt", request.Attempt), ("$status", request.JobStatus));
+
+    public EngineRequest? Find(Guid id) => database.Query(Columns + " WHERE id = $id", Read, ("$id", id)).SingleOrDefault();
+
+    public EngineRequest? FindStep(Guid wakeUpId, int step) => database.Query(
+        Columns + " WHERE wake_up_id = $wake AND step = $step ORDER BY attempt DESC LIMIT 1", Read,
+        ("$wake", wakeUpId), ("$step", step)).SingleOrDefault();
+
+    public IReadOnlyList<EngineRequest> DueToSend(DateTimeOffset now) => database.Query(
+        Columns + " WHERE state IN ('Saved', 'Sending', 'Unknown') AND (next_try_at IS NULL OR next_try_at <= $now) ORDER BY rowid",
+        Read, ("$now", now));
+
+    public IReadOnlyList<EngineRequest> Accepted() => database.Query(Columns + " WHERE state = 'Accepted' ORDER BY rowid", Read);
+
+    public void Save(EngineRequest request) => database.Execute(
+        "UPDATE engine_requests SET state = $state, job_id = $job, first_sent_at = $first, next_try_at = $next, "
+        + "send_failures = $failures, job_status = $status, job_attempt = $jobAttempt, waiting_message = $waiting, "
+        + "result = $result WHERE id = $id",
+        ("$id", request.Id), ("$state", request.State), ("$job", request.JobId), ("$first", request.FirstSentAt),
+        ("$next", request.NextTryAt), ("$failures", request.SendFailures), ("$status", request.JobStatus),
+        ("$jobAttempt", request.JobAttempt), ("$waiting", request.WaitingMessage), ("$result", request.Result));
+
+    private static EngineRequest Read(SqliteDataReader r) => new(
+        r.Id(0), r.Id(1), Enum.Parse<RequestPurpose>(r.GetString(2)), r.GetString(3), r.GetString(4),
+        Enum.Parse<RequestState>(r.GetString(5)), r.Id(6), r.GetInt32(7), r.GetInt32(8),
+        r.TextOrNull(9) is { } job ? Guid.Parse(job) : null,
+        r.TextOrNull(10) is { } first ? Database.Time(first) : null,
+        r.TextOrNull(11) is { } next ? Database.Time(next) : null,
+        r.GetInt32(12), Enum.Parse<JobStatus>(r.GetString(13)), r.GetInt32(14), r.TextOrNull(15), r.TextOrNull(16));
+}

@@ -1,0 +1,77 @@
+using System.Diagnostics;
+using System.Net.Http.Json;
+using System.Text.Json;
+
+namespace TuttiBot.Testing;
+
+/// <summary>The repository's Tutti double in its own Node process, on free loopback ports.</summary>
+public sealed class TuttiDoubleProcess : IAsyncDisposable
+{
+    private readonly Process process;
+    private readonly HttpClient control;
+
+    private TuttiDoubleProcess(Process process, Uri url, Uri controlUrl, string token)
+    {
+        this.process = process;
+        control = new HttpClient { BaseAddress = controlUrl };
+        Url = url;
+        Token = token;
+    }
+
+    public Uri Url { get; }
+
+    public string Token { get; }
+
+    public static async Task<TuttiDoubleProcess> StartAsync()
+    {
+        var start = new ProcessStartInfo("node")
+        {
+            RedirectStandardInput = true,
+            RedirectStandardOutput = true,
+        };
+        start.ArgumentList.Add(Path.Combine(Repository.Root, "tools", "tests", "doubles", "run-tutti-double.mjs"));
+        var process = Process.Start(start) ?? throw new InvalidOperationException("Node did not start.");
+        var line = await process.StandardOutput.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(30))
+            ?? throw new InvalidOperationException("The Tutti double printed no address.");
+        using var said = JsonDocument.Parse(line);
+        return new TuttiDoubleProcess(
+            process,
+            new Uri(said.RootElement.GetProperty("url").GetString()!),
+            new Uri(said.RootElement.GetProperty("controlUrl").GetString()!),
+            said.RootElement.GetProperty("token").GetString()!);
+    }
+
+    public Task HoldAsync() => SendAsync("hold", new { });
+
+    public Task ReleaseAsync() => SendAsync("release", new { });
+
+    public Task FaultAsync(object fault) => SendAsync("fault", fault);
+
+    public Task ScriptAsync(params object[] answers) => SendAsync("script", answers);
+
+    public Task<JsonElement> JobsAsync() => SendAsync("jobs", new { });
+
+    public async ValueTask DisposeAsync()
+    {
+        control.Dispose();
+        process.StandardInput.Close();
+        using var patience = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        try
+        {
+            await process.WaitForExitAsync(patience.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            process.Kill(entireProcessTree: true);
+        }
+
+        process.Dispose();
+    }
+
+    private async Task<JsonElement> SendAsync(string route, object body)
+    {
+        using var response = await control.PostAsJsonAsync(route, body);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<JsonElement>();
+    }
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../TuttiBot.Application/TuttiBot.Application.csproj" />
+    <ProjectReference Include="../TuttiBot.Domain/TuttiBot.Domain.csproj" />
+    <ProjectReference Include="../TuttiBot.Infrastructure/TuttiBot.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TuttiBot.Host.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,22 @@
+namespace TuttiBot.Host.Security;
+
+public sealed class AuthEndpoints : IEndpointModule
+{
+    public void MapEndpoints(IEndpointRouteBuilder routes)
+    {
+        routes.MapGet(SessionGuard.SignInPath, (string? code, SignInLinks links, Sessions sessions, HttpContext context) =>
+        {
+            if (code is null || !links.Redeem(code))
+            {
+                return Results.Redirect("/sign-in#used");
+            }
+
+            var (id, token) = sessions.Start();
+            // No Secure flag: the address is loopback HTTP.
+            context.Response.Cookies.Append(
+                Sessions.Cookie, id, new CookieOptions { HttpOnly = true, SameSite = SameSiteMode.Strict, Path = "/" });
+            return Results.Redirect($"/sign-in#token={token}");
+        });
+        routes.MapGet("/api/session", () => Results.Ok(new { signedIn = true }));
+    }
+}
