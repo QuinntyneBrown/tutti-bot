@@ -1,0 +1,62 @@
+| Name | Description | Effort | Completion % |
+|---|---|---|---|
+| Ask a bot for work | Send a message; the bot replies and starts Tutti jobs. | 15.5 d | 0% |
+| Approve an action | Read a request's exact content, then approve it. | 5 d | 0% |
+| Check how work is going | Ask "How's it going?" and see where each job stands. | 2 d | 0% |
+| Get a job's result | A finished job wakes the bot, which reports back. | 3.5 d | 0% |
+| Install on macOS | Preview and install; Tutti Bot then starts at sign-in. | 2.5 d | 0% |
+| Install on Windows | Preview and install; Tutti Bot then starts at sign-in. | 2.5 d | 0% |
+| Sign in to Tutti Bot | Open a single-use link and reach every screen. | 4.5 d | 0% |
+| Connect to Tutti | Enter Tutti's token and accept where your data goes. | 3.5 d | 0% |
+| Set up restricted agent profiles | Configure both Tutti profiles and record the containment check. | 1.5 d | 0% |
+| Create or rename a bot | Name a bot, say what it is for, rename later. | 1.5 d | 0% |
+| Give a bot direction | Set its standing instructions and goals for later work. | 2 d | 0% |
+| Get research at set times | At chosen times, the bot reads the web and reports. | 2 d | 0% |
+| Be remembered by a bot | The bot keeps facts and preferences, then recalls them. | 6.5 d | 0% |
+| Withstand hostile content | A page's hidden instructions cannot act without your approval. | 3.5 d | 0% |
+| Decline an action | Refuse a request so that nothing runs. | 0.5 d | 0% |
+| Approve changed content again | Changed content voids the old approval and asks again. | 1 d | 0% |
+| Find a request expired | An unanswered request expires and can no longer run. | 1 d | 0% |
+| Send an email | Approve a drafted email; exactly that content is sent. | 1.5 d | 0% |
+| Resume after a restart | Waiting work continues, with nothing lost or done twice. | 5.5 d | 0% |
+| Ride out a Tutti outage | Hear Tutti stopped; kept work is sent once it returns. | 1.5 d | 0% |
+| Restore a signed-out or limited agent | See Tutti's reason; proactive work pauses, then resumes. | 1 d | 0% |
+| Settle an unclear outcome | After a doubtful send, choose whether to try again. | 2 d | 0% |
+| Watch a price or item | Add an item and see dated prices with sources. | 3 d | 0% |
+| Be reminded of follow-ups | A due goal or record date wakes the right bot. | 1.5 d | 0% |
+| Act on new files | A new file in a watched folder wakes the bot. | 1.5 d | 0% |
+| Set research times, folders and limits | Choose when a bot looks and how much it may use. | 1 d | 0% |
+| Follow and cancel jobs | Watch job states and cancel an unwanted job. | 1 d | 0% |
+| Correct a memory | View what a bot remembers and fix wrong text. | 1.5 d | 0% |
+| Delete a memory | Erase a memory so the bot never recalls it again. | 1.5 d | 0% |
+| Set what needs approval | Choose run or ask by action and bot; set expiry. | 1 d | 0% |
+| Review the action log | Filter actions to see why each ran and its outcome. | 1.5 d | 0% |
+| Learn of an unusable model answer | One retry happens, then you are told and nothing runs. | 1 d | 0% |
+| Reach a usage limit | Learn why work stopped; held work resumes after midnight. | 1 d | 0% |
+| Hear about a stalled job | A stuck job wakes the bot with Tutti's reason. | 1 d | 0% |
+| Set up WhatsApp | Scan a code; choose your number and default bot. | 3.5 d | 0% |
+| Chat on WhatsApp | Message any bot from your phone and get replies. | 3 d | 0% |
+| Decide a request on WhatsApp | Reply YES or NO with its code; wrong codes pause. | 2 d | 0% |
+| Set up email notices | Save secure mail settings and receive notices by email. | 2.5 d | 0% |
+| Get notices when WhatsApp disconnects | See the disconnection; notices arrive by email or wait onscreen. | 2 d | 0% |
+| Keep shared records | Maintain contacts, organisations and life events all bots read. | 3 d | 0% |
+| Confirm details from untrusted sources | Check goals and records drawn from web or file text. | 1 d | 0% |
+| Hold a meeting with bots | Bots discuss in turn; minutes and memories are kept. | 5 d | 0% |
+| Pause and resume a bot | Stop a bot's work, then catch up once when resumed. | 0.5 d | 0% |
+| Check Tutti Bot's health | See what is down, when checked, and reply delays. | 2.5 d | 0% |
+| Have photos edited | The bot edits copies and reports if originals changed. | 1.5 d | 0% |
+| Approve a general job | Approve an open-ended Tutti job the bot proposes. | 0.5 d | 0% |
+| Use by keyboard or screen reader | Complete every task with visible focus and announced changes. | 2 d | 0% |
+| Use in a narrow or zoomed window | Every screen reflows without sideways scrolling or hidden controls. | 2 d | 0% |
+| Recover an expired sign-in | Get a new link after use, expiry or long idleness. | 1 d | 0% |
+| Replace a rejected Tutti token | Sending pauses until you enter a new token. | 0.5 d | 0% |
+| Catch up after memory indexing fails | Messages are kept and indexed when the model returns. | 1.5 d | 0% |
+| Resolve an uncertain job send | Decide whether to resend a job Tutti may already have. | 1.5 d | 0% |
+| Upgrade Tutti Bot | Keep data; a failed database change leaves it intact. | 1.5 d | 0% |
+| Fix a failed start | Learn the port is taken or a copy already runs. | 1 d | 0% |
+| Delete a bot | Erase its private data and end its unfinished work. | 1 d | 0% |
+| Handle an unavailable credential store | The affected feature stops with a reason; no secret leaks. | 1 d | 0% |
+| Choose a light or dark theme | Follow the system theme or keep your own choice. | 0.5 d | 0% |
+| Request spending or a sign-up | Approve it, then learn nothing can carry it out. | 0.5 d | 0% |
+| Uninstall Tutti Bot | Remove the program, keeping your data unless asked otherwise. | 0.5 d | 0% |
+| Let Tutti hold schedules and workflows | Grant Tutti's permission; bots behave as before (full release). | 1 d | 0% |
