@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Tutti Bot
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System_Boundary(tb, "Tutti Bot") {
+  Container(web, "tutti-bot-web", "Angular", "Local web UI")
+  Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+  ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+  Container(side, "whatsapp-sidecar", "Node and Baileys", "Passes messages")
+}
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+System_Ext(wa, "WhatsApp", "")
+System_Ext(smtp, "Mail server", "SMTP with TLS")
+System_Ext(store, "Credential store", "Windows or macOS")
+Rel(owner, web, "Uses")
+Rel(web, host, "API and events", "HTTP on loopback")
+Rel(host, db, "All product data")
+Rel(host, tutti, "Jobs", "HTTPS client API")
+Rel(tutti, host, "Callbacks", "HTTP on loopback")
+Rel(host, side, "Starts and calls", "stdin, HTTP")
+Rel(side, host, "Inbound messages")
+Rel(side, wa, "Baileys")
+Rel(host, smtp, "Email")
+Rel(host, store, "Secrets")
+@enduml

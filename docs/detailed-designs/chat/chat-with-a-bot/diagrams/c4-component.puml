@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — chat
+
+Container_Boundary(host, "TuttiBot.Host and Application") {
+  Component(ep, "ChatEndpoints", "minimal API", "Messages")
+  Component(recv, "ReceiveMessage", "use case", "Save and wake")
+  Component(prog, "ProgressReport", "use case", "Saved job states")
+  Component(route, "ChannelRouter", "use case", "Delivery")
+  Component(time, "ReplyTiming", "class", "Delay records")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+Rel(ep, recv, "Owner message")
+Rel(recv, prog, "Progress question")
+Rel(recv, db, "Message and wake-up")
+Rel(prog, db, "Reads states")
+Rel(prog, route, "Answer")
+Rel(route, time, "Delivered")
+@enduml

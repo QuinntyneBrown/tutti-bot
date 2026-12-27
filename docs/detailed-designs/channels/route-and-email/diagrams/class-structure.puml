@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — delivery
+
+class Notice {
+  +Kind: NoticeKind
+  +Key: string
+  +Text: string
+}
+class Delivery {
+  +Channel: DeliveryChannel
+  +State: DeliveryState
+  +SentAt: DateTimeOffset?
+}
+enum DeliveryState {
+  Pending
+  Sending
+  Sent
+  Failed
+  Unclear
+}
+interface IChannel {
+  +SendAsync(delivery): SendResult
+}
+class WhatsAppChannel
+class EmailChannel
+class ChannelRouter {
+  +Route(message): void
+  +Notify(notice): void
+}
+interface IMailSender
+class SmtpMailSender
+Notice "1" o-- "*" Delivery
+Delivery --> DeliveryState
+IChannel <|.. WhatsAppChannel
+IChannel <|.. EmailChannel
+ChannelRouter --> IChannel
+EmailChannel --> IMailSender
+IMailSender <|.. SmtpMailSender
+@enduml

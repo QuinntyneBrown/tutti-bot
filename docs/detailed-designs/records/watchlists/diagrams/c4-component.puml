@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — watchlists
+
+Container_Boundary(app, "TuttiBot.Application") {
+  Component(chk, "WatchItemCheck", "ICheck", "Due items")
+  Component(h, "WatchlistHandler", "handler", "Add and update")
+  Component(rec, "PriceRecorder", "use case", "Readings from results")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+Rel(chk, db, "Advances next check")
+Rel(h, db, "Writes")
+Rel(rec, db, "Appends")
+@enduml

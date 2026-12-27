@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — chat
+
+class Conversation {
+  +Id: Guid
+  +BotId: Guid?
+  +MeetingId: Guid?
+  +QuietSince: DateTimeOffset
+}
+class Message {
+  +Id: Guid
+  +Sender: Sender
+  +Channel: Channel
+  +Text: string
+  +At: DateTimeOffset
+  +Untrusted: bool
+  +ExternalId: string?
+}
+enum Channel {
+  Ui
+  WhatsApp
+}
+class ReceiveMessage {
+  +Handle(botId, text, channel): Receipt
+}
+class ProgressQuestion {
+  +Matches(text): bool
+}
+class ProgressReport {
+  +Build(botId): string
+}
+class ReplyTiming {
+  +QueuedMs: int
+  +RunMs: int
+  +HostMs: int
+  +TotalMs: int
+}
+Conversation "1" *-- "*" Message
+Message --> Channel
+ReceiveMessage --> ProgressQuestion
+ReceiveMessage --> ProgressReport
+ReceiveMessage ..> Message
+@enduml

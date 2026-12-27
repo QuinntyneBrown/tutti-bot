@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — recall and manage
+
+Container_Boundary(app, "TuttiBot.Application and Infrastructure") {
+  Component(ep, "MemoryEndpoints", "minimal API", "Owner routes")
+  Component(mem, "MemoryService", "use case", "Recall, correct, delete")
+  Component(idx, "ExactVectorIndex", "IMemoryVectorIndex", "Cosine over one bot")
+  Component(ctx, "ContextBuilder", "use case", "Uses recall")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+Rel(ep, mem, "BotScope from route")
+Rel(ctx, mem, "BotScope from wake-up")
+Rel(mem, idx, "Searches")
+Rel(idx, db, "WHERE bot_id")
+@enduml

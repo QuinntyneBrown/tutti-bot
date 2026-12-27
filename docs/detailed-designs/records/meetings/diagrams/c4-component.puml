@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — meetings
+
+Container_Boundary(app, "TuttiBot.Application") {
+  Component(meet, "MeetingService", "use case", "Start, turns, end")
+  Component(run, "BotRunner", "hosted service", "Turns")
+  Component(proc, "MeetingProcessor", "use case", "Minutes and memories")
+  Component(mem, "MemoryService", "use case", "Per bot")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+Rel(meet, run, "MeetingTurn wake-ups")
+Rel(meet, proc, "On end")
+Rel(proc, mem, "For each participant")
+Rel(meet, db, "Writes")
+Rel(proc, db, "Unique keys")
+@enduml

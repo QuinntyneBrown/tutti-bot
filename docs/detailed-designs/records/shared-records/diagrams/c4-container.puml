@@ -1,0 +1,11 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — shared records
+
+Container(web, "tutti-bot-web", "Angular", "Local web UI")
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+Rel(web, host, "Record routes")
+Rel(host, db, "Parameterised queries")
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — think
+
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+Rel(host, db, "Reads this bot and shared records")
+Rel(host, tutti, "custom job, agent:tutti-bot-think")
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — run wake-ups
+
+Container(web, "tutti-bot-web", "Angular", "Local web UI")
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+Rel(web, host, "Saves limits")
+Rel(host, db, "Wake-ups and counts")
+Rel(host, tutti, "Thinking jobs")
+@enduml

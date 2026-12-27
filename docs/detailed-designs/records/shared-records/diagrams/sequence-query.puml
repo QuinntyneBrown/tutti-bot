@@ -1,0 +1,29 @@
+@startuml
+title Query and write records
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Records screen" as ui
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "ActionGate" as gate
+  participant "RecordQueryCatalog" as cat
+  participant "RecordService" as svc
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+gate -> cat : records.query name and arguments (L2-024)
+alt unknown name
+  cat --> gate : Rejected, nothing runs
+else defined
+  cat -> db : Bound parameters, limit 50
+  cat --> gate : Rows and count of the rest
+end
+gate -> svc : records.write
+svc -> db : Writer, source, untrusted mark (L2-023)
+ui -> svc : Confirm clears the mark
+@enduml

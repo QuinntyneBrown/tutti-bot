@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — sidecar and inbound
+
+class SidecarServer {
+  +listen(): number
+}
+class WhatsAppSocket {
+  +pair(): void
+  +send(to, text): string
+}
+class EncryptedAuthState {
+  +read(name): Buffer
+  +write(name, data): void
+}
+class HostForwarder {
+  +forward(event): void
+}
+class SidecarSupervisor {
+  +RunAsync(): Task
+}
+class WhatsAppInbound {
+  +Handle(event): Task
+}
+class AddressParser {
+  +Parse(text): Address
+}
+class ApprovalCode {
+  +Value: string
+}
+class CodeAttempts {
+  +Allowed(now): bool
+}
+SidecarServer --> WhatsAppSocket
+WhatsAppSocket --> EncryptedAuthState
+WhatsAppSocket --> HostForwarder
+WhatsAppInbound --> AddressParser
+WhatsAppInbound --> CodeAttempts
+WhatsAppInbound ..> ApprovalCode
+@enduml

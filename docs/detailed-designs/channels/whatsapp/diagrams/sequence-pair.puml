@@ -1,0 +1,34 @@
+@startuml
+title Pair WhatsApp
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "ChannelsPage" as page
+end box
+box "Frontend — whatsapp-sidecar" #E0F2FE
+  participant "Sidecar" as side
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "SidecarSupervisor" as sup
+end box
+box "External" #F2F4F7
+  participant "WhatsApp" as wa
+end box
+sup -> side : Start, secret and key on stdin
+side --> sup : Ready with port
+owner -> page : Pair
+page -> sup : POST pair
+sup -> side : POST /pair
+side -> wa : Request code
+side -> sup : qr event
+sup -> page : Show code (L2-046)
+owner -> wa : Scan
+side -> sup : status connected
+sup -> page : Connected
+side -x sup : Process exits
+sup -> side : Restart after 1 s, doubling
+@enduml

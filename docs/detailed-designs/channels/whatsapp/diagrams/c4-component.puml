@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — WhatsApp
+
+Container_Boundary(side, "whatsapp-sidecar") {
+  Component(srv, "SidecarServer", "node:http", "Authenticated routes")
+  Component(sock, "WhatsAppSocket", "Baileys", "Connection")
+  Component(store, "EncryptedAuthState", "class", "Keys at rest")
+  Component(fwd, "HostForwarder", "class", "Retry until accepted")
+}
+Container_Boundary(host, "TuttiBot.Host and Application") {
+  Component(sup, "SidecarSupervisor", "hosted service", "Start and restart")
+  Component(inb, "WhatsAppInbound", "use case", "Owner, codes, names")
+}
+Rel(sup, srv, "Starts and calls")
+Rel(sock, fwd, "Messages")
+Rel(fwd, inb, "Events")
+Rel(sock, store, "Keys")
+@enduml

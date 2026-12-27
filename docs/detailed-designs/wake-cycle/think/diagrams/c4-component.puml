@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — think
+
+Container_Boundary(app, "TuttiBot.Application") {
+  Component(ctx, "ContextBuilder", "use case", "Sections and budget")
+  Component(mem, "MemoryService", "use case", "Recall")
+  Component(at, "AtSignFilter", "class", "Replaces @")
+  Component(guard, "SecretGuard", "class", "No secrets")
+  Component(think, "Thinker", "use case", "Job and answer")
+  Component(val, "AnswerValidator", "class", "Schema and kinds")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+System_Ext(tutti, "Tutti engine")
+Rel(think, ctx, "Builds")
+Rel(ctx, mem, "Recalls")
+Rel(ctx, db, "Reads")
+Rel(ctx, at, "Filters")
+Rel(ctx, guard, "Checks")
+Rel(think, tutti, "Job")
+Rel(think, val, "Validates")
+@enduml

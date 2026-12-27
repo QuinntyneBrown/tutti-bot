@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — execute actions
+
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+System_Ext(store, "Credential store", "SMTP password")
+System_Ext(smtp, "Mail server", "")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+Rel(host, store, "Reads at send time")
+Rel(host, smtp, "Sends")
+Rel(host, tutti, "Jobs without secrets")
+Rel(host, db, "Attempts and results")
+@enduml

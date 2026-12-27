@@ -1,0 +1,35 @@
+@startuml
+title Extract and compare
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Memories screen" as ui
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "ExtractionScheduler" as sch
+  participant "MemoryService" as mem
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  participant "OnnxEmbeddingModel" as emb
+  participant "TuttiEngineClient" as client
+  database "tutti-bot.db" as db
+end box
+sch -> db : Quiet 10 min, unprocessed (L2-016)
+sch -> mem : Extract, trusted messages only
+mem -> client : Extraction job per part
+client --> mem : Items
+mem -> emb : Embed each (L2-018)
+mem -> db : Five nearest of this bot
+alt none similar
+  mem -> db : Add (L2-017)
+else similar
+  mem -> client : Comparison job
+  client --> mem : add, replace or ignore
+  mem -> db : Apply offered IDs only
+end
+mem -> db : Messages processed
+mem -> ui : Memories changed
+@enduml

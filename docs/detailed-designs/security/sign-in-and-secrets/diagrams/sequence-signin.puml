@@ -1,0 +1,31 @@
+@startuml
+title Sign in
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Browser" as ui
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "tutti-bot open" as cli
+  participant "SignInLinks" as links
+  participant "AuthEndpoints" as ep
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+owner -> cli : Run
+cli -> links : Ask over the pipe
+links --> cli : Link, 60 s, once
+cli -> ui : Open
+ui -> ep : GET link
+alt unused and fresh (L2-049)
+  ep -> db : Session hashes
+  ep --> ui : Cookie, redirect with token in the fragment
+else used or expired
+  ep --> ui : Sign-in page with the reason
+end
+@enduml

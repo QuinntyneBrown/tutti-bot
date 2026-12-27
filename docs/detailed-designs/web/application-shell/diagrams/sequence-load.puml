@@ -1,0 +1,31 @@
+@startuml
+title Open a screen
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Page" as page
+  participant "ApiClient" as api
+  participant "EventStream" as ev
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "Endpoints" as ep
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+owner -> page : Navigate (L2-041)
+page -> page : Skeleton
+page -> api : load
+api -> ep : GET with token
+ep -> db : Read
+ep --> page : Data, or an error with retry
+ev -> ep : GET events
+ep --> ev : Change and heartbeat
+ev -> page : Reload what changed
+ep -x ev : Host stops
+ev -> page : Banner within 10 s, then reconnect
+@enduml

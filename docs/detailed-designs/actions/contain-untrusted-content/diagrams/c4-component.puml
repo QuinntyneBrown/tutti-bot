@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — containment
+
+Container_Boundary(app, "TuttiBot.Application") {
+  Component(res, "ResearchRunHandler", "handler", "Minimal prompt")
+  Component(prof, "ProfilePolicy", "class", "Capability by purpose")
+  Component(chk, "ContainmentRecord", "use case", "Owner's recorded check")
+  Component(at, "AtSignFilter", "class", "Replaces @")
+  Component(val, "InputLimits", "class", "Sizes and ranges")
+  Component(gate, "ActionGate", "use case", "Taint asks")
+}
+System_Ext(tutti, "Tutti engine")
+Rel(res, chk, "Requires")
+Rel(res, at, "Filters")
+Rel(res, prof, "Capability")
+Rel(prof, tutti, "requiredCapabilities")
+Rel(res, gate, "Results marked for")
+@enduml

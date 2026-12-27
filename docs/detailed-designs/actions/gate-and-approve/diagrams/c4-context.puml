@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — gate actions
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Gate, approvals, log")
+System_Ext(ai, "Model, through Tutti", "Proposes only")
+System_Ext(wa, "WhatsApp", "Codes")
+Rel(ai, bot, "Proposals as data")
+Rel(owner, bot, "Approves or declines")
+Rel(owner, wa, "Replies YES or NO")
+Rel(wa, bot, "Code from the owner number")
+@enduml

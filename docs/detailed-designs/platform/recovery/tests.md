@@ -14,6 +14,6 @@ Design: [README.md](README.md). Levels and shared fixtures are in [testing.md](.
 
 | Scenario | AC | Level | Arrange and act | Expected |
 | --- | --- | --- | --- | --- |
-| TS-062-1 | 1 | I | For each of the eleven crash points above, run an `ask` job action and an `ask` email action, crash, restart and finish | Each action ends in exactly one of Done, Failed, Declined or Expired |
-| TS-062-2 | 2 | I | After each of those runs, count jobs in the Tutti double and mails in the fake server | At most one job and at most one mail for each action |
+| TS-062-1 | 1 | I | For each of the twelve crash points above, run an `ask` job action and an `ask` email action, crash, restart and finish | Each action ends in exactly one of Done, Failed, Declined or Expired |
+| TS-062-2 | 2 | I | After each of those runs, count jobs in the Tutti double and mails in the fake server | At most one job for each action and for each thinking step, and at most one mail for each action |
 | TS-062-3 | 3 | I | Crash while the fake mail server holds the connection open; restart | The action is Failed "outcome unclear"; the fake server receives no second message |

@@ -1,0 +1,25 @@
+@startuml
+title Ask how it is going
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "ChatPage" as page
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "ReceiveMessage" as recv
+  participant "ProgressReport" as prog
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+owner -> page : "Hows it going"
+page -> recv : Message
+recv -> prog : Matches (L2-014)
+prog -> db : Jobs, approvals, waiting reasons
+db --> prog : States and read time
+prog --> page : Answer, no model call
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+title Index later
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Shell banner" as ui
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "Indexer" as idx
+  participant "MemoryService" as mem
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  participant "OnnxEmbeddingModel" as emb
+  database "tutti-bot.db" as db
+end box
+emb -> emb : Load or digest check fails
+mem -> db : Message saved (L2-015)
+idx -> ui : Indexing delayed, count waiting (L2-064)
+loop every minute
+  idx -> emb : Try to load
+end
+idx -> mem : Each pending item once
+@enduml

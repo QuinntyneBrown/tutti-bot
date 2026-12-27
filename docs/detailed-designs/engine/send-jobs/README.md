@@ -27,7 +27,8 @@ in Infrastructure implements it over `HttpClient`.
 | `FindJobsAsync(q)` | `GET /api/jobs?q=…&limit=200` |
 | `GetJobAsync(id)` | `GET /api/jobs/{id}` |
 | `CancelJobAsync(id)` | `POST /api/jobs/{id}/cancel` |
-| `FollowAsync(id, lastEventId)` | `GET /api/jobs/{id}/events?include=status` |
+| `FollowAsync(id, lastEventId)` | `GET /api/jobs/{id}/events` |
+| `ListActiveAsync` | `GET /api/jobs?status=active&limit=200` |
 
 The client sends `Authorization: Bearer` with the token from `ISecretStore`. It uses the operating system's
 certificate trust and has no option to skip validation. It maps `401` to `TokenRejected`, `429` to a wait of
@@ -61,6 +62,9 @@ writes the prompt with their outputs, marked as data.
 **Saving before sending.** The request row holds the key and the serialized draft with a placeholder for the
 callback secret. The sender puts in `HMAC-SHA256(master secret, request ID)` in hexadecimal. The
 serialization is deterministic, so a retry sends the same bytes and no secret is stored.
+
+Once a model request has ended and its result is applied, the host clears its body and result, which can hold
+memories, and keeps the IDs and states.
 
 **Sending.** `EngineSender` is an outbox worker.
 

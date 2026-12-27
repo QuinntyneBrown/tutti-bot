@@ -1,0 +1,21 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — web application
+
+Container_Boundary(web, "tutti-bot-web app") {
+  Component(shell, "Shell", "Angular", "Frame and banners")
+  Component(pages, "Pages", "Angular", "One per route")
+  Component(api, "ApiClients", "services", "Typed calls")
+  Component(ev, "EventStream", "service", "Server events")
+  Component(conn, "HostConnection", "service", "Reachability")
+  Component(auth, "TokenInterceptor", "interceptor", "Token header")
+}
+Container(host, "TuttiBot.Host", ".NET")
+Rel(shell, pages, "Hosts")
+Rel(pages, api, "Calls")
+Rel(api, auth, "Passes")
+Rel(auth, host, "HTTP")
+Rel(ev, host, "Stream")
+Rel(ev, conn, "Heartbeats")
+@enduml

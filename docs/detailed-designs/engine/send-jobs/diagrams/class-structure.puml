@@ -20,7 +20,8 @@ interface IEngineClient {
   +FollowAsync(jobId, lastEventId): IAsyncEnumerable<JobEvent>
 }
 class TuttiEngineClient
-class EngineRequest { +Id: Guid
+class EngineRequest {
+  +Id: Guid
   +BotId: Guid
   +Purpose: RequestPurpose
   +Body: string
@@ -28,17 +29,24 @@ class EngineRequest { +Id: Guid
   +State: RequestState
   +JobId: Guid?
   +FirstSentAt: DateTimeOffset?
-  +NextTryAt: DateTimeOffset? }
-enum RequestState { Saved
+  +NextTryAt: DateTimeOffset?
+}
+enum RequestState {
+  Saved
   Sending
   Unknown
   Accepted
   Succeeded
   Failed
   Cancelled
-  Refused }
-class JobFactory { +Create(spec): EngineRequest }
-class EngineSender { +SendDueAsync(): Task }
+  Refused
+}
+class JobFactory {
+  +Create(spec): EngineRequest
+}
+class EngineSender {
+  +SendDueAsync(): Task
+}
 IEngineClient <|.. TuttiEngineClient
 EngineSender --> IEngineClient
 JobFactory ..> EngineRequest : creates

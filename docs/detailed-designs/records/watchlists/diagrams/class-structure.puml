@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — watchlists
+
+class WatchItem {
+  +Description: string
+  +Url: Uri?
+  +Interval: Interval
+  +NextCheckAt: DateTimeOffset
+  +TargetPrice: Money?
+  +Untrusted: bool
+  +Advance(now): void
+}
+class Money {
+  +Amount: decimal
+  +Currency: string
+}
+class PriceReading {
+  +Price: Money
+  +ReadAt: DateTimeOffset
+  +Source: string
+}
+WatchItem "1" *-- "*" PriceReading
+WatchItem o-- Money
+PriceReading o-- Money
+@enduml

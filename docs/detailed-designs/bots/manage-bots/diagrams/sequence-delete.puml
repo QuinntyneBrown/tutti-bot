@@ -1,0 +1,28 @@
+@startuml
+title Delete a bot
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "BotDeleteDialog" as dlg
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "DeleteBot" as uc
+  participant "ActionGate" as gate
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  participant "TuttiEngineClient" as client
+  database "tutti-bot.db" as db
+end box
+owner -> dlg : Confirm
+dlg -> uc : DELETE /api/bots/{id}
+uc -> db : Status Deleting
+uc -> gate : Decline open approvals
+uc -> client : Cancel unfinished jobs
+uc -> db : One transaction: erase private rows, redact log
+db --> uc : Shared records untouched
+uc --> dlg : Deleted
+@enduml

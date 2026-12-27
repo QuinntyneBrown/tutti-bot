@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — execute actions
+
+Container_Boundary(app, "TuttiBot.Application and Infrastructure") {
+  Component(mail, "EmailSendHandler", "handler", "Approved mail")
+  Component(photo, "PhotosEditHandler", "handler", "Copies and compare")
+  Component(na, "UnavailableHandler", "handler", "Spend and sign-up")
+  Component(out, "OutsideAction", "class", "At most once")
+  Component(smtp, "SmtpMailSender", "IMailSender", "MailKit")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+Rel(mail, out, "Runs inside")
+Rel(out, db, "Attempt, then result")
+Rel(out, smtp, "Calls once")
+@enduml

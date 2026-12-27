@@ -1,0 +1,34 @@
+@startuml
+title Create a bot
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "BotCreateDialog" as dlg
+  participant "BotsApi" as api
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "BotEndpoints" as ep
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "CreateBot" as uc
+  participant "Bot" as bot
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+owner -> dlg : Name and purpose
+dlg -> api : create()
+api -> ep : POST /api/bots with CSRF token
+ep -> uc : CreateBot
+uc -> bot : Validate name and purpose (L2-001)
+uc -> db : Insert with default policy and limits
+alt invalid or name used
+  ep --> dlg : 400 with a message for the field
+else saved
+  ep --> dlg : 201, listed
+end
+@enduml

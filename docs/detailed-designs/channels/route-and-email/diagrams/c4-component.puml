@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — channels
+
+Container_Boundary(host, "TuttiBot.Host, Application and Infrastructure") {
+  Component(route, "ChannelRouter", "use case", "Chooses channels")
+  Component(dsvc, "DeliveryService", "hosted service", "Sends pending")
+  Component(wac, "WhatsAppChannel", "IChannel", "Via sidecar")
+  Component(mail, "EmailChannel", "IChannel", "SMTP")
+  Component(state, "ChannelHealth", "class", "Connected or not")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+Rel(route, db, "Delivery rows")
+Rel(dsvc, db, "Claims")
+Rel(dsvc, wac, "Sends")
+Rel(dsvc, mail, "Sends")
+Rel(route, state, "Falls back")
+@enduml

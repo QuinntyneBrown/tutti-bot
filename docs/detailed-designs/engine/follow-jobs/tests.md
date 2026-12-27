@@ -8,7 +8,7 @@ Design: [README.md](README.md). Levels and shared fixtures are in [testing.md](.
 | --- | --- | --- | --- | --- |
 | TS-030-1 | 1 | I | The double moves a job to Running then Succeeded; time the saved state and the UI event | Both change within 2 s of each step |
 | TS-030-2 | 2 | I | Drop the stream between two events and let it reconnect | `Last-Event-ID` is sent; each status is applied once, none missed |
-| TS-030-3 | 3 | I | Create 25 unfinished jobs | At most 20 streams are open; the other 5 are read at least every 30 s |
+| TS-030-3 | 3 | I | Create 25 unfinished jobs and change one that has no stream | At most 20 streams are open; the other 5 are read at least every 30 s, and the change is saved within 2 s |
 | TS-030-4 | 4 | I | End a job while the host is stopped; start | Status and result are read and handled once |
 | TS-030-5 | 5 | E | On Jobs, cancel a running job and confirm | The cancel route is called; the row reads Cancelled only after the double reports it |
 | TS-030-6 | 6 | I | The double sends `reset` and replays history after a job ended | No second wake-up or post; no state moves backwards |

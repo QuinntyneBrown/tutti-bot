@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — containment
+
+Container(web, "tutti-bot-web", "Angular", "Local web UI")
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+Container(side, "whatsapp-sidecar", "Node and Baileys", "Passes messages")
+ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+Rel(web, host, "Validated requests")
+Rel(side, host, "Validated events")
+Rel(tutti, host, "Validated results")
+Rel(host, db, "Parameterised")
+@enduml

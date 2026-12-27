@@ -1,0 +1,39 @@
+@startuml
+title Handle a wake-up
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Chat screen" as ui
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "BotRunner" as runner
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "WakeQueue" as queue
+  participant "CallBudget" as budget
+  participant "Thinker" as think
+  participant "ActionGate" as gate
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+queue -> db : Save Pending (L2-007)
+queue -> runner : Channel
+loop steps up to the limit (L2-011)
+  runner -> budget : TryReserve
+  alt no call left (L2-012)
+    runner -> db : Held DailyLimit
+    runner -> ui : Told once today
+  else reserved, or the step already has a request
+    runner -> think : Next step
+    think --> runner : Valid answer
+    runner -> gate : Validate each proposal
+    runner -> db : Answer, count and Proposed rows, one commit
+    runner -> gate : Decide each Proposed action
+  end
+end
+runner -> db : Done
+@enduml

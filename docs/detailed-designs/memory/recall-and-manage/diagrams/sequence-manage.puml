@@ -1,0 +1,32 @@
+@startuml
+title Correct and delete
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "MemoriesPage" as page
+  participant "MemoriesApi" as api
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "MemoryEndpoints" as ep
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "MemoryService" as mem
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+owner -> page : Correct
+page -> api : put(text)
+api -> ep : PUT memory
+ep -> mem : CorrectAsync (L2-021)
+mem -> db : Text, vector, corrected
+owner -> page : Confirm delete
+page -> api : delete()
+api -> ep : DELETE memory
+ep -> mem : DeleteAsync (L2-022)
+mem -> db : Erase, suppress sources
+@enduml

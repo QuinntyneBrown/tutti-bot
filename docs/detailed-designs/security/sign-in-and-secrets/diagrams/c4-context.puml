@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — sign-in and secrets
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Loopback only")
+System_Ext(store, "Credential store", "Windows or macOS")
+System_Ext(other, "Other web pages and devices", "Refused")
+Rel(owner, bot, "Signs in with a one-time link")
+Rel(other, bot, "No access")
+Rel(bot, store, "Keeps secrets")
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — web application
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+Container(web, "tutti-bot-web", "Angular", "Local web UI")
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+Container(lib, "@tutti/components", "Angular library", "Copied design system")
+Rel(owner, web, "Uses")
+Rel(web, lib, "Built from")
+Rel(web, host, "API and event stream")
+@enduml

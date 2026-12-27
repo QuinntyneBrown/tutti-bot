@@ -1,0 +1,27 @@
+@startuml
+title Guard a request
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Angular app" as ui
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "HostGuard" as g
+  participant "SessionAuthentication" as s
+  participant "TokenFilter" as t
+  participant "Endpoint" as ep
+end box
+ui -> g : POST with cookie and token
+alt other Host or Origin
+  g --> ui : 403, nothing changes
+else no session
+  s --> ui : 401
+else wrong or missing token
+  t --> ui : 403
+else all valid
+  t -> ep : Run
+end
+@enduml

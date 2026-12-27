@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — memory
+
+class Memory {
+  +Id: Guid
+  +BotId: Guid
+  +Type: MemoryType
+  +Text: string
+  +Vector: float[]?
+  +Model: string
+  +OwnerCorrected: bool
+  +Untrusted: bool
+  +CreatedAt: DateTimeOffset
+  +UpdatedAt: DateTimeOffset
+}
+enum MemoryType {
+  Fact
+  Preference
+  Decision
+}
+class MemorySource {
+  +MessageId: Guid
+}
+class MemoryService {
+  +ExtractAsync(conversation): Task
+  +ApplyAsync(decisions): Task
+}
+interface IEmbeddingModel {
+  +Name: string
+  +Available: bool
+  +Embed(text): float[]
+}
+class OnnxEmbeddingModel
+class Indexer
+Memory --> MemoryType
+Memory "1" *-- "*" MemorySource
+MemoryService --> IEmbeddingModel
+IEmbeddingModel <|.. OnnxEmbeddingModel
+Indexer --> MemoryService
+@enduml

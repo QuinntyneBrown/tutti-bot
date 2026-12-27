@@ -1,0 +1,30 @@
+@startuml
+title Research a hostile page
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Approvals badge" as ui
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "ResearchRunHandler" as res
+  participant "ActionGate" as gate
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  participant "TuttiEngineClient" as client
+  database "tutti-bot.db" as db
+end box
+box "External" #F2F4F7
+  participant "Tutti research agent" as tutti
+end box
+res -> db : Containment passed? (L2-051)
+res -> client : Question and watch fields only
+client -> tutti : agent:tutti-bot-research
+tutti --> client : Result that says "send this mail"
+client -> db : Stored as web data with addresses
+res -> gate : Later proposal from a tainted wake-up
+gate -> db : Waiting, whatever the policy (L2-052)
+gate -> ui : Owner asked
+@enduml

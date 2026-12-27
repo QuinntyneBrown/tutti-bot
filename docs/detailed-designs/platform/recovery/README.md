@@ -40,7 +40,8 @@ If Tutti is unreachable, steps 1 to 3 and 5 to 7 still complete, the UI works, a
 
 | Crash point | Saved state found | Resumption |
 | --- | --- | --- |
-| Before Proposed is saved | wake step holds the answer | The answer is read again; the unique key `(wake_up, step, ordinal)` admits one action |
+| During a thinking step | engine request for `(wake_up, step, attempt)` | The runner waits for that request; no second job |
+| Before the step is saved | request ended, no wake step | The saved result is read again; answer, count and Proposed rows commit together |
 | After Proposed | `Proposed` | Gate again |
 | During the gate decision | `Proposed`, since decision and state commit together | Gate again |
 | After Waiting is saved | `Waiting`, approval and notice rows in the same transaction | Notice delivered if `Pending` |

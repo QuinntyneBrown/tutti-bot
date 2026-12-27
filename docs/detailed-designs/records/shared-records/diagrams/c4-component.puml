@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — shared records
+
+Container_Boundary(app, "TuttiBot.Application") {
+  Component(ep, "RecordEndpoints", "minimal API", "Owner edits")
+  Component(cat, "RecordQueryCatalog", "class", "Defined reads")
+  Component(write, "RecordsWriteHandler", "handler", "Bot writes")
+  Component(svc, "RecordService", "use case", "Rules and marks")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite", "Shared tables")
+Rel(ep, svc, "Calls")
+Rel(write, svc, "Calls")
+Rel(svc, db, "Writes")
+Rel(cat, db, "Reads")
+@enduml

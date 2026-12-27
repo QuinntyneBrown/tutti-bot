@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — chat
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+Container(web, "tutti-bot-web", "Angular", "Local web UI")
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+Container(side, "whatsapp-sidecar", "Node and Baileys", "Passes messages")
+ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+Rel(owner, web, "Types")
+Rel(web, host, "Messages and event stream")
+Rel(side, host, "Inbound messages")
+Rel(host, side, "Replies")
+Rel(host, db, "Saves first")
+@enduml

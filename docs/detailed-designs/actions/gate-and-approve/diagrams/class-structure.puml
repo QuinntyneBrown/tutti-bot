@@ -1,0 +1,67 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — actions and approvals
+
+class BotAction {
+  +Id: Guid
+  +Kind: string
+  +Values: string
+  +Reason: string
+  +State: ActionState
+  +Tainted: bool
+  +TryTransition(to): bool
+}
+enum ActionState {
+  Proposed
+  Waiting
+  Running
+  Done
+  Failed
+  Declined
+  Expired
+}
+class Approval {
+  +Digest: string
+  +Content: string
+  +Code: string
+  +ExpiresAt: DateTimeOffset
+  +State: ApprovalState
+}
+enum ApprovalState {
+  Open
+  Approved
+  Declined
+  Expired
+  Superseded
+}
+class ActionGate {
+  +Validate(proposal): Validation
+  +DecideAsync(actionId): BotAction
+  +ApproveAsync(id, digest, channel): Result
+  +DeclineAsync(id, channel): Result
+}
+interface IActionHandler {
+  +ExecuteAsync(action, approved): Outcome
+}
+class ContentDigest {
+  +Of(action): string
+}
+class Policy {
+  +Decide(kind, botId): PolicyResult
+}
+BotAction --> ActionState
+BotAction "1" o-- "*" Approval
+Approval --> ApprovalState
+ActionGate --> Policy
+ActionGate --> ContentDigest
+ActionGate --> IActionHandler
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — sign-in and secrets
+
+Container_Boundary(host, "TuttiBot.Host and Infrastructure") {
+  Component(guard, "HostGuard", "middleware", "Host and Origin")
+  Component(sess, "SessionAuthentication", "handler", "Cookie")
+  Component(csrf, "TokenFilter", "endpoint filter", "Header token")
+  Component(head, "SecurityHeaders", "middleware", "CSP")
+  Component(links, "SignInLinks", "class", "One-time codes")
+  Component(sec, "ISecretStore", "interface", "Two platforms")
+}
+Rel(guard, sess, "Then")
+Rel(sess, csrf, "Then")
+Rel(links, sess, "Creates sessions")
+@enduml

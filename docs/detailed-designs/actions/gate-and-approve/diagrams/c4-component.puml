@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — gate actions
+
+Container_Boundary(app, "TuttiBot.Application and Domain") {
+  Component(gate, "ActionGate", "use case", "Policy and transitions")
+  Component(reg, "ActionKindRegistry", "class", "Kinds and validators")
+  Component(pol, "Policy", "domain", "Run or ask")
+  Component(appr, "ApprovalService", "use case", "Digest, code, expiry")
+  Component(handlers, "IActionHandler", "classes", "One per kind")
+  Component(log, "ActionLog", "class", "Append only")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+Rel(gate, reg, "Looks up")
+Rel(gate, pol, "Decides")
+Rel(gate, appr, "Asks")
+Rel(gate, handlers, "Calls")
+Rel(gate, log, "Records")
+Rel(appr, db, "Writes")
+Rel(log, db, "Inserts")
+@enduml

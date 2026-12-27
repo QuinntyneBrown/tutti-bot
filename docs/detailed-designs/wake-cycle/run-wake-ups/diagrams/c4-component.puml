@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — run wake-ups
+
+Container_Boundary(host, "TuttiBot.Host and Application") {
+  Component(queue, "WakeQueue", "use case", "Table and channels")
+  Component(runner, "BotRunner", "hosted service", "One per bot")
+  Component(budget, "CallBudget", "use case", "Daily calls")
+  Component(think, "Thinker", "use case", "Next step")
+  Component(gate, "ActionGate", "use case", "Policy")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+Rel(queue, db, "Saves first")
+Rel(queue, runner, "Channel")
+Rel(runner, budget, "Reserves")
+Rel(runner, think, "Asks")
+Rel(runner, gate, "Proposals")
+Rel(runner, db, "Steps and Done")
+@enduml

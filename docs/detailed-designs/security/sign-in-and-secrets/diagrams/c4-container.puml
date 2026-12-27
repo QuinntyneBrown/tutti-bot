@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — sign-in
+
+Container(cli, "tutti-bot open", "Same executable", "Asks for a link")
+Container(web, "tutti-bot-web", "Angular", "Local web UI")
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+System_Ext(store, "Credential store", "")
+Rel(cli, host, "Named pipe, current user")
+Rel(web, host, "Cookie and token header")
+Rel(host, db, "Session hashes")
+Rel(host, store, "Secrets")
+@enduml

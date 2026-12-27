@@ -1,0 +1,25 @@
+@startuml
+title Recheck an item
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Watchlist screen" as ui
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "WatchItemCheck" as chk
+  participant "ResearchRunHandler" as res
+  participant "PriceRecorder" as rec
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+chk -> db : Due items (L2-026)
+chk -> db : One wake-up, next time moves ahead
+res -> db : Research request for the item
+res --> rec : Result with price and address
+rec -> db : PriceReading with source and time
+db --> ui : Price, source and time
+@enduml

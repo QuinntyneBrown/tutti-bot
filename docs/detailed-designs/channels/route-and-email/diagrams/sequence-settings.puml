@@ -1,0 +1,28 @@
+@startuml
+title Save email settings
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "ChannelsPage" as page
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "SettingsEndpoints" as ep
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  participant "ISecretStore" as store
+  database "tutti-bot.db" as db
+end box
+owner -> page : Server, user, password
+page -> ep : PUT email settings
+ep -> store : Save password (L2-048)
+alt store unavailable
+  ep --> page : Reason; nothing written in plain text
+else saved
+  ep -> db : Settings without the password
+  ep --> page : Saved
+end
+@enduml

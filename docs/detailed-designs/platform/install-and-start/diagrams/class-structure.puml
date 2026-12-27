@@ -11,12 +11,22 @@ skinparam class {
 }
 title Class structure — start-up
 
-class Program { +Main(args): int }
-class InstanceLock { +TryAcquire(folder): bool }
-class PortBinder { +Check(port): PortResult }
-class StartupError { +Code: string
-  +Detail: string }
-class CatchUp { +RunAsync(): Task }
+class Program {
+  +Main(args): int
+}
+class InstanceLock {
+  +TryAcquire(folder): bool
+}
+class PortBinder {
+  +Check(port): PortResult
+}
+class StartupError {
+  +Code: string
+  +Detail: string
+}
+class CatchUp {
+  +RunAsync(): Task
+}
 Program --> InstanceLock
 Program --> PortBinder
 PortBinder ..> StartupError : reports

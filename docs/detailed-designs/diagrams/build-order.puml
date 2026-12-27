@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Build order between components
+left to right direction
+rectangle "1 Domain" as dom
+rectangle "2 Application\ninterfaces" as app
+rectangle "3 Test doubles\nand test host" as dbl
+rectangle "4 Infrastructure:\nstore, engine, secrets" as infra
+rectangle "5 Host: API, sign-in,\nwake, chat" as host
+rectangle "6 tutti-bot-web:\nshell, bots, chat" as web
+rectangle "7 Actions and\napprovals" as act
+rectangle "8 Memory" as mem
+rectangle "9 Records, meetings,\nwatchlists" as rec
+rectangle "10 Research and\ncontainment" as res
+rectangle "11 Email, then\nwhatsapp-sidecar" as ch
+rectangle "12 Installers" as inst
+dom --> app
+app --> dbl
+app --> infra
+dbl --> host
+infra --> host
+host --> web
+web --> act
+act --> mem
+mem --> rec
+rec --> res
+act --> ch
+res --> inst
+ch --> inst
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — containment
+
+class ProfilePolicy {
+  +CapabilityFor(purpose): string?
+}
+class ContainmentRecord {
+  +Profile: string
+  +Cli: string
+  +PassedOn: DateOnly
+}
+class ResearchResult {
+  +Summary: string
+  +Findings: Finding[]
+}
+class Finding {
+  +Text: string
+  +Url: string
+  +ReadAt: DateTimeOffset
+}
+class AtSignFilter {
+  +Apply(text): string
+}
+class SecretGuard {
+  +Check(prompt): void
+}
+class InputLimits
+ResearchResult o-- Finding
+ProfilePolicy ..> ContainmentRecord
+@enduml

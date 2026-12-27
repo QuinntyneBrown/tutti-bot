@@ -1,0 +1,11 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — WhatsApp
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Routes and judges")
+System_Ext(wa, "WhatsApp", "Unofficial client access")
+Rel(owner, wa, "Messages and codes")
+BiRel(wa, bot, "Through the sidecar")
+@enduml

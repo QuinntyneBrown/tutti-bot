@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — manage bots
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+Container(web, "tutti-bot-web", "Angular", "Local web UI")
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+Rel(owner, web, "Uses")
+Rel(web, host, "/api/bots")
+Rel(host, db, "Reads and writes")
+Rel(host, tutti, "Cancels jobs on deletion")
+@enduml

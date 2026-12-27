@@ -1,0 +1,11 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — run wake-ups
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Wake queue and limits")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+Rel(owner, bot, "Sets limits")
+Rel(bot, tutti, "At most the daily calls")
+@enduml

@@ -1,0 +1,55 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — bots and goals
+
+class Bot {
+  +Id: Guid
+  +Name: string
+  +Purpose: string
+  +AgentsFile: string
+  +Status: BotStatus
+  +Rename(name): void
+  +Pause(): void
+  +Resume(): void
+}
+enum BotStatus {
+  Active
+  Paused
+  Deleting
+}
+class BotLimits {
+  +StepsPerWakeUp: int = 8
+  +DailyCalls: int = 200
+  +HeartbeatMinutes: int = 5
+}
+class Goal {
+  +Title: string
+  +Description: string
+  +Status: GoalStatus
+  +FollowUpOn: DateOnly?
+  +AddNote(text, at): void
+}
+class GoalNote {
+  +At: DateTimeOffset
+  +Text: string
+}
+enum GoalStatus {
+  Active
+  Paused
+  Done
+}
+Bot "1" *-- "*" Goal
+Bot --> BotStatus
+Bot *-- BotLimits
+Goal "1" *-- "*" GoalNote
+Goal --> GoalStatus
+@enduml

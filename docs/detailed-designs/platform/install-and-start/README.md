@@ -37,6 +37,9 @@ The task `Tutti Bot` triggers at the user's logon with `InteractiveToken` and `L
 `~/Library/LaunchAgents/to.tuttibot.host.plist` with `RunAtLoad` and `KeepAlive` on failure, then bootstraps
 it in `gui/<uid>`. It uses no `sudo`.
 
+A LaunchAgent and a scheduled task do not see the shell's `PATH`. The installer writes the absolute path of the
+Node it checked to `install.json`, and `SidecarSupervisor` starts that file.
+
 **Order of each installer.** Check prerequisites, verify the manifest, stop the task or agent, copy to a new
 folder, swap folders, register, start. The prerequisites are Tutti (its task or LaunchAgent exists, or
 `-TuttiPath` names it) and Node 22 or later. A missing one is named and nothing changes. An upgrade keeps the

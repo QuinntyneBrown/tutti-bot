@@ -20,7 +20,8 @@ requirements and the earlier records leave open. None changes the architecture.
 | 6 | Within Tutti's key period an unknown send is repeated with the same key and body. The search by job title comes first only for older sends. This narrows ADR 0006 to what L2-029 asks. | The key already prevents a second job inside that period. |
 | 7 | The host turns `(at)` back into `@` only in the typed recipient field of `email.send`, before validation. The approval shows the final address. | [ADR 0017](0017-research-limits.md) replaces `@` in prompts, so a model reads addresses that way. |
 | 8 | A release package holds the self-contained host, the built UI, the sidecar with its packages and the embedding model. The computer needs Tutti and Node 22 or later. | The installer then builds and downloads nothing. |
-| 9 | Email is sent with `MailKit` (MIT, 5.2.0 on 2026-12-27). WhatsApp uses `baileys` (MIT, 7.3.1). | Both licences allow this use. .NET's `SmtpClient` is not recommended by its own documentation. |
+| 9 | The WhatsApp account that is linked may be a second account or the owner's own, in which case only the chat with their own number is heard. The owner chooses. | The architecture names the owner's number and no account. |
+| 10 | Email is sent with `MailKit` (MIT, 5.2.0 on 2026-12-27). WhatsApp uses `baileys` (MIT, 7.3.1). | Both licences allow this use. .NET's `SmtpClient` is not recommended by its own documentation. |
 
 ## Consequences
 

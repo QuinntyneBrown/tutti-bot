@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — meetings
+
+class Meeting {
+  +Id: Guid
+  +State: MeetingState
+  +StartedAt: DateTimeOffset
+  +End(): void
+}
+enum MeetingState {
+  Open
+  Processing
+  Done
+}
+class Participant {
+  +BotId: Guid
+  +Order: int
+}
+class Minutes {
+  +Text: string
+  +Date: DateOnly
+}
+class MeetingProcessor {
+  +RunAsync(meetingId): Task
+}
+Meeting --> MeetingState
+Meeting "1" *-- "2..*" Participant
+Meeting "1" *-- "0..1" Minutes
+MeetingProcessor --> Meeting
+@enduml

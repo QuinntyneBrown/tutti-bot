@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — wake-ups
+
+class WakeUp {
+  +Id: Guid
+  +BotId: Guid
+  +Origin: WakeOrigin
+  +State: WakeState
+  +HeldReason: HeldReason?
+  +StepCount: int
+  +Tainted: bool
+  +DedupeKey: string
+}
+enum WakeState {
+  Pending
+  Handling
+  Held
+  Done
+}
+class WakeStep {
+  +Number: int
+  +RequestId: Guid
+  +Answer: string
+}
+class WakeQueue {
+  +Raise(wakeUp): Task
+  +Reload(): Task
+  +Release(reason): Task
+}
+class BotRunner {
+  +RunAsync(botId): Task
+}
+class CallBudget {
+  +TryReserve(botId, date): bool
+}
+WakeUp --> WakeState
+WakeUp "1" *-- "*" WakeStep
+BotRunner --> WakeQueue
+BotRunner --> CallBudget
+@enduml

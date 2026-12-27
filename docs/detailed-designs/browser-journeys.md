@@ -57,7 +57,7 @@ each file.
 | J7 | Meeting | Start with Scout and Ledger; send a message; end | Warning at start; answers one at a time; one minutes record; each bot has memories | Restart the host during processing: one minutes record, no doubled memories | `L2-025` |
 | J8 | Shared records and watchlist | Add Ana with a follow-up; add the camera; advance | Ana visible to both bots; price with currency, source and time | A job fails twice on its schema: failure notice; item stays due once | `L2-023`, `L2-026`, `L2-060` |
 | J9 | WhatsApp | Pair; send from the owner number; approve by code; disconnect | Pairing code then connected; message in chat; banner; notice sent by email without a code | Reconnect: banner clears; nothing sent twice | `L2-046`, `L2-047`, `L2-063` |
-| J10 | Signed out and limits | Script `agent-signed-out`; then exhaust Scout's daily limit | Tutti's message unchanged; "held" reason in chat; one notice for the limit | Clear the pause and pass midnight: held wake-ups handled once | `L2-012`, `L2-059` |
+| J10 | Signed out and limits | Script `agent-signed-out`; then exhaust Scout's daily limit | Tutti's message unchanged; "held" reason in chat; one notice for the limit | Let a queued job start and pass midnight: held wake-ups handled once | `L2-012`, `L2-059` |
 | J11 | Keyboard only | Repeat J3 and J5 with the keyboard | Visible focus everywhere; dialogs trap and return focus | Escape leaves each dialog with nothing changed | `L2-065`, `L2-067` |
 | J12 | Host restart | Stop the host with a request waiting; start it | "Host not answering" within 10 s; the UI recovers by itself; request still waiting | The session survives the restart | `L2-041`, `L2-061` |
 

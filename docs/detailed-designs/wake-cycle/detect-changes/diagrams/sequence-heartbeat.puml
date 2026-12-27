@@ -1,0 +1,32 @@
+@startuml
+title Heartbeat
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Bots screen" as ui
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "HeartbeatService" as hb
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "ICheck" as check
+  participant "WakeQueue" as queue
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+hb -> db : Read markers
+loop each check
+  hb -> check : RunAsync (L2-004)
+end
+alt nothing changed
+  hb -> hb : Stop with no model call
+else changes
+  hb -> queue : Raise(changes, markers)
+  queue -> db : Insert wake-up and advance markers
+  queue -> ui : Bot has pending work
+end
+@enduml

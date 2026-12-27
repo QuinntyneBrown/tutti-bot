@@ -14,15 +14,20 @@ The test scenarios for every acceptance criterion are in [tests.md](tests.md).
 
 ## Description
 
-**Following.** `EngineFollower` keeps at most 20 event streams, the client API's limit, chosen by priority
-then age. Other unfinished jobs are polled with `GetJobAsync` every 15 s. Each stream saves `last_event_id`
+**Following.** `EngineFollower` keeps at most 20 event streams, the client API's limit, giving them to running
+jobs first, then by priority and age. When more jobs are unfinished, one `ListActiveAsync` call every 2 s reads
+the status of all the others; one that has left the list is read with `GetJobAsync`. Output lines are not
+stored; the follower saves only `last_output_at`. Each stream saves `last_event_id`
 with the state it applied, and reconnects with `Last-Event-ID`, also after 60 s of silence.
 
 **Applying a status.** `JobStateMachine.Apply` accepts a status only if `(attempt, rank)` is not lower than
 the saved one, where rank orders Blocked and Queued, then Running, then the ended states. An ended state
 never changes. A `reset` replay therefore moves nothing backwards. When a job ends, one transaction writes the
-result and raises the follow-on work under a dedupe key `job:<id>:ended`. The wake-up, the chat post and the
-action transition happen once, whichever of stream, poll or callback arrives first.
+result and applies the follow-on work by purpose. A think, extraction, comparison or minutes job resumes the
+work that waits for it. An action job sets the action's state and raises one wake-up under the dedupe key
+`job:<id>:ended`, and posts in the chat that raised it. Each happens once, whichever of stream, poll or
+callback arrives first. Results of `job.run` and `photos.edit` jobs are always marked untrusted, since their
+agent is unrestricted and may read anything.
 
 **Cancel.** `POST /api/work/{id}/cancel` calls `CancelJobAsync`. The row keeps its status until Tutti reports
 `Cancelled`. `409` means the job has ended, and the next read shows how.
@@ -45,9 +50,11 @@ Tutti; their shape is `<TO SUPPLY>`, so the double defines a provisional one for
 **Agent signed out or at its limit.** `AgentStateMonitor` reads `waiting.reason`. `agent-signed-out` and
 `agent-limit` set a pause with Tutti's `message`, unchanged, and `until` if given. While paused,
 `ProactiveGate` holds timer, event and research wake-ups as `Held`. A chat message is saved and its reply
-line shows the message. The pause ends at `until`, or when a queued job starts running. Tutti may not
+line shows the message. The pause ends at `until`, when a queued job starts running, or when a model job sent for an owner message
+succeeds. Tutti may not
 recognise these states under a custom profile ([ADR 0017](../../../adr/0017-research-limits.md)), so 3 failed
-model jobs in a row also pause, with the last job's summary.
+model jobs in a row also pause, with the last job's summary. Such a pause has no queued job to watch, so it also
+ends after 60 minutes; one more failure pauses again.
 
 **Invalid answer.** Tutti fails a job with "The output does not match the schema"; the host's own validation
 can also reject a succeeded answer. `AnswerRetryPolicy` creates one new request with a new key and records

@@ -1,0 +1,11 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — remember
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Extracts and stores")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+Rel(owner, bot, "Chats")
+Rel(bot, tutti, "Extraction and comparison jobs")
+@enduml

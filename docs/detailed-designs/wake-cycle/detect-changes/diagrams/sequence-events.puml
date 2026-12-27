@@ -1,0 +1,33 @@
+@startuml
+title File event and research time
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Limits screen" as ui
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "ResearchScheduler" as res
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "ICheck" as check
+  participant "WakeQueue" as queue
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  participant "FolderWatcher" as fw
+  database "tutti-bot.db" as db
+end box
+ui -> db : Save folder and research time
+fw -> fw : File added, size and time stable
+alt outside the folder
+  fw -> fw : Ignore and log (L2-006)
+else inside
+  fw -> check : NewFileCheck
+  check -> queue : One change
+end
+res -> check : ResearchTimeCheck at local time (L2-008)
+check -> queue : Research change
+queue -> db : Save wake-up
+@enduml

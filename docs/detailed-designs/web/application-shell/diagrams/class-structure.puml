@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — web application
+
+class Shell {
+  +approvalCount: Signal<number>
+  +banners: Signal<Banner[]>
+}
+class EventStream {
+  +connect(): void
+}
+class HostConnection {
+  +online: Signal<boolean>
+  +lastReadAt: Signal<Date>
+}
+class ApprovalsApi {
+  +list(): Approval[]
+  +approve(id, digest): Result
+  +decline(id): Result
+}
+class ApprovalsPage
+class ApprovalDetail {
+  +approve(): void
+}
+Shell --> EventStream
+EventStream --> HostConnection
+ApprovalsPage *-- ApprovalDetail
+ApprovalDetail --> ApprovalsApi
+@enduml

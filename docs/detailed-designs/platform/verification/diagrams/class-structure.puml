@@ -14,12 +14,20 @@ title Class structure — test doubles
 interface IEmbeddingModel
 interface ISecretStore
 interface ICrashPoint
-class FakeEmbeddingModel { +Available: bool }
-class InMemorySecretStore { +Available: bool }
-class ThrowingCrashPoint { +At: string }
-class TestHostOptions { +DataFolder: string
+class FakeEmbeddingModel {
+  +Available: bool
+}
+class InMemorySecretStore {
+  +Available: bool
+}
+class ThrowingCrashPoint {
+  +At: string
+}
+class TestHostOptions {
+  +DataFolder: string
   +TuttiUrl: Uri
-  +SidecarCommand: string }
+  +SidecarCommand: string
+}
 IEmbeddingModel <|.. FakeEmbeddingModel
 ISecretStore <|.. InMemorySecretStore
 ICrashPoint <|.. ThrowingCrashPoint

@@ -17,7 +17,7 @@ Design: [README.md](README.md). Levels and shared fixtures are in [testing.md](.
 | Scenario | AC | Level | Arrange and act | Expected |
 | --- | --- | --- | --- | --- |
 | TS-056-1 | 1 | I | Run `install.sh --dry-run` with temporary folders and a recording `launchctl` | Each file, the agent and each setting are listed; nothing is created and no call is made |
-| TS-056-2 | 2 | I | Install with temporary folders and the recording `launchctl`; read the plist | `RunAtLoad`, the host path, a `bootstrap gui/<uid>` call and no `sudo` |
+| TS-056-2 | 2 | I | Install with temporary folders and the recording `launchctl`; read the plist and `install.json`; start the test host with a minimal `PATH` | `RunAtLoad`, the host path, a `bootstrap gui/<uid>` call and no `sudo`; the sidecar starts from the saved Node path |
 | TS-056-3 | 3 | I | Install with Node absent from `PATH` | The run names Node 22, exits non-zero and creates nothing |
 | TS-056-4 | 4 | I | Upgrade, then uninstall, then uninstall with `--remove-data` | Data survives the first two and is removed only by the third |
 

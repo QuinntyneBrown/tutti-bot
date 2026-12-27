@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — checks
+
+interface ICheck {
+  +Name: string
+  +RunAsync(bot, marker): CheckResult
+}
+class CheckResult {
+  +Changes: Change[]
+  +NewMarker: string
+}
+class Change {
+  +Kind: ChangeKind
+  +Subject: string
+  +Text: string
+  +Untrusted: bool
+  +Source: string
+}
+class JobEndedCheck
+class StalledJobCheck
+class NewFileCheck
+class FollowUpCheck
+class WatchItemCheck
+class ResearchTimeCheck
+class HeartbeatService
+ICheck <|.. JobEndedCheck
+ICheck <|.. StalledJobCheck
+ICheck <|.. NewFileCheck
+ICheck <|.. FollowUpCheck
+ICheck <|.. WatchItemCheck
+ICheck <|.. ResearchTimeCheck
+ICheck ..> CheckResult
+CheckResult o-- Change
+HeartbeatService o-- ICheck
+@enduml

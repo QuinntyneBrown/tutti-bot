@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — remember
+
+Container_Boundary(app, "TuttiBot.Application and Infrastructure") {
+  Component(sch, "ExtractionScheduler", "hosted service", "Quiet conversations")
+  Component(mem, "MemoryService", "use case", "Store and compare")
+  Component(emb, "OnnxEmbeddingModel", "IEmbeddingModel", "Local vectors")
+  Component(idx, "Indexer", "hosted service", "Catches up")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+System_Ext(tutti, "Tutti engine")
+Rel(sch, mem, "Extract")
+Rel(mem, tutti, "Jobs")
+Rel(mem, emb, "Embeds")
+Rel(mem, db, "Reads and writes")
+Rel(idx, emb, "Retries")
+Rel(idx, mem, "Pending items")
+@enduml

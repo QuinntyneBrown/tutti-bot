@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — execute actions
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Holds credentials")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+System_Ext(smtp, "Mail server", "SMTP with TLS")
+Rel(bot, smtp, "Sends approved mail")
+Rel(bot, tutti, "Gather and prepare jobs")
+Rel(owner, bot, "Sees outcomes, asks to retry")
+@enduml

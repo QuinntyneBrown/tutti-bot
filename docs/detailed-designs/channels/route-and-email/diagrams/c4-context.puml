@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — channels
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Routes messages")
+System_Ext(smtp, "Mail server", "SMTP with TLS")
+System_Ext(wa, "WhatsApp", "")
+Rel(bot, smtp, "Notices and approved mail")
+Rel(bot, wa, "Replies and notices")
+Rel(smtp, owner, "Email")
+Rel(wa, owner, "Messages")
+@enduml

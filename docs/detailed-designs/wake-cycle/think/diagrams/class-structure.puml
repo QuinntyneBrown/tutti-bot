@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — think
+
+class ContextBuilder {
+  +BuildAsync(wakeUp): Prompt
+}
+class PromptSection {
+  +Kind: SectionKind
+  +Items: PromptItem[]
+}
+class PromptItem {
+  +Text: string
+  +Source: string
+  +Untrusted: bool
+}
+class Prompt {
+  +Text: string
+  +Tainted: bool
+}
+class PromptBudget {
+  +Fit(sections, 24000): PromptSection[]
+}
+class Thinker {
+  +NextStepAsync(wakeUp): AgentAnswer
+}
+class AgentAnswer {
+  +Actions: ActionProposal[]
+  +More: bool
+}
+class ActionProposal {
+  +Kind: string
+  +Values: JsonElement
+  +Reason: string
+}
+ContextBuilder ..> Prompt
+ContextBuilder --> PromptBudget
+PromptSection o-- PromptItem
+Thinker --> ContextBuilder
+Thinker ..> AgentAnswer
+AgentAnswer o-- ActionProposal
+@enduml

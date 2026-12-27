@@ -1,0 +1,35 @@
+@startuml
+title Approve by WhatsApp code
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "ApprovalsPage" as page
+end box
+box "Frontend — whatsapp-sidecar" #E0F2FE
+  participant "Sidecar" as side
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "SidecarEndpoints" as ep
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "WhatsAppInbound" as inb
+  participant "ApprovalService" as appr
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+side -> ep : message with secret
+ep -> inb : Handle
+alt not the owner number, or a group
+  inb -> db : Count only (L2-047)
+else YES or NO with a code
+  inb -> appr : Decide
+  appr -> db : Open, unused, unexpired, digest equal
+  appr -> page : State changes once
+else chat
+  inb -> db : Message for the named or default bot
+end
+@enduml

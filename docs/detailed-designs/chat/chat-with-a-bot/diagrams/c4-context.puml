@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — chat
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Chats and replies")
+System_Ext(wa, "WhatsApp", "Phone")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+Rel(owner, bot, "Chats in the browser")
+Rel(owner, wa, "Chats on the phone")
+Rel(wa, bot, "Messages, through the sidecar")
+Rel(bot, tutti, "Thinking jobs")
+@enduml

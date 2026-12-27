@@ -1,0 +1,34 @@
+@startuml
+title Hold a meeting
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "MeetingsPage" as page
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "MeetingService" as meet
+  participant "BotRunner" as run
+  participant "MeetingProcessor" as proc
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+owner -> page : Start with two bots, after the warning
+page -> meet : StartMeeting
+owner -> page : Message
+loop each participant in order
+  meet -> run : Turn (L2-025)
+  run -> db : Reply in the transcript
+end
+owner -> page : End
+page -> meet : EndMeeting
+meet -> proc : Process
+proc -> db : One minutes record
+loop each participant
+  proc -> db : Own memories, unique key
+end
+@enduml

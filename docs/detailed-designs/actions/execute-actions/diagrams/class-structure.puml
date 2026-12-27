@@ -1,0 +1,47 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — handlers
+
+interface IActionHandler {
+  +ExecuteAsync(action, approved): Outcome
+}
+class Outcome {
+  +Kind: OutcomeKind
+  +Note: string
+}
+enum OutcomeKind {
+  Done
+  Failed
+  Unclear
+  Pending
+}
+class EmailSendHandler
+class PhotosEditHandler
+class GeneralJobHandler
+class ResearchRunHandler
+class UnavailableHandler
+class OutsideAction {
+  +RunAsync(actionId, effect): Outcome
+}
+interface IMailSender {
+  +SendAsync(mail, token): Task
+}
+IActionHandler <|.. EmailSendHandler
+IActionHandler <|.. PhotosEditHandler
+IActionHandler <|.. GeneralJobHandler
+IActionHandler <|.. ResearchRunHandler
+IActionHandler <|.. UnavailableHandler
+IActionHandler ..> Outcome
+Outcome --> OutcomeKind
+EmailSendHandler --> OutsideAction
+EmailSendHandler --> IMailSender
+@enduml

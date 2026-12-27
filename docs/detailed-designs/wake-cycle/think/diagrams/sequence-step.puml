@@ -1,0 +1,36 @@
+@startuml
+title One thinking step
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Chat screen" as ui
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "Thinker" as think
+  participant "ContextBuilder" as ctx
+  participant "AnswerValidator" as val
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  participant "TuttiEngineClient" as client
+end box
+box "External" #F2F4F7
+  participant "Tutti" as tutti
+end box
+think -> ctx : BuildAsync (L2-009)
+ctx --> think : Prompt and tainted flag
+think -> client : Think job (L2-010)
+client -> tutti : POST /api/jobs
+tutti --> client : Succeeded with output
+client --> think : Result
+think -> val : Parse and validate
+alt valid
+  val --> think : Proposals
+else first invalid
+  think -> client : Retry once with a new key
+else second invalid
+  think -> ui : Report failure; no action runs
+end
+@enduml

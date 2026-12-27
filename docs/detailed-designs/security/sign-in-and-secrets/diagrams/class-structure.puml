@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — sign-in and secrets
+
+class SignInLinks {
+  +Create(): Uri
+  +Redeem(code): Session?
+}
+class Session {
+  +IdHash: string
+  +TokenHash: string
+  +LastUsedAt: DateTimeOffset
+  +IsExpired(now): bool
+}
+interface ISecretStore {
+  +Get(name): string?
+  +Set(name, value): void
+  +Delete(name): void
+}
+class CredentialManagerStore
+class KeychainStore
+class InMemorySecretStore
+ISecretStore <|.. CredentialManagerStore
+ISecretStore <|.. KeychainStore
+ISecretStore <|.. InMemorySecretStore
+SignInLinks ..> Session : creates
+@enduml

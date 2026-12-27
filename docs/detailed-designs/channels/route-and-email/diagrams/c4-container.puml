@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — channels
+
+Container(web, "tutti-bot-web", "Angular", "Local web UI")
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+Container(side, "whatsapp-sidecar", "Node and Baileys", "Passes messages")
+ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+System_Ext(smtp, "Mail server", "")
+Rel(host, web, "Events")
+Rel(host, side, "POST /send")
+Rel(host, smtp, "SMTP with TLS")
+Rel(host, db, "Deliveries")
+@enduml

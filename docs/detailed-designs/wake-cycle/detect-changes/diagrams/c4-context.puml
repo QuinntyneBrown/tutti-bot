@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — detect changes
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Checks and watchers")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+System_Ext(fs, "Watched folders", "Files on the laptop")
+Rel(owner, bot, "Sets research times and folders")
+Rel(owner, fs, "Adds files")
+Rel(bot, fs, "Watches")
+Rel(tutti, bot, "Job events")
+@enduml

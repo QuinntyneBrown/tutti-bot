@@ -11,15 +11,23 @@ skinparam class {
 }
 title Class structure — recovery
 
-class RecoveryService { +RunAsync(): Task }
-interface ICrashPoint { +Reach(name): void }
+class RecoveryService {
+  +RunAsync(): Task
+}
+interface ICrashPoint {
+  +Reach(name): void
+}
 class NoCrashPoint
-class OutsideAttempt { +ActionId: Guid
+class OutsideAttempt {
+  +ActionId: Guid
   +StartedAt: DateTimeOffset
   +FinishedAt: DateTimeOffset?
-  +Outcome: string }
-interface IRecoveryStep { +Order: int
-  +RunAsync(): Task }
+  +Outcome: string
+}
+interface IRecoveryStep {
+  +Order: int
+  +RunAsync(): Task
+}
 ICrashPoint <|.. NoCrashPoint
 RecoveryService "1" o-- "*" IRecoveryStep
 @enduml

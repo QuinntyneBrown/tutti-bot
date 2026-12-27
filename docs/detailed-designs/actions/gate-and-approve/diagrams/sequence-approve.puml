@@ -1,0 +1,37 @@
+@startuml
+title Approve a request
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "ApprovalsPage" as page
+  participant "ApprovalsApi" as api
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "ApprovalEndpoints" as ep
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "ActionGate" as gate
+  participant "IActionHandler" as handler
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+owner -> page : Approve
+page -> api : approve(id, digest)
+api -> ep : POST approve
+ep -> gate : ApproveAsync
+gate -> db : Request open and not expired (L2-037)
+alt digest differs
+  gate -> db : Superseded, new request
+  ep --> page : 409, show new content (L2-036)
+else equal
+  gate -> db : Waiting to Running, compare and set
+  gate -> handler : Approved content
+else used, declined or expired
+  ep --> page : Nothing runs
+end
+@enduml

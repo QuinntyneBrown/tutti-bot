@@ -1,0 +1,35 @@
+@startuml
+title Gate a proposal
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Approvals badge" as ui
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "BotRunner" as runner
+  participant "ActionGate" as gate
+  participant "IActionHandler" as handler
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+runner -> gate : Proposal
+alt unknown kind or invalid values
+  gate -> db : Log rejection (L2-033)
+else valid
+  gate -> db : Save Proposed with reason
+  gate -> gate : Policy and taint (L2-034)
+  alt run
+    gate -> db : Proposed to Running
+    gate -> handler : Execute
+    handler --> gate : Outcome
+    gate -> db : Done or Failed (L2-035)
+  else ask
+    gate -> db : Waiting, request, notice
+    gate -> ui : Count rises
+  end
+end
+@enduml

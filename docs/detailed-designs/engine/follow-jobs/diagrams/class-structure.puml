@@ -11,19 +11,33 @@ skinparam class {
 }
 title Class structure — follow jobs
 
-class EngineFollower { +RunAsync(): Task }
-class JobStateMachine { +Apply(request, update): ApplyResult }
-class JobUpdate { +Status: JobStatus
+class EngineFollower {
+  +RunAsync(): Task
+}
+class JobStateMachine {
+  +Apply(request, update): ApplyResult
+}
+class JobUpdate {
+  +Status: JobStatus
   +Attempt: int
   +Waiting: Waiting?
-  +Result: JobResult? }
-class Waiting { +Reason: string
+  +Result: JobResult?
+}
+class Waiting {
+  +Reason: string
   +Message: string
-  +Until: DateTimeOffset? }
-class CallbackVerifier { +Verify(header, body, secret, now): bool }
-class AgentStateMonitor { +Pause: AgentPause?
-  +Observe(update): void }
-class AnswerRetryPolicy { +Next(request, errors): Decision }
+  +Until: DateTimeOffset?
+}
+class CallbackVerifier {
+  +Verify(header, body, secret, now): bool
+}
+class AgentStateMonitor {
+  +Pause: AgentPause?
+  +Observe(update): void
+}
+class AnswerRetryPolicy {
+  +Next(request, errors): Decision
+}
 interface IWorkScheduler
 class LinkingWorkScheduler
 EngineFollower --> JobStateMachine

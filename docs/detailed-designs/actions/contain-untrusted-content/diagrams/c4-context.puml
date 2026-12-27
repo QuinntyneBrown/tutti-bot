@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — containment
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Marks and gates")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+System_Ext(web, "Web pages", "Untrusted")
+System_Ext(ai, "AI provider", "Receives prompts")
+Rel(tutti, web, "Research agent reads")
+Rel(tutti, ai, "Prompts")
+Rel(bot, tutti, "Restricted jobs only")
+Rel(owner, bot, "Acknowledges data use")
+@enduml

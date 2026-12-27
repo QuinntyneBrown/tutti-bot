@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — WhatsApp
+
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+Container(side, "whatsapp-sidecar", "Node and Baileys", "Passes messages")
+ContainerDb(state, "Sign-in state", "AES-256-GCM files")
+System_Ext(wa, "WhatsApp", "")
+Rel(host, side, "Starts; /send, /status, /pair", "stdin and HTTP")
+Rel(side, host, "/sidecar/events", "HTTP with secret")
+Rel(side, state, "Encrypted keys")
+Rel(side, wa, "Baileys")
+@enduml

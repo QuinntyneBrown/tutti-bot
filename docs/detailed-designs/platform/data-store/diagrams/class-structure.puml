@@ -11,22 +11,34 @@ skinparam class {
 }
 title Class structure — data store
 
-class Database { +Open(): SqliteConnection
-  +InTransaction(work): Task }
-class MigrationRunner { +CurrentVersion: int
+class Database {
+  +Open(): SqliteConnection
+  +InTransaction(work): Task
+}
+class MigrationRunner {
+  +CurrentVersion: int
   +LatestVersion: int
-  +RunAsync(): Task }
-class InstanceLock { +TryAcquire(folder): bool }
-class BotScope { +BotId: Guid }
+  +RunAsync(): Task
+}
+class InstanceLock {
+  +TryAcquire(folder): bool
+}
+class BotScope {
+  +BotId: Guid
+}
 interface IMemoryStore
 interface IRecordStore
 class SqliteMemoryStore
 class SqliteRecordStore
-class HealthService { +Report(dependency, state, detail): void
-  +Snapshot(): HealthState[] }
-class HealthState { +Dependency: string
+class HealthService {
+  +Report(dependency, state, detail): void
+  +Snapshot(): HealthState[]
+}
+class HealthState {
+  +Dependency: string
   +State: string
-  +CheckedAt: DateTimeOffset }
+  +CheckedAt: DateTimeOffset
+}
 IMemoryStore <|.. SqliteMemoryStore
 IRecordStore <|.. SqliteRecordStore
 IMemoryStore ..> BotScope : requires

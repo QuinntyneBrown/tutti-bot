@@ -1,0 +1,11 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — think
+
+System(bot, "Tutti Bot", "Builds and checks")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+System_Ext(ai, "AI provider", "Behind the agent CLI")
+Rel(bot, tutti, "Thinking job with schema", "HTTPS")
+Rel(tutti, ai, "Prompt, through the restricted CLI")
+@enduml

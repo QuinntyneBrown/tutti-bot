@@ -1,0 +1,34 @@
+@startuml
+title Deliver a notice
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Shell" as ui
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "ChannelRouter" as route
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "DeliveryService" as d
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+box "External" #F2F4F7
+  participant "Sidecar" as side
+  participant "Mail server" as smtp
+end box
+route -> db : Notice and Pending delivery (L2-045)
+route -> ui : Shown at once
+d -> db : Claim, Sending
+alt WhatsApp connected
+  d -> side : send(deliveryId, text)
+  side --> d : Accepted
+else disconnected (L2-063)
+  d -> smtp : Email without a code
+end
+d -> db : Sent, or Failed and marked in the UI
+@enduml

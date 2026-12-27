@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — detect changes
+
+Container_Boundary(host, "TuttiBot.Host, Application and Infrastructure") {
+  Component(hb, "HeartbeatService", "hosted service", "Timer per bot")
+  Component(res, "ResearchScheduler", "hosted service", "Research times")
+  Component(fw, "FolderWatcher", "file system watcher", "Settled files")
+  Component(checks, "Checks", "ICheck classes", "Changes since marker")
+  Component(queue, "WakeQueue", "use case", "Save, then enqueue")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+Rel(hb, checks, "Runs")
+Rel(res, checks, "Runs research check")
+Rel(fw, checks, "Triggers file check")
+Rel(checks, queue, "Changes")
+Rel(queue, db, "Wake-up and marker, one transaction")
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — manage bots
+
+Container_Boundary(host, "TuttiBot.Host and Application") {
+  Component(ep, "BotEndpoints", "minimal API", "Validation and routes")
+  Component(save, "UpdateBot and SaveGoal", "use cases", "Limits and names")
+  Component(del, "DeleteBot", "use case", "Ordered erasure")
+  Component(gate, "ActionGate", "use case", "Declines approvals")
+  Component(eng, "IEngineClient", "interface", "Cancels jobs")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+Rel(ep, save, "Calls")
+Rel(ep, del, "Calls")
+Rel(del, gate, "Declines")
+Rel(del, eng, "Cancels")
+Rel(save, db, "Writes")
+Rel(del, db, "Erases")
+@enduml

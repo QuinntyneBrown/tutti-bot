@@ -1,0 +1,29 @@
+@startuml
+title Recall
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Chat screen" as ui
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "ContextBuilder" as ctx
+  participant "MemoryService" as mem
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  participant "ExactVectorIndex" as idx
+  database "tutti-bot.db" as db
+end box
+ui -> ctx : Owner message raises a step
+ctx -> mem : RecallAsync(scope, query) (L2-019)
+alt model available
+  mem -> idx : Nearest 8 above the floor
+  idx -> db : Vectors where bot_id is the scope (L2-020)
+  idx --> mem : Best first
+else unavailable
+  mem -> ui : Recall unavailable
+end
+mem --> ctx : Memories or none
+@enduml

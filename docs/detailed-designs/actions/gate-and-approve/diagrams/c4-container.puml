@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — gate actions
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+Container(web, "tutti-bot-web", "Angular", "Local web UI")
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+Container(side, "whatsapp-sidecar", "Node and Baileys", "Passes messages")
+ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+Rel(owner, web, "Decides")
+Rel(web, host, "Approve with digest")
+Rel(side, host, "Forwards messages")
+Rel(host, db, "States and log")
+@enduml

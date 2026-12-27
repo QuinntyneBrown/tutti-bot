@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — shared records
+
+abstract class SharedRecord {
+  +Id: Guid
+  +WrittenBy: string
+  +Source: string
+  +WrittenAt: DateTimeOffset
+  +Untrusted: bool
+  +FollowUp: FollowUp?
+  +Confirm(): void
+}
+class Contact {
+  +Name: string
+  +Notes: string
+}
+class Entity {
+  +Name: string
+  +Kind: string
+}
+class LifeEvent {
+  +Date: DateOnly
+  +Title: string
+}
+class FollowUp {
+  +On: DateOnly
+  +BotIds: Guid[]
+}
+class RecordQueryCatalog {
+  +Run(name, arguments): QueryResult
+}
+class QueryResult {
+  +Rows: object[]
+  +Remaining: int
+}
+SharedRecord <|-- Contact
+SharedRecord <|-- Entity
+SharedRecord <|-- LifeEvent
+SharedRecord o-- FollowUp
+LifeEvent "*" o-- "*" Contact
+RecordQueryCatalog ..> QueryResult
+@enduml

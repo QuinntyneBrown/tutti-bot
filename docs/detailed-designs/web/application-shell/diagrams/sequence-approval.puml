@@ -1,0 +1,28 @@
+@startuml
+title Decide a request
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "ApprovalsPage" as page
+  participant "ApprovalDetail" as detail
+  participant "ApprovalsApi" as api
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "ApprovalEndpoints" as ep
+end box
+owner -> page : Open request
+page -> detail : Whole content (L2-042)
+owner -> detail : Approve
+detail -> detail : Busy, button disabled
+detail -> api : approve(id, digest)
+api -> ep : POST
+alt 409 content changed
+  ep --> detail : New request shown, nothing ran
+else accepted
+  ep --> detail : Approved, announced
+end
+@enduml

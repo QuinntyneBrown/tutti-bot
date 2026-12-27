@@ -1,0 +1,29 @@
+@startuml
+title Edit photos
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "JobsPage" as page
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "PhotosEditHandler" as h
+  participant "OriginalsCheck" as orig
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "Data folder" as fs
+  participant "TuttiEngineClient" as client
+end box
+box "External" #F2F4F7
+  participant "Tutti" as tutti
+end box
+h -> fs : Hash originals, copy to in
+h -> client : Job naming in and out, no credential
+client -> tutti : POST /api/jobs
+tutti --> client : Ended
+h -> orig : Compare hashes
+orig -> fs : Read originals
+orig -> page : New files, and any changed original
+@enduml

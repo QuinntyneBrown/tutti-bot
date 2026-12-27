@@ -1,0 +1,33 @@
+@startuml
+title Send an approved email
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "ApprovalsPage" as page
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "EmailSendHandler" as h
+  participant "OutsideAction" as out
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  participant "SmtpMailSender" as mail
+  database "tutti-bot.db" as db
+end box
+box "External" #F2F4F7
+  participant "Mail server" as smtp
+end box
+h -> out : Run with approved content (L2-039)
+out -> db : Open attempt
+out -> mail : Send once
+mail -> smtp : TLS, message
+alt accepted
+  smtp --> out : OK
+  out -> db : Done
+else timeout or restart
+  out -> db : Failed, outcome unclear (L2-038)
+  page -> page : Shows unclear, offers Try again
+end
+@enduml

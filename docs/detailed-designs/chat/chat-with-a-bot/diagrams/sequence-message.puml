@@ -1,0 +1,32 @@
+@startuml
+title Send a message
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "ChatPage" as page
+  participant "ChatApi" as api
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "ChatEndpoints" as ep
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "ReceiveMessage" as recv
+  participant "BotRunner" as runner
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+owner -> page : Send
+page -> api : post(text)
+api -> ep : POST messages
+ep -> recv : Handle
+recv -> db : Message and wake-up, one commit (L2-013)
+ep --> page : Saved, shown within 1 s
+recv -> runner : Wake
+runner -> db : Reply saved, maybe untrusted
+runner -> page : Event: new reply
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — web application
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Local web UI")
+Rel(owner, bot, "Uses in a browser on the laptop", "HTTP on loopback")
+@enduml

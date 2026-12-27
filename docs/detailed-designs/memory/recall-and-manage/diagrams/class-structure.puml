@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — recall
+
+class BotScope {
+  +BotId: Guid
+}
+class MemoryService {
+  +RecallAsync(scope, query): Recalled[]
+  +PageAsync(scope, page): Memory[]
+  +CorrectAsync(scope, id, text): Task
+  +DeleteAsync(scope, id): Task
+}
+interface IMemoryVectorIndex {
+  +Nearest(scope, vector, count, floor): Recalled[]
+}
+class ExactVectorIndex
+class Recalled {
+  +Memory: Memory
+  +Similarity: float
+}
+class SuppressedMessage {
+  +BotId: Guid
+  +MessageId: Guid
+}
+MemoryService --> IMemoryVectorIndex
+MemoryService ..> BotScope : requires
+IMemoryVectorIndex <|.. ExactVectorIndex
+MemoryService ..> Recalled
+MemoryService ..> SuppressedMessage
+@enduml

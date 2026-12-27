@@ -34,7 +34,8 @@ Each C# and TypeScript file declares one type. The host runs no agent CLI; long 
 
 - `Database` — opens connections with the pragmas of ADR 0018 and offers `InTransaction`.
 - `MigrationRunner` — reads `user_version`, refuses a newer schema, copies the database, then applies each
-  pending `NNNN_name.sql` in its own transaction. A failure rolls back and stops the start (`L2-074`).
+  pending `NNNN_name.sql` in its own transaction. A failure rolls back and stops the start (`L2-074`). After
+  all succeed and `integrity_check` passes, it deletes the copy.
 - `InstanceLock` — holds `host.lock` in the data folder with no sharing. The host takes it before it opens
   the database.
 - Repositories — one class for each store interface. A repository of private data takes a `BotScope`, a type
@@ -48,21 +49,26 @@ macOS. The host sets mode `0700` on macOS and an owner-only access list on Windo
 | Table | Scope | Main columns and constraints |
 | --- | --- | --- |
 | `bots` | private | `id`, `name` unique ignoring case, `purpose`, `agents_file`, `status`, limit columns |
-| `goals`, `goal_notes` | private | `bot_id`, `title`, `description`, `status`, `follow_up_on` |
+| `goals`, `goal_notes` | private | `bot_id`, `title`, `description`, `status`, `follow_up_on`, `untrusted` |
 | `research_times`, `research_runs` | private | `bot_id`, `local_time`; runs unique on `(bot_id, local_date, local_time)` |
 | `watched_folders`, `seen_files`, `check_markers` | private | `bot_id`, path or check name, marker |
 | `wake_ups`, `wake_steps` | private | `bot_id`, `state`, `dedupe_key` unique, `step_count`, `tainted` |
-| `conversations`, `messages` | private, or shared for a meeting | `bot_id`, `meeting_id`, `sender`, `channel`, `text`, `untrusted`, `external_id` unique |
+| `conversations`, `messages` | private, or shared for a meeting | `bot_id`, `meeting_id`, `sender`, `channel`, `text`, `untrusted`, unique `external_id` and `action_id` |
+| `extraction_batches` | private | `bot_id`, message range, `state`, `attempts`, `next_try_at` |
+| `research_results` | private | `bot_id`, request, summary, findings with address and time |
 | `memories`, `memory_sources`, `suppressed_messages` | private | `bot_id`, `type`, `text`, `vector`, `model`, `owner_corrected`, `untrusted` |
 | `actions`, `approvals`, `outside_attempts` | private | `bot_id`, `state`, `policy_result`; actions unique on `(wake_up_id, step, ordinal)` |
 | `policy_overrides`, `call_counts` | private | `bot_id`; counts keyed on `(bot_id, local_date)` |
 | `watch_items`, `price_readings` | private | `bot_id`, `next_check_at`; readings hold amount, currency, time, source |
-| `engine_requests` | private | `bot_id`, `purpose`, `body`, `state`, `job_id`, `last_event_id` |
+| `engine_requests` | private | `bot_id`, `purpose`, `body`, `key`, `state`, `job_id`, `first_sent_at`, `next_try_at`, `last_event_id`, `last_output_at`, `stall_reported_at`, `result`, `handled_at`, `retry_of`, `conversation_id`, `memory_ids`; unique `action_id`; unique `(wake_up_id, step, attempt)` |
+| `reply_timings` | private | `bot_id`, `message_id`, queued, run, host and total milliseconds |
 | `contacts`, `entities`, `life_events`, `life_event_contacts`, `follow_up_bots` | shared | `written_by`, `source`, `written_at`, `untrusted` |
-| `meetings`, `meeting_participants`, `minutes` | shared | minutes unique on `meeting_id` |
+| `meetings`, `meeting_participants`, `meeting_parts`, `minutes` | shared | minutes unique on `meeting_id`, `untrusted` |
 | `action_log` | kept | insert only; `bot_id`, redactable `content` and `reason` |
 | `notices`, `deliveries`, `callback_deliveries` | product | dedupe keys unique |
-| `settings`, `policy_defaults`, `health_checks` | product | key and value |
+| `sessions` | product | hashes of session ID and token, `last_used_at` |
+| `sent_message_ids` | product | WhatsApp IDs the host sent |
+| `settings`, `policy_defaults`, `health_checks` | product | key and value, including the owner number and default bot |
 
 **Health and logs.**
 
