@@ -42,7 +42,7 @@ off inline critical CSS. Components whose styles Angular injects get a per-respo
 build may make macOS ask again for Keychain access; the packaging does not sign binaries, so this is a known
 limit.
 
-`KeychainStore` refuses a locked keychain; the sidecar supervisor asks again every 10 s. Windows has none yet.
+`KeychainStore` refuses a locked keychain; the sidecar supervisor asks again every 10 s. Windows calls are untried.
 
 ## Requirements
 

@@ -20,7 +20,16 @@ public sealed class KeychainSecretsTests : HostTest
         }
 
         using var keychain = new TemporaryKeychain();
-        ISecretStore store = new KeychainStore(keychain.Path);
+        await AssertShowsNoSecretAsync(new KeychainStore(keychain.Path), keychain.Path);
+    }
+
+    // Traces to: L2-050
+    [Fact]
+    public Task A_Credential_Manager_host_shows_no_secret() =>
+        AssertShowsNoSecretAsync(new CredentialManagerStore(new FakeCredentialApi()));
+
+    private async Task AssertShowsNoSecretAsync(ISecretStore store, params string[] alsoSearched)
+    {
         store.Set(SecretNames.TuttiToken, Tutti.Token);
         using var log = new CapturedLog();
         await using var host = await StartAsync(store, log);
@@ -38,16 +47,18 @@ public sealed class KeychainSecretsTests : HostTest
         Assert.Contains("\"Connected\"", health);
         var stateKey = store.Get(SecretNames.WhatsAppStateKey);
         Assert.NotNull(stateKey);
-        using var ps = Process.Start(new ProcessStartInfo("/bin/ps", ["-A", "-ww", "-o", "command"])
-        {
-            RedirectStandardOutput = true,
-        })!;
+        var list = OperatingSystem.IsWindows()
+            ? new ProcessStartInfo("powershell", ["-NoProfile", "-Command", "(gcim Win32_Process).CommandLine"])
+            : new ProcessStartInfo("/bin/ps", ["-A", "-ww", "-o", "command"]);
+        list.RedirectStandardOutput = true;
+        using var ps = Process.Start(list)!;
         var commands = await ps.StandardOutput.ReadToEndAsync();
+        Assert.Contains("fake-sidecar", commands);
 
         var files = Directory.EnumerateFiles(Folder.Path, "*", SearchOption.AllDirectories)
             .Where(path => Path.GetFileName(path) != "host.lock") // Held by the host, and empty.
-            .Append(keychain.Path)
-            .Select(path => File.ReadAllText(path, Encoding.Latin1))
+            .Concat(alsoSearched)
+            .Select(ReadShared)
             .ToList();
         foreach (var secret in new[] { Tutti.Token, stateKey })
         {
@@ -56,6 +67,12 @@ public sealed class KeychainSecretsTests : HostTest
             Assert.False(commands.Contains(secret), "A command line holds a secret.");
             Assert.False(responses.Contains(secret), "A response holds a secret.");
         }
+    }
+
+    private static string ReadShared(string path)
+    {
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        return new StreamReader(stream, Encoding.Latin1).ReadToEnd();
     }
 
     // Traces to: L2-050

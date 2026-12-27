@@ -3,7 +3,7 @@ using TuttiBot.Application.Secrets;
 namespace TuttiBot.Infrastructure.Secrets;
 
 /// <summary>
-/// Stands until the Keychain and Credential Manager stores exist. It keeps nothing, and there is no file
+/// Stands where neither store exists. It keeps nothing, and there is no file
 /// fallback, so Tutti shows as not set up.
 /// </summary>
 public sealed class UnavailableSecretStore : ISecretStore

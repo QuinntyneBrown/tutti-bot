@@ -23,7 +23,7 @@ up yet": there is no way yet to give the host Tutti's address and token. Replies
 | Chat in the web UI, kept across restarts | Built |
 | A message wakes the bot, which thinks through a Tutti job | Built, reachable only from the tests |
 | Connecting to your Tutti, and first-run setup | Planned |
-| Secrets in the macOS Keychain and Windows Credential Manager | Planned |
+| Secrets in the macOS Keychain and Windows Credential Manager (not yet run on Windows) | Built |
 | Goals, memory and recall | Planned |
 | Heartbeat, folder and job checks, scheduled research, watchlist | Planned |
 | Actions policy, approvals and the action log | Planned |
@@ -83,8 +83,6 @@ npm start -- --data /tmp/tutti-bot-try --port 7421
 npm run open -- --data /tmp/tutti-bot-try
 ```
 
-The log says that the credential store cannot be used, so WhatsApp is off. That is expected today.
-
 ## Testing
 
 ```sh
@@ -105,8 +103,7 @@ npx playwright test
 
 ## Connecting to Tutti
 
-**Planned: you cannot connect yet.** The setup screen is not built, and neither is the credential store that
-would hold the token.
+**Planned: you cannot connect yet.** The setup screen is not built.
 
 The intended steps are:
 

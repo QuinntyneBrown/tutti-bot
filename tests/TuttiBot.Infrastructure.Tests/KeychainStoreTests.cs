@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Text;
 using Microsoft.Extensions.DependencyInjection;
 using TuttiBot.Application.Secrets;
@@ -45,16 +46,26 @@ public sealed class KeychainStoreTests
     });
 
     // Traces to: L2-050
+    [Theory]
+    [InlineData("OSX", "KeychainStore")]
+    [InlineData("WINDOWS", "CredentialManagerStore")]
+    [InlineData("LINUX", null)]
+    public void Each_system_gets_only_its_store(string system, string? store) =>
+        Assert.Equal(store is null ? [] : [store], Registered(all => SecretsModule.Add(all, OSPlatform.Create(system).Equals)));
+
+    // Traces to: L2-050
     [Fact]
-    public void The_host_gets_the_keychain_store_on_macos_only() =>
-        Assert.Equal(OperatingSystem.IsMacOS() ? 1 : 0, Registered());
+    public void The_host_gets_its_systems_store() =>
+        Assert.Equal(
+            Registered(all => SecretsModule.Add(all, RuntimeInformation.IsOSPlatform)),
+            Registered(new SecretsModule().AddServices));
 
     /// <summary>Elsewhere there is no Keychain, and the store must not be registered.</summary>
     private static void OnMacOS(Action<TemporaryKeychain> test)
     {
         if (!OperatingSystem.IsMacOS())
         {
-            Assert.Equal(0, Registered());
+            Assert.DoesNotContain("KeychainStore", Registered(new SecretsModule().AddServices));
             return;
         }
 
@@ -65,11 +76,12 @@ public sealed class KeychainStoreTests
     private static ISecretStore Store(string path) =>
         OperatingSystem.IsMacOS() ? new KeychainStore(path) : throw new PlatformNotSupportedException();
 
-    private static int Registered()
+    private static string?[] Registered(Action<IServiceCollection> add)
     {
         var services = new ServiceCollection();
-        new SecretsModule().AddServices(services);
-        return services.Count(service => service.ServiceType == typeof(ISecretStore));
+        add(services);
+        return services.Where(service => service.ServiceType == typeof(ISecretStore))
+            .Select(service => service.ImplementationInstance?.GetType().Name).ToArray();
     }
 
     private static void AssertRefuses(ISecretStore store, string reason)
