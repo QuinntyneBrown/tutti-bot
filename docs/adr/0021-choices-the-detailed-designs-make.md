@@ -22,6 +22,7 @@ requirements and the earlier records leave open. None changes the architecture.
 | 8 | A release package holds the self-contained host, the built UI, the sidecar with its packages and the embedding model. The computer needs Tutti and Node 22 or later. | The installer then builds and downloads nothing. |
 | 9 | The WhatsApp account that is linked may be a second account or the owner's own, in which case only the chat with their own number is heard. The owner chooses. | The architecture names the owner's number and no account. |
 | 10 | Email is sent with `MailKit` (MIT, 5.2.0 on 2026-12-27). WhatsApp uses `baileys` (MIT, 7.3.1). | Both licences allow this use. .NET's `SmtpClient` is not recommended by its own documentation. |
+| 11 | macOS uses the file keychain and refuses a locked one. | The newer one needs signing. A dialog would hold up the host. |
 
 ## Consequences
 

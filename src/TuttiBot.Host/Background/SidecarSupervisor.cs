@@ -31,6 +31,7 @@ public sealed partial class SidecarSupervisor(
         await using var registration = lifetime.ApplicationStarted.Register(listening.SetResult);
         await listening.Task.WaitAsync(stoppingToken);
         var delay = new RestartDelay();
+        var refused = false;
         while (!stoppingToken.IsCancellationRequested)
         {
             var began = time.GetTimestamp();
@@ -42,10 +43,17 @@ public sealed partial class SidecarSupervisor(
             {
                 return;
             }
-            catch (SecretStoreUnavailableException)
+            catch (SecretStoreUnavailableException unavailable)
             {
-                LogNoStore(logger);
-                return;
+                // It may be unlocked later.
+                if (!refused)
+                {
+                    LogNoStore(logger, unavailable.Message);
+                }
+
+                refused = true;
+                await Task.Delay(TimeSpan.FromSeconds(10), time, stoppingToken);
+                continue;
             }
             catch (Exception failure)
             {
@@ -86,8 +94,8 @@ public sealed partial class SidecarSupervisor(
         }
     }
 
-    [LoggerMessage(1, LogLevel.Warning, "The credential store cannot be used, so WhatsApp is off")]
-    private static partial void LogNoStore(ILogger logger);
+    [LoggerMessage(1, LogLevel.Warning, "The credential store cannot be used, so WhatsApp is off: {Reason}")]
+    private static partial void LogNoStore(ILogger logger, string reason);
 
     [LoggerMessage(2, LogLevel.Error, "The WhatsApp sidecar failed and will be started again")]
     private static partial void LogFailed(ILogger logger, Exception failure);

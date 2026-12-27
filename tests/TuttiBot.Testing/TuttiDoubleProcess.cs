@@ -30,6 +30,8 @@ public sealed class TuttiDoubleProcess : IAsyncDisposable
             RedirectStandardOutput = true,
         };
         start.ArgumentList.Add(Path.Combine(Repository.Root, "tools", "tests", "doubles", "run-tutti-double.mjs"));
+        // Random, so a search for it matches no other process.
+        start.Environment["TUTTI_TEST_TOKEN"] = $"synthetic-{Guid.NewGuid():N}";
         var process = Process.Start(start) ?? throw new InvalidOperationException("Node did not start.");
         var line = await process.StandardOutput.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(30))
             ?? throw new InvalidOperationException("The Tutti double printed no address.");

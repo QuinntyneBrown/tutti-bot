@@ -1,6 +1,6 @@
 # 072 Keep secrets in the macOS Keychain
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -41,12 +41,12 @@ On macOS the Tutti token and other secrets are stored in the Keychain, so the in
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-050 AC1: Given a configured product, when its files, database, logs, command lines and UI responses are searched for the synthetic secrets, then none is found.
-- [ ] L2-050 AC3: Given the credential store is unavailable, when a secret is needed, then the feature stops with a clear reason and nothing is written in plain text.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-050 AC1: Given a configured product, when its files, database, logs, command lines and UI responses are searched for the synthetic secrets, then none is found.
+- [x] L2-050 AC3: Given the credential store is unavailable, when a secret is needed, then the feature stops with a clear reason and nothing is written in plain text.
+- [x] `npm ci` and `npm test` pass.
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 
