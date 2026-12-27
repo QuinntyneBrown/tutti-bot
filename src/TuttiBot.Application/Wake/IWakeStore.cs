@@ -14,6 +14,8 @@ public interface IWakeStore
 
     void SetState(Guid id, WakeState state, HeldReason? reason = null, DateOnly? heldOn = null);
 
+    void MarkTainted(Guid id);
+
     /// <summary>
     /// Saves a handled thinking step in one transaction: the step, the count, a Proposed action for each
     /// proposal, and the clearing of the request's body and result.

@@ -1,13 +1,22 @@
 using TuttiBot.Application.Bots;
 using TuttiBot.Application.Chat;
+using TuttiBot.Application.Secrets;
 using TuttiBot.Domain.Chat;
 using TuttiBot.Domain.Wake;
 
 namespace TuttiBot.Application.Tests;
 
 /// <summary>A chat store over a list.</summary>
-internal sealed class ListedMessages : IChatStore
+internal sealed class ListedMessages : IChatStore, ISecretStore
 {
+    public (string Name, string Value)? Secret { get; init; }
+
+    public string? Get(string name) => name == Secret?.Name ? Secret?.Value : null;
+
+    public void Set(string name, string value) { }
+
+    public void Delete(string name) { }
+
     public List<Message> Messages { get; } = [];
 
     public void Add(Message message, WakeUp? wakeUp = null) => Messages.Add(message);

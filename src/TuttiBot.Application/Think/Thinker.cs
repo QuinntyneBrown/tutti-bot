@@ -1,4 +1,5 @@
 using TuttiBot.Application.Engine;
+using TuttiBot.Application.Wake;
 using TuttiBot.Domain.Bots;
 using TuttiBot.Domain.Engine;
 using TuttiBot.Domain.Wake;
@@ -6,10 +7,18 @@ using TuttiBot.Domain.Wake;
 namespace TuttiBot.Application.Think;
 
 /// <summary>Asks the model for the next step as a Tutti job and reads the answer (L2-010).</summary>
-public sealed class Thinker(ContextBuilder context, JobFactory jobs, AnswerValidator validator)
+public sealed class Thinker(ContextBuilder context, JobFactory jobs, AnswerValidator validator, IWakeStore wakes)
 {
-    public EngineRequest Ask(Bot bot, WakeUp wakeUp, int step, int attempt) =>
-        jobs.Think(bot.Id, wakeUp, step, attempt, context.Build(bot, wakeUp));
+    public EngineRequest Ask(Bot bot, WakeUp wakeUp, int step, int attempt)
+    {
+        var prompt = context.Build(bot, wakeUp);
+        if (prompt.Tainted)
+        {
+            wakes.MarkTainted(wakeUp.Id);
+        }
+
+        return jobs.Think(bot.Id, wakeUp, step, attempt, prompt);
+    }
 
     public AgentAnswer? Read(string? output) => validator.Parse(output);
 }

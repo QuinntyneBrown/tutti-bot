@@ -22,6 +22,8 @@ public sealed class SqliteWakeStore(Database database) : IWakeStore
         "UPDATE wake_ups SET state = $state, held_reason = $reason, held_on = $on WHERE id = $id",
         ("$id", id), ("$state", state), ("$reason", reason), ("$on", heldOn?.ToString("O")));
 
+    public void MarkTainted(Guid id) => database.Execute("UPDATE wake_ups SET tainted = 1 WHERE id = $id", ("$id", id));
+
     public void SaveStep(WakeUp wakeUp, int step, Guid requestId, bool more, IReadOnlyList<BotAction> actions) =>
         database.InTransaction(connection =>
         {

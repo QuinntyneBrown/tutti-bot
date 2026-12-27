@@ -1,3 +1,7 @@
+using Microsoft.Extensions.DependencyInjection;
+using TuttiBot.Application.Chat;
+using TuttiBot.Application.Secrets;
+using TuttiBot.Domain.Chat;
 using TuttiBot.Testing;
 
 namespace TuttiBot.Host.Tests;
@@ -143,6 +147,31 @@ public sealed class ThreadTests : HostTest
         Assert.Contains("4,000", transcript[1].Text);
         await Task.Delay(300);
         Assert.Equal(0, (await Tutti.JobsAsync()).GetArrayLength());
+    }
+
+    // Traces to: L2-009
+    [Fact]
+    public async Task A_refused_prompt_is_explained_then_recovers()
+    {
+        await using var host = await SignedInAsync();
+        var bot = await host.CreateBotAsync(purpose: new string('@', 2000));
+        var store = (InMemorySecretStore)host.App.Services.GetRequiredService<ISecretStore>();
+        store.Available = false;
+        await host.SendAsync(bot, "Hello");
+        await host.TranscriptAsync(bot, m => m.Count == 2);
+        store.Available = true;
+        await host.SendAsync(bot, new string('@', 4000));
+        var refused = await host.TranscriptAsync(bot, m => m.Count == 4);
+        host.App.Services.GetRequiredService<IChatStore>().Add(new Message(
+            Guid.NewGuid(), bot, Sender.Bot, MessageChannel.Ui, "Page", default, Untrusted: true));
+        await host.SendAsync(bot, "Hi");
+        await host.TranscriptAsync(bot, m => m.Count == 7);
+
+        Assert.Contains("switched off", refused[1].Text);
+        Assert.Contains("shorter message", refused[3].Text);
+        Assert.Equal(1, (await Tutti.JobsAsync()).GetArrayLength());
+        var page = await host.Client.GetStringAsync($"/api/bots/{bot}/messages");
+        Assert.Equal(3, page.Split("\"untrusted\":true").Length);
     }
 
     private async Task UntilJobsAsync(int count)

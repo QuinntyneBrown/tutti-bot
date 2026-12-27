@@ -1,6 +1,6 @@
 # 062 Build the prompt from separate sections with a budget
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -49,16 +49,16 @@ The prompt is assembled from one class for each part, trimmed by priority, with 
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-009 AC1: Given a wake-up, when the prompt is built, then it holds those parts for that bot and no other bot's private data.
-- [ ] L2-009 AC2: Given parts longer than the budget of 24,000 characters, when the prompt is built, then older messages, older state and lower-ranked memories are left out first and the agents file, purpose, the owner's current message and security instructions remain.
-- [ ] L2-009 AC3: Given web, file or third-party text, when it is included, then it is delimited and labelled with its source, and text inside it that imitates the delimiters is escaped.
-- [ ] L2-009 AC4: Given any prompt, when it is inspected, then it holds no token, password or secret.
-- [ ] L2-009 AC6: Given any included text, message, memory or record carries the untrusted mark, when the step runs, then the wake-up is marked as having held untrusted text.
-- [ ] L2-002 AC3: Given two bots, when a prompt is built for one, then it holds nothing from the other's agents file or purpose.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-009 AC1: Given a wake-up, when the prompt is built, then it holds those parts for that bot and no other bot's private data.
+- [x] L2-009 AC2: Given parts longer than the budget of 24,000 characters, when the prompt is built, then older messages, older state and lower-ranked memories are left out first and the agents file, purpose, the owner's current message and security instructions remain.
+- [x] L2-009 AC3: Given web, file or third-party text, when it is included, then it is delimited and labelled with its source, and text inside it that imitates the delimiters is escaped.
+- [x] L2-009 AC4: Given any prompt, when it is inspected, then it holds no token, password or secret.
+- [x] L2-009 AC6: Given any included text, message, memory or record carries the untrusted mark, when the step runs, then the wake-up is marked as having held untrusted text.
+- [x] L2-002 AC3: Given two bots, when a prompt is built for one, then it holds nothing from the other's agents file or purpose.
+- [x] `npm ci` and `npm test` pass.
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

@@ -40,6 +40,7 @@ and any `<<` in the text is escaped. `AtSignFilter` replaces every `@` with `(at
 not write itself ([ADR 0017](../../../adr/0017-research-limits.md)). `SecretGuard` refuses a prompt that holds
 any stored secret value. If any included item is untrusted, the wake-up is marked `Tainted`. A research-time
 wake-up leaves out all untrusted items, including unconfirmed watch items and earlier research.
+History holding a secret is dropped. `PromptBudget` and `AtSignFilter` are in `ContextBuilder`; the diagram is stale.
 
 **Thinker** sends one `custom` job with `requiredCapabilities: ["agent:tutti-bot-think"]`,
 `timeLimitSeconds: 300` and this output schema.

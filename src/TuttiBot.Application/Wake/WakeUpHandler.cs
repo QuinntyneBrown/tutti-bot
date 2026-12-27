@@ -5,6 +5,7 @@ using TuttiBot.Application.Changes;
 using TuttiBot.Application.Chat;
 using TuttiBot.Application.Engine;
 using TuttiBot.Application.Think;
+using TuttiBot.Domain;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Domain.Bots;
 using TuttiBot.Domain.Chat;
@@ -87,7 +88,7 @@ public sealed partial class WakeUpHandler(
         {
             var actions = answer.Actions.Select((proposal, ordinal) => new BotAction(
                 Guid.NewGuid(), bot.Id, wakeUp.Id, step, ordinal, proposal.Kind, proposal.Values.GetRawText(),
-                proposal.Reason, ActionState.Proposed)).ToList();
+                proposal.Reason, ActionState.Proposed, wakes.Find(wakeUp.Id)!.Tainted)).ToList();
             wakes.SaveStep(wakeUp, step, request.Id, answer.More, actions);
             crash.Reach("after-step-saved");
             return true;
@@ -107,6 +108,18 @@ public sealed partial class WakeUpHandler(
 
     private EngineRequest? Ask(Bot bot, WakeUp wakeUp, int step, int attempt)
     {
+        EngineRequest request;
+        try
+        {
+            request = thinker.Ask(bot, wakeUp, step, attempt);
+        }
+        catch (DomainException e)
+        {
+            Say(bot, e.Message);
+            wakes.SetState(wakeUp.Id, WakeState.Done);
+            return null;
+        }
+
         var today = DateOnly.FromDateTime(clock.GetLocalNow().DateTime);
         if (!wakes.TryReserveCall(bot.Id, today, bot.Limits.DailyCalls))
         {
@@ -115,7 +128,6 @@ public sealed partial class WakeUpHandler(
             return null;
         }
 
-        var request = thinker.Ask(bot, wakeUp, step, attempt);
         requests.Add(request);
         signals.SendNow();
         changes.Publish("work", bot.Id);

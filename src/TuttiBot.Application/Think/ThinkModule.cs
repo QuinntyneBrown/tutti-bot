@@ -7,6 +7,10 @@ public sealed class ThinkModule : IServiceModule
 {
     public void AddServices(IServiceCollection services)
     {
+        services.AddSingleton<IPromptSection, BotSection>();
+        services.AddSingleton<IPromptSection, OwnerSection>();
+        services.AddSingleton<IPromptSection, RecentMessagesSection>();
+        services.AddSingleton<SecretGuard>();
         services.AddSingleton<ContextBuilder>();
         services.AddSingleton<AnswerValidator>();
         services.AddSingleton<Thinker>();
