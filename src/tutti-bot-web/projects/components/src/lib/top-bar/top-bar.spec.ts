@@ -122,6 +122,6 @@ describe('TopBar', () => {
     expect(el.querySelector('[aria-label="Settings for this computer"]')).toBeNull();
     expect(el.querySelector('tutti-theme-toggle')).not.toBeNull();
     expect(el.querySelector('a.topbar__brand')?.getAttribute('href')).toBe('/');
-    expect(el.querySelector('a.topbar__brand')?.getAttribute('aria-label')).toBe('Tutti home');
+    expect(el.querySelector('a.topbar__brand')?.getAttribute('aria-label')).toBe('Tutti Bot home');
   });
 });

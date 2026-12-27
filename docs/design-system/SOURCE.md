@@ -27,8 +27,21 @@ Each file that differs from the source has a row: its path, the first 12 charact
 SHA-256 (or `removed`) and the reason. This file and `source-manifest.json` belong to Tutti Bot and
 need no row.
 
+Tutti Bot changes the product name and nothing else. Tokens, themes, styles and every other
+component are Tutti's. Strings that mean Tutti the job engine, such as the callback status
+messages, keep that name. The theme is remembered under Tutti's storage key, which is separate
+for each application's address.
+
 | File | Recorded as | Why |
 | --- | --- | --- |
+| `src/tutti-bot-web/projects/components/src/lib/install-app/install-app.html` | `738802b56329` | Product name: offers to install Tutti Bot. |
+| `src/tutti-bot-web/projects/components/src/lib/lockup/lockup.html` | `0cf9534b3ed0` | Product name: the wordmark reads "tutti bot" and is named "Tutti Bot" ([ADR 0005](../adr/0005-product-name-in-the-brand-lockup.md)). |
+| `src/tutti-bot-web/projects/components/src/lib/lockup/lockup.spec.ts` | `54d29aebbaf9` | Expects the accessible name "Tutti Bot". |
+| `src/tutti-bot-web/projects/components/src/lib/mark/mark.html` | `7fae78007f28` | Product name: the accessible name is "Tutti Bot". |
+| `src/tutti-bot-web/projects/components/src/lib/mark/mark.spec.ts` | `6769228768c4` | Expects the accessible name "Tutti Bot". |
+| `src/tutti-bot-web/projects/components/src/lib/settings-layout/settings-layout.ts` | `a915bcedc2cc` | Product name: the default home link label is "Tutti Bot home". |
+| `src/tutti-bot-web/projects/components/src/lib/top-bar/top-bar.spec.ts` | `f4179fea82c9` | Expects the label "Tutti Bot home". |
+| `src/tutti-bot-web/projects/components/src/lib/top-bar/top-bar.ts` | `e1fa700ad272` | Product name: the default home link label is "Tutti Bot home". |
 
 ## The workspace around the library
 

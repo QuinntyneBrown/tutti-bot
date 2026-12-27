@@ -3,12 +3,12 @@ import { TestBed } from '@angular/core/testing';
 import { Mark } from './mark';
 
 describe('Mark', () => {
-  it('is an image named "Tutti" with five Signal nodes on one ring', async () => {
+  it('is an image named "Tutti Bot" with five Signal nodes on one ring', async () => {
     const fixture = TestBed.createComponent(Mark);
     await fixture.whenStable();
     const svg = fixture.nativeElement.querySelector('svg') as SVGSVGElement;
     expect(svg.getAttribute('role')).toBe('img');
-    expect(svg.getAttribute('aria-label')).toBe('Tutti');
+    expect(svg.getAttribute('aria-label')).toBe('Tutti Bot');
     expect(svg.querySelectorAll('.mark__ring')).toHaveLength(1);
     expect(svg.querySelectorAll('.mark__node')).toHaveLength(5);
   });

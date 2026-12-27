@@ -30,7 +30,7 @@ import { ThemeToggle } from '../theme-toggle/theme-toggle';
 })
 export class TopBar {
   readonly brandHref = input('/');
-  readonly brandLabel = input('Tutti home');
+  readonly brandLabel = input('Tutti Bot home');
   readonly factoryName = input<string | null>(null);
   /** The Wi-Fi network's name as the OS reports it. */
   readonly network = input<string | null>(null);

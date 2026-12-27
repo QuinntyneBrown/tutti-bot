@@ -45,7 +45,7 @@ export class SettingsLayout {
   readonly factoryName = input<string | null>(null);
   readonly backHref = input('/');
   readonly brandHref = input('/');
-  readonly brandLabel = input('Tutti home');
+  readonly brandLabel = input('Tutti Bot home');
 
   /** A click on "Back to …"; call preventDefault() to route in the app. */
   readonly back = output<MouseEvent>();

@@ -3,12 +3,12 @@ import { TestBed } from '@angular/core/testing';
 import { Lockup } from './lockup';
 
 describe('Lockup', () => {
-  it('renders one image whose accessible name is "Tutti"', async () => {
+  it('renders one image whose accessible name is "Tutti Bot"', async () => {
     const fixture = TestBed.createComponent(Lockup);
     await fixture.whenStable();
     const images = fixture.nativeElement.querySelectorAll('[role="img"]');
     expect(images).toHaveLength(1);
-    expect(images[0].getAttribute('aria-label')).toBe('Tutti');
+    expect(images[0].getAttribute('aria-label')).toBe('Tutti Bot');
   });
 
   it('draws the mark and the wordmark in theme colours, not fixed fills', async () => {

@@ -1,11 +1,11 @@
-<svg class="lockup" viewBox="0 0 290 76" role="img" aria-label="Tutti">
+<svg class="lockup" viewBox="0 0 460 76" role="img" aria-label="Tutti Bot">
   <svg x="0" y="2" width="72" height="72" viewBox="0 0 64 64">
     <circle class="lockup__ring" [attr.cx]="centre" [attr.cy]="centre" [attr.r]="radius" />
     @for (node of nodes; track $index) {
       <circle class="lockup__node" [attr.cx]="node.x" [attr.cy]="node.y" r="7.5" />
     }
   </svg>
-  <svg x="96" y="0" width="194" height="76" viewBox="-4 12 186 76">
+  <svg x="96" y="0" width="364" height="76" viewBox="-4 12 356 76">
     <g class="lockup__letters">
       <path d="M10 22 V64 A16 16 0 0 0 26 80" />
       <path d="M2 40 H26" />
@@ -15,6 +15,11 @@
       <path d="M136 22 V64 A16 16 0 0 0 152 80" />
       <path d="M94 40 H152" />
       <path d="M172 40 V80" />
+      <path d="M212 22 V80" />
+      <circle cx="231" cy="60" r="19" />
+      <circle cx="287" cy="60" r="19" />
+      <path d="M328 22 V64 A16 16 0 0 0 344 80" />
+      <path d="M320 40 H344" />
     </g>
     <circle class="lockup__dot" cx="172" cy="23" r="7" />
   </svg>
