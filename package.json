@@ -22,7 +22,8 @@
     "pretest": "playwright install chromium",
     "test": "node --test scripts/*.test.mjs tools/tests/*.test.mjs tests/fakes/*.test.mjs && npm run check:design-system && npm run check:contrast && npm run check:designs && npm run check:journeys && npm --prefix src/tutti-bot-web test && npm --prefix src/whatsapp-sidecar test && npm run test:dotnet && playwright test",
     "build:journeys": "npm run build && dotnet build tests/TuttiBot.TestHost",
-    "fetch:model": "node scripts/fetch-model.mjs"
+    "fetch:model": "node scripts/fetch-model.mjs",
+    "package": "node scripts/package.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

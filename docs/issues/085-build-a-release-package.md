@@ -1,6 +1,6 @@
 # 085 Build a release package
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Operations
 
@@ -40,12 +40,12 @@ One command builds a self-contained package per platform with digests.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-073 AC2: Given the built host, when inspected, then it is a .NET Worker Service that uses hosted services for background work and ASP.NET Core to serve the Angular UI and its API.
-- [ ] L2-073 AC3: Given any number of bots, when running, then there is one host process and at most one sidecar process.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-073 AC2: Given the built host, when inspected, then it is a .NET Worker Service that uses hosted services for background work and ASP.NET Core to serve the Angular UI and its API.
+- [x] L2-073 AC3: Given any number of bots, when running, then there is one host process and at most one sidecar process.
+- [x] `npm ci` and `npm test` pass.
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

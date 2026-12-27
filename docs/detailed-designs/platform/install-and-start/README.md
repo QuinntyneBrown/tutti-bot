@@ -15,10 +15,16 @@ The test scenarios for every acceptance criterion are in [tests.md](tests.md).
 
 ## Description
 
-**Package.** `scripts/package.mjs` builds one package for `win-x64`, `win-arm64`, `osx-arm64` or `osx-x64`. It
-publishes the host self-contained, builds the UI, installs the sidecar's locked production packages and adds
-`model.onnx` and `vocab.txt` after it checks the digests of
-[ADR 0020](../../../adr/0020-embedding-model.md). A `manifest.json` lists each file with its digest.
+**Package.** `npm run package` (`scripts/package.mjs`) builds `dist/packages/tutti-bot-<platform>` for
+`win-x64`, `win-arm64`, `osx-arm64` and `osx-x64`, or for the platforms named. It publishes the host
+self-contained, builds the UI into `wwwroot/`, puts the sidecar and its locked production packages in
+`sidecar/`, where the host looks for both, and adds `model/model.onnx` and `model/vocab.txt` after it checks the
+digests of [ADR 0020](../../../adr/0020-embedding-model.md). `npm run fetch:model` gets those two files; a
+missing or changed one stops the run by name before anything is built. `installer/<windows or macos>/` is copied
+to `installer/` once it exists. `manifest.json` lists each other file with its SHA-256. The folder is also
+archived as `tutti-bot-<platform>.tar.gz`, with its digest in `.tar.gz.sha256`. A run builds beside the old
+folder and replaces it only when complete; the archive and its digest are likewise renamed into place when
+complete. `--dry-run` lists the parts and writes nothing.
 
 **Windows** — `installer/windows/install.ps1`.
 

@@ -83,6 +83,17 @@ npm start -- --data /tmp/tutti-bot-try --port 7421
 npm run open -- --data /tmp/tutti-bot-try
 ```
 
+## Packaging
+
+```sh
+npm run fetch:model
+npm run package -- osx-arm64
+```
+
+This builds a self-contained folder and archive, with digests, in `dist/packages`. Name no platform to build
+`win-x64`, `win-arm64`, `osx-arm64` and `osx-x64`; add `--dry-run` to list the parts without building. There is
+no installer yet.
+
 ## Testing
 
 ```sh
@@ -153,7 +164,7 @@ research will read the web through the provider's agent.
 | Command | Effect |
 | --- | --- |
 | `npm run build` | Builds the web application and the sidecar. |
-| `npm run fetch:model` | Downloads the 90 MB embedding model into `models/` and checks its SHA-256. Nothing uses it yet. |
+| `npm run fetch:model` | Downloads the 90 MB embedding model into `models/` and checks its SHA-256. `npm run package` puts it in each package. |
 | `npm run issues` | Browses the issues at <http://127.0.0.1:4321>. Set `PORT` to use another port. |
 | `npm run test:performance` | Times a search of 10,000 synthetic vectors, for the planned memory search. |
 
