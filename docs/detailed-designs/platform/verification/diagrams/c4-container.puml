@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — test run
+
+Container(pw, "Playwright", "Node", "Browser journeys")
+Container(th, "TuttiBot.TestHost", ".NET", "Host with fakes")
+Container(web, "tutti-bot-web", "Angular", "Local web UI")
+ContainerDb(db, "Temporary database", "SQLite")
+Container(dbl, "Node doubles", "Node", "Tutti, sidecar, SMTP")
+Rel(pw, web, "Drives")
+Rel(web, th, "Calls")
+Rel(pw, th, "Controls clock and faults")
+Rel(th, db, "Uses")
+Rel(th, dbl, "Calls")
+@enduml

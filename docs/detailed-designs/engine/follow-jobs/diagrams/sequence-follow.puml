@@ -1,0 +1,41 @@
+@startuml
+title Follow a job
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Jobs screen" as ui
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "EngineFollower" as follow
+  participant "CallbackEndpoint" as cb
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "JobStateMachine" as sm
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+box "External" #F2F4F7
+  participant "Tutti" as tutti
+end box
+follow -> tutti : GET events, Last-Event-ID
+tutti --> follow : status Running
+follow -> sm : Apply
+sm -> db : State and event ID (L2-030)
+sm -> ui : Change within 2 s
+follow -x tutti : Connection drops
+follow -> tutti : Reconnect with last ID
+par stream
+  tutti --> follow : status Succeeded, result
+  follow -> sm : Apply
+else callback
+  tutti -> cb : POST signed (L2-031)
+  cb -> cb : Verify signature and time
+  cb -> sm : Apply
+end
+sm -> db : Result and wake-up, unique key
+db --> sm : Second writer changes nothing
+@enduml

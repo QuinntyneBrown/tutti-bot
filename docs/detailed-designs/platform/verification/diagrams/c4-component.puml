@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — test host
+
+Container_Boundary(th, "TuttiBot.TestHost") {
+  Component(comp, "TestComposition", "class", "Registers fakes")
+  Component(ctl, "TestControlEndpoints", "minimal API", "Clock, faults, wake")
+  Component(emb, "FakeEmbeddingModel", "IEmbeddingModel")
+  Component(sec, "InMemorySecretStore", "ISecretStore")
+  Component(clk, "FakeTimeProvider", "TimeProvider")
+  Component(crash, "ThrowingCrashPoint", "ICrashPoint")
+}
+Rel(comp, emb, "Registers")
+Rel(comp, sec, "Registers")
+Rel(comp, clk, "Registers")
+Rel(comp, crash, "Registers")
+Rel(ctl, clk, "Advances")
+@enduml

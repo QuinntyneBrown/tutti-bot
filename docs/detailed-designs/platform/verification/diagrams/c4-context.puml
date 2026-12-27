@@ -1,0 +1,11 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — verification
+
+Person(dev, "Developer or agent", "Runs npm test")
+System(bot, "Tutti Bot under test", "Temporary folders, free ports")
+System_Ext(dbl, "Test doubles", "Tutti, sidecar, mail, model, secrets, clock")
+Rel(dev, bot, "Exercises")
+Rel(bot, dbl, "Talks only to")
+@enduml

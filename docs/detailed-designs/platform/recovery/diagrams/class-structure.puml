@@ -1,0 +1,25 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — recovery
+
+class RecoveryService { +RunAsync(): Task }
+interface ICrashPoint { +Reach(name): void }
+class NoCrashPoint
+class OutsideAttempt { +ActionId: Guid
+  +StartedAt: DateTimeOffset
+  +FinishedAt: DateTimeOffset?
+  +Outcome: string }
+interface IRecoveryStep { +Order: int
+  +RunAsync(): Task }
+ICrashPoint <|.. NoCrashPoint
+RecoveryService "1" o-- "*" IRecoveryStep
+@enduml

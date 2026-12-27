@@ -1,0 +1,21 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — recovery
+
+Container_Boundary(host, "TuttiBot.Host and Application") {
+  Component(rec, "RecoveryService", "hosted service", "Ordered start-up steps")
+  Component(exp, "ApprovalExpiry", "use case", "Expire first")
+  Component(gate, "ActionGate", "use case", "Resume actions")
+  Component(send, "EngineSender", "use case", "Resume requests")
+  Component(queue, "WakeQueue", "use case", "Reload wake-ups")
+  Component(route, "ChannelRouter", "use case", "Resume deliveries")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+Rel(rec, exp, "1")
+Rel(rec, gate, "2 and 5")
+Rel(rec, route, "3")
+Rel(rec, send, "4")
+Rel(rec, queue, "6 and 7")
+Rel(gate, db, "Reads and commits")
+@enduml

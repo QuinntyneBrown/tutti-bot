@@ -1,0 +1,11 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — send jobs
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Creates jobs")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+Rel(owner, bot, "Enters address and token")
+Rel(bot, tutti, "Creates jobs with keys", "HTTPS client API")
+@enduml

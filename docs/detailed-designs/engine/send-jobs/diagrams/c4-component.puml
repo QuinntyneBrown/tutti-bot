@@ -1,0 +1,21 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — send jobs
+
+Container_Boundary(host, "TuttiBot.Application and Infrastructure") {
+  Component(factory, "JobFactory", "use case", "Draft, key, limits")
+  Component(planner, "RequestPlanner", "use case", "Ordering and earlier results")
+  Component(sender, "EngineSender", "use case", "Outbox and retries")
+  Component(outage, "OutageTracker", "class", "One notice per outage")
+  Component(client, "TuttiEngineClient", "IEngineClient", "Client API over HTTPS")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite", "engine_requests")
+System_Ext(tutti, "Tutti engine")
+Rel(planner, factory, "Asks for drafts")
+Rel(factory, db, "Saves")
+Rel(sender, db, "Reads due requests")
+Rel(sender, client, "Creates and finds")
+Rel(client, tutti, "HTTPS")
+Rel(sender, outage, "Reports")
+@enduml

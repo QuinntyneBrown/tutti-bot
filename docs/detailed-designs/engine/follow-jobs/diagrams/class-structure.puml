@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — follow jobs
+
+class EngineFollower { +RunAsync(): Task }
+class JobStateMachine { +Apply(request, update): ApplyResult }
+class JobUpdate { +Status: JobStatus
+  +Attempt: int
+  +Waiting: Waiting?
+  +Result: JobResult? }
+class Waiting { +Reason: string
+  +Message: string
+  +Until: DateTimeOffset? }
+class CallbackVerifier { +Verify(header, body, secret, now): bool }
+class AgentStateMonitor { +Pause: AgentPause?
+  +Observe(update): void }
+class AnswerRetryPolicy { +Next(request, errors): Decision }
+interface IWorkScheduler
+class LinkingWorkScheduler
+EngineFollower --> JobStateMachine
+JobStateMachine ..> JobUpdate
+JobUpdate o-- Waiting
+JobStateMachine --> AgentStateMonitor
+JobStateMachine --> AnswerRetryPolicy
+IWorkScheduler <|.. LinkingWorkScheduler
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+title Start at sign-in
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "External" #F2F4F7
+  participant "Operating system" as os
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "Program" as program
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "CatchUp" as catch
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+owner -> os : Sign in
+os -> program : Start host (L2-057)
+program -> program : Take lock, bind port
+program -> db : Migrate and open
+program -> catch : RunAsync()
+catch -> db : Read unhandled wake-ups and due times
+catch -> db : One wake-up for each missed kind
+@enduml

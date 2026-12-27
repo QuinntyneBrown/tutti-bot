@@ -1,0 +1,103 @@
+# Follow jobs, accept callbacks and report engine failures
+
+## Overview
+
+After a job exists, the host follows it to its end. It reads the job event stream, accepts Tutti's signed
+callbacks and, after a restart, reads each unfinished job. It also handles two failures of the thinking path:
+an agent CLI that is signed out or at its limit, and a model answer that is not valid.
+
+**callback** — signed `POST` that Tutti sends to the host when a job ends
+
+**proactive work** — work that no owner message asked for: timer, event and research wake-ups
+
+The test scenarios for every acceptance criterion are in [tests.md](tests.md).
+
+## Description
+
+**Following.** `EngineFollower` keeps at most 20 event streams, the client API's limit, chosen by priority
+then age. Other unfinished jobs are polled with `GetJobAsync` every 15 s. Each stream saves `last_event_id`
+with the state it applied, and reconnects with `Last-Event-ID`, also after 60 s of silence.
+
+**Applying a status.** `JobStateMachine.Apply` accepts a status only if `(attempt, rank)` is not lower than
+the saved one, where rank orders Blocked and Queued, then Running, then the ended states. An ended state
+never changes. A `reset` replay therefore moves nothing backwards. When a job ends, one transaction writes the
+result and raises the follow-on work under a dedupe key `job:<id>:ended`. The wake-up, the chat post and the
+action transition happen once, whichever of stream, poll or callback arrives first.
+
+**Cancel.** `POST /api/work/{id}/cancel` calls `CancelJobAsync`. The row keeps its status until Tutti reports
+`Cancelled`. `409` means the job has ended, and the next read shows how.
+
+**Callbacks.** `POST /callbacks/tutti/{requestId}`, outside the UI session, on the same loopback listener.
+
+1. Read at most 320 KiB of raw bytes.
+2. Derive the secret from the request ID. Compare `Tutti-Signature` in constant time over `t.body`. Refuse a
+   `t` more than 300 s away. Either failure answers `401`.
+3. An unknown request ID, or a `jobId` that is not the request's, answers `200` and changes nothing. A request
+   with no job ID yet adopts the one the signed body names.
+4. Insert `Tutti-Delivery` under a unique key and apply the result in the same transaction, then answer `200`.
+
+**Native workflows and schedules** (`L2-032`, Full release). `IWorkScheduler` has `LinkingWorkScheduler`, the
+MVP implementation that orders jobs with `dependsOn` and keeps schedules in the host. A
+`NativeWorkScheduler` replaces it when `IEngineClient.Capabilities` reports the permission. It records the ID
+of each workflow and schedule it creates and controls no other. The routes of the permission do not exist in
+Tutti; their shape is `<TO SUPPLY>`, so the double defines a provisional one for the behaviour test only.
+
+**Agent signed out or at its limit.** `AgentStateMonitor` reads `waiting.reason`. `agent-signed-out` and
+`agent-limit` set a pause with Tutti's `message`, unchanged, and `until` if given. While paused,
+`ProactiveGate` holds timer, event and research wake-ups as `Held`. A chat message is saved and its reply
+line shows the message. The pause ends at `until`, or when a queued job starts running. Tutti may not
+recognise these states under a custom profile ([ADR 0017](../../../adr/0017-research-limits.md)), so 3 failed
+model jobs in a row also pause, with the last job's summary.
+
+**Invalid answer.** Tutti fails a job with "The output does not match the schema"; the host's own validation
+can also reject a succeeded answer. `AnswerRetryPolicy` creates one new request with a new key and records
+`retry_of`. A second failure ends the step, tells the owner and leaves the input unprocessed. The count lives
+in the request rows, so a restart does not add a third.
+
+## Requirements
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-030` | `L1-008` | The host must follow job events, save each job ID with its request, chat and bot, and record results. |
+| `L2-031` | `L1-008` | The host must accept Tutti's signed callbacks on a loopback address and verify them before use. |
+| `L2-032` | `L1-008` | When Tutti lets the owner grant one client the permission, the host must be able to create workflows and schedules and control the ones it created, behind `IEngineClient`. |
+| `L2-059` | `L1-014` | The host must show Tutti's reason and pause proactive work. |
+| `L2-060` | `L1-014` | The host must retry once, then report the failure. |
+
+## Diagrams
+
+### System context
+
+Tutti reports by stream and callback; the owner sees states and reasons.
+
+![System context — Follow jobs, accept callbacks and report engine failures](diagrams/c4-context.png)
+
+### Containers
+
+Callbacks arrive on the host loopback listener, and the UI hears changes from the host.
+
+![Containers — Follow jobs, accept callbacks and report engine failures](diagrams/c4-container.png)
+
+### Components
+
+Three sources feed one state machine.
+
+![Components — Follow jobs, accept callbacks and report engine failures](diagrams/c4-component.png)
+
+### Class structure
+
+The state machine owns the order of statuses.
+
+![Class structure — Follow jobs, accept callbacks and report engine failures](diagrams/class-structure.png)
+
+### Behaviour — follow a job to its end
+
+A dropped stream resumes by event ID, and the end is handled once.
+
+![Behaviour — follow a job to its end — Follow jobs, accept callbacks and report engine failures](diagrams/sequence-follow.png)
+
+### Behaviour — signed out, at limit and invalid answer
+
+Tutti's own message pauses proactive work, and a bad answer is retried once.
+
+![Behaviour — signed out, at limit and invalid answer — Follow jobs, accept callbacks and report engine failures](diagrams/sequence-failures.png)

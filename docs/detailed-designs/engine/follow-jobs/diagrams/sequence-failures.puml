@@ -1,0 +1,35 @@
+@startuml
+title Engine failures
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Shell banner" as ui
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "JobStateMachine" as sm
+  participant "AgentStateMonitor" as mon
+  participant "AnswerRetryPolicy" as retry
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  participant "TuttiEngineClient" as client
+end box
+box "External" #F2F4F7
+  participant "Tutti" as tutti
+end box
+tutti --> client : waiting agent-signed-out
+client -> sm : Update
+sm -> mon : Observe (L2-059)
+mon -> ui : Tutti message unchanged; proactive work held
+tutti --> client : status Running
+sm -> mon : Resume
+tutti --> client : Failed, output does not match
+sm -> retry : Next (L2-060)
+alt first invalid answer
+  retry -> client : New request, new key
+else second
+  retry -> ui : Report; no action runs
+end
+@enduml

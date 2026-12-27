@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — data, layout and health
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Personal bots on this laptop")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+System_Ext(wa, "WhatsApp", "Messaging network")
+System_Ext(smtp, "Mail server", "SMTP with TLS")
+Rel(owner, bot, "Reads health and logs")
+Rel(bot, tutti, "Checks reachability and jobs")
+Rel(bot, wa, "Checks connection through the sidecar")
+Rel(bot, smtp, "Sends mail")
+@enduml

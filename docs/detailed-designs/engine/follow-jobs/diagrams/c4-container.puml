@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — follow jobs
+
+Container(web, "tutti-bot-web", "Angular", "Local web UI")
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+Rel(host, tutti, "Streams and reads", "HTTPS")
+Rel(tutti, host, "Callbacks", "HTTP loopback")
+Rel(host, db, "Applies results once")
+Rel(host, web, "Pushes changes", "event stream")
+@enduml

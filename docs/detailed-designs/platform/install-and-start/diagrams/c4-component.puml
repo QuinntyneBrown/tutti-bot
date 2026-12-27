@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — installation and start
+
+Container_Boundary(pkg, "Release package") {
+  Component(ps, "install.ps1", "PowerShell", "Windows install and removal")
+  Component(sh, "install.sh", "shell", "macOS install and removal")
+  Component(man, "manifest.json", "JSON", "Files and digests")
+}
+Container_Boundary(host, "TuttiBot.Host") {
+  Component(program, "Program", "entry point", "Lock, port, commands")
+  Component(catch, "CatchUp", "class", "Missed work once")
+}
+System_Ext(os, "Task Scheduler or launchd")
+Rel(ps, man, "Verifies")
+Rel(sh, man, "Verifies")
+Rel(ps, os, "Registers the task")
+Rel(sh, os, "Bootstraps the agent")
+Rel(os, program, "Starts")
+Rel(program, catch, "Runs after start")
+@enduml

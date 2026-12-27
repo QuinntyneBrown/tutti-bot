@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — test doubles
+
+interface IEmbeddingModel
+interface ISecretStore
+interface ICrashPoint
+class FakeEmbeddingModel { +Available: bool }
+class InMemorySecretStore { +Available: bool }
+class ThrowingCrashPoint { +At: string }
+class TestHostOptions { +DataFolder: string
+  +TuttiUrl: Uri
+  +SidecarCommand: string }
+IEmbeddingModel <|.. FakeEmbeddingModel
+ISecretStore <|.. InMemorySecretStore
+ICrashPoint <|.. ThrowingCrashPoint
+@enduml

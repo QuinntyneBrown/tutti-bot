@@ -1,0 +1,21 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — follow jobs
+
+Container_Boundary(host, "TuttiBot.Host and Application") {
+  Component(follow, "EngineFollower", "hosted service", "Streams and polling")
+  Component(cb, "CallbackEndpoint", "minimal API", "Verifies signatures")
+  Component(sm, "JobStateMachine", "use case", "Monotonic apply")
+  Component(mon, "AgentStateMonitor", "use case", "Pause and resume")
+  Component(retry, "AnswerRetryPolicy", "use case", "One retry")
+  Component(sched, "LinkingWorkScheduler", "IWorkScheduler", "Order and schedules")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+Rel(follow, sm, "Events")
+Rel(cb, sm, "Results")
+Rel(sm, db, "Commits")
+Rel(sm, mon, "Waiting reasons")
+Rel(sm, retry, "Schema failures")
+Rel(sm, sched, "Ended jobs")
+@enduml

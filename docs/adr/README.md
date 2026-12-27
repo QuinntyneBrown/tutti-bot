@@ -24,3 +24,4 @@ Each record was proposed by an agent to settle what [the architecture](../archit
 | [0018](0018-database-and-data-access.md) | SQLite through Microsoft.Data.Sqlite, with plain SQL migrations |
 | [0019](0019-vector-search.md) | Exact vector search in the host, with no vector extension |
 | [0020](0020-embedding-model.md) | all-MiniLM-L6-v2 with ONNX Runtime |
+| [0021](0021-choices-the-detailed-designs-make.md) | Choices the detailed designs make |

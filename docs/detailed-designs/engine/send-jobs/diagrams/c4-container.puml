@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — send jobs
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+Container(web, "tutti-bot-web", "Angular", "Local web UI")
+Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+System_Ext(store, "Credential store", "Token and master secret")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+Rel(owner, web, "Uses")
+Rel(web, host, "Saves settings")
+Rel(host, db, "Saves requests")
+Rel(host, store, "Reads secrets")
+Rel(host, tutti, "POST /api/jobs", "HTTPS")
+@enduml

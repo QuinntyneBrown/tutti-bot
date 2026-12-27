@@ -1,0 +1,21 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — data store and health
+
+Container_Boundary(host, "TuttiBot.Host and Infrastructure") {
+  Component(lock, "InstanceLock", "file lock", "One host at a time")
+  Component(mig, "MigrationRunner", "class", "Versioned SQL migrations")
+  Component(dbx, "Database", "class", "Connections and transactions")
+  Component(repo, "Repositories", "classes", "One per store interface")
+  Component(health, "HealthService", "class", "Dependency states")
+  Component(log, "DiagnosticLogger", "ILoggerProvider", "Structured rolling logs")
+}
+ContainerDb(db, "tutti-bot.db", "SQLite")
+Rel(lock, mig, "Precedes")
+Rel(mig, db, "Upgrades")
+Rel(repo, dbx, "Uses")
+Rel(dbx, db, "Opens")
+Rel(health, repo, "Stores states")
+Rel(health, log, "Writes changes")
+@enduml

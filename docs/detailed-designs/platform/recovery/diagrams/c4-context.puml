@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — recovery
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Resumes from saved stages")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+System_Ext(out, "Mail and WhatsApp", "Outside effects")
+Rel(bot, tutti, "Reads job states")
+Rel(bot, out, "Never repeats an unclear send")
+Rel(owner, bot, "Sees unclear outcomes")
+@enduml

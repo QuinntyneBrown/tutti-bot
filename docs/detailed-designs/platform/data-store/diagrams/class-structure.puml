@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — data store
+
+class Database { +Open(): SqliteConnection
+  +InTransaction(work): Task }
+class MigrationRunner { +CurrentVersion: int
+  +LatestVersion: int
+  +RunAsync(): Task }
+class InstanceLock { +TryAcquire(folder): bool }
+class BotScope { +BotId: Guid }
+interface IMemoryStore
+interface IRecordStore
+class SqliteMemoryStore
+class SqliteRecordStore
+class HealthService { +Report(dependency, state, detail): void
+  +Snapshot(): HealthState[] }
+class HealthState { +Dependency: string
+  +State: string
+  +CheckedAt: DateTimeOffset }
+IMemoryStore <|.. SqliteMemoryStore
+IRecordStore <|.. SqliteRecordStore
+IMemoryStore ..> BotScope : requires
+SqliteMemoryStore --> Database
+SqliteRecordStore --> Database
+MigrationRunner --> Database
+HealthService "1" o-- "*" HealthState
+@enduml

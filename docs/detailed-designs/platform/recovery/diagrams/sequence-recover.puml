@@ -1,0 +1,39 @@
+@startuml
+title Recover after a restart
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Shell" as ui
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "RecoveryService" as rec
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "ActionGate" as gate
+  participant "EngineSender" as send
+  participant "WakeQueue" as queue
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+box "External" #F2F4F7
+  participant "Tutti" as tutti
+end box
+rec -> db : Expire old approvals
+rec -> db : Fail open outside attempts as unclear (L2-038)
+rec -> db : Sending deliveries become Unclear
+rec -> send : Reconcile unfinished requests (L2-061)
+alt Tutti reachable
+  send -> tutti : GET /api/jobs/{id}
+  tutti --> send : Status and result
+  send -> db : Apply once
+else unreachable
+  send -> send : Retry with backoff; UI keeps working
+end
+rec -> gate : Resume Proposed and Running actions
+rec -> queue : Reload wake-ups in saved order
+ui -> db : Reads show the current states
+@enduml

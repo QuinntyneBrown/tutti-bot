@@ -1,0 +1,24 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — start-up
+
+class Program { +Main(args): int }
+class InstanceLock { +TryAcquire(folder): bool }
+class PortBinder { +Check(port): PortResult }
+class StartupError { +Code: string
+  +Detail: string }
+class CatchUp { +RunAsync(): Task }
+Program --> InstanceLock
+Program --> PortBinder
+PortBinder ..> StartupError : reports
+Program --> CatchUp
+@enduml

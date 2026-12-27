@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — installation
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System(bot, "Tutti Bot", "Installed for the current user")
+System_Ext(os, "Operating system", "Task Scheduler or launchd")
+System_Ext(tutti, "Tutti engine", "Queue, jobs, agent CLIs")
+Rel(owner, bot, "Installs, upgrades, removes")
+Rel(os, bot, "Starts at sign-in")
+Rel(bot, tutti, "Requires")
+@enduml

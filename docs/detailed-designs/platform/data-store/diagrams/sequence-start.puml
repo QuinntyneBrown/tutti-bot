@@ -1,0 +1,33 @@
+@startuml
+title Open the database at start
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "Program" as program
+  participant "InstanceLock" as lock
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  participant "MigrationRunner" as mig
+  database "tutti-bot.db" as db
+end box
+program -> lock : TryAcquire(data folder)
+alt lock held by another process
+  lock --> program : false
+  program -> program : Exit without opening the database (L2-057)
+else acquired
+  program -> mig : RunAsync()
+  mig -> db : PRAGMA user_version
+  alt version newer than the host
+    mig --> program : Refuse to open (L2-074)
+  else older
+    mig -> db : Copy with the backup API
+    loop each pending migration
+      mig -> db : BEGIN, script, user_version, COMMIT
+    end
+    mig --> program : Ready, or rollback and stop
+  end
+end
+@enduml

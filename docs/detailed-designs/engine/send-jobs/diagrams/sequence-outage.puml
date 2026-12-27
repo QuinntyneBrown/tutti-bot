@@ -1,0 +1,32 @@
+@startuml
+title Retry while Tutti is stopped
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Shell banner" as ui
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "EngineSender" as sender
+  participant "OutageTracker" as outage
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  participant "TuttiEngineClient" as client
+end box
+box "External" #F2F4F7
+  participant "Tutti" as tutti
+end box
+sender -> client : CreateJobAsync
+client -> tutti : POST
+tutti --x client : Refused or 502 or 503
+client --> sender : Unavailable
+sender -> outage : Report (L2-058)
+outage -> ui : One notice for this outage
+loop 5 s doubling to 5 min
+  sender -> client : Same body and key
+end
+tutti --> client : 202
+sender -> outage : Recovered
+@enduml

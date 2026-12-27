@@ -1,0 +1,38 @@
+@startuml
+title Create a job once
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Jobs screen" as ui
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "EngineSender" as sender
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  participant "TuttiEngineClient" as client
+  database "tutti-bot.db" as db
+end box
+box "External" #F2F4F7
+  participant "Tutti" as tutti
+end box
+sender -> db : Request Saved with body and key (L2-028)
+sender -> db : State Sending
+sender -> client : CreateJobAsync(body, key)
+client -> tutti : POST /api/jobs, Idempotency-Key
+tutti --x client : Reply lost
+sender -> db : State Unknown
+alt first send under 23 h ago
+  sender -> client : Same body and key (L2-029)
+  client -> tutti : POST /api/jobs
+  tutti --> client : 202 same jobId, deduplicated
+else older
+  sender -> client : FindJobsAsync(request ID)
+  client -> tutti : GET /api/jobs?q=
+  tutti --> client : Matching job or none
+end
+sender -> db : Accepted with jobId
+ui -> db : Shows one job
+@enduml

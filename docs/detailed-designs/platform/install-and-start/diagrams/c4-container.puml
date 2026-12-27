@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — installed layout
+
+System_Ext(os, "Task Scheduler or launchd", "Per user")
+System_Boundary(tb, "Program folder") {
+  Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+  Container(web, "tutti-bot-web", "Angular", "Local web UI")
+  Container(side, "whatsapp-sidecar", "Node and Baileys", "Passes messages")
+  Container(model, "Embedding model", "ONNX files", "Digest checked")
+}
+ContainerDb(data, "Data folder", "SQLite and logs", "Kept on upgrade")
+Rel(os, host, "Starts")
+Rel(host, web, "Serves")
+Rel(host, side, "Starts and watches")
+Rel(host, model, "Loads")
+Rel(host, data, "Reads and writes")
+@enduml

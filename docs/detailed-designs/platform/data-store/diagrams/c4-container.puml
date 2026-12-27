@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — data, layout and health
+
+Person(owner, "Owner", "Runs Tutti Bot on one laptop")
+System_Boundary(tb, "Tutti Bot") {
+  Container(web, "tutti-bot-web", "Angular", "Local web UI")
+  Container(host, "TuttiBot.Host", ".NET 10 worker and ASP.NET Core", "All bots, one process")
+  ContainerDb(db, "tutti-bot.db", "SQLite", "All product data")
+  Container(side, "whatsapp-sidecar", "Node and Baileys", "Passes messages")
+  ContainerDb(logs, "Diagnostic logs", "JSON lines", "14 days")
+}
+Rel(owner, web, "Uses")
+Rel(web, host, "Calls", "HTTP on loopback")
+Rel(host, db, "Reads and writes", "Microsoft.Data.Sqlite")
+Rel(host, logs, "Writes")
+Rel(host, side, "Supervises")
+@enduml

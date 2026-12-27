@@ -1,0 +1,47 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — send jobs
+
+interface IEngineClient {
+  +GetClientAsync(): EngineClientInfo
+  +CreateJobAsync(body, key): CreateResult
+  +FindJobsAsync(query): JobSummary[]
+  +GetJobAsync(jobId): JobDetail
+  +CancelJobAsync(jobId): CancelResult
+  +FollowAsync(jobId, lastEventId): IAsyncEnumerable<JobEvent>
+}
+class TuttiEngineClient
+class EngineRequest { +Id: Guid
+  +BotId: Guid
+  +Purpose: RequestPurpose
+  +Body: string
+  +Key: string
+  +State: RequestState
+  +JobId: Guid?
+  +FirstSentAt: DateTimeOffset?
+  +NextTryAt: DateTimeOffset? }
+enum RequestState { Saved
+  Sending
+  Unknown
+  Accepted
+  Succeeded
+  Failed
+  Cancelled
+  Refused }
+class JobFactory { +Create(spec): EngineRequest }
+class EngineSender { +SendDueAsync(): Task }
+IEngineClient <|.. TuttiEngineClient
+EngineSender --> IEngineClient
+JobFactory ..> EngineRequest : creates
+EngineSender --> EngineRequest
+EngineRequest --> RequestState
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+title Install or upgrade
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "Installer script" as inst
+end box
+box "External" #F2F4F7
+  participant "File system" as fs
+  participant "Task Scheduler or launchctl" as sched
+end box
+owner -> inst : Run, optionally with dry run
+inst -> fs : Find Tutti and Node 22, verify manifest
+alt prerequisite missing
+  inst --> owner : Name it and stop (L2-055, L2-056)
+else dry run
+  inst --> owner : List files, task and settings
+else install
+  inst -> sched : Stop if registered
+  inst -> fs : Copy to a new folder, swap
+  inst -> sched : Register and start for this user
+  inst --> owner : Installed, data kept
+end
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+title Run one browser test
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Test" as test
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "Angular app" as ui
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "TuttiBot.TestHost" as th
+end box
+box "External" #F2F4F7
+  participant "Tutti double" as dbl
+end box
+test -> dbl : Start on a free port
+test -> th : Start with a temporary folder and port 0
+th --> test : Address and sign-in link
+test -> ui : Open link and act
+ui -> th : API calls
+th -> dbl : Jobs (L2-071)
+dbl --> th : Scripted results
+test -> th : Stop, remove folder
+@enduml

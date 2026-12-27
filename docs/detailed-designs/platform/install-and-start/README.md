@@ -1,0 +1,95 @@
+# Install on Windows and macOS and start at sign-in
+
+## Overview
+
+Tutti runs inside the owner's signed-in session so that the agent CLIs keep their sign-ins. Tutti Bot starts
+the same way, so that it can reach Tutti and the owner's credential store
+([ADR 0001](../../../adr/0001-start-in-the-signed-in-session.md)).
+
+**release package** — archive for one operating system and processor, holding the self-contained host, the
+built UI, the sidecar with its packages, the embedding model and the installer
+
+**dry run** — installer mode that lists each change and makes none
+
+The test scenarios for every acceptance criterion are in [tests.md](tests.md).
+
+## Description
+
+**Package.** `scripts/package.mjs` builds one package for `win-x64`, `win-arm64`, `osx-arm64` or `osx-x64`. It
+publishes the host self-contained, builds the UI, installs the sidecar's locked production packages and adds
+`model.onnx` and `vocab.txt` after it checks the digests of
+[ADR 0020](../../../adr/0020-embedding-model.md). A `manifest.json` lists each file with its digest.
+
+**Windows** — `installer/windows/install.ps1`.
+
+| Parameter | Effect |
+| --- | --- |
+| `-DryRun` | List files, the task and settings; change nothing |
+| `-InstallDir`, `-DataDir` | Default `%LOCALAPPDATA%\Programs\TuttiBot` and `%LOCALAPPDATA%\TuttiBot` |
+| `-Scheduler <command>` | Stand-in for `schtasks.exe`, used by tests |
+| `-Uninstall`, `-RemoveData` | Remove task and program; also remove data and stored secrets |
+
+The task `Tutti Bot` triggers at the user's logon with `InteractiveToken` and `LeastPrivilege` and starts
+`TuttiBot.Host.exe`. It restarts the host after a failure. No step asks for elevation.
+
+**macOS** — `installer/macos/install.sh` with `--dry-run`, `--install-dir`, `--data-dir`, `--launch-agents`,
+`--launchctl <command>`, `--uninstall` and `--remove-data`. It writes
+`~/Library/LaunchAgents/to.tuttibot.host.plist` with `RunAtLoad` and `KeepAlive` on failure, then bootstraps
+it in `gui/<uid>`. It uses no `sudo`.
+
+**Order of each installer.** Check prerequisites, verify the manifest, stop the task or agent, copy to a new
+folder, swap folders, register, start. The prerequisites are Tutti (its task or LaunchAgent exists, or
+`-TuttiPath` names it) and Node 22 or later. A missing one is named and nothing changes. An upgrade keeps the
+data folder; the host migrates the database at its next start.
+
+**Start.** `Program` takes the `InstanceLock` first. A second host prints that one is running and exits
+with code 2. The port is a setting with default 7420. If it is taken, the host logs the conflict, writes it
+to `startup-error.json` for `tutti-bot open`, and exits with code 3; it never picks another port. After
+start-up, `CatchUp` handles each missed timer and research time once (see
+[recovery](../recovery/README.md)).
+
+## Requirements
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-055` | `L1-013` | On Windows an installer must set up the host, UI, sidecar and embedding model for the current user and start the host by a scheduled task at sign-in. |
+| `L2-056` | `L1-013` | On macOS an installer must do the same using a per-user LaunchAgent. |
+| `L2-057` | `L1-013` | The product must start when the owner signs in, so that Tutti's sign-ins and the credential store are available. |
+
+## Diagrams
+
+### System context
+
+The installer runs once by the owner; the operating system starts Tutti Bot at each sign-in.
+
+![System context — Install on Windows and macOS and start at sign-in](diagrams/c4-context.png)
+
+### Containers
+
+A release package installs the program folder; the data folder is separate and survives upgrades.
+
+![Containers — Install on Windows and macOS and start at sign-in](diagrams/c4-container.png)
+
+### Components
+
+Installer scripts call the operating system through a replaceable command.
+
+![Components — Install on Windows and macOS and start at sign-in](diagrams/c4-component.png)
+
+### Class structure
+
+Start-up is a small set of checks that each have one outcome.
+
+![Class structure — Install on Windows and macOS and start at sign-in](diagrams/class-structure.png)
+
+### Behaviour — install or upgrade
+
+Every check precedes the first change.
+
+![Behaviour — install or upgrade — Install on Windows and macOS and start at sign-in](diagrams/sequence-install.png)
+
+### Behaviour — start with the session
+
+Nothing runs before sign-in; missed work runs once after it.
+
+![Behaviour — start with the session — Install on Windows and macOS and start at sign-in](diagrams/sequence-signin.png)

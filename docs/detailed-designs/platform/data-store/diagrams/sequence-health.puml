@@ -1,0 +1,32 @@
+@startuml
+title Show health
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Owner" as owner
+box "Frontend — tutti-bot-web" #E0F2FE
+  participant "HealthPage" as page
+  participant "HealthApi" as api
+end box
+box "Backend — TuttiBot.Host" #D1FADF
+  participant "HealthEndpoints" as ep
+end box
+box "Backend — TuttiBot.Application and Domain" #ECFDF3
+  participant "HealthService" as svc
+end box
+box "Backend — TuttiBot.Infrastructure" #FFF4E5
+  database "tutti-bot.db" as db
+end box
+owner -> page : Open Health
+page -> api : load()
+api -> ep : GET /api/health
+ep -> svc : Snapshot()
+svc -> db : Read health_checks
+db --> svc : States and check times
+svc --> ep : HealthState list
+ep --> api : JSON
+api --> page : Signal value
+page --> owner : State and last check for each dependency (L2-075)
+@enduml
