@@ -1,0 +1,81 @@
+/* ==========================================================================
+   tutti-bot.css: the components Tutti Bot needs and Tutti lacks.
+
+   Link it after tokens.css and components.css. Tutti's files stay as they
+   are; everything here is built from their tokens. No new colour, type scale
+   or shadow. See ../SOURCE.md.
+   ========================================================================== */
+
+/* ---------- Long values -------------------------------------------------- */
+/* Text the product did not write: addresses, message bodies, file names. */
+.text-wrap { overflow-wrap: anywhere; max-width: none; }
+.text-pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: none; }
+
+/* ---------- Wrapping row ------------------------------------------------- */
+.list__item--wrap, .card__header--wrap, .card__footer--wrap { flex-wrap: wrap; }
+/* On a phone the text keeps a readable width and the controls wrap below it. */
+@media (max-width: 36rem) {
+  .list__item--wrap:not(.list__item--stack) > .list__body { flex-basis: 12rem; }
+  .list__item--stack > .list__body { order: 1; flex-basis: 100%; }
+}
+
+/* ---------- Selectable row ----------------------------------------------- */
+.list__item--selectable { width: 100%; text-align: left; background: transparent; border-width: 0 0 1px; font: inherit; color: inherit; }
+.list__item--selectable[data-state="hover"] { background: var(--color-bg-surface); }
+.list__item--selectable:active, .list__item--selectable[data-state="active"] { background: var(--color-bg-subtle-hover); }
+.list__item--selectable[aria-current="true"] { background: var(--color-bg-subtle); }
+.list__item--selectable:disabled { cursor: not-allowed; opacity: 0.6; background: transparent; }
+
+/* ---------- Chat --------------------------------------------------------- */
+.chat { --chat-message-max: 85%; display: flex; flex-direction: column; gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+.chat__item { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); max-width: var(--chat-message-max); min-width: 0; }
+.chat__item--own { align-self: flex-end; align-items: flex-end; }
+.chat__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font: var(--text-body-sm); color: var(--color-fg-subtle); }
+
+/* ---------- Approval card ------------------------------------------------ */
+.approval-card { min-width: 0; }
+.approval-card__body { display: flex; flex-direction: column; gap: var(--space-4); }
+.approval-card__title { overflow-wrap: anywhere; }
+
+/* ---------- QR code ------------------------------------------------------ */
+/* Always dark on light: the element carries data-theme="light", because many
+   scanners cannot read an inverted code. */
+.qr-code { --qr-code-size: 12rem; display: inline-block; align-self: flex-start; padding: var(--space-3); background: var(--color-bg-surface); color: var(--color-fg-default); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); forced-color-adjust: none; }
+.qr-code svg { display: block; width: var(--qr-code-size); height: var(--qr-code-size); max-width: 100%; fill: currentColor; }
+
+/* ---------- App shell ---------------------------------------------------- */
+.app-shell__body { flex: 1; }
+.app-shell__main { min-width: 0; padding: 0 var(--space-4) var(--space-12); }
+.app-shell__heading { min-width: 0; }
+.app-shell__content { --app-shell-measure: 72rem; display: flex; flex-direction: column; gap: var(--space-6); max-width: var(--app-shell-measure); }
+.app-shell__content > * { min-width: 0; }
+.app-shell__menu { display: inline-flex; }
+.sidebar .nav-link .badge { margin-left: auto; }
+/* Phones: keep the header on one line down to 320px. */
+@media (max-width: 39.99rem) { .app-shell__top { column-gap: var(--space-2); } }
+@media (max-width: 23.99rem) { .app-shell__count-icon { display: none; } }
+@media (min-width: 40rem) { .app-shell__main { padding-inline: var(--space-6); } }
+@media (min-width: 62rem) { .app-shell__menu { display: none; } }
+
+/* ---------- Split view --------------------------------------------------- */
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.split > * { min-width: 0; }
+@media (min-width: 62rem) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+
+/* ---------- Centred screen ----------------------------------------------- */
+.screen { display: flex; flex-direction: column; align-items: center; width: 100%; padding: var(--space-8) var(--space-4); gap: var(--space-6); }
+.screen__body { --screen-body-max: 36rem; width: 100%; max-width: var(--screen-body-max); min-width: 0; }
+.screen__body--narrow { --screen-body-max: 26rem; }
+
+/* ---------- Error page --------------------------------------------------- */
+/* The stylesheet of Tutti's ErrorPage component, for pages that are not Angular. */
+.error-page { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); width: 100%; max-width: 56rem; margin-inline: auto; padding: var(--space-12) var(--space-4); text-align: center; }
+@media (min-width: 40rem) { .error-page { padding: var(--space-20) var(--space-6); } }
+.error-page__icon { display: grid; place-items: center; width: var(--space-12); height: var(--space-12); border-radius: var(--radius-lg); background: var(--color-bg-subtle); color: var(--color-fg-default); }
+.error-page__icon .icon { width: var(--space-5); height: var(--space-5); }
+.error-page__icon--danger { background: var(--color-danger-bg); color: var(--color-danger-icon); }
+.error-page__title { font: var(--text-h2); letter-spacing: var(--letter-spacing-tight); text-wrap: balance; }
+.error-page__title:focus { outline: none; }
+.error-page__text { max-width: 65ch; color: var(--color-fg-muted); }
+.error-page__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-top: var(--space-2); max-width: 100%; }
+.error-page__actions:empty { display: none; }

@@ -168,6 +168,21 @@ The specs decide behaviour; Magic Patterns decides look and layout. Colours: Nig
 | [Consent list](components/consent-list.html) | What accepting jobs means, item by item | three items | — |
 | [Welcome parts](components/welcome-parts.html) | Choice cards and Factories on this network | choice cards, nearby list, empty | — |
 
+### Tutti Bot
+
+Components Tutti lacks, styled by [`assets/tutti-bot.css`](assets/tutti-bot.css). Tutti's own files are unchanged.
+
+| Component | What it is | Variants | States |
+|---|---|---|---|
+| [Chat](components/chat.html) | A conversation with a bot or a meeting | own, bot, flagged | saving, waiting, not delivered |
+| [Approval card](components/approval-card.html) | A request that waits for the owner | decide, retry, closed | approving, declining, changed, failed, expired |
+| [QR code](components/qr-code.html) | A code to scan, always dark on light | one | loading, expired, failed |
+| [Selectable row](components/selectable-row.html) | A row that selects the detail beside it | with trail, stacked | hover, focus, active, selected, disabled |
+| [Wrapping row](components/wrapping-row.html) | Rows, headers and footers that wrap; long values | row, stacked, card | — |
+| [App shell](components/app-shell.html) | Top bar, sidebar and content column | one | drawer open, closed |
+| [Split view](components/split-view.html) | A list beside what is selected | 5 to 7 | selected, nothing selected, loading |
+| [Centred screen](components/centered-screen.html) | One column outside the app shell | 36rem, 26rem | — |
+
 ## Patterns
 
 | Pattern | Covers |
@@ -217,6 +232,11 @@ Run on 2026-12-19:
 | `check_contrast.py tokens/tokens.css --theme dark` / `--theme light` | 78 passed, 0 failed, 0 unresolved in each theme |
 | `tokens_to_json.py tokens/tokens.css` | 262 tokens written to `tokens.json` |
 
+The 2026-12-27 Tutti Bot additions passed the structure check across 139 pages, with Tutti's
+own files extracted beside the copy (see [SOURCE.md](SOURCE.md#known-limits-of-the-copy)), and all
+158 contrast checks. The token export is unchanged. The eight new pages were inspected in both
+themes at 360 and 1280 px.
+
 ## Changelog
 
 - 2026-12-19: first extraction from the mocks.
@@ -237,3 +257,4 @@ Run on 2026-12-19:
 - 2026-12-23 · Added the [workflow run wizard](patterns/forms.html#workflow-wizard) and the sparkles icon. The pattern combines the existing dialog, progress, button and field styles with a wrapping help bubble. It reuses the current tokens.
 - 2026-12-24 · Added the `Failed` tab to [Status tabs](components/status-tabs.html) and the `.job-filters__computer` select to [Job filters](components/toolbar.html) using existing tokens.
 - 2026-12-24 · Added the full screen toggle, the Install app row and the offline page for the installable app (289), using existing tokens. All three are designed and not yet built.
+- 2026-12-27 · Added the Tutti Bot components: chat, approval card, QR code, selectable row, wrapping row, app shell, split view and centred screen, on existing tokens.

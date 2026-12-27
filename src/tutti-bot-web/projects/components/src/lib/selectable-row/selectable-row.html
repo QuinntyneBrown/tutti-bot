@@ -1,0 +1,8 @@
+<ng-content select="[tuttiRowLead]" />
+<span class="list__body">
+  <span class="list__title">{{ label() }}</span>
+  @if (meta(); as meta) {
+    <span class="list__meta">{{ meta }}</span>
+  }
+</span>
+<ng-content />

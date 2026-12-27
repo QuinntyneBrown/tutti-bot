@@ -1,0 +1,59 @@
+// Design system "App shell". Not encapsulated: rules are scoped to the `app-shell` block, so
+// they also reach the menu button and counter that the application puts in its top bar.
+.app-shell__body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app-shell__main {
+  min-inline-size: 0;
+  padding: 0 var(--space-4) var(--space-12);
+}
+
+.app-shell__content {
+  // Component token: the widest a page's content grows.
+  --app-shell-measure: 72rem;
+
+  display: flex;
+  max-inline-size: var(--app-shell-measure);
+  flex-direction: column;
+  gap: var(--space-6);
+
+  > * {
+    min-inline-size: 0;
+  }
+}
+
+.app-shell__menu {
+  display: inline-flex;
+}
+
+// Phones: keep the header on one line down to 320px.
+@media (max-width: 39.99rem) {
+  .app-shell__top {
+    column-gap: var(--space-2);
+  }
+}
+
+@media (max-width: 23.99rem) {
+  .app-shell__count-icon {
+    display: none;
+  }
+}
+
+@media (min-width: 40rem) {
+  .app-shell__main {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (min-width: 62rem) {
+  .app-shell__body {
+    grid-template-columns: var(--layout-sidebar-width) minmax(0, 1fr);
+  }
+
+  .app-shell__menu {
+    display: none;
+  }
+}

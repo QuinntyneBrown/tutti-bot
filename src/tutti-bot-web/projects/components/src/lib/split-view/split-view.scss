@@ -1,0 +1,16 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.split__detail {
+  min-inline-size: 0;
+}
+
+@media (min-width: 62rem) {
+  :host {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}

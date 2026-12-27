@@ -27,8 +27,8 @@ Each file that differs from the source has a row: its path, the first 12 charact
 SHA-256 (or `removed`) and the reason. This file and `source-manifest.json` belong to Tutti Bot and
 need no row.
 
-Tutti Bot changes the product name and nothing else. Tokens, themes, styles and every other
-component are Tutti's. Strings that mean Tutti the job engine, such as the callback status
+Tutti Bot changes the product name, and adds the components its screens need and Tutti lacks.
+Tokens, themes, Tutti's stylesheet and Tutti's components are unchanged. Strings that mean Tutti the job engine, such as the callback status
 messages, keep that name. The theme is remembered under Tutti's storage key, which is separate
 for each application's address.
 
@@ -42,6 +42,85 @@ for each application's address.
 | `src/tutti-bot-web/projects/components/src/lib/settings-layout/settings-layout.ts` | `a915bcedc2cc` | Product name: the default home link label is "Tutti Bot home". |
 | `src/tutti-bot-web/projects/components/src/lib/top-bar/top-bar.spec.ts` | `f4179fea82c9` | Expects the label "Tutti Bot home". |
 | `src/tutti-bot-web/projects/components/src/lib/top-bar/top-bar.ts` | `e1fa700ad272` | Product name: the default home link label is "Tutti Bot home". |
+| `docs/design-system/README.md` | `2159d4a99a4c` | Catalogues the additions. |
+| `docs/design-system/assets/ds.js` | `f239853bd4e3` | Lists the additions in every page's navigation. |
+| `docs/design-system/assets/tutti-bot.css` | `aa64182b521a` | Added: the styles of the additions. |
+| `docs/design-system/components/app-shell.html` | `7bd2cdb299f6` | Added: page of the app shell component. |
+| `docs/design-system/components/approval-card.html` | `ffa90daf89f6` | Added: page of the approval card component. |
+| `docs/design-system/components/centered-screen.html` | `39b6e3b9cd55` | Added: page of the centered screen component. |
+| `docs/design-system/components/chat.html` | `491aa3fed870` | Added: page of the chat component. |
+| `docs/design-system/components/qr-code.html` | `4d46f01cc778` | Added: page of the qr code component. |
+| `docs/design-system/components/selectable-row.html` | `336d07484bab` | Added: page of the selectable row component. |
+| `docs/design-system/components/split-view.html` | `27a84e510f7b` | Added: page of the split view component. |
+| `docs/design-system/components/wrapping-row.html` | `46e6aae49c7a` | Added: page of the wrapping row component. |
+| `docs/design-system/index.html` | `46ccc490c999` | Links the additions. |
+| `src/tutti-bot-web/projects/components/src/lib/app-shell/app-shell.html` | `1ad3f2d97b57` | Added: the app shell component. |
+| `src/tutti-bot-web/projects/components/src/lib/app-shell/app-shell.scss` | `06f97fef1990` | Added: the app shell component. |
+| `src/tutti-bot-web/projects/components/src/lib/app-shell/app-shell.spec.host.html` | `ef0b5f66e134` | Added: the app shell component. |
+| `src/tutti-bot-web/projects/components/src/lib/app-shell/app-shell.spec.ts` | `97136c985959` | Added: the app shell component. |
+| `src/tutti-bot-web/projects/components/src/lib/app-shell/app-shell.ts` | `005d4a1708be` | Added: the app shell component. |
+| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-actions.ts` | `22119246c568` | Added: the approval card component. |
+| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-answer.ts` | `e85261530205` | Added: the approval card component. |
+| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.html` | `092441bb2451` | Added: the approval card component. |
+| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.scss` | `841da615a86f` | Added: the approval card component. |
+| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.spec.host.html` | `8f8f626f6750` | Added: the approval card component. |
+| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.spec.ts` | `fbfd06807bc5` | Added: the approval card component. |
+| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.ts` | `c228faabae28` | Added: the approval card component. |
+| `src/tutti-bot-web/projects/components/src/lib/centered-screen/centered-screen.html` | `f0e4b4cd86ae` | Added: the centered screen component. |
+| `src/tutti-bot-web/projects/components/src/lib/centered-screen/centered-screen.scss` | `d892c479d6df` | Added: the centered screen component. |
+| `src/tutti-bot-web/projects/components/src/lib/centered-screen/centered-screen.spec.host.html` | `aad75cfc2abc` | Added: the centered screen component. |
+| `src/tutti-bot-web/projects/components/src/lib/centered-screen/centered-screen.spec.ts` | `021c7c97f344` | Added: the centered screen component. |
+| `src/tutti-bot-web/projects/components/src/lib/centered-screen/centered-screen.ts` | `0d18314ee4b9` | Added: the centered screen component. |
+| `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.html` | `a19a39b30b6c` | Added: the chat message component. |
+| `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.scss` | `b9b850ae9eaf` | Added: the chat message component. |
+| `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.spec.host.html` | `1978f4672622` | Added: the chat message component. |
+| `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.spec.ts` | `e5c9e52ea2a9` | Added: the chat message component. |
+| `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.ts` | `0856e8bb6cf7` | Added: the chat message component. |
+| `src/tutti-bot-web/projects/components/src/lib/chat/chat.html` | `77cd6175dd59` | Added: the chat component. |
+| `src/tutti-bot-web/projects/components/src/lib/chat/chat.scss` | `51a4300f9f88` | Added: the chat component. |
+| `src/tutti-bot-web/projects/components/src/lib/chat/chat.spec.host.html` | `32e8b06d406e` | Added: the chat component. |
+| `src/tutti-bot-web/projects/components/src/lib/chat/chat.spec.ts` | `418463cc4b4d` | Added: the chat component. |
+| `src/tutti-bot-web/projects/components/src/lib/chat/chat.ts` | `9ffc94d7bec1` | Added: the chat component. |
+| `src/tutti-bot-web/projects/components/src/lib/public-tutti-bot.ts` | `c28debc25773` | Added: public API of the additions. |
+| `src/tutti-bot-web/projects/components/src/lib/qr-code/qr-code.html` | `59a55c1a8329` | Added: the qr code component. |
+| `src/tutti-bot-web/projects/components/src/lib/qr-code/qr-code.scss` | `f1dbec9cb9df` | Added: the qr code component. |
+| `src/tutti-bot-web/projects/components/src/lib/qr-code/qr-code.spec.host.html` | `65f898452419` | Added: the qr code component. |
+| `src/tutti-bot-web/projects/components/src/lib/qr-code/qr-code.spec.ts` | `1c30136d403e` | Added: the qr code component. |
+| `src/tutti-bot-web/projects/components/src/lib/qr-code/qr-code.ts` | `e1263b8d97b4` | Added: the qr code component. |
+| `src/tutti-bot-web/projects/components/src/lib/selectable-row/selectable-row.html` | `b5858eb0b0ef` | Added: the selectable row component. |
+| `src/tutti-bot-web/projects/components/src/lib/selectable-row/selectable-row.scss` | `45afda738fe4` | Added: the selectable row component. |
+| `src/tutti-bot-web/projects/components/src/lib/selectable-row/selectable-row.spec.host.html` | `e5221e84e5c2` | Added: the selectable row component. |
+| `src/tutti-bot-web/projects/components/src/lib/selectable-row/selectable-row.spec.ts` | `9ccc66903ece` | Added: the selectable row component. |
+| `src/tutti-bot-web/projects/components/src/lib/selectable-row/selectable-row.ts` | `66d2219559d9` | Added: the selectable row component. |
+| `src/tutti-bot-web/projects/components/src/lib/split-view/split-view.html` | `083875191287` | Added: the split view component. |
+| `src/tutti-bot-web/projects/components/src/lib/split-view/split-view.scss` | `3c5761ffd31b` | Added: the split view component. |
+| `src/tutti-bot-web/projects/components/src/lib/split-view/split-view.spec.host.html` | `dfac94edd482` | Added: the split view component. |
+| `src/tutti-bot-web/projects/components/src/lib/split-view/split-view.spec.ts` | `dd0e457d79b0` | Added: the split view component. |
+| `src/tutti-bot-web/projects/components/src/lib/split-view/split-view.ts` | `40c5cd64975c` | Added: the split view component. |
+| `src/tutti-bot-web/projects/components/src/lib/wrapping-row/wrapping-row.html` | `babfb54dee86` | Added: the wrapping row component. |
+| `src/tutti-bot-web/projects/components/src/lib/wrapping-row/wrapping-row.scss` | `036f4692c88f` | Added: the wrapping row component. |
+| `src/tutti-bot-web/projects/components/src/lib/wrapping-row/wrapping-row.spec.host.html` | `ce61aa6d839f` | Added: the wrapping row component. |
+| `src/tutti-bot-web/projects/components/src/lib/wrapping-row/wrapping-row.spec.ts` | `0136d373018f` | Added: the wrapping row component. |
+| `src/tutti-bot-web/projects/components/src/lib/wrapping-row/wrapping-row.ts` | `444c791dc658` | Added: the wrapping row component. |
+| `src/tutti-bot-web/projects/components/src/public-api.ts` | `c94f656fef4e` | Exports the additions. |
+
+## Additions
+
+| Component | Page | Angular selector |
+| --- | --- | --- |
+| Chat | [components/chat.html](components/chat.html) | `ol[tutti-chat]`, `li[tutti-chat-message]` |
+| Approval card | [components/approval-card.html](components/approval-card.html) | `section[tutti-approval-card]` |
+| QR code | [components/qr-code.html](components/qr-code.html) | `tutti-qr-code` |
+| Selectable row | [components/selectable-row.html](components/selectable-row.html) | `button[tutti-selectable-row]` |
+| Wrapping row | [components/wrapping-row.html](components/wrapping-row.html) | `li[tutti-wrapping-row]` |
+| App shell | [components/app-shell.html](components/app-shell.html) | `tutti-app-shell` |
+| Split view | [components/split-view.html](components/split-view.html) | `tutti-split-view` |
+| Centred screen | [components/centered-screen.html](components/centered-screen.html) | `main[tutti-centered-screen]` |
+
+Their CSS is [assets/tutti-bot.css](assets/tutti-bot.css), linked after `components.css`. It also
+holds the classes of Tutti's Error page component, which Tutti styles only in Angular. They use
+Tutti's tokens and add none to `tokens.css`. `assets/ds.js` adds the new pages to every page's
+navigation, so Tutti's pages are not edited.
 
 ## The workspace around the library
 
@@ -65,6 +144,18 @@ Tutti application, not the library. They are not copied; the Tutti Bot applicati
 yet.
 
 ## Known limits of the copy
+
+`check_design_system.py` run on this folder alone reports those links as broken, and nothing else.
+To check everything, extract Tutti's `docs/` and `frontend/` at the recorded commit into a new
+temporary folder, copy this folder and `docs/mocks/` over it, and run the check there:
+
+```sh
+tmp=$(mktemp -d)
+git -C <tutti> archive <commit above> docs frontend | tar -x -C "$tmp"
+cp -R docs/design-system/. "$tmp/docs/design-system/"
+mkdir -p "$tmp/docs/mocks" && cp -R docs/mocks/. "$tmp/docs/mocks/"
+python3 .claude/skills/extracting-design-systems/scripts/check_design_system.py "$tmp/docs/design-system"
+```
 
 Some pages link to files that exist only in Tutti, such as `docs/mocks/`, `docs/specs/`,
 `docs/issues/` and the Tutti app. Those links do not resolve here. The pages are left unchanged;
@@ -94,5 +185,6 @@ Tutti is read-only here. Read its commits; never its working tree.
 4. Write both `LICENSE` copies from `git -C <tutti> show origin/main:LICENSE`. Bring over changes to
    the workspace files above, then run `npm install` in `src/tutti-bot-web/`.
 5. Run `node scripts/design-system-source.mjs record <tutti> origin/main`.
-6. Apply the differences below again, update their rows and the commit above, run
+6. Restore the added files from Tutti Bot's history (`git checkout HEAD -- <path>` for each row
+   recorded for an added file). Apply the differences below again, update their rows and the commit above, run
    `npm run sync:tokens` in `src/tutti-bot-web/`, then run `npm ci` and `npm test` in the root.

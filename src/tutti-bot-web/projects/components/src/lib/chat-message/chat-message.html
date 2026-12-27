@@ -1,0 +1,21 @@
+@if (pending(); as pending) {
+  <span class="chat__pending">
+    <tutti-spinner />
+    <span role="status">{{ pending }}</span>
+  </span>
+} @else {
+  <div class="chat__meta">
+    <span class="chat__author text-strong">{{ author() }}</span>
+    @if (time(); as time) {
+      <span class="chat__time">{{ time }}</span>
+    }
+    @if (channel(); as channel) {
+      <span>{{ channel }}</span>
+    }
+    <ng-content select="[tuttiChatFlag]" />
+  </div>
+  <div class="chat__bubble">
+    <p class="chat__text"><ng-content /></p>
+  </div>
+  <ng-content select="[tuttiChatStatus]" />
+}

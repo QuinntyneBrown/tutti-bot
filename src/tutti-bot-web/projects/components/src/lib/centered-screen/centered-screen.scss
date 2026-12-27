@@ -1,0 +1,20 @@
+:host {
+  display: flex;
+  inline-size: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-8) var(--space-4);
+}
+
+.screen__body {
+  // Component token: the column's widest.
+  --screen-body-max: 36rem;
+
+  inline-size: 100%;
+  max-inline-size: var(--screen-body-max);
+  min-inline-size: 0;
+}
+
+.screen__body--narrow {
+  --screen-body-max: 26rem;
+}

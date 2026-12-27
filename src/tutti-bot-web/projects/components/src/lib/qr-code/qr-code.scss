@@ -1,0 +1,22 @@
+// Design system "QR code". data-theme="light" on the host keeps the light tokens in both themes.
+:host {
+  // Component token: the code's side.
+  --qr-code-size: 12rem;
+
+  display: inline-block;
+  align-self: flex-start;
+  padding: var(--space-3);
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+  color: var(--color-fg-default);
+  forced-color-adjust: none;
+}
+
+svg {
+  display: block;
+  inline-size: var(--qr-code-size);
+  block-size: var(--qr-code-size);
+  max-inline-size: 100%;
+  fill: currentColor;
+}

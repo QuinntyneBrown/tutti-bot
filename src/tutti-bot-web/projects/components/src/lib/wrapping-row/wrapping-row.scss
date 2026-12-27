@@ -1,0 +1,24 @@
+// The row itself is styled by the list (lib/list/list.scss).
+:host {
+  flex-wrap: wrap;
+}
+
+.list__body {
+  overflow-wrap: anywhere;
+}
+
+.list__meta {
+  overflow: visible;
+  white-space: normal;
+}
+
+@media (max-width: 36rem) {
+  :host:not(.list__item--stack) > .list__body {
+    flex-basis: 12rem;
+  }
+
+  :host(.list__item--stack) > .list__body {
+    order: 1;
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,10 @@
+<button
+  tutti-selectable-row
+  label="Email the insurance broker"
+  meta="Pippa · Expires tomorrow"
+  [selected]="selected()"
+  [stack]="stack()"
+  (click)="clicks = clicks + 1"
+>
+  <span id="trail">email.send</span>
+</button>

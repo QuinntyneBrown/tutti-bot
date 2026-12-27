@@ -10,7 +10,7 @@ Architecture section 8 asks for a session and CSRF protection without saying how
 ## Decision
 
 - A command of the installed host prints and opens a single-use link, valid for 60 s. It sets an `HttpOnly`, `SameSite=Strict` session cookie that ends after 12 hours without use. Changing requests carry a CSRF token. The host rejects any other `Host` or `Origin`.
-- The Angular app is built from that library and the design system's pages. It adds no token. A need the system does not meet is raised to the owner.
+- The Angular app is built from that library and the design system's pages. It adds no token. Components the screens need and Tutti lacks are added to the copy, built from Tutti's tokens, in their own stylesheet, and [listed](../design-system/SOURCE.md#additions). A new token or a change to a Tutti component is raised to the owner.
 
 ## Reasons
 

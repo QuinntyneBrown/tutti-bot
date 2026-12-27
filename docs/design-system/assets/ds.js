@@ -105,6 +105,24 @@
     if (event.key === 't' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target.matches('input, textarea, select')) apply(theme() === 'dark' ? 'light' : 'dark', true);
   });
 
+  // Tutti Bot's components join every page's navigation, so Tutti's pages stay as they are.
+  var nav = document.querySelector('.ds-nav');
+  if (nav) {
+    var base = nav.querySelector('.ds-nav__brand a').getAttribute('href').replace('index.html', 'components/');
+    var group = document.createElement('details');
+    group.open = true;
+    group.innerHTML = '<summary>Tutti Bot</summary><ul></ul>';
+    [['chat', 'Chat'], ['approval-card', 'Approval card'], ['qr-code', 'QR code'], ['selectable-row', 'Selectable row'], ['wrapping-row', 'Wrapping row'], ['app-shell', 'App shell'], ['split-view', 'Split view'], ['centered-screen', 'Centred screen']].forEach(function (entry) {
+      var item = document.createElement('li');
+      var link = document.createElement('a');
+      link.href = base + entry[0] + '.html';
+      link.textContent = entry[1];
+      item.appendChild(link);
+      group.lastChild.appendChild(item);
+    });
+    nav.appendChild(group);
+  }
+
   // On narrow screens collapse nav groups except the one holding the current page.
   if (matchMedia('(max-width: 63.99rem)').matches) {
     document.querySelectorAll('.ds-nav details').forEach(function (d) { d.open = false; });

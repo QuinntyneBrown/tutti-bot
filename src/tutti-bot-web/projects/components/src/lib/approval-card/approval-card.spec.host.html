@@ -1,0 +1,13 @@
+<section
+  tutti-approval-card
+  heading="Email the insurance broker"
+  kind="email.send"
+  [actions]="actions()"
+  [answering]="answering()"
+  (approve)="events.push('approve')"
+  (decline)="events.push('decline')"
+  (retry)="events.push('retry')"
+>
+  <p id="content">To quotes@harbourbrokers.example</p>
+  <tutti-inline-message tone="warning">The quote changed.</tutti-inline-message>
+</section>

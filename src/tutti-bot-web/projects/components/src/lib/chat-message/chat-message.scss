@@ -1,0 +1,62 @@
+:host {
+  display: flex;
+  max-inline-size: var(--chat-message-max, 85%);
+  min-inline-size: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+:host(.chat__item--own) {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.chat__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-fg-subtle);
+  font: var(--text-body-sm);
+}
+
+.chat__author {
+  color: var(--color-fg-default);
+  font-weight: var(--font-weight-medium);
+}
+
+.chat__time {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+// The design system's well: an 8px-radius bordered box.
+.chat__bubble {
+  max-inline-size: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+}
+
+.chat__text {
+  max-inline-size: none;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.chat__pending {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-fg-muted);
+  font: var(--text-body-sm);
+}
+
+@media (forced-colors: active) {
+  .chat__bubble {
+    border-color: CanvasText;
+  }
+}

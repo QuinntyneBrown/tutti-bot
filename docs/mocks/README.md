@@ -39,8 +39,7 @@ All people, organisations, addresses, prices and numbers are invented. "Today" i
 | --- | --- |
 | `manifest.json` | Every entry with its states, requirement IDs from [L2.md](../specs/L2.md), the design state each mock comes from, and a reason for each state that does not apply |
 | `pages/`, `dialogs/`, `notifications/` | One HTML file per state |
-| `assets/tokens.css` | An import of `../design-system/tokens/tokens.css`; component CSS is linked from the design system directly |
-| `assets/app.css` | The designs' layout rules, plus one rule of ours (below) |
+| `assets/tokens.css` | An import of `../design-system/tokens/tokens.css`; component CSS is linked from the design system directly: Tutti's `components.css` and [`tutti-bot.css`](../design-system/assets/tutti-bot.css) for what Tutti lacks |
 | `assets/fonts.css`, `assets/fonts/` | Inter and JetBrains Mono as the product ships them, with their licences |
 | `assets/product.js` | Navigation and keyboard behaviour |
 | `assets/mock.css`, `assets/mock.js` | The mock bar; not product UI |
@@ -66,7 +65,10 @@ The designs draw no page for these, so each is composed from a design state's ow
 
 - On a phone, a list row's text keeps a readable width and its controls wrap below it. In the
   designs the text of rows on Settings, Memories, Policy and similar lists is squeezed to a few
-  letters wide. One rule at the end of `assets/app.css`.
+  letters wide. The [Wrapping row](../design-system/components/wrapping-row.html) does this.
+- Where the designs differ from Tutti's look without need, the mocks follow Tutti: empty states in
+  a panel start at the left; the footer of an approval card sits 16 px under its content; sign in
+  and page not found are Tutti's error page; the QR code tile has a line.
 - Escape does not close a busy dialog, as the design system says. The designs close it.
 - The WhatsApp and email mocks have a skip link.
 - Fonts come from the packages the product ships, which set text about 1% differently from the
@@ -94,12 +96,14 @@ entry at 360 px and drives the keyboard, dialogs and toasts through page objects
 ## How they were checked
 
 - Each of the 338 design states was compared by pixels with its mock in dark and light at 360, 768
-  and 1280 px. All matched before the phone row rule; with it, only 360 px states with such rows differ.
+  and 1280 px. All matched before the phone row rule; with it, only 360 px states with such rows differ, and since
+  then the states listed under Differences above.
 - axe (WCAG 2.2 AA) found nothing at 360 and 1280 px in both themes.
 - All 354 mocks were looked at in both themes at all three widths.
 
-The design system these mocks use already exists, so no extraction is needed. A component a later
-mock needs is added to `docs/design-system/` first.
+The design system these mocks use is Tutti's, plus
+[the components Tutti Bot adds](../design-system/SOURCE.md#additions). A component a later mock
+needs is added to `docs/design-system/` first.
 
 ## Coverage
 

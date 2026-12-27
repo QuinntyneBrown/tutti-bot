@@ -1,0 +1,37 @@
+<div class="approval-card__header">
+  @if (headingLevel() === 3) {
+    <h3 class="approval-card__title" [id]="titleId">{{ heading() }}</h3>
+  } @else {
+    <h2 class="approval-card__title" [id]="titleId">{{ heading() }}</h2>
+  }
+  <tutti-kind-tag [kind]="kind()" />
+</div>
+<div class="approval-card__body">
+  <ng-content select="tutti-inline-message" />
+  <ng-content />
+</div>
+@if (actions() !== 'none') {
+  <div class="approval-card__footer">
+    @if (actions() === 'retry') {
+      <button tutti-button (click)="retry.emit()">{{ retryLabel() }}</button>
+    } @else {
+      <button
+        tutti-button
+        [busy]="answering() === 'decline'"
+        [disabled]="answering() !== null"
+        (click)="decline.emit()"
+      >
+        {{ answering() === 'decline' ? decliningLabel() : declineLabel() }}
+      </button>
+      <button
+        tutti-button
+        variant="primary"
+        [busy]="answering() === 'approve'"
+        [disabled]="answering() !== null"
+        (click)="approve.emit()"
+      >
+        {{ answering() === 'approve' ? approvingLabel() : approveLabel() }}
+      </button>
+    }
+  </div>
+}

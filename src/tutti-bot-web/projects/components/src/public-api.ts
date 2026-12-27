@@ -18,6 +18,7 @@ export * from './lib/public-forms';
 export * from './lib/public-feedback';
 export * from './lib/public-navigation';
 export * from './lib/public-data';
+export * from './lib/public-tutti-bot';
 export * from './lib/workspace-search/workspace-search';
 export type { TimeSource } from './lib/time-source';
 export * from './lib/clock-view/clock-view';

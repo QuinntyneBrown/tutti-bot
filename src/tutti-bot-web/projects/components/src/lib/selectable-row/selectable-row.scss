@@ -1,0 +1,51 @@
+// The row itself is styled by the list (lib/list/list.scss).
+:host {
+  flex-wrap: wrap;
+}
+
+:host(.list__item--selectable:active) {
+  background-color: var(--color-bg-subtle-hover);
+}
+
+:host(.list__item--selectable[aria-current='true']) {
+  background-color: var(--color-bg-subtle);
+}
+
+:host(.list__item--selectable:disabled) {
+  background-color: transparent;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.list__body,
+.list__title,
+.list__meta {
+  display: block;
+}
+
+.list__body {
+  overflow-wrap: anywhere;
+}
+
+.list__meta {
+  overflow: visible;
+  white-space: normal;
+}
+
+@media (max-width: 36rem) {
+  :host:not(.list__item--stack) > .list__body {
+    flex-basis: 12rem;
+  }
+
+  :host(.list__item--stack) > .list__body {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  :host(.list__item--selectable[aria-current='true']) {
+    outline: var(--border-width-thick) solid Highlight;
+    outline-offset: calc(var(--border-width-thick) * -1);
+  }
+}
