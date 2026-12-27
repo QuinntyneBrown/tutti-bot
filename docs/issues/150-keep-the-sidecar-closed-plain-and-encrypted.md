@@ -1,6 +1,6 @@
 # 150 Keep the sidecar closed, plain and encrypted
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -39,14 +39,17 @@ The sidecar refuses callers without the secret, holds no policy and its sign-in 
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-046 AC3: Given a request to either sidecar endpoint without the secret or from a non-loopback address, when made, then it is refused.
-- [ ] L2-046 AC4: Given the sidecar's code, when inspected, then it holds no approval, routing or policy logic.
-- [ ] L2-050 AC2: Given the WhatsApp sign-in state on disk, when read without the key in the credential store, then it cannot be used.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-046 AC3: Given a request to either sidecar endpoint without the secret or from a non-loopback address, when made, then it is refused.
+- [x] L2-046 AC4: Given the sidecar's code, when inspected, then it holds no approval, routing or policy logic.
+- [x] L2-050 AC2: Given the WhatsApp sign-in state on disk, when read without the key in the credential store, then it cannot be used.
+- [x] `npm ci` and `npm test` pass.
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 
 Change only this issue's `Status`; `docs/journeys.md` and the epic's tick are updated at merge.
+
+The sidecar already behaved as required, so no source file changed. The new tests were seen to fail with the peer
+check, the secret check, the encryption or the reconnect after a restart removed.
