@@ -43,15 +43,24 @@ your project name, who it helps and what they can accomplish with it.
 
 ### Prerequisites
 
-[List the tools, versions and accounts needed to run the project.]
+- Node.js 22 or later
 
 ### Install and test
 
 ```sh
-git clone <repository-url>
-cd <project-directory>
-# Add the installation and test commands here.
+git clone https://github.com/QuinntyneBrown/tutti-bot.git
+cd tutti-bot
+npm ci
+npm test
 ```
+
+### Browse the issues
+
+```sh
+npm run issues
+```
+
+Then open <http://127.0.0.1:4321>. See [docs/issues](docs/issues/README.md).
 
 ## Usage
 

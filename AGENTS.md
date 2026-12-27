@@ -10,3 +10,7 @@
 - Never install or start Tutti Bot as a service on this computer. Installers are tested with temporary folders and dry runs.
 - One type per file in C# and TypeScript. Angular components: a folder each with separate .ts, .html and .scss files. BEM class names on the design tokens. No utility-class frameworks.
 - docs/journeys.md holds one table and nothing else: Name | Description | Effort | Completion %.
+
+## Issue tracking
+
+Epics and issues are numbered Markdown files in docs/issues/, created from docs/issues/TEMPLATE.md and listed in docs/issues/README.md, which explains the fields. Browse them with `npm run issues`. Do not use GitHub Issues.
