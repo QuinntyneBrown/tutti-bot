@@ -38,10 +38,14 @@ policy and whether it is an outside action or runs on an unrestricted agent
 **Gate.** The step's transaction saves each proposal as `Proposed` with its reason. `ActionGate.Decide` then
 checks and decides each in one transaction:
 
-1. policy = the bot's override, else the default, else `ask`;
+1. policy = the bot's override, else the owner's default, else `DefaultPolicy` (ADR 0010; unlisted kinds ask).
+   `IPolicyStore` only reads;
 2. if the wake-up is tainted and the kind is outside, unrestricted, `research.run` or `goal.change`, the result
    is `ask` whatever the policy says;
 3. run: `Proposed → Running`; ask: `Proposed → Waiting` with an `Approval` and a notice.
+
+After a stop, `Decide` reruns a `Running` action only if its handler is `SafeToRepeat`, as
+`message.owner` is (proposed by an agent).
 
 An unregistered kind or invalid values move the proposal to `action_log` with why, and nothing else happens. Text in
 the answer about approval has no field to land in. Only `ActionGate` calls handlers.

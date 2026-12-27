@@ -6,7 +6,6 @@ public sealed class MessageOwnerKind : IActionKind
 {
     private const string Invalid = "The values must be only a non-empty text";
     public string Kind => "message.owner";
-    public bool RunsByDefault => true;
     public string? Refuse(JsonElement values)
     {
         try

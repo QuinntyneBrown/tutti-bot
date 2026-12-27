@@ -1,6 +1,6 @@
 # 074 Decide run or ask by policy and keep action states
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -51,18 +51,18 @@ C# decides from the default policy and a bot override, and an action moves only 
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-034 AC1: Given the default policy of ADR 0010, when a bot proposes `email.send`, `money.spend` or `account.signup`, then it asks.
-- [ ] L2-034 AC2: Given a registered kind with no policy entry, when proposed, then it asks.
-- [ ] L2-034 AC3: Given a bot override, when that bot proposes the kind, then the override applies to that bot only.
-- [ ] L2-034 AC4: Given a model answer or web content, when it tries to change the policy, then nothing changes.
-- [ ] L2-035 AC1: Given policy run, when gated, then Proposed becomes Running; given ask, then Waiting.
-- [ ] L2-035 AC2: Given a Waiting action, when approved, declined or expired, then it becomes Running, Declined or Expired.
-- [ ] L2-035 AC3: Given a Running action, when it ends, then it becomes Done or Failed.
-- [ ] L2-035 AC4: Given any other transition, when attempted, then it is refused and the state is unchanged.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-034 AC1: Given the default policy of ADR 0010, when a bot proposes `email.send`, `money.spend` or `account.signup`, then it asks.
+- [x] L2-034 AC2: Given a registered kind with no policy entry, when proposed, then it asks.
+- [x] L2-034 AC3: Given a bot override, when that bot proposes the kind, then the override applies to that bot only.
+- [x] L2-034 AC4: Given a model answer or web content, when it tries to change the policy, then nothing changes.
+- [x] L2-035 AC1: Given policy run, when gated, then Proposed becomes Running; given ask, then Waiting.
+- [x] L2-035 AC2: Given a Waiting action, when approved, declined or expired, then it becomes Running, Declined or Expired.
+- [x] L2-035 AC3: Given a Running action, when it ends, then it becomes Done or Failed.
+- [x] L2-035 AC4: Given any other transition, when attempted, then it is refused and the state is unchanged.
+- [x] `npm ci` and `npm test` pass.
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

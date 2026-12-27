@@ -10,6 +10,8 @@ public sealed class MessageOwnerHandler(IActionStore actions, ChangeFeed changes
 {
     public string Kind => "message.owner";
 
+    public bool SafeToRepeat => true;
+
     public void Execute(BotAction action)
     {
         using var values = JsonDocument.Parse(action.Values);
@@ -17,7 +19,7 @@ public sealed class MessageOwnerHandler(IActionStore actions, ChangeFeed changes
             || text.ValueKind != JsonValueKind.String
             || string.IsNullOrWhiteSpace(text.GetString()))
         {
-            actions.SetState(action.Id, ActionState.Failed);
+            actions.TryTransition(action.Id, ActionState.Running, ActionState.Failed);
             return;
         }
 

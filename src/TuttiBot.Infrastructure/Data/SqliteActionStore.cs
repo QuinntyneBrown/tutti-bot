@@ -7,21 +7,24 @@ namespace TuttiBot.Infrastructure.Data;
 
 public sealed class SqliteActionStore(Database database) : IActionStore
 {
-    public IReadOnlyList<BotAction> Proposed(Guid wakeUpId) => database.Query(
+    public IReadOnlyList<BotAction> Unfinished(Guid wakeUpId) => database.Query(
         "SELECT id, bot_id, wake_up_id, step, ordinal, kind, \"values\", reason, state, tainted FROM actions "
-        + "WHERE wake_up_id = $wake AND state = 'Proposed' ORDER BY step, ordinal",
+        + "WHERE wake_up_id = $wake AND state IN ('Proposed', 'Running') ORDER BY step, ordinal",
         r => new BotAction(
             r.Id(0), r.Id(1), r.Id(2), r.GetInt32(3), r.GetInt32(4), r.GetString(5), r.GetString(6), r.GetString(7),
             Enum.Parse<ActionState>(r.GetString(8)), r.GetBoolean(9)),
         ("$wake", wakeUpId));
 
-    public void SetState(Guid actionId, ActionState state) => database.Execute(
-        "UPDATE actions SET state = $state WHERE id = $id", ("$id", actionId), ("$state", state));
+    // Compare and set.
+    public bool TryTransition(Guid actionId, ActionState from, ActionState to) => BotAction.Allows(from, to) && database.Execute(
+        "UPDATE actions SET state = $to WHERE id = $id AND state = $from", ("$id", actionId), ("$from", from), ("$to", to)) == 1;
 
     public void CompleteWithMessage(Guid actionId, Message message) => database.InTransaction(connection =>
     {
-        SqliteChatStore.Insert(connection, message, actionId);
-        connection.Execute("UPDATE actions SET state = 'Done' WHERE id = $id", ("$id", actionId));
+        if (connection.Execute("UPDATE actions SET state = 'Done' WHERE id = $id AND state = 'Running'", ("$id", actionId)) == 1)
+        {
+            SqliteChatStore.Insert(connection, message, actionId);
+        }
     });
 
     internal static void Insert(SqliteConnection connection, BotAction action) => connection.Execute(

@@ -10,4 +10,11 @@ public sealed record BotAction(
     string Values,
     string Reason,
     ActionState State,
-    bool Tainted = false);
+    bool Tainted = false)
+{
+    /// <summary>The moves of the architecture's state diagram; there are no others (L2-035).</summary>
+    public static bool Allows(ActionState from, ActionState to) => (from, to) is
+        (ActionState.Proposed, ActionState.Running or ActionState.Waiting)
+        or (ActionState.Waiting, ActionState.Running or ActionState.Declined or ActionState.Expired)
+        or (ActionState.Running, ActionState.Done or ActionState.Failed);
+}
