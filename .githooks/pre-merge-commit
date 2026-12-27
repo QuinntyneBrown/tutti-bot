@@ -1,0 +1,3 @@
+#!/bin/sh
+# Git cannot change an automatic merge commit from this hook, so it only refuses invalid documents.
+exec node tools/journeys.mjs --check

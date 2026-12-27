@@ -29,7 +29,8 @@ for (const screen of manifest.screens.filter((candidate) => candidate.kind === '
     const dialog = new MockDialog(page);
     for (const { path, state } of mocks.filter((candidate) => candidate.screen === screen)) {
       await mock.open(path, '?chrome=0');
-      expect(await dialog.holdsFocus(), `${path}: focus starts in the dialog`).toBe(true);
+      // Chromium applies autofocus at the next rendering frame, which can come after the load event.
+      await expect.poll(() => dialog.holdsFocus(), `${path}: focus starts in the dialog`).toBe(true);
       expect(await dialog.reachableBehind(), `${path}: the page behind is inert`).toBe(0);
       const stops = await dialog.stops();
       for (let step = 0; step <= stops; step += 1) {

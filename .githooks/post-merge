@@ -1,0 +1,3 @@
+#!/bin/sh
+# Puts the new table into the merge commit that Git has just made. See AGENTS.md.
+exec node tools/journeys.mjs --committed

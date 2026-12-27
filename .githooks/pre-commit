@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keeps docs/journeys.md in step with the issues being committed. See AGENTS.md.
+exec node tools/journeys.mjs --staged
