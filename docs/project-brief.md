@@ -137,6 +137,8 @@ These further criteria are proposed by an agent.
 
 An agent found these while comparing the architecture with Tutti's client API reference (`docs/client-api/` in the [Tutti repository](https://github.com/QuinntyneBrown/tutti), commit `c85fea3`). None is settled here. Each needs a decision record in `docs/adr/` or a change by the owner.
 
+Since then, an agent has proposed records for these in [adr](adr/README.md). Item 1 is partly answered: the job draft's `requiredCapabilities` field can select an agent profile ([ADR 0015](adr/0015-untrusted-content-and-restricted-profiles.md)).
+
 1. **Research profile.** Section 8 runs research under a separate agent profile. The client API's job draft has no field that selects an agent or a profile, and Tutti refuses unknown fields. The MVP therefore has no documented way to meet that measure from Tutti Bot. This matters because a hostile page could read files or use signed-in accounts.
 2. **Idempotency period.** Tutti keeps a job's `Idempotency-Key` for 24 hours. A retry after that period can create a second job if the first answer was lost.
 3. **Thinking delay.** The delay of a chat reply through a queued job is not measured. The architecture names it as the first thing to test.
