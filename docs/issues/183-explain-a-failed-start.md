@@ -1,6 +1,6 @@
 # 183 Explain a failed start
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -40,14 +40,14 @@ A second host or a taken port exits with a reason the owner can read.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-057 AC3: Given a second start while one host runs, when attempted, then it exits without opening the database for writing.
-- [ ] L2-057 AC4: Given the chosen port is taken, when the host starts, then it reports the conflict and does not listen elsewhere silently.
-- [ ] L2-073 AC3: Given any number of bots, when running, then there is one host process and at most one sidecar process.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-057 AC3: Given a second start while one host runs, when attempted, then it exits without opening the database for writing.
+- [x] L2-057 AC4: Given the chosen port is taken, when the host starts, then it reports the conflict and does not listen elsewhere silently.
+- [x] L2-073 AC3: Given any number of bots, when running, then there is one host process and at most one sidecar process.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes. N/A — no screen changes: a host that failed to start serves no page.
+- [x] `npm ci` and `npm test` pass.
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

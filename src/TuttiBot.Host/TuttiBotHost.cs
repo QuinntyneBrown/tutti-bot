@@ -27,27 +27,37 @@ public static class TuttiBotHost
         WebApplication? app = null;
         try
         {
+            // Some systems let loopback be bound while another program holds the port on every address.
+            if (options.Port != 0 && PortBinder.IsHeld(options.Port))
+            {
+                throw PortTaken(folder, options.Port);
+            }
+
             app = Build(options, folder, replace);
             app.Services.GetRequiredService<MigrationRunner>().Run();
             app.Services.GetRequiredService<WakeQueue>().Reload(app.Services.GetRequiredService<IWakeStore>());
             app.Lifetime.ApplicationStopped.Register(held.Dispose);
             await app.StartAsync();
+            StartupError.Clear(folder.Path);
             return app;
         }
         catch (IOException taken) when (taken.InnerException is AddressInUseException)
         {
             await DisposeAsync(app, held);
-            var message = $"Port {options.Port} is in use by another program.";
-            File.WriteAllText(
-                Path.Combine(folder.Path, "startup-error.json"),
-                System.Text.Json.JsonSerializer.Serialize(new { code = "port-taken", detail = message }));
-            throw new StartupException(StartupException.PortTaken, message);
+            throw PortTaken(folder, options.Port);
         }
         catch
         {
             await DisposeAsync(app, held);
             throw;
         }
+    }
+
+    private static StartupException PortTaken(DataFolder folder, int port)
+    {
+        var message = $"Port {port} is in use by another program.";
+        new StartupError("port-taken", message).Write(folder.Path);
+        return new StartupException(StartupException.PortTaken, message);
     }
 
     private static async Task DisposeAsync(WebApplication? app, InstanceLock held)

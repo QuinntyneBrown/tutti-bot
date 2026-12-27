@@ -53,7 +53,7 @@
 | Catch up after memory indexing fails | Messages are kept and indexed when the model returns. | 0.5 d | 0% |
 | Resolve an uncertain job send | Decide whether to resend a job Tutti may already have. | 1 d | 0% |
 | Upgrade Tutti Bot | Keep data; a failed database change leaves it intact. | 1 d | 0% |
-| Fix a failed start | Learn the port is taken or a copy already runs. | 0.5 d | 0% |
+| Fix a failed start | Learn the port is taken or a copy already runs. | 0.5 d | 100% |
 | Delete a bot | Erase its private data and end its unfinished work. | 1 d | 0% |
 | Handle an unavailable credential store | The affected feature stops with a reason; no secret leaks. | 0.5 d | 0% |
 | Choose a light or dark theme | Follow the system theme or keep your own choice. | 1 d | 0% |

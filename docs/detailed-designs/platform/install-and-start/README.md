@@ -46,9 +46,12 @@ folder, swap folders, register, start. The prerequisites are Tutti (its task or 
 data folder; the host migrates the database at its next start.
 
 **Start.** `Program` takes the `InstanceLock` first. A second host prints that one is running and exits
-with code 2. The port is a setting with default 7420. If it is taken, the host logs the conflict, writes it
-to `startup-error.json` for `tutti-bot open`, and exits with code 3; it never picks another port. After
-start-up, `CatchUp` handles each missed timer and research time once (see
+with code 2 before it opens the database. The port is a setting with default 7420. It is taken when another
+program listens on it at a loopback or wildcard address; `PortBinder` checks this first, because macOS lets
+loopback be bound over a wildcard listener. The host then logs the conflict, writes it to `startup-error.json`
+and exits with code 3; it never picks another port. `tutti-bot open` prints that reason, or says that it
+cannot be read if the file is damaged, and the next good start removes the file. After start-up, `CatchUp`
+handles each missed timer and research time once (see
 [recovery](../recovery/README.md)).
 
 ## Requirements

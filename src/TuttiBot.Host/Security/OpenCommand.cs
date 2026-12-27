@@ -19,8 +19,9 @@ public static class OpenCommand
         }
         catch (Exception unreachable) when (unreachable is TimeoutException or IOException)
         {
-            var error = Path.Combine(dataFolder, "startup-error.json");
-            Console.Error.WriteLine(File.Exists(error) ? File.ReadAllText(error) : "Tutti Bot is not running.");
+            Console.Error.WriteLine(StartupError.Read(dataFolder) is { } failed
+                ? $"Tutti Bot could not start: {failed.Detail}"
+                : "Tutti Bot is not running.");
             return 1;
         }
 
