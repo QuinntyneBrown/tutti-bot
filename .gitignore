@@ -6,3 +6,4 @@ out-tsc/
 .angular/
 coverage/
 .DS_Store
+docs/mocks/.cache/

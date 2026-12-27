@@ -43,6 +43,10 @@ The product screens also share code under `shared/tuttibot/`: the app shell with
 system banners, dialogs and drawers with focus handling, list and form helpers, and `app.css`, which
 holds layout rules only, written on the design tokens.
 
+## Static mocks
+
+The same screens as HTML files, one per state, are in [mocks/](mocks/README.md).
+
 ## Add a screen
 
 Use the direct file and frame tools. Do not hand the work to MagicOS or its design agent, which

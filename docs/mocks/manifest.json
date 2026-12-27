@@ -1,0 +1,3116 @@
+{
+  "project": "Tutti Bot",
+  "screens": [
+    {
+      "id": "bots",
+      "kind": "page",
+      "title": "Bots",
+      "route": "/bots",
+      "requirements": [
+        "L2-001",
+        "L2-019",
+        "L2-041",
+        "L2-051",
+        "L2-058",
+        "L2-059",
+        "L2-061",
+        "L2-063",
+        "L2-064",
+        "L2-065",
+        "L2-066",
+        "L2-075"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "offline",
+        "tutti-stopped",
+        "agent-signed-out",
+        "agent-limit",
+        "whatsapp-down",
+        "embedding-down",
+        "profile-missing",
+        "focus"
+      ],
+      "design": {
+        "default": "Bots/default",
+        "loading": "Bots/loading",
+        "empty": "Bots/empty",
+        "error": "Bots/error",
+        "offline": "Bots/offline",
+        "tutti-stopped": "Bots/tutti-stopped",
+        "agent-signed-out": "Bots/agent-signed-out",
+        "agent-limit": "Bots/agent-limit",
+        "whatsapp-down": "Bots/whatsapp-down",
+        "embedding-down": "Bots/embedding-down",
+        "profile-missing": "Bots/profile-missing",
+        "focus": "Bots/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-001",
+          "L2-041"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "empty": [
+          "L2-001",
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "tutti-stopped": [
+          "L2-058",
+          "L2-061",
+          "L2-075"
+        ],
+        "agent-signed-out": [
+          "L2-059"
+        ],
+        "agent-limit": [
+          "L2-059"
+        ],
+        "whatsapp-down": [
+          "L2-063"
+        ],
+        "embedding-down": [
+          "L2-019",
+          "L2-064"
+        ],
+        "profile-missing": [
+          "L2-051"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "bot-profile",
+      "kind": "page",
+      "title": "Bot profile",
+      "route": "/bots/{bot}",
+      "requirements": [
+        "L2-001",
+        "L2-002",
+        "L2-013",
+        "L2-020",
+        "L2-041",
+        "L2-065",
+        "L2-066",
+        "L2-067"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "not-found",
+        "invalid",
+        "saving",
+        "save-failed",
+        "paused",
+        "offline",
+        "focus"
+      ],
+      "not_applicable": {
+        "empty": "The page shows one bot, not a collection, so it has no first-run empty state."
+      },
+      "design": {
+        "default": "Bot Profile/default",
+        "loading": "Bot Profile/loading",
+        "error": "Bot Profile/error",
+        "not-found": "Bot Profile/not-found",
+        "invalid": "Bot Profile/invalid",
+        "saving": "Bot Profile/saving",
+        "save-failed": "Bot Profile/save-failed",
+        "paused": "Bot Profile/paused",
+        "offline": "Bot Profile/offline",
+        "focus": "Bot Profile/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-001",
+          "L2-002"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "not-found": [
+          "L2-020",
+          "L2-041"
+        ],
+        "invalid": [
+          "L2-001",
+          "L2-002",
+          "L2-067"
+        ],
+        "saving": [
+          "L2-002"
+        ],
+        "save-failed": [
+          "L2-002"
+        ],
+        "paused": [
+          "L2-001",
+          "L2-013"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "goals",
+      "kind": "page",
+      "title": "Goals",
+      "route": "/bots/{bot}/goals",
+      "requirements": [
+        "L2-003",
+        "L2-034",
+        "L2-041",
+        "L2-065",
+        "L2-066"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "change-waiting",
+        "progress",
+        "offline",
+        "focus"
+      ],
+      "design": {
+        "default": "Goals/default",
+        "loading": "Goals/loading",
+        "empty": "Goals/empty",
+        "error": "Goals/error",
+        "change-waiting": "Goals/change-waiting",
+        "progress": "Goals/progress",
+        "offline": "Goals/offline",
+        "focus": "Goals/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-003"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "empty": [
+          "L2-003",
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "change-waiting": [
+          "L2-003",
+          "L2-034"
+        ],
+        "progress": [
+          "L2-003"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "limits",
+      "kind": "page",
+      "title": "Schedule and limits",
+      "route": "/bots/{bot}/limits",
+      "requirements": [
+        "L2-004",
+        "L2-005",
+        "L2-006",
+        "L2-008",
+        "L2-011",
+        "L2-012",
+        "L2-041",
+        "L2-051",
+        "L2-054",
+        "L2-065",
+        "L2-066",
+        "L2-067"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "invalid",
+        "saving",
+        "save-failed",
+        "at-limit",
+        "no-times",
+        "research-off",
+        "no-folders",
+        "folder-invalid",
+        "offline",
+        "focus"
+      ],
+      "not_applicable": {
+        "empty": "A bot always has limits and timers. The two lists that can be empty have their own states: no-times and no-folders."
+      },
+      "design": {
+        "default": "Limits/default",
+        "loading": "Limits/loading",
+        "error": "Limits/error",
+        "invalid": "Limits/invalid",
+        "saving": "Limits/saving",
+        "save-failed": "Limits/save-failed",
+        "at-limit": "Limits/at-limit",
+        "no-times": "Limits/no-times",
+        "research-off": "Limits/research-off",
+        "no-folders": "Limits/no-folders",
+        "folder-invalid": "Limits/folder-invalid",
+        "offline": "Limits/offline",
+        "focus": "Limits/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-004",
+          "L2-005",
+          "L2-006",
+          "L2-008",
+          "L2-011",
+          "L2-012"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "invalid": [
+          "L2-011",
+          "L2-067"
+        ],
+        "saving": [
+          "L2-011"
+        ],
+        "save-failed": [
+          "L2-011"
+        ],
+        "at-limit": [
+          "L2-012"
+        ],
+        "no-times": [
+          "L2-008"
+        ],
+        "research-off": [
+          "L2-008",
+          "L2-051"
+        ],
+        "no-folders": [
+          "L2-005",
+          "L2-006"
+        ],
+        "folder-invalid": [
+          "L2-006",
+          "L2-054",
+          "L2-067"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "chat",
+      "kind": "page",
+      "title": "Chat",
+      "route": "/chat/{bot}",
+      "requirements": [
+        "L2-010",
+        "L2-011",
+        "L2-012",
+        "L2-013",
+        "L2-014",
+        "L2-015",
+        "L2-019",
+        "L2-041",
+        "L2-045",
+        "L2-051",
+        "L2-052",
+        "L2-058",
+        "L2-059",
+        "L2-060",
+        "L2-061",
+        "L2-063",
+        "L2-064",
+        "L2-065",
+        "L2-066",
+        "L2-067",
+        "L2-069",
+        "L2-070",
+        "L2-075"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "sending",
+        "thinking",
+        "slow",
+        "how-is-it-going",
+        "progress-stopped",
+        "paused",
+        "daily-limit",
+        "step-limit",
+        "too-long",
+        "invalid-answer",
+        "delivery-failed",
+        "offline",
+        "tutti-stopped",
+        "agent-signed-out",
+        "agent-limit",
+        "embedding-down",
+        "whatsapp-down",
+        "profile-missing",
+        "focus"
+      ],
+      "design": {
+        "default": "Chat/default",
+        "loading": "Chat/loading",
+        "empty": "Chat/empty",
+        "error": "Chat/error",
+        "sending": "Chat/sending",
+        "thinking": "Chat/thinking",
+        "slow": "Chat/slow",
+        "how-is-it-going": "Chat/how-is-it-going",
+        "progress-stopped": "Chat/progress-stopped",
+        "paused": "Chat/paused",
+        "daily-limit": "Chat/daily-limit",
+        "step-limit": "Chat/step-limit",
+        "too-long": "Chat/too-long",
+        "invalid-answer": "Chat/invalid-answer",
+        "delivery-failed": "Chat/delivery-failed",
+        "offline": "Chat/offline",
+        "tutti-stopped": "Chat/tutti-stopped",
+        "agent-signed-out": "Chat/agent-signed-out",
+        "agent-limit": "Chat/agent-limit",
+        "embedding-down": "Chat/embedding-down",
+        "whatsapp-down": "Chat/whatsapp-down",
+        "profile-missing": "Chat/profile-missing",
+        "focus": "Chat/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-013",
+          "L2-015",
+          "L2-045",
+          "L2-052"
+        ],
+        "loading": [
+          "L2-041",
+          "L2-069"
+        ],
+        "empty": [
+          "L2-013",
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "sending": [
+          "L2-013",
+          "L2-069"
+        ],
+        "thinking": [
+          "L2-013",
+          "L2-067"
+        ],
+        "slow": [
+          "L2-014",
+          "L2-070"
+        ],
+        "how-is-it-going": [
+          "L2-014"
+        ],
+        "progress-stopped": [
+          "L2-014",
+          "L2-058"
+        ],
+        "paused": [
+          "L2-013"
+        ],
+        "daily-limit": [
+          "L2-012",
+          "L2-013"
+        ],
+        "step-limit": [
+          "L2-011"
+        ],
+        "too-long": [
+          "L2-013",
+          "L2-067"
+        ],
+        "invalid-answer": [
+          "L2-010",
+          "L2-060"
+        ],
+        "delivery-failed": [
+          "L2-045"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "tutti-stopped": [
+          "L2-058",
+          "L2-061",
+          "L2-075"
+        ],
+        "agent-signed-out": [
+          "L2-059"
+        ],
+        "agent-limit": [
+          "L2-059"
+        ],
+        "embedding-down": [
+          "L2-019",
+          "L2-064"
+        ],
+        "whatsapp-down": [
+          "L2-063"
+        ],
+        "profile-missing": [
+          "L2-051"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "meetings",
+      "kind": "page",
+      "title": "Meetings",
+      "route": "/meetings",
+      "requirements": [
+        "L2-025",
+        "L2-041",
+        "L2-058",
+        "L2-059",
+        "L2-060",
+        "L2-061",
+        "L2-065",
+        "L2-066",
+        "L2-075"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "live",
+        "bot-answering",
+        "skipped",
+        "processing",
+        "processing-failed",
+        "minutes",
+        "offline",
+        "tutti-stopped",
+        "agent-limit",
+        "focus"
+      ],
+      "design": {
+        "default": "Meetings/default",
+        "loading": "Meetings/loading",
+        "empty": "Meetings/empty",
+        "error": "Meetings/error",
+        "live": "Meetings/live",
+        "bot-answering": "Meetings/bot-answering",
+        "skipped": "Meetings/skipped",
+        "processing": "Meetings/processing",
+        "processing-failed": "Meetings/processing-failed",
+        "minutes": "Meetings/minutes",
+        "offline": "Meetings/offline",
+        "tutti-stopped": "Meetings/tutti-stopped",
+        "agent-limit": "Meetings/agent-limit",
+        "focus": "Meetings/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-025"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "empty": [
+          "L2-025",
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "live": [
+          "L2-025"
+        ],
+        "bot-answering": [
+          "L2-025"
+        ],
+        "skipped": [
+          "L2-025"
+        ],
+        "processing": [
+          "L2-025"
+        ],
+        "processing-failed": [
+          "L2-025",
+          "L2-060"
+        ],
+        "minutes": [
+          "L2-025"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "tutti-stopped": [
+          "L2-058",
+          "L2-061",
+          "L2-075"
+        ],
+        "agent-limit": [
+          "L2-059"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "approvals",
+      "kind": "page",
+      "title": "Approvals",
+      "route": "/approvals",
+      "requirements": [
+        "L2-024",
+        "L2-034",
+        "L2-035",
+        "L2-036",
+        "L2-037",
+        "L2-038",
+        "L2-039",
+        "L2-041",
+        "L2-042",
+        "L2-052",
+        "L2-058",
+        "L2-061",
+        "L2-065",
+        "L2-066",
+        "L2-075"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "content-changed",
+        "approving",
+        "declining",
+        "approve-failed",
+        "expired",
+        "outcome-unclear",
+        "no-handler",
+        "research",
+        "photo",
+        "general-job",
+        "delete-record",
+        "offline",
+        "tutti-stopped",
+        "focus"
+      ],
+      "design": {
+        "default": "Approvals/default",
+        "loading": "Approvals/loading",
+        "empty": "Approvals/empty",
+        "error": "Approvals/error",
+        "content-changed": "Approvals/content-changed",
+        "approving": "Approvals/approving",
+        "declining": "Approvals/declining",
+        "approve-failed": "Approvals/approve-failed",
+        "expired": "Approvals/expired",
+        "outcome-unclear": "Approvals/outcome-unclear",
+        "no-handler": "Approvals/no-handler",
+        "research": "Approvals/research",
+        "photo": "Approvals/photo",
+        "general-job": "Approvals/general-job",
+        "delete-record": "Approvals/delete-record",
+        "offline": "Approvals/offline",
+        "tutti-stopped": "Approvals/tutti-stopped",
+        "focus": "Approvals/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-036",
+          "L2-042"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "empty": [
+          "L2-041",
+          "L2-042"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "content-changed": [
+          "L2-036",
+          "L2-042"
+        ],
+        "approving": [
+          "L2-036",
+          "L2-042"
+        ],
+        "declining": [
+          "L2-035",
+          "L2-042"
+        ],
+        "approve-failed": [
+          "L2-042"
+        ],
+        "expired": [
+          "L2-037"
+        ],
+        "outcome-unclear": [
+          "L2-038"
+        ],
+        "no-handler": [
+          "L2-039"
+        ],
+        "research": [
+          "L2-052"
+        ],
+        "photo": [
+          "L2-039",
+          "L2-052"
+        ],
+        "general-job": [
+          "L2-034",
+          "L2-052"
+        ],
+        "delete-record": [
+          "L2-024",
+          "L2-034"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "tutti-stopped": [
+          "L2-058",
+          "L2-061",
+          "L2-075"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "jobs",
+      "kind": "page",
+      "title": "Jobs",
+      "route": "/jobs",
+      "requirements": [
+        "L2-028",
+        "L2-029",
+        "L2-030",
+        "L2-041",
+        "L2-051",
+        "L2-058",
+        "L2-059",
+        "L2-061",
+        "L2-065",
+        "L2-066",
+        "L2-075"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "unknown-send",
+        "list-unreadable",
+        "too-large",
+        "offline",
+        "tutti-stopped",
+        "agent-signed-out",
+        "agent-limit",
+        "profile-missing",
+        "focus"
+      ],
+      "design": {
+        "default": "Jobs/default",
+        "loading": "Jobs/loading",
+        "empty": "Jobs/empty",
+        "error": "Jobs/error",
+        "unknown-send": "Jobs/unknown-send",
+        "list-unreadable": "Jobs/list-unreadable",
+        "too-large": "Jobs/too-large",
+        "offline": "Jobs/offline",
+        "tutti-stopped": "Jobs/tutti-stopped",
+        "agent-signed-out": "Jobs/agent-signed-out",
+        "agent-limit": "Jobs/agent-limit",
+        "profile-missing": "Jobs/profile-missing",
+        "focus": "Jobs/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-030"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "empty": [
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "unknown-send": [
+          "L2-029"
+        ],
+        "list-unreadable": [
+          "L2-029"
+        ],
+        "too-large": [
+          "L2-028"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "tutti-stopped": [
+          "L2-058",
+          "L2-061",
+          "L2-075"
+        ],
+        "agent-signed-out": [
+          "L2-059"
+        ],
+        "agent-limit": [
+          "L2-059"
+        ],
+        "profile-missing": [
+          "L2-051"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "action-log",
+      "kind": "page",
+      "title": "Action log",
+      "route": "/log",
+      "requirements": [
+        "L2-040",
+        "L2-041",
+        "L2-065",
+        "L2-066"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "no-results",
+        "page-2",
+        "offline",
+        "focus"
+      ],
+      "design": {
+        "default": "Action Log/default",
+        "loading": "Action Log/loading",
+        "empty": "Action Log/empty",
+        "error": "Action Log/error",
+        "no-results": "Action Log/no-results",
+        "page-2": "Action Log/page-2",
+        "offline": "Action Log/offline",
+        "focus": "Action Log/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-040"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "empty": [
+          "L2-040",
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "no-results": [
+          "L2-040"
+        ],
+        "page-2": [
+          "L2-040"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "memories",
+      "kind": "page",
+      "title": "Memories",
+      "route": "/memories",
+      "requirements": [
+        "L2-016",
+        "L2-019",
+        "L2-021",
+        "L2-041",
+        "L2-060",
+        "L2-064",
+        "L2-065",
+        "L2-066"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "indexing-later",
+        "extraction-failed",
+        "embedding-down",
+        "offline",
+        "focus"
+      ],
+      "design": {
+        "default": "Memories/default",
+        "loading": "Memories/loading",
+        "empty": "Memories/empty",
+        "error": "Memories/error",
+        "indexing-later": "Memories/indexing-later",
+        "extraction-failed": "Memories/extraction-failed",
+        "embedding-down": "Memories/embedding-down",
+        "offline": "Memories/offline",
+        "focus": "Memories/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-021"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "empty": [
+          "L2-016",
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "indexing-later": [
+          "L2-021",
+          "L2-064"
+        ],
+        "extraction-failed": [
+          "L2-016",
+          "L2-060"
+        ],
+        "embedding-down": [
+          "L2-019",
+          "L2-064"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "watchlist",
+      "kind": "page",
+      "title": "Watchlist",
+      "route": "/watchlist",
+      "requirements": [
+        "L2-026",
+        "L2-041",
+        "L2-051",
+        "L2-065",
+        "L2-066"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "research-off",
+        "offline",
+        "focus"
+      ],
+      "design": {
+        "default": "Watchlist/default",
+        "loading": "Watchlist/loading",
+        "empty": "Watchlist/empty",
+        "error": "Watchlist/error",
+        "research-off": "Watchlist/research-off",
+        "offline": "Watchlist/offline",
+        "focus": "Watchlist/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-026"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "empty": [
+          "L2-026",
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "research-off": [
+          "L2-051"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "records",
+      "kind": "page",
+      "title": "Shared records",
+      "route": "/records",
+      "requirements": [
+        "L2-023",
+        "L2-041",
+        "L2-065",
+        "L2-066"
+      ],
+      "states": [
+        "default",
+        "entities",
+        "life-events",
+        "loading",
+        "empty",
+        "error",
+        "offline",
+        "focus"
+      ],
+      "design": {
+        "default": "Records/default",
+        "entities": "Records/entities",
+        "life-events": "Records/life-events",
+        "loading": "Records/loading",
+        "empty": "Records/empty",
+        "error": "Records/error",
+        "offline": "Records/offline",
+        "focus": "Records/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-023"
+        ],
+        "entities": [
+          "L2-023"
+        ],
+        "life-events": [
+          "L2-023"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "empty": [
+          "L2-023",
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "channels",
+      "kind": "page",
+      "title": "Channels",
+      "route": "/channels",
+      "requirements": [
+        "L2-041",
+        "L2-045",
+        "L2-046",
+        "L2-047",
+        "L2-048",
+        "L2-050",
+        "L2-054",
+        "L2-063",
+        "L2-065",
+        "L2-066",
+        "L2-067"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "pairing-loading",
+        "pairing",
+        "pairing-expired",
+        "pairing-failed",
+        "whatsapp-down",
+        "no-channel",
+        "approvals-paused",
+        "email-invalid",
+        "email-saving",
+        "email-failed",
+        "tls-error",
+        "offline",
+        "focus",
+        "empty"
+      ],
+      "design": {
+        "default": "Channels/default",
+        "loading": "Channels/loading",
+        "error": "Channels/error",
+        "pairing-loading": "Channels/pairing-loading",
+        "pairing": "Channels/pairing",
+        "pairing-expired": "Channels/pairing-expired",
+        "pairing-failed": "Channels/pairing-failed",
+        "whatsapp-down": "Channels/whatsapp-down",
+        "no-channel": "Channels/no-channel",
+        "approvals-paused": "Channels/approvals-paused",
+        "email-invalid": "Channels/email-invalid",
+        "email-saving": "Channels/email-saving",
+        "email-failed": "Channels/email-failed",
+        "tls-error": "Channels/tls-error",
+        "offline": "Channels/offline",
+        "focus": "Channels/focus",
+        "empty": "Channels/not-set-up"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-046",
+          "L2-048"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "pairing-loading": [
+          "L2-046"
+        ],
+        "pairing": [
+          "L2-046"
+        ],
+        "pairing-expired": [
+          "L2-046"
+        ],
+        "pairing-failed": [
+          "L2-046"
+        ],
+        "whatsapp-down": [
+          "L2-063"
+        ],
+        "no-channel": [
+          "L2-045",
+          "L2-063"
+        ],
+        "approvals-paused": [
+          "L2-047"
+        ],
+        "email-invalid": [
+          "L2-048",
+          "L2-054",
+          "L2-067"
+        ],
+        "email-saving": [
+          "L2-048"
+        ],
+        "email-failed": [
+          "L2-048",
+          "L2-050"
+        ],
+        "tls-error": [
+          "L2-048"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "focus": [
+          "L2-065"
+        ],
+        "empty": [
+          "L2-046",
+          "L2-047"
+        ]
+      }
+    },
+    {
+      "id": "policy",
+      "kind": "page",
+      "title": "Policy",
+      "route": "/policy",
+      "requirements": [
+        "L2-034",
+        "L2-037",
+        "L2-041",
+        "L2-052",
+        "L2-065",
+        "L2-066",
+        "L2-067"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "override",
+        "override-run",
+        "invalid",
+        "saving",
+        "save-failed",
+        "offline",
+        "focus"
+      ],
+      "not_applicable": {
+        "empty": "Every kind of action always has a default rule, so the list is never empty."
+      },
+      "design": {
+        "default": "Policy/default",
+        "loading": "Policy/loading",
+        "error": "Policy/error",
+        "override": "Policy/override",
+        "override-run": "Policy/override-run",
+        "invalid": "Policy/invalid",
+        "saving": "Policy/saving",
+        "save-failed": "Policy/save-failed",
+        "offline": "Policy/offline",
+        "focus": "Policy/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-034"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "override": [
+          "L2-034"
+        ],
+        "override-run": [
+          "L2-052"
+        ],
+        "invalid": [
+          "L2-037",
+          "L2-067"
+        ],
+        "saving": [
+          "L2-034"
+        ],
+        "save-failed": [
+          "L2-034"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "settings",
+      "kind": "page",
+      "title": "Settings",
+      "route": "/settings",
+      "requirements": [
+        "L2-027",
+        "L2-041",
+        "L2-043",
+        "L2-050",
+        "L2-051",
+        "L2-053",
+        "L2-065",
+        "L2-066"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "token-rejected",
+        "profile-missing",
+        "containment-passed",
+        "keychain-unavailable",
+        "offline",
+        "focus"
+      ],
+      "not_applicable": {
+        "empty": "Settings always have a value; there is no collection to be empty."
+      },
+      "design": {
+        "default": "Settings/default",
+        "loading": "Settings/loading",
+        "error": "Settings/error",
+        "token-rejected": "Settings/token-rejected",
+        "profile-missing": "Settings/profile-missing",
+        "containment-passed": "Settings/containment-passed",
+        "keychain-unavailable": "Settings/keychain-unavailable",
+        "offline": "Settings/offline",
+        "focus": "Settings/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-027",
+          "L2-043",
+          "L2-051",
+          "L2-053"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "token-rejected": [
+          "L2-027"
+        ],
+        "profile-missing": [
+          "L2-051"
+        ],
+        "containment-passed": [
+          "L2-051"
+        ],
+        "keychain-unavailable": [
+          "L2-050"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-066"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "health",
+      "kind": "page",
+      "title": "Health",
+      "route": "/health",
+      "requirements": [
+        "L2-018",
+        "L2-041",
+        "L2-051",
+        "L2-058",
+        "L2-059",
+        "L2-063",
+        "L2-064",
+        "L2-065",
+        "L2-070",
+        "L2-075"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "checking",
+        "tutti-stopped",
+        "agent-signed-out",
+        "agent-limit",
+        "agent-failing",
+        "profile-missing",
+        "whatsapp-down",
+        "embedding-down",
+        "catching-up",
+        "delay-slow",
+        "delay-unmeasured",
+        "offline",
+        "focus"
+      ],
+      "not_applicable": {
+        "empty": "The dependencies to check are fixed, so the list is never empty. Missing measurements are delay-unmeasured."
+      },
+      "design": {
+        "default": "Health/default",
+        "loading": "Health/loading",
+        "error": "Health/error",
+        "checking": "Health/checking",
+        "tutti-stopped": "Health/tutti-stopped",
+        "agent-signed-out": "Health/agent-signed-out",
+        "agent-limit": "Health/agent-limit",
+        "agent-failing": "Health/agent-failing",
+        "profile-missing": "Health/profile-missing",
+        "whatsapp-down": "Health/whatsapp-down",
+        "embedding-down": "Health/embedding-down",
+        "catching-up": "Health/catching-up",
+        "delay-slow": "Health/delay-slow",
+        "delay-unmeasured": "Health/delay-unmeasured",
+        "offline": "Health/offline",
+        "focus": "Health/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-070",
+          "L2-075"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "checking": [
+          "L2-075"
+        ],
+        "tutti-stopped": [
+          "L2-058",
+          "L2-075"
+        ],
+        "agent-signed-out": [
+          "L2-059"
+        ],
+        "agent-limit": [
+          "L2-059"
+        ],
+        "agent-failing": [
+          "L2-059"
+        ],
+        "profile-missing": [
+          "L2-051",
+          "L2-075"
+        ],
+        "whatsapp-down": [
+          "L2-063",
+          "L2-075"
+        ],
+        "embedding-down": [
+          "L2-018",
+          "L2-064"
+        ],
+        "catching-up": [
+          "L2-064"
+        ],
+        "delay-slow": [
+          "L2-070"
+        ],
+        "delay-unmeasured": [
+          "L2-070"
+        ],
+        "offline": [
+          "L2-041"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "setup",
+      "kind": "page",
+      "title": "Setup",
+      "route": "/setup",
+      "requirements": [
+        "L2-001",
+        "L2-027",
+        "L2-041",
+        "L2-046",
+        "L2-051",
+        "L2-053",
+        "L2-058",
+        "L2-065",
+        "L2-067"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "token-missing",
+        "connecting",
+        "token-invalid",
+        "certificate",
+        "tutti-stopped",
+        "connected",
+        "profiles",
+        "profiles-checking",
+        "profiles-missing",
+        "data",
+        "data-invalid",
+        "first-bot",
+        "first-bot-invalid",
+        "finishing",
+        "finish-failed",
+        "done",
+        "focus"
+      ],
+      "not_applicable": {
+        "empty": "Setup is itself the first-run state; it has no collection."
+      },
+      "design": {
+        "default": "Setup/default",
+        "loading": "Setup/loading",
+        "error": "Setup/error",
+        "token-missing": "Setup/token-missing",
+        "connecting": "Setup/connecting",
+        "token-invalid": "Setup/token-invalid",
+        "certificate": "Setup/certificate",
+        "tutti-stopped": "Setup/tutti-stopped",
+        "connected": "Setup/connected",
+        "profiles": "Setup/profiles",
+        "profiles-checking": "Setup/profiles-checking",
+        "profiles-missing": "Setup/profiles-missing",
+        "data": "Setup/data",
+        "data-invalid": "Setup/data-invalid",
+        "first-bot": "Setup/first-bot",
+        "first-bot-invalid": "Setup/first-bot-invalid",
+        "finishing": "Setup/finishing",
+        "finish-failed": "Setup/finish-failed",
+        "done": "Setup/done",
+        "focus": "Setup/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-027"
+        ],
+        "loading": [
+          "L2-041"
+        ],
+        "error": [
+          "L2-041"
+        ],
+        "token-missing": [
+          "L2-027",
+          "L2-067"
+        ],
+        "connecting": [
+          "L2-027"
+        ],
+        "token-invalid": [
+          "L2-027"
+        ],
+        "certificate": [
+          "L2-027"
+        ],
+        "tutti-stopped": [
+          "L2-058"
+        ],
+        "connected": [
+          "L2-027"
+        ],
+        "profiles": [
+          "L2-051"
+        ],
+        "profiles-checking": [
+          "L2-051"
+        ],
+        "profiles-missing": [
+          "L2-051"
+        ],
+        "data": [
+          "L2-053"
+        ],
+        "data-invalid": [
+          "L2-053"
+        ],
+        "first-bot": [
+          "L2-001"
+        ],
+        "first-bot-invalid": [
+          "L2-001",
+          "L2-067"
+        ],
+        "finishing": [
+          "L2-001"
+        ],
+        "finish-failed": [
+          "L2-001"
+        ],
+        "done": [
+          "L2-041",
+          "L2-046"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "sign-in",
+      "kind": "page",
+      "title": "Sign in",
+      "route": "/sign-in",
+      "requirements": [
+        "L2-041",
+        "L2-049",
+        "L2-057",
+        "L2-065"
+      ],
+      "states": [
+        "default",
+        "link-used",
+        "link-expired",
+        "session-expired",
+        "offline",
+        "focus",
+        "loading",
+        "error"
+      ],
+      "not_applicable": {
+        "empty": "A session page has no collection."
+      },
+      "design": {
+        "default": "Sign In/default",
+        "link-used": "Sign In/link-used",
+        "link-expired": "Sign In/link-expired",
+        "session-expired": "Sign In/session-expired",
+        "offline": "Sign In/offline",
+        "focus": "Sign In/focus",
+        "loading": "Sign In/signing-in",
+        "error": "Sign In/refused"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-049"
+        ],
+        "link-used": [
+          "L2-049"
+        ],
+        "link-expired": [
+          "L2-049"
+        ],
+        "session-expired": [
+          "L2-049"
+        ],
+        "offline": [
+          "L2-041",
+          "L2-057"
+        ],
+        "focus": [
+          "L2-065"
+        ],
+        "loading": [
+          "L2-049"
+        ],
+        "error": [
+          "L2-049"
+        ]
+      }
+    },
+    {
+      "id": "notifications",
+      "kind": "page",
+      "title": "Toasts and banners",
+      "route": "/notifications",
+      "requirements": [
+        "L2-045",
+        "L2-065",
+        "L2-067"
+      ],
+      "states": [
+        "default",
+        "focus"
+      ],
+      "not_applicable": {
+        "loading": "The page is a fixed index of messages; it reads no data.",
+        "empty": "The index of messages is fixed and never empty.",
+        "error": "The page reads no data, so no load can fail."
+      },
+      "design": {
+        "default": "Notifications/default",
+        "focus": "Notifications/focus"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-045",
+          "L2-067"
+        ],
+        "focus": [
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "not-found",
+      "kind": "page",
+      "title": "Page not found",
+      "route": "any unknown address",
+      "requirements": [
+        "L2-041"
+      ],
+      "states": [
+        "default"
+      ],
+      "not_applicable": {
+        "loading": "An unknown address is known without reading data.",
+        "empty": "There is no collection.",
+        "error": "This page is itself the error page."
+      },
+      "design": {
+        "default": "derived from Bot Profile/not-found"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-041"
+        ]
+      }
+    },
+    {
+      "id": "navigation",
+      "kind": "dialog",
+      "title": "Navigation drawer",
+      "opens_from": "bots",
+      "requirements": [
+        "L2-041",
+        "L2-044",
+        "L2-065"
+      ],
+      "states": [
+        "default"
+      ],
+      "not_applicable": {
+        "busy": "Choosing a destination is instant; nothing waits.",
+        "invalid": "The drawer has no inputs."
+      },
+      "design": {
+        "default": "Bots/nav-open"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-041",
+          "L2-044",
+          "L2-065"
+        ]
+      }
+    },
+    {
+      "id": "new-bot",
+      "kind": "dialog",
+      "title": "New bot",
+      "opens_from": "bots",
+      "requirements": [
+        "L2-001",
+        "L2-054",
+        "L2-067"
+      ],
+      "states": [
+        "default",
+        "invalid",
+        "busy",
+        "failed"
+      ],
+      "design": {
+        "default": "Bots/new",
+        "invalid": "Bots/new-invalid",
+        "busy": "Bots/new-busy",
+        "failed": "Bots/new-failed"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-001"
+        ],
+        "invalid": [
+          "L2-001",
+          "L2-054",
+          "L2-067"
+        ],
+        "busy": [
+          "L2-001"
+        ],
+        "failed": [
+          "L2-001"
+        ]
+      }
+    },
+    {
+      "id": "delete-bot",
+      "kind": "dialog",
+      "title": "Delete bot",
+      "opens_from": "bot-profile",
+      "requirements": [
+        "L2-001",
+        "L2-040"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "The dialog has no inputs, so nothing can be invalid."
+      },
+      "design": {
+        "default": "Bot Profile/delete",
+        "busy": "Bot Profile/deleting",
+        "failed": "Bot Profile/delete-failed"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-001",
+          "L2-040"
+        ],
+        "busy": [
+          "L2-001"
+        ],
+        "failed": [
+          "L2-001"
+        ]
+      }
+    },
+    {
+      "id": "goal-editor",
+      "kind": "dialog",
+      "title": "Add or edit a goal",
+      "opens_from": "goals",
+      "requirements": [
+        "L2-003",
+        "L2-067"
+      ],
+      "states": [
+        "default",
+        "edit",
+        "invalid",
+        "too-many",
+        "busy",
+        "failed"
+      ],
+      "design": {
+        "default": "Goals/add",
+        "edit": "Goals/edit",
+        "invalid": "Goals/invalid",
+        "too-many": "Goals/too-many",
+        "busy": "Goals/saving",
+        "failed": "Goals/save-failed"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-003"
+        ],
+        "edit": [
+          "L2-003"
+        ],
+        "invalid": [
+          "L2-003",
+          "L2-067"
+        ],
+        "too-many": [
+          "L2-003"
+        ],
+        "busy": [
+          "L2-003"
+        ],
+        "failed": [
+          "L2-003"
+        ]
+      }
+    },
+    {
+      "id": "start-meeting",
+      "kind": "dialog",
+      "title": "Start a meeting",
+      "opens_from": "meetings",
+      "requirements": [
+        "L2-025",
+        "L2-067"
+      ],
+      "states": [
+        "default",
+        "invalid",
+        "busy",
+        "failed"
+      ],
+      "design": {
+        "default": "Meetings/start",
+        "invalid": "Meetings/start-invalid",
+        "busy": "Meetings/starting",
+        "failed": "Meetings/start-failed"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-025"
+        ],
+        "invalid": [
+          "L2-025",
+          "L2-067"
+        ],
+        "busy": [
+          "L2-025"
+        ],
+        "failed": [
+          "L2-025"
+        ]
+      }
+    },
+    {
+      "id": "end-meeting",
+      "kind": "dialog",
+      "title": "End the meeting",
+      "opens_from": "meetings",
+      "requirements": [
+        "L2-025"
+      ],
+      "states": [
+        "default",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "The dialog has no inputs, so nothing can be invalid.",
+        "busy": "The dialog closes at once and the wait is shown on the page: pages/meetings/processing."
+      },
+      "design": {
+        "default": "Meetings/end",
+        "failed": "derived from Meetings/end"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-025"
+        ],
+        "failed": [
+          "L2-025"
+        ]
+      }
+    },
+    {
+      "id": "retry-send",
+      "kind": "dialog",
+      "title": "Try sending again",
+      "opens_from": "approvals",
+      "requirements": [
+        "L2-038"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "The dialog has no inputs, so nothing can be invalid."
+      },
+      "design": {
+        "default": "Approvals/retry",
+        "busy": "derived from Approvals/retry",
+        "failed": "derived from Approvals/retry"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-038"
+        ],
+        "busy": [
+          "L2-038"
+        ],
+        "failed": [
+          "L2-038"
+        ]
+      }
+    },
+    {
+      "id": "job-drawer",
+      "kind": "dialog",
+      "title": "Job details",
+      "opens_from": "jobs",
+      "requirements": [
+        "L2-010",
+        "L2-030",
+        "L2-039",
+        "L2-060"
+      ],
+      "states": [
+        "default",
+        "output",
+        "photo-done",
+        "photo-changed",
+        "schema-failed",
+        "busy"
+      ],
+      "not_applicable": {
+        "invalid": "The drawer has no inputs."
+      },
+      "design": {
+        "default": "Jobs/detail",
+        "output": "Jobs/output",
+        "photo-done": "Jobs/photo-done",
+        "photo-changed": "Jobs/photo-changed",
+        "schema-failed": "Jobs/failed",
+        "busy": "Jobs/cancelling"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-030"
+        ],
+        "output": [
+          "L2-030"
+        ],
+        "photo-done": [
+          "L2-039"
+        ],
+        "photo-changed": [
+          "L2-039"
+        ],
+        "schema-failed": [
+          "L2-010",
+          "L2-060"
+        ],
+        "busy": [
+          "L2-030"
+        ]
+      }
+    },
+    {
+      "id": "cancel-job",
+      "kind": "dialog",
+      "title": "Cancel a job",
+      "opens_from": "jobs",
+      "requirements": [
+        "L2-030"
+      ],
+      "states": [
+        "default",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "The dialog has no inputs, so nothing can be invalid.",
+        "busy": "The confirmation closes at once and the job drawer shows the wait: dialogs/job-drawer/busy."
+      },
+      "design": {
+        "default": "Jobs/cancel",
+        "failed": "derived from Jobs/cancel"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-030"
+        ],
+        "failed": [
+          "L2-030"
+        ]
+      }
+    },
+    {
+      "id": "action-entry",
+      "kind": "dialog",
+      "title": "Action log entry",
+      "opens_from": "action-log",
+      "requirements": [
+        "L2-033",
+        "L2-040"
+      ],
+      "states": [
+        "default",
+        "rejected",
+        "redacted"
+      ],
+      "not_applicable": {
+        "busy": "A read-only drawer with no action in it that waits.",
+        "invalid": "A read-only drawer with no inputs."
+      },
+      "design": {
+        "default": "Action Log/detail",
+        "rejected": "Action Log/rejected",
+        "redacted": "Action Log/redacted"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-040"
+        ],
+        "rejected": [
+          "L2-033",
+          "L2-040"
+        ],
+        "redacted": [
+          "L2-040"
+        ]
+      }
+    },
+    {
+      "id": "correct-memory",
+      "kind": "dialog",
+      "title": "Correct a memory",
+      "opens_from": "memories",
+      "requirements": [
+        "L2-021",
+        "L2-067"
+      ],
+      "states": [
+        "default",
+        "invalid",
+        "busy",
+        "failed"
+      ],
+      "design": {
+        "default": "Memories/correct",
+        "invalid": "Memories/correct-invalid",
+        "busy": "Memories/saving",
+        "failed": "Memories/save-failed"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-021"
+        ],
+        "invalid": [
+          "L2-021",
+          "L2-067"
+        ],
+        "busy": [
+          "L2-021"
+        ],
+        "failed": [
+          "L2-021"
+        ]
+      }
+    },
+    {
+      "id": "delete-memory",
+      "kind": "dialog",
+      "title": "Delete a memory",
+      "opens_from": "memories",
+      "requirements": [
+        "L2-022"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "The dialog has no inputs, so nothing can be invalid."
+      },
+      "design": {
+        "default": "Memories/delete",
+        "busy": "Memories/deleting",
+        "failed": "Memories/delete-failed"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-022"
+        ],
+        "busy": [
+          "L2-022"
+        ],
+        "failed": [
+          "L2-022"
+        ]
+      }
+    },
+    {
+      "id": "add-watch",
+      "kind": "dialog",
+      "title": "Watch something",
+      "opens_from": "watchlist",
+      "requirements": [
+        "L2-026",
+        "L2-054",
+        "L2-067"
+      ],
+      "states": [
+        "default",
+        "invalid",
+        "busy",
+        "failed"
+      ],
+      "design": {
+        "default": "Watchlist/add",
+        "invalid": "Watchlist/add-invalid",
+        "busy": "Watchlist/saving",
+        "failed": "Watchlist/save-failed"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-026"
+        ],
+        "invalid": [
+          "L2-026",
+          "L2-054",
+          "L2-067"
+        ],
+        "busy": [
+          "L2-026"
+        ],
+        "failed": [
+          "L2-026"
+        ]
+      }
+    },
+    {
+      "id": "watch-item",
+      "kind": "dialog",
+      "title": "Watched item",
+      "opens_from": "watchlist",
+      "requirements": [
+        "L2-009",
+        "L2-026",
+        "L2-052"
+      ],
+      "states": [
+        "default",
+        "untrusted"
+      ],
+      "not_applicable": {
+        "busy": "Confirm item takes effect at once and the drawer shows the confirmed item: dialogs/watch-item/default.",
+        "invalid": "The drawer has no inputs."
+      },
+      "design": {
+        "default": "Watchlist/detail",
+        "untrusted": "Watchlist/untrusted"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-026"
+        ],
+        "untrusted": [
+          "L2-009",
+          "L2-052"
+        ]
+      }
+    },
+    {
+      "id": "stop-watching",
+      "kind": "dialog",
+      "title": "Stop watching",
+      "opens_from": "watchlist",
+      "requirements": [
+        "L2-026"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "The dialog has no inputs, so nothing can be invalid."
+      },
+      "design": {
+        "default": "Watchlist/delete",
+        "busy": "derived from Watchlist/delete",
+        "failed": "derived from Watchlist/delete"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-026"
+        ],
+        "busy": [
+          "L2-026"
+        ],
+        "failed": [
+          "L2-026"
+        ]
+      }
+    },
+    {
+      "id": "contact",
+      "kind": "dialog",
+      "title": "Contact",
+      "opens_from": "records",
+      "requirements": [
+        "L2-023",
+        "L2-052"
+      ],
+      "states": [
+        "default",
+        "untrusted"
+      ],
+      "not_applicable": {
+        "busy": "Confirm record takes effect at once and a toast reports it: notifications/records-toast/success.",
+        "invalid": "The drawer has no inputs."
+      },
+      "design": {
+        "default": "Records/contact",
+        "untrusted": "Records/untrusted"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-023"
+        ],
+        "untrusted": [
+          "L2-023",
+          "L2-052"
+        ]
+      }
+    },
+    {
+      "id": "life-event",
+      "kind": "dialog",
+      "title": "Life event",
+      "opens_from": "records",
+      "requirements": [
+        "L2-023"
+      ],
+      "states": [
+        "default"
+      ],
+      "not_applicable": {
+        "busy": "A read-only drawer with no action in it that waits.",
+        "invalid": "A read-only drawer with no inputs."
+      },
+      "design": {
+        "default": "Records/event"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-023"
+        ]
+      }
+    },
+    {
+      "id": "record-editor",
+      "kind": "dialog",
+      "title": "Add or edit a record",
+      "opens_from": "records",
+      "requirements": [
+        "L2-023",
+        "L2-067"
+      ],
+      "states": [
+        "default",
+        "new-entity",
+        "new-event",
+        "edit",
+        "invalid",
+        "busy",
+        "failed"
+      ],
+      "design": {
+        "default": "Records/new",
+        "new-entity": "Records/new-entity",
+        "new-event": "Records/new-event",
+        "edit": "Records/edit",
+        "invalid": "Records/invalid",
+        "busy": "Records/saving",
+        "failed": "Records/save-failed"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-023"
+        ],
+        "new-entity": [
+          "L2-023"
+        ],
+        "new-event": [
+          "L2-023"
+        ],
+        "edit": [
+          "L2-023"
+        ],
+        "invalid": [
+          "L2-023",
+          "L2-067"
+        ],
+        "busy": [
+          "L2-023"
+        ],
+        "failed": [
+          "L2-023"
+        ]
+      }
+    },
+    {
+      "id": "delete-record",
+      "kind": "dialog",
+      "title": "Delete a record",
+      "opens_from": "records",
+      "requirements": [
+        "L2-023",
+        "L2-024"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "The dialog has no inputs, so nothing can be invalid."
+      },
+      "design": {
+        "default": "Records/delete",
+        "busy": "derived from Records/delete",
+        "failed": "derived from Records/delete"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-023",
+          "L2-024"
+        ],
+        "busy": [
+          "L2-023",
+          "L2-024"
+        ],
+        "failed": [
+          "L2-023",
+          "L2-024"
+        ]
+      }
+    },
+    {
+      "id": "replace-token",
+      "kind": "dialog",
+      "title": "Replace the Tutti token",
+      "opens_from": "settings",
+      "requirements": [
+        "L2-027",
+        "L2-067"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "certificate",
+        "rate-limited"
+      ],
+      "design": {
+        "default": "Settings/replace-token",
+        "busy": "Settings/token-checking",
+        "invalid": "Settings/token-invalid",
+        "certificate": "Settings/certificate",
+        "rate-limited": "Settings/rate-limited"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-027"
+        ],
+        "busy": [
+          "L2-027"
+        ],
+        "invalid": [
+          "L2-027",
+          "L2-067"
+        ],
+        "certificate": [
+          "L2-027"
+        ],
+        "rate-limited": [
+          "L2-027"
+        ]
+      }
+    },
+    {
+      "id": "containment-check",
+      "kind": "dialog",
+      "title": "Record the containment check",
+      "opens_from": "settings",
+      "requirements": [
+        "L2-051"
+      ],
+      "states": [
+        "default",
+        "invalid",
+        "busy",
+        "failed"
+      ],
+      "design": {
+        "default": "Settings/containment",
+        "invalid": "derived from Settings/containment",
+        "busy": "derived from Settings/containment",
+        "failed": "derived from Settings/containment"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-051"
+        ],
+        "invalid": [
+          "L2-051"
+        ],
+        "busy": [
+          "L2-051"
+        ],
+        "failed": [
+          "L2-051"
+        ]
+      }
+    },
+    {
+      "id": "toast",
+      "kind": "notification",
+      "title": "Toast",
+      "opens_from": "notifications",
+      "requirements": [
+        "L2-005",
+        "L2-012",
+        "L2-013",
+        "L2-038",
+        "L2-041",
+        "L2-045",
+        "L2-067"
+      ],
+      "states": [
+        "approval",
+        "reply",
+        "success",
+        "info",
+        "warning",
+        "danger",
+        "limit",
+        "stacked"
+      ],
+      "design": {
+        "approval": "Notifications/approval",
+        "reply": "Notifications/reply",
+        "success": "Notifications/success",
+        "info": "Notifications/info",
+        "warning": "Notifications/warning",
+        "danger": "Notifications/danger",
+        "limit": "Notifications/limit",
+        "stacked": "Notifications/stacked"
+      },
+      "state_requirements": {
+        "approval": [
+          "L2-041",
+          "L2-045",
+          "L2-067"
+        ],
+        "reply": [
+          "L2-013",
+          "L2-067"
+        ],
+        "success": [
+          "L2-045"
+        ],
+        "info": [
+          "L2-045"
+        ],
+        "warning": [
+          "L2-005",
+          "L2-045"
+        ],
+        "danger": [
+          "L2-038",
+          "L2-045"
+        ],
+        "limit": [
+          "L2-012"
+        ],
+        "stacked": [
+          "L2-067"
+        ]
+      }
+    },
+    {
+      "id": "bots-toast",
+      "kind": "notification",
+      "title": "Bot created or deleted",
+      "opens_from": "bots",
+      "requirements": [
+        "L2-001"
+      ],
+      "states": [
+        "success",
+        "deleted"
+      ],
+      "not_applicable": {
+        "info": "This screen raises no informational toast; that tone is shown in notifications/toast.",
+        "warning": "This screen raises no warning toast; that tone is shown in notifications/toast.",
+        "danger": "This screen raises no danger toast; that tone is shown in notifications/toast."
+      },
+      "design": {
+        "success": "Bots/created",
+        "deleted": "Bots/deleted"
+      },
+      "state_requirements": {
+        "success": [
+          "L2-001"
+        ],
+        "deleted": [
+          "L2-001"
+        ]
+      }
+    },
+    {
+      "id": "bot-profile-toast",
+      "kind": "notification",
+      "title": "Profile saved or bot resumed",
+      "opens_from": "bot-profile",
+      "requirements": [
+        "L2-001",
+        "L2-002"
+      ],
+      "states": [
+        "success",
+        "resumed"
+      ],
+      "not_applicable": {
+        "info": "This screen raises no informational toast; that tone is shown in notifications/toast.",
+        "warning": "This screen raises no warning toast; that tone is shown in notifications/toast.",
+        "danger": "This screen raises no danger toast; that tone is shown in notifications/toast."
+      },
+      "design": {
+        "success": "Bot Profile/saved",
+        "resumed": "Bot Profile/resumed"
+      },
+      "state_requirements": {
+        "success": [
+          "L2-002"
+        ],
+        "resumed": [
+          "L2-001"
+        ]
+      }
+    },
+    {
+      "id": "goals-toast",
+      "kind": "notification",
+      "title": "Goal saved",
+      "opens_from": "goals",
+      "requirements": [
+        "L2-003"
+      ],
+      "states": [
+        "success"
+      ],
+      "not_applicable": {
+        "info": "This screen raises no informational toast; that tone is shown in notifications/toast.",
+        "warning": "This screen raises no warning toast; that tone is shown in notifications/toast.",
+        "danger": "This screen raises no danger toast; that tone is shown in notifications/toast."
+      },
+      "design": {
+        "success": "Goals/saved"
+      },
+      "state_requirements": {
+        "success": [
+          "L2-003"
+        ]
+      }
+    },
+    {
+      "id": "limits-toast",
+      "kind": "notification",
+      "title": "Limits saved",
+      "opens_from": "limits",
+      "requirements": [
+        "L2-011",
+        "L2-012"
+      ],
+      "states": [
+        "success"
+      ],
+      "not_applicable": {
+        "info": "This screen raises no informational toast; that tone is shown in notifications/toast.",
+        "warning": "This screen raises no warning toast; that tone is shown in notifications/toast.",
+        "danger": "This screen raises no danger toast; that tone is shown in notifications/toast."
+      },
+      "design": {
+        "success": "Limits/saved"
+      },
+      "state_requirements": {
+        "success": [
+          "L2-011",
+          "L2-012"
+        ]
+      }
+    },
+    {
+      "id": "meetings-toast",
+      "kind": "notification",
+      "title": "Minutes ready",
+      "opens_from": "meetings",
+      "requirements": [
+        "L2-025"
+      ],
+      "states": [
+        "success"
+      ],
+      "not_applicable": {
+        "info": "This screen raises no informational toast; that tone is shown in notifications/toast.",
+        "warning": "This screen raises no warning toast; that tone is shown in notifications/toast.",
+        "danger": "This screen raises no danger toast; that tone is shown in notifications/toast."
+      },
+      "design": {
+        "success": "Meetings/ready"
+      },
+      "state_requirements": {
+        "success": [
+          "L2-025"
+        ]
+      }
+    },
+    {
+      "id": "approvals-toast",
+      "kind": "notification",
+      "title": "Request approved or declined",
+      "opens_from": "approvals",
+      "requirements": [
+        "L2-035",
+        "L2-042"
+      ],
+      "states": [
+        "success",
+        "info"
+      ],
+      "not_applicable": {
+        "warning": "This screen raises no warning toast; that tone is shown in notifications/toast.",
+        "danger": "This screen raises no danger toast; that tone is shown in notifications/toast."
+      },
+      "design": {
+        "success": "Approvals/approved",
+        "info": "Approvals/declined"
+      },
+      "state_requirements": {
+        "success": [
+          "L2-035",
+          "L2-042"
+        ],
+        "info": [
+          "L2-035"
+        ]
+      }
+    },
+    {
+      "id": "jobs-toast",
+      "kind": "notification",
+      "title": "Job result or cancellation",
+      "opens_from": "jobs",
+      "requirements": [
+        "L2-014",
+        "L2-030"
+      ],
+      "states": [
+        "success",
+        "info"
+      ],
+      "not_applicable": {
+        "warning": "This screen raises no warning toast; that tone is shown in notifications/toast.",
+        "danger": "This screen raises no danger toast; that tone is shown in notifications/toast."
+      },
+      "design": {
+        "success": "Jobs/result",
+        "info": "Jobs/cancelled"
+      },
+      "state_requirements": {
+        "success": [
+          "L2-014",
+          "L2-030"
+        ],
+        "info": [
+          "L2-030"
+        ]
+      }
+    },
+    {
+      "id": "memories-toast",
+      "kind": "notification",
+      "title": "Memory corrected or deleted",
+      "opens_from": "memories",
+      "requirements": [
+        "L2-021",
+        "L2-022"
+      ],
+      "states": [
+        "success",
+        "deleted"
+      ],
+      "not_applicable": {
+        "info": "This screen raises no informational toast; that tone is shown in notifications/toast.",
+        "warning": "This screen raises no warning toast; that tone is shown in notifications/toast.",
+        "danger": "This screen raises no danger toast; that tone is shown in notifications/toast."
+      },
+      "design": {
+        "success": "Memories/saved",
+        "deleted": "Memories/deleted"
+      },
+      "state_requirements": {
+        "success": [
+          "L2-021"
+        ],
+        "deleted": [
+          "L2-022"
+        ]
+      }
+    },
+    {
+      "id": "watchlist-toast",
+      "kind": "notification",
+      "title": "Watchlist changes",
+      "opens_from": "watchlist",
+      "requirements": [
+        "L2-005",
+        "L2-026"
+      ],
+      "states": [
+        "success",
+        "info",
+        "price-found"
+      ],
+      "not_applicable": {
+        "warning": "This screen raises no warning toast; that tone is shown in notifications/toast.",
+        "danger": "This screen raises no danger toast; that tone is shown in notifications/toast."
+      },
+      "design": {
+        "success": "Watchlist/saved",
+        "info": "Watchlist/deleted",
+        "price-found": "Watchlist/price-found"
+      },
+      "state_requirements": {
+        "success": [
+          "L2-026"
+        ],
+        "info": [
+          "L2-026"
+        ],
+        "price-found": [
+          "L2-005",
+          "L2-026"
+        ]
+      }
+    },
+    {
+      "id": "records-toast",
+      "kind": "notification",
+      "title": "Record changes",
+      "opens_from": "records",
+      "requirements": [
+        "L2-023"
+      ],
+      "states": [
+        "success",
+        "confirmed",
+        "info"
+      ],
+      "not_applicable": {
+        "warning": "This screen raises no warning toast; that tone is shown in notifications/toast.",
+        "danger": "This screen raises no danger toast; that tone is shown in notifications/toast."
+      },
+      "design": {
+        "success": "Records/saved",
+        "confirmed": "Records/confirmed",
+        "info": "Records/deleted"
+      },
+      "state_requirements": {
+        "success": [
+          "L2-023"
+        ],
+        "confirmed": [
+          "L2-023"
+        ],
+        "info": [
+          "L2-023"
+        ]
+      }
+    },
+    {
+      "id": "channels-toast",
+      "kind": "notification",
+      "title": "Channel changes",
+      "opens_from": "channels",
+      "requirements": [
+        "L2-046",
+        "L2-048",
+        "L2-050",
+        "L2-063"
+      ],
+      "states": [
+        "success",
+        "reconnected",
+        "email-saved"
+      ],
+      "not_applicable": {
+        "info": "This screen raises no informational toast; that tone is shown in notifications/toast.",
+        "warning": "This screen raises no warning toast; that tone is shown in notifications/toast.",
+        "danger": "This screen raises no danger toast; that tone is shown in notifications/toast."
+      },
+      "design": {
+        "success": "Channels/paired",
+        "reconnected": "Channels/reconnected",
+        "email-saved": "Channels/email-saved"
+      },
+      "state_requirements": {
+        "success": [
+          "L2-046"
+        ],
+        "reconnected": [
+          "L2-063"
+        ],
+        "email-saved": [
+          "L2-048",
+          "L2-050"
+        ]
+      }
+    },
+    {
+      "id": "policy-toast",
+      "kind": "notification",
+      "title": "Policy saved",
+      "opens_from": "policy",
+      "requirements": [
+        "L2-034"
+      ],
+      "states": [
+        "success"
+      ],
+      "not_applicable": {
+        "info": "This screen raises no informational toast; that tone is shown in notifications/toast.",
+        "warning": "This screen raises no warning toast; that tone is shown in notifications/toast.",
+        "danger": "This screen raises no danger toast; that tone is shown in notifications/toast."
+      },
+      "design": {
+        "success": "Policy/saved"
+      },
+      "state_requirements": {
+        "success": [
+          "L2-034"
+        ]
+      }
+    },
+    {
+      "id": "settings-toast",
+      "kind": "notification",
+      "title": "Settings saved or connected",
+      "opens_from": "settings",
+      "requirements": [
+        "L2-027",
+        "L2-043"
+      ],
+      "states": [
+        "success",
+        "connected"
+      ],
+      "not_applicable": {
+        "info": "This screen raises no informational toast; that tone is shown in notifications/toast.",
+        "warning": "This screen raises no warning toast; that tone is shown in notifications/toast.",
+        "danger": "This screen raises no danger toast; that tone is shown in notifications/toast."
+      },
+      "design": {
+        "success": "Settings/saved",
+        "connected": "Settings/connected"
+      },
+      "state_requirements": {
+        "success": [
+          "L2-043"
+        ],
+        "connected": [
+          "L2-027"
+        ]
+      }
+    },
+    {
+      "id": "system-banner",
+      "kind": "notification",
+      "title": "System banner",
+      "opens_from": "notifications",
+      "requirements": [
+        "L2-058",
+        "L2-059",
+        "L2-063",
+        "L2-064"
+      ],
+      "states": [
+        "persistent",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "design": {
+        "persistent": "Notifications/banners",
+        "info": "derived from Notifications/banners",
+        "success": "derived from Notifications/banners",
+        "warning": "derived from Notifications/banners",
+        "danger": "derived from Notifications/banners"
+      },
+      "state_requirements": {
+        "persistent": [
+          "L2-058",
+          "L2-059",
+          "L2-063",
+          "L2-064"
+        ],
+        "info": [
+          "L2-058",
+          "L2-059",
+          "L2-063",
+          "L2-064"
+        ],
+        "success": [
+          "L2-058",
+          "L2-059",
+          "L2-063",
+          "L2-064"
+        ],
+        "warning": [
+          "L2-058",
+          "L2-059",
+          "L2-063",
+          "L2-064"
+        ],
+        "danger": [
+          "L2-058",
+          "L2-059",
+          "L2-063",
+          "L2-064"
+        ]
+      }
+    },
+    {
+      "id": "phone-message",
+      "kind": "notification",
+      "title": "WhatsApp and email messages",
+      "opens_from": "notifications",
+      "requirements": [
+        "L2-010",
+        "L2-012",
+        "L2-013",
+        "L2-014",
+        "L2-037",
+        "L2-039",
+        "L2-045",
+        "L2-047",
+        "L2-048",
+        "L2-058",
+        "L2-059",
+        "L2-063"
+      ],
+      "states": [
+        "default",
+        "approval",
+        "approved",
+        "declined",
+        "approval-long",
+        "code-wrong",
+        "code-expired",
+        "approvals-paused",
+        "progress",
+        "paused",
+        "too-long",
+        "notice-failure",
+        "notice-tutti-stopped",
+        "notice-signed-out",
+        "notice-limit",
+        "email-notice",
+        "email-fallback",
+        "email-approved"
+      ],
+      "not_applicable": {
+        "info": "These are plain WhatsApp and email text, which carries no colour tone.",
+        "success": "These are plain WhatsApp and email text, which carries no colour tone.",
+        "warning": "These are plain WhatsApp and email text, which carries no colour tone.",
+        "danger": "These are plain WhatsApp and email text, which carries no colour tone."
+      },
+      "design": {
+        "default": "Phone Messages/default",
+        "approval": "Phone Messages/approval",
+        "approved": "Phone Messages/approved",
+        "declined": "Phone Messages/declined",
+        "approval-long": "Phone Messages/approval-long",
+        "code-wrong": "Phone Messages/code-wrong",
+        "code-expired": "Phone Messages/code-expired",
+        "approvals-paused": "Phone Messages/approvals-paused",
+        "progress": "Phone Messages/progress",
+        "paused": "Phone Messages/paused",
+        "too-long": "Phone Messages/too-long",
+        "notice-failure": "Phone Messages/notice-failure",
+        "notice-tutti-stopped": "Phone Messages/notice-tutti-stopped",
+        "notice-signed-out": "Phone Messages/notice-signed-out",
+        "notice-limit": "Phone Messages/notice-limit",
+        "email-notice": "Phone Messages/email-notice",
+        "email-fallback": "Phone Messages/email-fallback",
+        "email-approved": "Phone Messages/email-approved"
+      },
+      "state_requirements": {
+        "default": [
+          "L2-047"
+        ],
+        "approval": [
+          "L2-047"
+        ],
+        "approved": [
+          "L2-047"
+        ],
+        "declined": [
+          "L2-047"
+        ],
+        "approval-long": [
+          "L2-047"
+        ],
+        "code-wrong": [
+          "L2-047"
+        ],
+        "code-expired": [
+          "L2-037",
+          "L2-047"
+        ],
+        "approvals-paused": [
+          "L2-047"
+        ],
+        "progress": [
+          "L2-014"
+        ],
+        "paused": [
+          "L2-013"
+        ],
+        "too-long": [
+          "L2-013"
+        ],
+        "notice-failure": [
+          "L2-010",
+          "L2-045"
+        ],
+        "notice-tutti-stopped": [
+          "L2-058"
+        ],
+        "notice-signed-out": [
+          "L2-059"
+        ],
+        "notice-limit": [
+          "L2-012"
+        ],
+        "email-notice": [
+          "L2-045",
+          "L2-048"
+        ],
+        "email-fallback": [
+          "L2-063"
+        ],
+        "email-approved": [
+          "L2-048",
+          "L2-039"
+        ]
+      }
+    }
+  ]
+}
