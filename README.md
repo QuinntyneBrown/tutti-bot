@@ -19,7 +19,8 @@ The tests answer them with test doubles.
 
 - .NET SDK 10.0.400 or later
 - Node.js 22 or later
-- Git, and Python 3 for the design checks
+- Git, and Python 3 for the contrast check
+- PlantUML, optional: when installed, the design check also reads the diagrams
 
 ### Install and test
 
@@ -81,8 +82,8 @@ folder, pass another to both commands: `npm start -- --data <folder> --port <por
 
 ## Contributing
 
-Every change has an issue in [docs/issues](docs/issues/README.md). [AGENTS.md](AGENTS.md) holds the rules, and
-`npm test` must pass.
+Work is tracked as numbered files in [docs/issues](docs/issues/README.md). [AGENTS.md](AGENTS.md) holds the
+rules, and `npm test` must pass.
 
 ## License
 
