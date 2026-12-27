@@ -53,14 +53,14 @@ macOS. The host sets mode `0700` on macOS and an owner-only access list on Windo
 | `research_times`, `research_runs` | private | `bot_id`, `local_time`; runs unique on `(bot_id, local_date, local_time)` |
 | `watched_folders`, `seen_files`, `check_markers` | private | `bot_id`, path or check name, marker |
 | `wake_ups`, `wake_steps` | private | `bot_id`, `state`, `dedupe_key` unique, `step_count`, `tainted` |
-| `conversations`, `messages` | private, or shared for a meeting | `bot_id`, `meeting_id`, `sender`, `channel`, `text`, `untrusted`, unique `external_id` and `action_id` |
+| `conversations`, `messages` | private, or shared for a meeting | `bot_id`, `meeting_id`, `sender`, `channel`, `text`, `untrusted`, `too_long`, unique `external_id` and `action_id` |
 | `extraction_batches` | private | `bot_id`, message range, `state`, `attempts`, `next_try_at` |
 | `research_results` | private | `bot_id`, request, summary, findings with address and time |
 | `memories`, `memory_sources`, `suppressed_messages` | private | `bot_id`, `type`, `text`, `vector`, `model`, `owner_corrected`, `untrusted` |
 | `actions`, `approvals`, `outside_attempts` | private | `bot_id`, `state`, `policy_result`; actions unique on `(wake_up_id, step, ordinal)` |
 | `policy_overrides`, `call_counts` | private | `bot_id`; counts keyed on `(bot_id, local_date)` |
 | `watch_items`, `price_readings` | private | `bot_id`, `next_check_at`; readings hold amount, currency, time, source |
-| `engine_requests` | private | `bot_id`, `purpose`, `body`, `key`, `state`, `job_id`, `first_sent_at`, `next_try_at`, `last_event_id`, `last_output_at`, `stall_reported_at`, `result`, `handled_at`, `retry_of`, `conversation_id`, `memory_ids`; unique `action_id`; unique `(wake_up_id, step, attempt)` |
+| `engine_requests` | private | `bot_id`, `purpose`, `body`, `key`, `state`, `job_id`, `first_sent_at`, `next_try_at`, `last_event_id`, `last_output_at`, `stall_reported_at`, `result`, `handled_at`, `retry_of`, `conversation_id`, `batch_id`, `memory_ids`, `rebuild`; unique `(action_id, attempt)`; unique `(wake_up_id, step, attempt, rebuild)` |
 | `reply_timings` | private | `bot_id`, `message_id`, queued, run, host and total milliseconds |
 | `contacts`, `entities`, `life_events`, `life_event_contacts`, `follow_up_bots` | shared | `written_by`, `source`, `written_at`, `untrusted` |
 | `meetings`, `meeting_participants`, `meeting_parts`, `minutes` | shared | minutes unique on `meeting_id`, `untrusted` |

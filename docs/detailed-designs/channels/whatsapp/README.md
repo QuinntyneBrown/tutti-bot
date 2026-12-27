@@ -13,7 +13,7 @@ The test scenarios for every acceptance criterion are in [tests.md](tests.md).
 
 ## Description
 
-**Process.** `SidecarSupervisor` starts `node sidecar.js` with no shell and writes one JSON line to its
+**Process.** `SidecarSupervisor` starts `sidecar.js` with the Node path saved in `install.json`, with no shell, and writes one JSON line to its
 standard input: `{ "protocol": 1, "secret", "stateKey", "hostUrl", "stateDir" }`. `secret` is 32 random bytes
 new for each start; `stateKey` comes from the credential store. The sidecar listens on a free loopback port and
 prints `{ "ready": true, "port": n }`. It exits when standard input closes. The host restarts it after an exit
@@ -29,7 +29,7 @@ so that the sidecar does not retry it for ever.
 | --- | --- | --- |
 | host to sidecar | `GET /status` | returns `{ state, since }` |
 | host to sidecar | `POST /pair`, `POST /unpair` | none |
-| host to sidecar | `POST /send` | `{ deliveryId, to, text }`, answers `{ messageId }` |
+| host to sidecar | `POST /send` | `{ deliveryId, messageId, to, text }` |
 | sidecar to host | `POST /sidecar/events` `message` | `{ id, from, chat, fromMe, group, text, at }` |
 | sidecar to host | `status` | `{ state: pairing, connected, disconnected or loggedOut, at }` |
 | sidecar to host | `qr` | `{ code, expiresAt }` |
@@ -43,13 +43,15 @@ the key the files are unreadable.
 **Inbound** — `WhatsAppInbound` in the host:
 
 1. An `id` that the host itself sent (`sent_message_ids`) is dropped, so that a reply never returns as a message.
+   The host chooses each `messageId` and commits it before `/send`, and the sidecar gives it to Baileys, so an
+   echo cannot arrive before the ID is known.
 2. A sender other than the owner number, or a group, is counted and dropped. No text is stored.
 3. `YES <code>` or `NO <code>` goes to `ApprovalService`. An unknown, used or expired code gets a reply that
    says nothing ran. 5 wrong codes within 10 minutes pause WhatsApp approvals for 10 minutes.
 4. `Name: text` goes to that bot; otherwise the default bot gets the whole text.
 
 **Which account is linked.** The owner enters the owner number and chooses the default bot on the Channels
-screen. The sidecar may link a second account for the bots, and then hears the owner number. It may instead
+screen, which saves them with `PUT /api/settings/whatsapp { ownerNumber, defaultBotId }`. The sidecar may link a second account for the bots, and then hears the owner number. It may instead
 link the owner's own account; then only the owner's chat with their own number counts (`fromMe` and `chat`
 equal to the owner number). Which to use is the owner's choice.
 

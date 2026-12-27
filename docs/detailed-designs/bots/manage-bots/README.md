@@ -21,15 +21,17 @@ The test scenarios for every acceptance criterion are in [tests.md](tests.md).
 (`Active`, `Paused`, `Deleting`) and `BotLimits`. `Goal` holds `Title` (at most 100), `Description` (at most
 500), `GoalStatus` (`Active`, `Paused`, `Done`), `FollowUpOn` and dated `GoalNote`s. A bot has at most 10
 active goals. A goal or note written from a tainted wake-up carries `untrusted` until the owner confirms it,
-and a research-time prompt leaves it out.
+and a research-time prompt leaves it out. `POST /api/bots/{id}/goals/{goalId}/confirm` clears the mark of the
+goal and its notes. The Goals design has no confirm control yet.
 
 **Application.** `CreateBot`, `UpdateBot`, `PauseBot`, `ResumeBot`, `DeleteBot`, `SaveGoal`. Purpose and the
 agents file change only through `UpdateBot`, which only an owner API request can call: no action kind writes
 them, and an architecture test checks it.
 
-**Pause and resume.** No check runs for a paused bot, so no marker moves. Watchers, callbacks and messages
-still save wake-ups, which are `Held`. `ResumeBot` merges the held wake-ups by kind into one wake-up each, then
-runs the checks, so each kind of missed change is handled at most once.
+**Pause and resume.** For a paused bot no check runs, no marker moves, and watchers, schedulers and the job
+follower raise no wake-up, although job states are still saved. Only messages save wake-ups, which are `Held`.
+`ResumeBot` merges those into one and then runs each check once, which finds the new files, ended jobs and due
+times, so each kind of missed change is handled at most once.
 
 **Delete.** `DeleteBot` sets `Deleting`, after which `BotRunner`, the checks and `EngineSender` start nothing
 new for the bot. It declines open approvals and settles each `Sending` or `Unknown` request (by search, or by

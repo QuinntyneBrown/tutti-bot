@@ -26,8 +26,8 @@ The test scenarios for every acceptance criterion are in [tests.md](tests.md).
 A job action stays `Running` until its job ends, then becomes `Done` or `Failed`.
 
 **Resuming.** A handler that only changes the database commits its change and the action's new state in one
-transaction. `engine_requests.action_id` and `messages.action_id` are unique, so a resumed handler finds the
-request or reply it already made.
+transaction. `engine_requests` is unique on `(action_id, attempt)` and `messages` on `action_id`, so a resumed
+handler finds the request or reply it already made, and the one retry of an invalid answer is still possible.
 
 **Photo edits.** Files are limited to the bot's watched folders. The handler copies them to
 `jobs/<request ID>/in`, and the prompt names that folder and `…/out`, with no credential. When the job ends,

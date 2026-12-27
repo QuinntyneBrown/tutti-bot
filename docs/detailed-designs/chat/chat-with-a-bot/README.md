@@ -17,6 +17,7 @@ The test scenarios for every acceptance criterion are in [tests.md](tests.md).
 **Receiving.** `ReceiveMessage` stores the message with `bot_id`, `conversation_id`, `sender`, `channel`,
 time and, for WhatsApp, `external_id`, in one transaction with the wake-up. Only then does the API answer.
 Text over 4,000 characters is saved whole, raises no wake-up and gets a host reply that asks for at most 4,000.
+Such a message is marked `too_long` and enters no prompt, neither as recent history nor in extraction.
 The message routes of the UI and the sidecar accept bodies up to 256 KiB, which holds the longest WhatsApp
 message. A paused bot or one at its limit saves the message and adds a `reason` line.
 

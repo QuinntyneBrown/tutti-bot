@@ -25,15 +25,17 @@ and only `BotRunner` and the owner API's route resolver create one, from the wak
 ID. Model output and request bodies carry no bot ID that reaches a memory method. The API looks a memory up
 by bot and ID, so another bot's ID answers `404`.
 
-**Correct.** `PUT /api/bots/{botId}/memories/{id}` rejects empty text, saves it, sets `owner_corrected` and
+**Correct.** `PUT /api/bots/{botId}/memories/{id}` rejects empty text, saves it, sets `owner_corrected`, clears
+the untrusted mark and
 recomputes the vector in the same transaction. Without the model the old vector is removed and `Indexer` fills
 it later.
 
 **Delete.** `DELETE` removes text and vector with `secure_delete` on, then truncates the write-ahead log, and
 records the source message IDs in `suppressed_messages`, without content. `ContextBuilder` and extraction
 leave those messages out. No other copy of the text stays in the product: a model request's body and result
-are cleared once handled, an unsent or unfinished request that holds the memory (`memory_ids`) is cancelled and
-rebuilt, and the pre-migration copy of the database is removed after a successful upgrade. The dialog states that the chat message remains and that prompts already sent stay
+are cleared once handled, step answers are cleared when their wake-up is done, and each open request that holds
+the memory (`memory_ids`) is first settled to learn its job ID, then cancelled and built again with the next
+`rebuild` number, which leaves `attempt` for the invalid-answer retry. Also the pre-migration copy of the database is removed after a successful upgrade. The dialog states that the chat message remains and that prompts already sent stay
 in Tutti's history and with the AI provider.
 
 **UI.** `MemoriesPage` lists 50 a page with text, type, source and both dates, with `memory-correct-dialog`

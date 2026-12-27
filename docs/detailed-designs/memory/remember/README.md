@@ -21,7 +21,8 @@ index. A new message is *unprocessed* until an extraction that covers it succeed
 
 **Extraction.** `ExtractionScheduler` ticks every 30 s and picks conversations quiet for 10 minutes with
 unprocessed messages, skipping meeting conversations. It saves an `extraction_batches` row for the message
-range first, and a conversation has at most one open batch, so a queued or running job is not sent again. A
+range and the engine requests of all its parts in one transaction, each with `batch_id`. A conversation has at
+most one open batch, so a queued or running job is not sent again, and no crash leaves a batch with no job. A
 failed batch waits 10 minutes, doubling to 6 hours. It leaves out untrusted messages and suppressed ones, splits the rest into ordered parts
 that fit the prompt budget, and sends one `custom` job for each part to `tutti-bot-think`. The output schema
 is a list of `{ type: fact|preference|decision, text (≤ 500), sourceMessageIds }`. The prompt tells the model
