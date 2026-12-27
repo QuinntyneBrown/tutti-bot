@@ -12,6 +12,8 @@
     "check:journeys": "node tools/journeys.mjs --check",
     "postinstall": "npm ci --prefix src/tutti-bot-web && npm ci --prefix src/whatsapp-sidecar",
     "build": "npm --prefix src/tutti-bot-web run build && npm --prefix src/whatsapp-sidecar run build",
+    "start": "npm run build && dotnet build src/TuttiBot.Host && dotnet src/TuttiBot.Host/bin/Debug/net10.0/TuttiBot.Host.dll run --ui src/tutti-bot-web/dist/app/browser --sidecar src/whatsapp-sidecar/dist/sidecar.js",
+    "open": "dotnet src/TuttiBot.Host/bin/Debug/net10.0/TuttiBot.Host.dll open",
     "check:design-system": "node scripts/design-system-source.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:designs": "node scripts/check-detailed-designs.mjs",

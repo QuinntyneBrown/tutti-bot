@@ -5,7 +5,7 @@ using TuttiBot.Infrastructure.Data;
 var command = args.Length > 0 && !args[0].StartsWith('-') ? args[0] : "run";
 string? Value(string name) => Array.IndexOf(args, name) is var at && at >= 0 && at + 1 < args.Length ? args[at + 1] : null;
 
-var options = new HostSettings { DataFolder = Value("--data") ?? DataFolder.Default };
+var options = new HostSettings { DataFolder = Path.GetFullPath(Value("--data") ?? DataFolder.Default) };
 if (Value("--port") is { } port)
 {
     options = options with { Port = int.Parse(port, System.Globalization.CultureInfo.InvariantCulture) };
@@ -16,6 +16,11 @@ if (Value("--ui") is { } ui)
     options = options with { UiFolder = Path.GetFullPath(ui) };
 }
 
+if (Value("--sidecar") is { } sidecar)
+{
+    options = options with { SidecarScript = Path.GetFullPath(sidecar) };
+}
+
 if (command == "open")
 {
     return await OpenCommand.RunAsync(options.DataFolder, print: args.Contains("--print"));
@@ -23,7 +28,7 @@ if (command == "open")
 
 if (command != "run")
 {
-    Console.Error.WriteLine("Usage: TuttiBot.Host [open [--print]] [--data <folder>] [--port <port>] [--ui <folder>]");
+    Console.Error.WriteLine("Usage: TuttiBot.Host [open [--print]] [--data <folder>] [--port <port>] [--ui <folder>] [--sidecar <script>]");
     return 1;
 }
 

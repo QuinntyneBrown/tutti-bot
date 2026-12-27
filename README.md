@@ -1,49 +1,25 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-    <img alt="Bozza" src="docs/assets/logo-light.svg" width="290">
-  </picture>
-</p>
+# Tutti Bot
 
-<p align="center">
-  <strong>A starting point for projects built with coding agents.</strong>
-</p>
+A personal assistant that runs on the owner's computer: bots that remember, watch for changes and ask before
+they do anything that can't be undone. [Tutti](https://github.com/QuinntyneBrown/tutti) does their thinking.
+It looks and behaves like Tutti, using Tutti's design system.
 
-<p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href=".agents/skills/"><img alt="Agent skills" src="https://img.shields.io/badge/agent-skills-187759"></a>
-  <a href="AGENTS.md"><img alt="Shared instructions" src="https://img.shields.io/badge/instructions-AGENTS.md-37496b"></a>
-</p>
+## What works today
 
-<!-- Replace the logo pair, alt text, tagline and badges above with your project branding. -->
+This is the running skeleton that later work extends. The owner can sign in, create a bot and chat with it,
+and a message wakes the bot through a Tutti job. Every other screen says "Not built yet".
 
-## Overview
-
-Bozza gives a new project a shared instruction file and the coding skills from
-[Tutti](https://github.com/QuinntyneBrown/tutti). Replace this paragraph with
-your project name, who it helps and what they can accomplish with it.
-
-## Table of contents
-
-- [Features](#features)
-- [Getting started](#getting-started)
-- [Usage](#usage)
-- [Repository layout](#repository-layout)
-- [Documentation](#documentation)
-- [Contributing](#contributing)
-- [Security](#security)
-- [License](#license)
-
-## Features
-
-- **[Primary feature]** — Describe the main task a user can complete.
-- **[Second feature]** — Explain what makes that task easier.
+Run from a clean checkout, the host cannot yet reach Tutti or WhatsApp: the Windows and macOS credential
+stores that would hold their secrets are not built. Messages are saved and the chat says why no reply comes.
+The tests answer them with test doubles.
 
 ## Getting started
 
 ### Prerequisites
 
+- .NET SDK 10.0.400 or later
 - Node.js 22 or later
+- Git, and Python 3 for the design checks
 
 ### Install and test
 
@@ -54,43 +30,61 @@ npm ci
 npm test
 ```
 
-### Browse the issues
+`npm ci` also installs the web application's and the sidecar's packages, and points Git at the tracked hooks
+in `.githooks`. `npm test` runs the script and document checks, the Angular and sidecar tests, the .NET tests
+and the Playwright journeys. It uses only free ports and temporary folders, so two copies can run at once. It
+reaches no live Tutti, WhatsApp or mail server.
+
+### Start
 
 ```sh
-npm run issues
+npm start
 ```
 
-Then open <http://127.0.0.1:4321>. See [docs/issues](docs/issues/README.md).
+This builds the web application and the sidecar, then runs the host in the foreground on
+`http://127.0.0.1:7420`. In a second terminal, sign in with a one-use link:
 
-## Usage
+```sh
+npm run open
+```
 
-[Show one complete example, including the result a new user should expect.]
+Data is kept in `TuttiBot` under the computer's local application data folder. To try it without touching that
+folder, pass another to both commands: `npm start -- --data <folder> --port <port>` and
+`npm run open -- --data <folder>`. Stop the host with Ctrl+C. Nothing is installed as a service.
+
+### Other commands
+
+| Command | Effect |
+| --- | --- |
+| `npm run build` | Builds the web application and the sidecar. |
+| `npm run build:journeys` | Builds what the browser journeys need, before `npx playwright test`. |
+| `npm run fetch:model` | Downloads the embedding model into `models/` and checks its SHA-256. |
+| `npm run issues` | Browses [the issues](docs/issues/README.md) at <http://127.0.0.1:4321>. |
+| `npm run test:performance` | Times memory search over 10,000 vectors. |
 
 ## Repository layout
 
 | Path | Purpose |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | Add project instructions here. |
-| [CLAUDE.md](CLAUDE.md) and [GEMINI.md](GEMINI.md) | Import the shared instructions. |
-| [.agents/skills/](.agents/skills/) | Agent skills and supporting files |
-| [.claude/skills/](.claude/skills/) | Claude Code skills and supporting files |
-| [docs/assets/](docs/assets/) | Light and dark README logos |
+| `src/TuttiBot.Domain`, `.Application`, `.Infrastructure`, `.Host` | The .NET host |
+| `src/tutti-bot-web` | The Angular application and the copy of `@tutti/components` |
+| `src/whatsapp-sidecar` | Node and Baileys, behind the host |
+| `tests/` | .NET tests, browser journeys in `e2e/`, fake sidecar and mail server in `fakes/` |
+| `tools/tests/doubles/` | The Tutti test double and its scripted agent |
+| `tools/journeys.mjs` | Keeps [the journeys table](docs/journeys.md) in step with the issues |
 
 ## Documentation
 
-[Link to the project guides, requirements and design decisions.]
+- [Architecture](docs/architecture.md) and [decision records](docs/adr/README.md)
+- [Requirements](docs/specs/) and [detailed designs](docs/detailed-designs/README.md)
+- [Screen designs](docs/designs.md), [mocks](docs/mocks/README.md) and [design system](docs/design-system/README.md)
 
 ## Contributing
 
-[Describe how to propose a change and which checks to run before submitting it.]
-
-## Security
-
-[Provide a private channel for reporting vulnerabilities.]
+Every change has an issue in [docs/issues](docs/issues/README.md). [AGENTS.md](AGENTS.md) holds the rules, and
+`npm test` must pass.
 
 ## License
 
-The included skills come from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529)
-under the [MIT License](LICENSE).
-
-[Specify the license for your project.]
+[MIT](LICENSE). The design system, component library and agent skills come from
+[Tutti](https://github.com/QuinntyneBrown/tutti) under its MIT license.
