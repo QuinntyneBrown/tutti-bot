@@ -21,3 +21,6 @@ Each record was proposed by an agent to settle what [the architecture](../archit
 | [0015](0015-untrusted-content-and-restricted-profiles.md) | Contain untrusted content |
 | [0016](0016-screen-design.md) | Layout and behaviour of the screens |
 | [0017](0017-research-limits.md) | What each agent CLI enforces for research, and the arguments to use |
+| [0018](0018-database-and-data-access.md) | SQLite through Microsoft.Data.Sqlite, with plain SQL migrations |
+| [0019](0019-vector-search.md) | Exact vector search in the host, with no vector extension |
+| [0020](0020-embedding-model.md) | all-MiniLM-L6-v2 with ONNX Runtime |
