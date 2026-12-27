@@ -1,0 +1,27 @@
+// Surface, 1px line, 8px radius: text on the left, the switch on the right.
+:host {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+}
+
+.setting-row__text {
+  min-inline-size: 0;
+}
+
+.setting-row__title {
+  // MP text-sm font-medium: 14px on 20px.
+  font: var(--font-weight-medium) var(--font-size-sm) / var(--space-5) var(--font-family-sans);
+}
+
+.setting-row__help {
+  margin-block-start: var(--space-0-5);
+  // MP text-xs: 12px on 16px.
+  font: var(--font-weight-regular) var(--font-size-xs) / var(--space-4) var(--font-family-sans);
+  color: var(--color-fg-subtle);
+}

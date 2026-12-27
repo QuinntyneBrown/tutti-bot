@@ -1,0 +1,17 @@
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  @for (shape of shapes(); track $index) {
+    @if ('path' in shape) {
+      <svg:path [attr.d]="shape.path" />
+    } @else if ('circle' in shape) {
+      <svg:circle [attr.cx]="shape.circle[0]" [attr.cy]="shape.circle[1]" [attr.r]="shape.circle[2]" />
+    } @else {
+      <svg:rect
+        [attr.x]="shape.rect[0]"
+        [attr.y]="shape.rect[1]"
+        [attr.width]="shape.rect[2]"
+        [attr.height]="shape.rect[3]"
+        [attr.rx]="shape.rect[4]"
+      />
+    }
+  }
+</svg>

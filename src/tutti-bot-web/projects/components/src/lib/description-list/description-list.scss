@@ -1,0 +1,50 @@
+// Design system "Description list" (Magic Patterns Fact). Not encapsulated: scoped to `facts`.
+.facts {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+  font: var(--text-body-sm);
+}
+
+.facts--narrow {
+  // MP SettingsDrawer Factory facts: grid-cols-[6rem_minmax(0,1fr)] gap-y-2, no column gap.
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--space-2) 0;
+}
+
+.facts__term {
+  color: var(--color-fg-subtle);
+}
+
+.facts__value {
+  margin: 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.facts__value--mono {
+  font: var(--font-weight-regular) var(--font-size-xs-plus) / var(--line-height-normal) var(--font-family-mono);
+}
+
+.facts__aside {
+  color: var(--color-fg-subtle);
+}
+
+.facts__ok {
+  color: var(--color-success-fg);
+}
+
+.facts__branch {
+  display: inline-flex;
+  max-inline-size: 100%;
+  align-items: center;
+  gap: calc(var(--space-1) * 1.5);
+
+  tutti-icon {
+    flex: none;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    color: var(--color-fg-subtle);
+  }
+}

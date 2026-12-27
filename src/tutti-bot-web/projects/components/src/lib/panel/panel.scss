@@ -1,0 +1,59 @@
+// Panel (MP Factory screen): flat canvas, a head with title and meta, a scroll area.
+:host {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  background-color: var(--color-bg-canvas);
+}
+
+.panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) 0;
+
+  &--center {
+    align-items: center;
+  }
+}
+
+.panel__title {
+  // MP text-sm font-semibold: 14px on 20px.
+  font: var(--font-weight-semibold) var(--font-size-sm) / var(--space-5) var(--font-family-sans);
+  letter-spacing: normal;
+}
+
+.panel__meta {
+  // MP text-xs: 12px on 16px.
+  font: var(--font-weight-regular) var(--font-size-xs) / var(--space-4) var(--font-family-sans);
+  color: var(--color-fg-muted);
+
+  &--mono {
+    font-family: var(--font-family-mono);
+    color: var(--color-fg-subtle);
+  }
+}
+
+.panel__scroll {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+
+  &--ruled {
+    border-block-start: var(--border-width-hairline) solid var(--color-border-default);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+}
+
+// 24px side padding from 640 px (--layout-breakpoint-sm).
+@media (min-width: 40rem) {
+  .panel__head {
+    padding-inline: var(--space-6);
+  }
+}

@@ -1,0 +1,173 @@
+// Magic Patterns Button (design system .btn): 36px tall, 8px radius, 14px
+// semibold. Primary fills Signal strong, danger the danger solid; secondary is
+// the surface with a 1px line; ghost is quiet text that gains a raised ground.
+:host {
+  // Component tokens (tier 3): each aliases a semantic token.
+  --button-bg: var(--color-bg-surface);
+  --button-fg: var(--color-fg-default);
+  --button-border: var(--color-border-default);
+  --button-bg-hover: var(--color-bg-subtle);
+  --button-fg-hover: var(--button-fg);
+  --button-bg-active: var(--color-bg-subtle-hover);
+  --button-gap: calc(var(--space-1) + var(--space-0-5)); // 6px
+  --button-padding-inline: calc(var(--space-3) + var(--space-0-5)); // 14px
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  min-block-size: var(--control-height-md);
+  padding-block: 0;
+  padding-inline: var(--button-padding-inline);
+  border: var(--border-width-hairline) solid var(--button-border);
+  border-radius: var(--radius-md);
+  background-color: var(--button-bg);
+  color: var(--button-fg);
+  font: var(--font-weight-semibold) var(--font-size-sm) / 1 var(--font-family-sans);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    background-color: var(--button-bg-hover);
+    color: var(--button-fg-hover);
+  }
+
+  &:active {
+    background-color: var(--button-bg-active);
+    transform: scale(0.97);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+  }
+
+  &[aria-busy='true'] {
+    pointer-events: none;
+  }
+}
+
+:host(.button--primary) {
+  --button-bg: var(--color-accent);
+  --button-fg: var(--color-fg-on-accent);
+  --button-border: transparent;
+  --button-bg-hover: var(--color-accent-hover);
+  --button-bg-active: var(--color-accent-active);
+}
+
+:host(.button--danger) {
+  --button-bg: var(--color-danger-solid);
+  --button-fg: var(--color-fg-on-danger);
+  --button-border: transparent;
+  --button-bg-hover: var(--color-danger-solid-hover);
+  --button-bg-active: var(--color-accent-active);
+}
+
+:host(.button--ghost) {
+  --button-bg: transparent;
+  --button-border: transparent;
+  --button-fg: var(--color-fg-muted);
+  --button-fg-hover: var(--color-fg-default);
+}
+
+// The low-emphasis entry to a destructive step ("Leave factory").
+:host(.button--danger-quiet) {
+  --button-bg: transparent;
+  --button-border: transparent;
+  --button-fg: var(--color-danger-fg);
+}
+
+:host(.button--link) {
+  --button-bg: transparent;
+  --button-border: transparent;
+  --button-fg: var(--color-fg-link);
+  --button-bg-hover: transparent;
+  --button-bg-active: transparent;
+
+  min-block-size: var(--target-min);
+  padding-inline: 0;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Floating pill ("Jump to latest").
+:host(.button--pill) {
+  min-block-size: var(--control-height-sm);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-3);
+  font-size: var(--font-size-xs);
+}
+
+:host(.button--sm) {
+  min-block-size: var(--control-height-sm);
+  padding-inline: calc(var(--space-1) * 2.5); // 10px
+}
+
+:host(.button--lg) {
+  min-block-size: var(--control-height-lg);
+  padding-inline: var(--space-6);
+  font-size: var(--font-size-md);
+}
+
+:host(.button--block) {
+  display: flex;
+  inline-size: 100%;
+}
+
+.button__label:empty {
+  display: none;
+}
+
+@media (max-width: 35.999rem) {
+  :host(.button--collapse) {
+    inline-size: var(--control-height-md);
+    padding-inline: 0;
+
+    .button__label {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+}
+
+.button__spinner {
+  animation: button-spin 0.8s linear infinite;
+}
+
+@keyframes button-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (forced-colors: active) {
+  :host {
+    forced-color-adjust: none;
+    border: var(--border-width-hairline) solid CanvasText;
+  }
+
+  :host(.button--primary),
+  :host(.button--danger) {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}

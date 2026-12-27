@@ -1,0 +1,43 @@
+// Magic Patterns Field: label, control, then help or error. Gap 6px.
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-1) * 1.5);
+  min-inline-size: 0;
+}
+
+.field__label {
+  // MP text-sm font-medium: 14px on 20px.
+  font: var(--font-weight-medium) var(--font-size-sm) / var(--space-5) var(--font-family-sans);
+  color: var(--color-fg-default);
+}
+
+.field__optional {
+  margin-inline-start: calc(var(--space-1) * 1.5);
+  color: var(--color-fg-subtle);
+  font-weight: var(--font-weight-regular);
+}
+
+.field__help {
+  // MP text-xs: 12px on 16px.
+  font: var(--font-weight-regular) var(--font-size-xs) / var(--space-4) var(--font-family-sans);
+  color: var(--color-fg-subtle);
+}
+
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-1) * 1.5);
+  font: var(--font-weight-regular) var(--font-size-xs) / var(--space-4) var(--font-family-sans);
+  color: var(--color-danger-fg);
+
+  tutti-icon {
+    inline-size: calc(var(--space-3) + var(--space-0-5));
+    block-size: calc(var(--space-3) + var(--space-0-5));
+  }
+}
+
+.field__warning {
+  font: var(--font-weight-regular) var(--font-size-xs) / var(--space-4) var(--font-family-sans);
+  color: var(--color-warning-fg);
+}

@@ -1,3 +1,8 @@
 node_modules/
 test-results/
 playwright-report/
+dist/
+out-tsc/
+.angular/
+coverage/
+.DS_Store

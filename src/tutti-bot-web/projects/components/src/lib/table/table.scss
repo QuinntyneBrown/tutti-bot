@@ -1,0 +1,75 @@
+// Quiet tables (design system "Table"). Not encapsulated: rules are scoped to the BEM blocks.
+.table-wrap {
+  display: block;
+  overflow-x: auto;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font: var(--text-body-sm);
+
+  th,
+  td {
+    text-align: start;
+    padding: calc(var(--space-1) * 2.5) var(--space-3);
+    border-block-start: 1px solid var(--color-border-default);
+    vertical-align: middle;
+  }
+
+  thead th {
+    border-block-start: 0;
+    padding-block: var(--space-2);
+    font: var(--font-weight-medium) var(--font-size-xs) / var(--line-height-normal) var(--font-family-sans);
+    color: var(--color-fg-subtle);
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    transition: background-color var(--duration-fast) var(--ease-standard);
+
+    &:hover,
+    &[aria-selected='true'] {
+      background: var(--color-bg-surface);
+    }
+  }
+
+  td.num,
+  th.num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Flush (MP Clients): no box; rules above and below the head and under every row.
+.table-wrap--flush {
+  border: 0;
+  border-radius: 0;
+
+  .table {
+    thead th {
+      border-block: var(--border-width-hairline) solid var(--color-border-default);
+    }
+
+    td {
+      border-block-start: 0;
+      border-block-end: var(--border-width-hairline) solid var(--color-border-default);
+      padding-block: var(--space-3);
+    }
+
+    th:first-child,
+    td:first-child {
+      padding-inline-start: 0;
+    }
+
+    tbody tr:hover {
+      background: none;
+    }
+  }
+}
+
+.table--fixed {
+  table-layout: fixed;
+}

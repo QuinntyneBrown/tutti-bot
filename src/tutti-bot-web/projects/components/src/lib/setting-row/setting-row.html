@@ -1,0 +1,14 @@
+<div class="setting-row__text">
+  <p class="setting-row__title">{{ title() }}</p>
+  @if (help()) {
+    <p class="setting-row__help" role="status">{{ help() }}</p>
+  }
+  <ng-content />
+</div>
+<tutti-switch
+  [label]="ariaLabel() || title()"
+  [(checked)]="checked"
+  [manual]="manual()"
+  [disabled]="disabled()"
+  (toggleRequest)="toggleRequest.emit($event)"
+/>

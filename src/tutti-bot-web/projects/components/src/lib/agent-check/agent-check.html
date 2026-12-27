@@ -1,0 +1,12 @@
+@if (showName()) { <span class="agent-check__name">{{ name() }}</span> }
+<span class="agent-check__status" [class.agent-check__status--missing]="!installed()"
+  ><tutti-icon
+    class="agent-check__status-icon"
+    [class.agent-check__status-icon--missing]="!installed()"
+    [name]="installed() ? 'circle-check' : 'triangle-alert'"
+  />{{ status() }}</span
+>
+<span class="agent-check__detail" [attr.title]="detail() || null">{{ detail() }}</span>
+<button tutti-button variant="ghost" size="sm" [busy]="checking()" (click)="checkAgain.emit()">
+  <tutti-icon name="refresh-cw" />Check again
+</button>

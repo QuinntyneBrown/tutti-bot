@@ -1,0 +1,8 @@
+<tutti-setting-row
+  title="Accept jobs from Studio"
+  [ariaLabel]="ariaLabel()"
+  help="Pausing never stops a running job."
+  [(checked)]="accept"
+  [manual]="manual()"
+  (toggleRequest)="requests.push($event)"
+/>
