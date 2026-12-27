@@ -5,7 +5,7 @@
 
 ## Context
 
-Planning the delivery compared the requirements with the detailed designs,
+Planning the [delivery](../issues/implementation-plan.md) compared the requirements with the detailed designs,
 the mocks and the design system. A few points did not agree or had no control. None changes the architecture,
 and no design system component is added.
 
