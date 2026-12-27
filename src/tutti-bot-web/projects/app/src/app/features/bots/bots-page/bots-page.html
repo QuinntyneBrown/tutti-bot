@@ -1,0 +1,58 @@
+<header class="bots__header">
+  <div>
+    <h1>Bots</h1>
+    @if (summary()) {
+      <p class="page-subtitle">{{ summary() }}</p>
+    }
+  </div>
+  <button
+    tutti-button
+    variant="primary"
+    [disabled]="!connection.reachable()"
+    (click)="creating.set(true)"
+  >
+    New bot
+  </button>
+</header>
+
+@if (bots.hasValue()) {
+  @if (bots.value().length === 0) {
+    <tutti-empty-state
+      heading="No bots yet"
+      text="A bot has a purpose, goals and its own memory. It watches for changes and asks before anything it can’t undo."
+    >
+      <button tutti-button variant="primary" (click)="creating.set(true)">
+        Create your first bot
+      </button>
+    </tutti-empty-state>
+  } @else {
+    <div class="bots__grid">
+      @for (bot of bots.value(); track bot.id) {
+        <section tutti-card [heading]="bot.name" [headingLevel]="2">
+          <tutti-badge tuttiCardAside>{{ bot.status }}</tutti-badge>
+          <p class="bots__purpose">{{ bot.purpose }}</p>
+          <ng-container tuttiCardFooter>
+            <a tutti-button variant="ghost" size="sm" [routerLink]="['/bots', bot.id, 'profile']">
+              Set up
+            </a>
+            <a tutti-button size="sm" [routerLink]="['/bots', bot.id, 'chat']">
+              Chat with {{ bot.name }}
+            </a>
+          </ng-container>
+        </section>
+      }
+    </div>
+  }
+} @else if (bots.error()) {
+  <tutti-alert tone="danger" heading="Your bots didn’t load">
+    Nothing was changed.
+    <ng-container tuttiAlertActions>
+      <button tutti-button size="sm" (click)="bots.reload()">Try again</button>
+    </ng-container>
+  </tutti-alert>
+} @else {
+  <tutti-skeleton shape="title" width="w-2-3" />
+  <tutti-skeleton width="fill" />
+}
+
+<app-bot-create-dialog [(open)]="creating" (created)="bots.reload()" />

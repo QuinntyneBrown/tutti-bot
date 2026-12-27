@@ -1,0 +1,9 @@
+.sign-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &__command {
+    margin: 0;
+  }
+}

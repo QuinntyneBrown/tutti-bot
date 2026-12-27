@@ -102,6 +102,7 @@ for each application's address.
 | `src/tutti-bot-web/projects/components/src/lib/wrapping-row/wrapping-row.spec.host.html` | `ce61aa6d839f` | Added: the wrapping row component. |
 | `src/tutti-bot-web/projects/components/src/lib/wrapping-row/wrapping-row.spec.ts` | `0136d373018f` | Added: the wrapping row component. |
 | `src/tutti-bot-web/projects/components/src/lib/wrapping-row/wrapping-row.ts` | `444c791dc658` | Added: the wrapping row component. |
+| `src/tutti-bot-web/projects/components/src/styles/headings.scss` | `185bf3d6dbdb` | Added: the design system's page headings, which Tutti styles only in its application. |
 | `src/tutti-bot-web/projects/components/src/public-api.ts` | `c94f656fef4e` | Exports the additions. |
 
 ## Additions
@@ -129,19 +130,18 @@ adaptations of files in Tutti's `frontend/`, so the check does not compare them.
 
 | Here | From `frontend/` | Necessary difference |
 | --- | --- | --- |
-| `package.json` | `package.json` | Only the library's dependencies, at the same version ranges. No app, Monaco or Playwright. |
-| `package-lock.json` | `package-lock.json` | Reduced by npm to those dependencies, so they resolve to the versions Tutti locks. |
-| `angular.json` | `angular.json` | Only the `components` project. |
-| `tsconfig.json` | `tsconfig.json` | References only the library's two projects. |
+| `package.json` | `package.json` | The library's dependencies at the same version ranges, and the router and QR encoder of Tutti Bot's application. No Monaco or Playwright. |
+| `package-lock.json` | `package-lock.json` | Reduced by npm to those dependencies, so the shared ones resolve to the versions Tutti locks. |
+| `angular.json` | `angular.json` | The `components` library and Tutti Bot's `app`. |
+| `tsconfig.json` | `tsconfig.json` | References the library's and the application's projects. |
 | `scripts/sync-tokens.mjs` | `scripts/sync-tokens.mjs` | The path to `docs/design-system/` is one level deeper. Its generated header is unchanged, so `_tokens.scss` is too. |
 | `.prettierrc`, `.editorconfig` | the same | None. |
 
 Run `npm ci` and `npm test` in the repository root. The root scripts install and test this
 workspace.
 
-The brand icons and the web app manifest in Tutti's `frontend/projects/tutti/public/` belong to the
-Tutti application, not the library. They are not copied; the Tutti Bot application does not exist
-yet.
+Tutti Bot's application is in `projects/app`. Its favicon and touch icon are copies of Tutti's brand icons
+at the commit above, in `projects/app/public/`. Tutti's web app manifest and service worker are not copied.
 
 ## Known limits of the copy
 

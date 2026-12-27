@@ -5,9 +5,10 @@
   "packageManager": "npm@11.19.1",
   "scripts": {
     "ng": "ng",
-    "build": "ng build components",
+    "build": "ng build components && ng build app",
     "sync:tokens": "node scripts/sync-tokens.mjs",
-    "test": "node scripts/sync-tokens.mjs --check && ng build components && ng test components --watch=false"
+    "test": "node scripts/sync-tokens.mjs --check && ng build components && ng test components --watch=false && ng test app --watch=false && ng build app",
+    "build:app": "ng build app"
   },
   "dependencies": {
     "@angular/cdk": "^22.3.4",
@@ -16,8 +17,10 @@
     "@angular/core": "^22.3.0",
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.4",
     "@fontsource-variable/inter": "^5.3.2",
     "@fontsource/jetbrains-mono": "^5.3.1",
+    "qrcode-generator": "^2.0.4",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

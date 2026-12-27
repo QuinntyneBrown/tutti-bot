@@ -1,0 +1,81 @@
+@if (bot.hasValue() && latest.hasValue()) {
+  @let name = bot.value().name;
+  <header class="chat-page__header">
+    <h1>Chat with {{ name }}</h1>
+  </header>
+
+  @if (more()) {
+    <div>
+      <button tutti-button variant="ghost" size="sm" (click)="showEarlier()">
+        Show 50 earlier messages
+      </button>
+    </div>
+  }
+
+  @if (messages().length === 0) {
+    <tutti-empty-state
+      [heading]="'Say hello to ' + name"
+      [text]="
+        'Ask for something, or tell ' +
+        name +
+        ' something worth remembering. Every message is saved.'
+      "
+    />
+  }
+  <ol tutti-chat [attr.aria-label]="'Messages with ' + name">
+    @for (message of messages(); track message.id) {
+      <li
+        tutti-chat-message
+        [author]="author(message, name)"
+        [time]="(message.at | date: 'HH:mm') ?? undefined"
+        [own]="message.sender === 'Owner'"
+      >
+        @if (message.untrusted) {
+          <tutti-badge tuttiChatFlag>From outside · unconfirmed</tutti-badge>
+        }
+        {{ message.text }}
+      </li>
+    }
+    @if (latest.value().reply.pending) {
+      <li tutti-chat-message [pending]="name + ' is thinking…'"></li>
+    }
+  </ol>
+
+  @if (latest.value().reply.detail; as detail) {
+    <tutti-alert tone="warning">{{ detail }}</tutti-alert>
+  }
+
+  <form class="chat-page__composer" (submit)="send($event)">
+    @if (notSent()) {
+      <tutti-alert tone="danger" heading="Not sent">Your message is still here.</tutti-alert>
+    }
+    <tutti-form-field
+      [label]="'Message to ' + name"
+      help="Up to 4,000 characters. Prompts, including recalled memories, go to your AI provider."
+      [error]="tooLong() ? '4,000 characters at most.' : ''"
+    >
+      <tutti-textarea [(value)]="draft" [rows]="2" />
+    </tutti-form-field>
+    <div class="chat-page__actions">
+      <button
+        tutti-button
+        variant="primary"
+        type="submit"
+        [busy]="sending()"
+        [disabled]="!canSend()"
+      >
+        Send
+      </button>
+    </div>
+  </form>
+} @else if (bot.error() || latest.error()) {
+  <tutti-alert tone="danger" heading="This chat didn’t load">
+    Your messages are kept.
+    <ng-container tuttiAlertActions>
+      <button tutti-button size="sm" (click)="bot.reload(); latest.reload()">Try again</button>
+    </ng-container>
+  </tutti-alert>
+} @else {
+  <tutti-skeleton shape="title" width="w-2-3" />
+  <tutti-skeleton width="fill" />
+}

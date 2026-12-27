@@ -1,0 +1,23 @@
+import { HttpErrorResponse, type HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { catchError, throwError } from 'rxjs';
+import { Session } from './session';
+import { SESSION_HEADER } from './session-header';
+
+export const sessionInterceptor: HttpInterceptorFn = (request, next) => {
+  if (!request.url.startsWith('/api/')) return next(request);
+  const session = inject(Session);
+  const router = inject(Router);
+  const token = session.token();
+  const signed = token ? request.clone({ setHeaders: { [SESSION_HEADER]: token } }) : request;
+  return next(signed).pipe(
+    catchError((error: unknown) => {
+      if (error instanceof HttpErrorResponse && error.status === 401) {
+        session.end();
+        void router.navigate(['/sign-in'], { fragment: 'expired' });
+      }
+      return throwError(() => error);
+    }),
+  );
+};

@@ -1,0 +1,10 @@
+@if (bots.hasValue() && bots.value().length === 0) {
+  <h1>No bots yet</h1>
+  <tutti-empty-state heading="Create a bot first" text="This screen belongs to one bot.">
+    <a tutti-button variant="primary" routerLink="/bots">Go to bots</a>
+  </tutti-empty-state>
+} @else if (bots.error()) {
+  <tutti-alert tone="danger">Your bots didn’t load. Reload the page to try again.</tutti-alert>
+} @else {
+  <tutti-skeleton shape="title" width="w-2-3" />
+}

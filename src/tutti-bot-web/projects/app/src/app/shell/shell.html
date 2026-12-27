@@ -1,0 +1,27 @@
+<tutti-app-frame>
+  <tutti-top-bar brandHref="/bots" [themeToggle]="false" (click)="home($event)">
+    <button
+      tutti-icon-button
+      class="app-shell__menu"
+      label="Open navigation"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="menuOpen.set(true)"
+    >
+      <tutti-icon name="ellipsis" />
+    </button>
+    <tutti-theme-toggle />
+  </tutti-top-bar>
+  <tutti-app-shell>
+    <tutti-sidebar-navigation [groups]="groups()" (navigate)="open($event)" />
+    @if (!connection.reachable()) {
+      <tutti-banner tuttiAppShellHeader tone="danger">
+        Host not answering. Changes are off until it answers again.
+      </tutti-banner>
+    }
+    <router-outlet />
+  </tutti-app-shell>
+</tutti-app-frame>
+
+<tutti-drawer heading="Navigation" [padded]="false" [(open)]="menuOpen">
+  <tutti-sidebar-navigation open [groups]="groups()" (navigate)="open($event)" />
+</tutti-drawer>

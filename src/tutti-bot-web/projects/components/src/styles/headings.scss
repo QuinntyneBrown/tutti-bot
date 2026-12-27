@@ -1,0 +1,18 @@
+// Page headings of the design system's stylesheet (assets/components.css), which the library's
+// components do not need and an application's pages do.
+h1 {
+  font: var(--text-h1);
+  letter-spacing: var(--letter-spacing-tight);
+  text-wrap: balance;
+}
+
+h2 {
+  font: var(--text-h2);
+  letter-spacing: var(--letter-spacing-tight);
+  text-wrap: balance;
+}
+
+.page-subtitle {
+  margin-block-start: var(--space-1);
+  color: var(--color-fg-muted);
+}

@@ -1,0 +1,29 @@
+import { type Locator, type Page } from '@playwright/test';
+
+export class BotsPage {
+  readonly heading: Locator;
+  readonly newBot: Locator;
+  private readonly dialog: Locator;
+
+  constructor(private readonly page: Page) {
+    this.heading = page.getByRole('heading', { level: 1, name: 'Bots' });
+    this.newBot = page.getByRole('button', { name: 'New bot' });
+    this.dialog = page.getByRole('dialog', { name: 'New bot' });
+  }
+
+  async create(name: string, purpose: string): Promise<void> {
+    await this.newBot.click();
+    await this.dialog.getByRole('textbox', { name: 'Name' }).fill(name);
+    await this.dialog.getByRole('textbox', { name: 'Purpose' }).fill(purpose);
+    await this.dialog.getByRole('button', { name: 'Create bot' }).click();
+    await this.dialog.waitFor({ state: 'hidden' });
+  }
+
+  row(name: string): Locator {
+    return this.page.getByRole('region', { name });
+  }
+
+  chatLink(name: string): Locator {
+    return this.page.getByRole('link', { name: `Chat with ${name}` });
+  }
+}

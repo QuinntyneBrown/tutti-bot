@@ -1,0 +1,28 @@
+<tutti-dialog heading="New bot" [(open)]="open" [busy]="busy()">
+  <div class="bot-form">
+    @if (failed()) {
+      <tutti-alert tone="danger">The bot wasn’t created. Try again.</tutti-alert>
+    }
+    <tutti-form-field label="Name" help="1 to 60 characters." [error]="nameError()">
+      <tutti-text-field [(value)]="name" />
+    </tutti-form-field>
+    <tutti-form-field label="Purpose" [error]="purposeError()">
+      <tutti-textarea [(value)]="purpose" [rows]="4" [maxlength]="2000" counter />
+    </tutti-form-field>
+    <p class="bot-form__note">
+      The new bot starts with the default policy and limits. You can change both afterwards.
+    </p>
+  </div>
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" (click)="open.set(false)">Cancel</button>
+    <button
+      tutti-button
+      variant="primary"
+      [busy]="busy()"
+      [disabled]="!connection.reachable()"
+      (click)="create()"
+    >
+      Create bot
+    </button>
+  </ng-container>
+</tutti-dialog>
