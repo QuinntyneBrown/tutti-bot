@@ -10,16 +10,16 @@
     "issues": "node tools/issues-viewer/server.mjs",
     "prepare": "node tools/install-hooks.mjs",
     "check:journeys": "node tools/journeys.mjs --check",
-    "postinstall": "npm ci --prefix src/tutti-bot-web",
-    "build": "npm --prefix src/tutti-bot-web run build",
+    "postinstall": "npm ci --prefix src/tutti-bot-web && npm ci --prefix src/whatsapp-sidecar",
+    "build": "npm --prefix src/tutti-bot-web run build && npm --prefix src/whatsapp-sidecar run build",
     "check:design-system": "node scripts/design-system-source.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:designs": "node scripts/check-detailed-designs.mjs",
-    "test:dotnet": "dotnet restore TuttiBot.slnx --locked-mode && dotnet test TuttiBot.slnx --no-restore",
+    "test:dotnet": "npm --prefix src/whatsapp-sidecar run build && dotnet restore TuttiBot.slnx --locked-mode && dotnet test TuttiBot.slnx --no-restore",
     "test:performance": "dotnet run -c Release --project tests/TuttiBot.Performance",
     "pretest": "playwright install chromium",
-    "test": "node --test scripts/*.test.mjs tools/tests/*.test.mjs && npm run check:design-system && npm run check:contrast && npm run check:designs && npm run check:journeys && npm --prefix src/tutti-bot-web test && npm run test:dotnet && playwright test",
-    "build:journeys": "npm --prefix src/tutti-bot-web run build && dotnet build tests/TuttiBot.TestHost"
+    "test": "node --test scripts/*.test.mjs tools/tests/*.test.mjs && npm run check:design-system && npm run check:contrast && npm run check:designs && npm run check:journeys && npm --prefix src/tutti-bot-web test && npm --prefix src/whatsapp-sidecar test && npm run test:dotnet && playwright test",
+    "build:journeys": "npm run build && dotnet build tests/TuttiBot.TestHost"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

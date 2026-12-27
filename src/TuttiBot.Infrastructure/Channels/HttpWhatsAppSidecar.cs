@@ -1,0 +1,39 @@
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using TuttiBot.Application.Channels;
+
+namespace TuttiBot.Infrastructure.Channels;
+
+public sealed class HttpWhatsAppSidecar(HttpClient http, SidecarSession session) : IWhatsAppSidecar
+{
+    public Task PairAsync(CancellationToken stopping) => PostAsync("pair", null, stopping);
+
+    public Task UnpairAsync(CancellationToken stopping) => PostAsync("unpair", null, stopping);
+
+    public Task SendAsync(string deliveryId, string messageId, string to, string text, CancellationToken stopping) =>
+        PostAsync("send", JsonContent.Create(new { deliveryId, messageId, to, text }), stopping);
+
+    private async Task PostAsync(string path, HttpContent? body, CancellationToken stopping)
+    {
+        var (port, secret) = (session.Port, session.Secret);
+        if (port == 0 || secret is null)
+        {
+            throw new SidecarUnavailableException("The WhatsApp sidecar is not running.");
+        }
+
+        using var request = new HttpRequestMessage(HttpMethod.Post, $"http://127.0.0.1:{port}/{path}") { Content = body };
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", secret);
+        try
+        {
+            using var response = await http.SendAsync(request, stopping);
+            if (!response.IsSuccessStatusCode)
+            {
+                throw new SidecarUnavailableException($"The WhatsApp sidecar answered {(int)response.StatusCode}.");
+            }
+        }
+        catch (HttpRequestException failure)
+        {
+            throw new SidecarUnavailableException("The WhatsApp sidecar did not answer.", failure);
+        }
+    }
+}

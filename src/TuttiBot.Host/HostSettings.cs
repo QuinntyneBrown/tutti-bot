@@ -12,6 +12,11 @@ public sealed record HostSettings
 
     public string UiFolder { get; init; } = Path.Combine(AppContext.BaseDirectory, "wwwroot");
 
+    /// <summary>The WhatsApp sidecar is not started when this file is absent.</summary>
+    public string SidecarScript { get; init; } = Path.Combine(AppContext.BaseDirectory, "sidecar", "sidecar.js");
+
+    public string NodePath { get; init; } = "node";
+
     /// <summary>How often unfinished jobs are read.</summary>
     public TimeSpan PollInterval { get; init; } = TimeSpan.FromSeconds(2);
 }

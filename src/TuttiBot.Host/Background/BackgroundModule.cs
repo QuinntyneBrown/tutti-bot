@@ -10,5 +10,6 @@ public sealed class BackgroundModule : IServiceModule
         services.AddHostedService<EngineSenderService>();
         services.AddHostedService<EngineFollowerService>();
         services.AddHostedService<HeldReleaserService>();
+        services.AddHostedService<SidecarSupervisor>();
     }
 }

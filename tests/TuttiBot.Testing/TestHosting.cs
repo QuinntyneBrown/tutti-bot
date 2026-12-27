@@ -11,7 +11,11 @@ namespace TuttiBot.Testing;
 public static class TestHosting
 {
     public static async Task<RunningHost> StartAsync(
-        HostSettings settings, Uri? tutti = null, string? token = null, ICrashPoint? crash = null)
+        HostSettings settings,
+        Uri? tutti = null,
+        string? token = null,
+        ICrashPoint? crash = null,
+        Action<IServiceCollection>? replace = null)
     {
         var pump = new ClockPump();
         var secrets = new InMemorySecretStore();
@@ -31,6 +35,8 @@ public static class TestHosting
                 {
                     services.AddSingleton(crash);
                 }
+
+                replace?.Invoke(services);
             });
             if (tutti is not null)
             {
