@@ -1,13 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component, inject, model, output, signal } from '@angular/core';
 import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  linkedSignal,
-  model,
-  output,
-} from '@angular/core';
+  FormField as BoundField,
+  form,
+  submit,
+  type ValidationError,
+} from '@angular/forms/signals';
 import {
   Alert,
   Button,
@@ -17,15 +15,19 @@ import {
   TextField,
   Textarea,
 } from '@tutti/components';
+import { firstValueFrom } from 'rxjs';
 import { HostConnection } from '../../../core/events/host-connection';
 import { BotsApi } from '../bots-api';
 import { type FieldErrors } from '../field-errors';
+import { type NewBot } from '../new-bot';
+
+const EMPTY: NewBot = { name: '', purpose: '' };
 
 @Component({
   selector: 'app-bot-create-dialog',
   templateUrl: './bot-create-dialog.html',
   styleUrl: './bot-create-dialog.scss',
-  imports: [Alert, Button, Dialog, DialogFooter, FormField, TextField, Textarea],
+  imports: [Alert, BoundField, Button, Dialog, DialogFooter, FormField, TextField, Textarea],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BotCreateDialog {
@@ -35,32 +37,44 @@ export class BotCreateDialog {
   readonly open = model(false);
   readonly created = output<void>();
 
-  // Each opening starts empty.
-  protected readonly name = linkedSignal({ source: this.open, computation: () => '' });
-  protected readonly purpose = linkedSignal({ source: this.open, computation: () => '' });
-  protected readonly errors = linkedSignal<boolean, FieldErrors>({
-    source: this.open,
-    computation: () => ({}),
-  });
-  protected readonly failed = linkedSignal({ source: this.open, computation: () => false });
-  protected readonly busy = linkedSignal({ source: this.open, computation: () => false });
-  protected readonly nameError = computed(() => this.errors()['name']?.join(' ') ?? '');
-  protected readonly purposeError = computed(() => this.errors()['purpose']?.join(' ') ?? '');
+  private readonly bot = signal<NewBot>(EMPTY);
+  protected readonly form = form(this.bot);
+  protected readonly failed = signal(false);
+
+  /** The next opening starts empty. */
+  protected close(): void {
+    this.open.set(false);
+    this.failed.set(false);
+    this.form().reset(EMPTY);
+  }
 
   protected create(): void {
-    this.busy.set(true);
     this.failed.set(false);
-    this.errors.set({});
-    this.api.create({ name: this.name(), purpose: this.purpose() }).subscribe({
-      next: () => {
-        this.open.set(false);
-        this.created.emit();
-      },
-      error: (error: HttpErrorResponse) => {
-        this.busy.set(false);
-        if (error.status === 400 && error.error?.errors) this.errors.set(error.error.errors);
-        else this.failed.set(true);
-      },
+    void submit(this.form, async () => {
+      try {
+        await firstValueFrom(this.api.create(this.bot()));
+      } catch (error) {
+        return this.refused(error as HttpErrorResponse);
+      }
+      this.close();
+      this.created.emit();
+      return undefined;
     });
+  }
+
+  /** What the host says about a field stays on it until the field changes. */
+  private refused(error: HttpErrorResponse): ValidationError.WithFieldTree[] | undefined {
+    const errors: FieldErrors | undefined = error.status === 400 ? error.error?.errors : undefined;
+    if (!errors) {
+      this.failed.set(true);
+      return undefined;
+    }
+    return (['name', 'purpose'] as const).flatMap((field) =>
+      (errors[field] ?? []).map((message) => ({
+        kind: 'refused',
+        message,
+        fieldTree: this.form[field],
+      })),
+    );
   }
 }

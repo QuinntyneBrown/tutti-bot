@@ -18,9 +18,10 @@ describe('Shell', () => {
       ],
     });
     fixture = TestBed.createComponent(Shell);
+    fixture.autoDetectChanges();
     page = fixture.nativeElement;
     await TestBed.inject(Router).navigateByUrl('/bots/b1/chat');
-    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(0);
   });
 
   afterEach(() => {
@@ -63,13 +64,12 @@ describe('Shell', () => {
 
   it('opens the navigation from the menu button and closes it after a choice', async () => {
     page.querySelector<HTMLButtonElement>('[aria-label="Open navigation"]')!.click();
-    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(0);
     const drawer = page.querySelector('[role="dialog"]')!;
     expect(drawer).toBeTruthy();
 
     (drawer.querySelector('a[href="/health"]') as HTMLAnchorElement).click();
     await vi.advanceTimersByTimeAsync(0);
-    fixture.detectChanges();
 
     expect(page.querySelector('[role="dialog"]')).toBeNull();
   });
@@ -78,7 +78,7 @@ describe('Shell', () => {
     expect(page.textContent).not.toContain('Host not answering');
 
     await vi.advanceTimersByTimeAsync(10_000);
-    fixture.detectChanges();
+    TestBed.tick();
 
     expect(page.textContent).toContain('Host not answering');
   });

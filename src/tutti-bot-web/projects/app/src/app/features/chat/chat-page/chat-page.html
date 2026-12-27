@@ -52,16 +52,16 @@
     <tutti-form-field
       [label]="'Message to ' + name"
       help="Up to 4,000 characters. Prompts, including recalled memories, go to your AI provider."
-      [error]="tooLong() ? '4,000 characters at most.' : ''"
+      [error]="composer.text().errors()[0]?.message ?? ''"
     >
-      <tutti-textarea [(value)]="draft" [rows]="2" />
+      <tutti-textarea [formField]="composer.text" [rows]="2" />
     </tutti-form-field>
     <div class="chat-page__actions">
       <button
         tutti-button
         variant="primary"
         type="submit"
-        [busy]="sending()"
+        [busy]="composer().submitting()"
         [disabled]="!canSend()"
       >
         Send

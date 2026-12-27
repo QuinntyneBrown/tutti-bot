@@ -18,14 +18,16 @@ describe('BotsPage', () => {
     });
     server = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(BotsPage);
+    fixture.autoDetectChanges();
     page = fixture.nativeElement;
     await settle();
   });
 
+  // `whenStable` would wait for the requests the test answers itself, so the application is ticked instead.
   async function settle(): Promise<void> {
-    fixture.detectChanges();
+    TestBed.tick();
     await new Promise((resolve) => setTimeout(resolve));
-    fixture.detectChanges();
+    TestBed.tick();
   }
 
   async function answer(bots: unknown[]): Promise<void> {
@@ -68,6 +70,7 @@ describe('BotsPage', () => {
     await settle();
 
     button('Create bot').click();
+    await settle();
     const request = server.expectOne({ method: 'POST', url: '/api/bots' });
     expect(request.request.body).toEqual({ name: 'Scout', purpose: 'Watch synthetic prices' });
     request.flush(SCOUT, { status: 201, statusText: 'Created' });
@@ -87,6 +90,7 @@ describe('BotsPage', () => {
     await settle();
 
     button('Create bot').click();
+    await settle();
     server
       .expectOne({ method: 'POST', url: '/api/bots' })
       .flush(

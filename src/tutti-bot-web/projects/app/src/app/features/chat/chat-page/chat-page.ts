@@ -7,6 +7,7 @@ import {
   input,
   linkedSignal,
 } from '@angular/core';
+import { FormField as BoundField, form, maxLength, submit } from '@angular/forms/signals';
 import {
   Alert,
   AlertActions,
@@ -19,6 +20,7 @@ import {
   Skeleton,
   Textarea,
 } from '@tutti/components';
+import { firstValueFrom } from 'rxjs';
 import { HostConnection } from '../../../core/events/host-connection';
 import { reloadOnChange } from '../../../shared/reload-on-change';
 import { BotsApi } from '../../bots/bots-api';
@@ -36,6 +38,7 @@ const LONGEST = 4000;
     Alert,
     AlertActions,
     Badge,
+    BoundField,
     Button,
     Chat,
     ChatMessage,
@@ -78,12 +81,14 @@ export class ChatPage {
   protected readonly more = computed(
     () => this.earlierMore() ?? (this.latest.hasValue() && this.latest.value().more),
   );
-  protected readonly draft = linkedSignal({ source: this.botId, computation: () => '' });
-  protected readonly sending = linkedSignal({ source: this.botId, computation: () => false });
+  private readonly draft = linkedSignal({ source: this.botId, computation: () => ({ text: '' }) });
+  protected readonly composer = form(this.draft, (path) => {
+    maxLength(path.text, LONGEST, { message: '4,000 characters at most.' });
+  });
   protected readonly notSent = linkedSignal({ source: this.botId, computation: () => false });
-  protected readonly tooLong = computed(() => this.draft().length > LONGEST);
   protected readonly canSend = computed(
-    () => this.draft().trim().length > 0 && !this.tooLong() && this.connection.reachable(),
+    () =>
+      this.draft().text.trim().length > 0 && this.composer().valid() && this.connection.reachable(),
   );
 
   constructor() {
@@ -98,19 +103,18 @@ export class ChatPage {
 
   protected send(event: Event): void {
     event.preventDefault();
-    if (!this.canSend() || this.sending()) return;
-    this.sending.set(true);
+    if (!this.canSend()) return;
+    const botId = this.botId();
     this.notSent.set(false);
-    this.api.send(this.botId(), this.draft()).subscribe({
-      next: () => {
-        this.sending.set(false);
-        this.draft.set('');
-        this.latest.reload();
-      },
-      error: () => {
-        this.sending.set(false);
+    void submit(this.composer, async () => {
+      try {
+        await firstValueFrom(this.api.send(botId, this.draft().text));
+      } catch {
         this.notSent.set(true);
-      },
+        return;
+      }
+      this.draft.set({ text: '' });
+      this.latest.reload();
     });
   }
 

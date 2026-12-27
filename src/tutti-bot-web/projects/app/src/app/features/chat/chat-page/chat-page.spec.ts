@@ -24,14 +24,16 @@ describe('ChatPage', () => {
     server = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(ChatPage);
     fixture.componentRef.setInput('botId', 'b1');
+    fixture.autoDetectChanges();
     page = fixture.nativeElement;
     await settle();
   });
 
+  // `whenStable` would wait for the requests the test answers itself, so the application is ticked instead.
   async function settle(): Promise<void> {
-    fixture.detectChanges();
+    TestBed.tick();
     await new Promise((resolve) => setTimeout(resolve));
-    fixture.detectChanges();
+    TestBed.tick();
   }
 
   async function load(items: unknown[], more = false, reply = { pending: false, detail: null }) {
@@ -74,6 +76,7 @@ describe('ChatPage', () => {
     await settle();
 
     button('Send')!.click();
+    await settle();
     const request = server.expectOne({ method: 'POST', url: MESSAGES });
     expect(request.request.body).toEqual({ text: 'Is it cheaper?' });
     request.flush(message('1', 'Owner', 'Is it cheaper?'), { status: 202, statusText: 'Accepted' });
@@ -95,6 +98,7 @@ describe('ChatPage', () => {
     await settle();
 
     button('Send')!.click();
+    await settle();
     server
       .expectOne({ method: 'POST', url: MESSAGES })
       .flush(null, { status: 500, statusText: 'No' });
@@ -117,13 +121,11 @@ describe('ChatPage', () => {
     await load([message('2', 'Bot', 'newer')], true);
 
     button('Show 50 earlier messages')!.click();
-    server
-      .expectOne(`${MESSAGES}?before=2`)
-      .flush({
-        items: [message('1', 'Owner', 'older')],
-        more: false,
-        reply: { pending: false, detail: null },
-      });
+    server.expectOne(`${MESSAGES}?before=2`).flush({
+      items: [message('1', 'Owner', 'older')],
+      more: false,
+      reply: { pending: false, detail: null },
+    });
     await settle();
 
     const items = [...page.querySelectorAll('li')].map((item) => item.textContent);
