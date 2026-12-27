@@ -3,12 +3,12 @@ using TuttiBot.Domain.Engine;
 
 namespace TuttiBot.Application.Engine;
 
-/// <summary>Reads each unfinished job until it ends, also after a restart (L2-030, L2-061).</summary>
+/// <summary>Reads each unfinished job until it ends, also after a restart, then has it handled (L2-030, L2-061).</summary>
 public sealed class EngineFollower(
     IEngineRequestStore requests,
     IEngineClient engine,
     EngineStatus status,
-    RequestSignals signals,
+    JobResultDispatcher dispatcher,
     ChangeFeed changes)
 {
     public async Task FollowAsync(CancellationToken cancellation)
@@ -24,15 +24,16 @@ public sealed class EngineFollower(
             catch (EngineUnavailableException failure)
             {
                 status.Report(failure.State);
-                return;
+                break;
             }
             catch (EngineRefusedException)
             {
                 // Tutti no longer lists the job for this client.
                 requests.Save(request with { State = RequestState.Failed, JobStatus = JobStatus.Failed });
-                signals.Ended(request.Id);
             }
         }
+
+        dispatcher.Dispatch();
     }
 
     private void Apply(EngineRequest request, JobDetail job)
@@ -49,13 +50,19 @@ public sealed class EngineFollower(
             JobStatus.Cancelled => RequestState.Cancelled,
             _ => RequestState.Accepted,
         };
+        var result = job.Output;
+        if (state == RequestState.Succeeded && !dispatcher.Fits(request.Purpose, result))
+        {
+            (state, result) = (RequestState.Failed, null);
+        }
+
         var next = request with
         {
             State = state,
             JobStatus = job.Status,
             JobAttempt = job.Attempt,
             WaitingMessage = job.Waiting?.Message,
-            Result = job.Output,
+            Result = result,
         };
         if (next == request)
         {
@@ -64,9 +71,5 @@ public sealed class EngineFollower(
 
         requests.Save(next);
         changes.Publish("work", request.BotId);
-        if (next.Ended)
-        {
-            signals.Ended(request.Id);
-        }
     }
 }

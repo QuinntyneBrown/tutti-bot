@@ -17,4 +17,10 @@ public interface IEngineRequestStore
     IReadOnlyList<EngineRequest> Accepted();
 
     void Save(EngineRequest request);
+
+    /// <summary>Ended requests that have no handled time yet, oldest first.</summary>
+    IReadOnlyList<EngineRequest> Unhandled();
+
+    /// <summary>Saves when the request was handled; a time already saved stays.</summary>
+    void MarkHandled(Guid id, DateTimeOffset at);
 }

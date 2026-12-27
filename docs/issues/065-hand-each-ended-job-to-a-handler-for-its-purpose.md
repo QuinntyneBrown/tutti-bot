@@ -1,6 +1,6 @@
 # 065 Hand each ended job to a handler for its purpose
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -46,13 +46,13 @@ A result is applied once by the handler of its purpose, so research, photo and m
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-030 AC4: Given a job that ended while the host was stopped, when the host starts, then its status and result are read and handled once.
-- [ ] L2-030 AC6: Given the stream sends `reset`, when the history replays, then no result is handled twice and no saved state moves backwards.
-- [ ] L2-028 AC2: Given a job that needs structured results, when sent, then it has `output.schema` and the host also validates the result.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-030 AC4: Given a job that ended while the host was stopped, when the host starts, then its status and result are read and handled once.
+- [x] L2-030 AC6: Given the stream sends `reset`, when the history replays, then no result is handled twice and no saved state moves backwards.
+- [x] L2-028 AC2: Given a job that needs structured results, when sent, then it has `output.schema` and the host also validates the result.
+- [x] `npm ci` and `npm test` pass.
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

@@ -22,12 +22,16 @@ with the state it applied, and reconnects with `Last-Event-ID`, also after 60 s 
 
 **Applying a status.** `JobStateMachine.Apply` accepts a status only if `(attempt, rank)` is not lower than
 the saved one, where rank orders Blocked and Queued, then Running, then the ended states. An ended state
-never changes. A `reset` replay therefore moves nothing backwards. When a job ends, one transaction writes the
-result and applies the follow-on work by purpose. A think, extraction, comparison or minutes job resumes the
+never changes. A `reset` replay therefore moves nothing backwards. When a job ends, the result is saved, the
+handler of its purpose runs, then `handled_at` is saved. A think, extraction, comparison or minutes job resumes the
 work that waits for it. An action job sets the action's state and raises one wake-up under the dedupe key
 `job:<id>:ended`, and posts in the chat that raised it. Each happens once, whichever of stream, poll or
 callback arrives first. Results of `job.run` and `photos.edit` jobs are always marked untrusted, since their
 agent is unrestricted and may read anything.
+
+**Handling by purpose** (proposed by an agent). Each round, ended requests with no `handled_at` go to their
+purpose's `IJobResultHandler`, which must be safe to repeat. Output that fails its schema is saved as Failed
+with no result. A handler that throws is retried next round and holds back no other request.
 
 **Cancel.** `POST /api/work/{id}/cancel` calls `CancelJobAsync`. The row keeps its status until Tutti reports
 `Cancelled`. `409` means the job has ended, and the next read shows how.

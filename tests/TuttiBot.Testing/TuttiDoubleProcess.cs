@@ -47,6 +47,9 @@ public sealed class TuttiDoubleProcess : IAsyncDisposable
 
     public Task ReleaseAsync() => SendAsync("release", new { });
 
+    /// <summary>Keeps jobs Queued for the reason given, until called with no reason.</summary>
+    public Task WaitAsync(object waiting) => SendAsync("wait", waiting);
+
     public Task FaultAsync(object fault) => SendAsync("fault", fault);
 
     public Task ScriptAsync(params object[] answers) => SendAsync("script", answers);

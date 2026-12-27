@@ -37,6 +37,12 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
         ("$next", request.NextTryAt), ("$failures", request.SendFailures), ("$status", request.JobStatus),
         ("$jobAttempt", request.JobAttempt), ("$waiting", request.WaitingMessage), ("$result", request.Result));
 
+    public IReadOnlyList<EngineRequest> Unhandled() => database.Query(
+        Columns + " WHERE state IN ('Succeeded', 'Failed', 'Cancelled', 'Refused') AND handled_at IS NULL ORDER BY rowid", Read);
+
+    public void MarkHandled(Guid id, DateTimeOffset at) => database.Execute(
+        "UPDATE engine_requests SET handled_at = $at WHERE id = $id AND handled_at IS NULL", ("$id", id), ("$at", at));
+
     private static EngineRequest Read(SqliteDataReader r) => new(
         r.Id(0), r.Id(1), Enum.Parse<RequestPurpose>(r.GetString(2)), r.GetString(3), r.GetString(4),
         Enum.Parse<RequestState>(r.GetString(5)), r.Id(6), r.GetInt32(7), r.GetInt32(8),

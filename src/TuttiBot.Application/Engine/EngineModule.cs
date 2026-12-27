@@ -10,6 +10,7 @@ public sealed class EngineModule : IServiceModule
         services.AddSingleton<JobFactory>();
         services.AddSingleton<RequestSignals>();
         services.AddSingleton<EngineSender>();
+        services.AddSingleton<JobResultDispatcher>();
         services.AddSingleton<EngineFollower>();
     }
 }
