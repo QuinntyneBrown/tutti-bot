@@ -36,3 +36,9 @@ A missing profile fails closed. Keeping private data out of research prompts lim
 ## Consequences
 
 The bots cannot think until the owner has configured `tutti-bot-think`. Each CLI's enforcement, its ability to write the output file, and Tutti's detection of a signed-out or limited CLI under a custom profile need testing. Because custom profiles pass the prompt as a command-line argument, and Windows limits a command line to 32,767 characters, the host keeps each prompt within 24,000 characters.
+
+## Tested on 2026-12-27
+
+[ADR 0017](0017-research-limits.md) tried each CLI's arguments directly, outside Tutti. Claude Code and Codex
+CLI held the limit for research, with gaps it lists. `agy` did not. It adds that the host replaces `@` in
+untrusted text, because Claude Code attaches a file named that way without a tool.

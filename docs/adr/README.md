@@ -20,3 +20,4 @@ Each record was proposed by an agent to settle what [the architecture](../archit
 | [0014](0014-bots-shared-records-and-meetings.md) | Agents files, shared records and meetings |
 | [0015](0015-untrusted-content-and-restricted-profiles.md) | Contain untrusted content |
 | [0016](0016-screen-design.md) | Layout and behaviour of the screens |
+| [0017](0017-research-limits.md) | What each agent CLI enforces for research, and the arguments to use |

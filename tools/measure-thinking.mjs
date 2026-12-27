@@ -13,7 +13,7 @@ const HELP = `Usage:
 
 Options:
   --agents claude,codex,agy   which agents (default: all three). Through Tutti, also the name of a
-                              custom profile, such as think-claude
+                              custom profile, such as tutti-bot-think
   --runs 5                    timed runs in each of the cold and warm series
   --mode tutti,lean,profile   CLI shapes to time with --cli (default: all)
   --model agent=name          model for one agent with --cli; repeat for more

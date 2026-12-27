@@ -82,10 +82,10 @@ test('a job no computer can take is cancelled, and the next agent still runs', a
 test('through Tutti a custom profile can be timed by its name', async () => {
   const tutti = await startTuttiDouble();
   try {
-    const done = await measure(['--agents', 'think-claude', '--runs', '1'], { TUTTI_URL: tutti.url, TUTTI_TOKEN: tutti.token });
+    const done = await measure(['--agents', 'tutti-bot-think', '--runs', '1'], { TUTTI_URL: tutti.url, TUTTI_TOKEN: tutti.token });
     assert.equal(done.code, 0, done.stderr);
     const draft = tutti.requests.find((request) => request.method === 'POST').body;
-    assert.deepEqual(draft.requiredCapabilities, ['agent:think-claude']);
+    assert.deepEqual(draft.requiredCapabilities, ['agent:tutti-bot-think']);
   } finally {
     await tutti.close();
   }
