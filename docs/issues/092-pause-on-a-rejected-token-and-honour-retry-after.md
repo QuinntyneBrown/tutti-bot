@@ -1,6 +1,6 @@
 # 092 Pause on a rejected token and honour Retry-After
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -42,12 +42,12 @@ A 401 pauses sending with a notice, and a 429 waits as told.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-027 AC2: Given a `401`, when any call gets it, then sending pauses, the owner is told to create a new token and no retry loop runs.
-- [ ] L2-027 AC4: Given a `429`, when received, then the host waits for `Retry-After`.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-027 AC2: Given a `401`, when any call gets it, then sending pauses, the owner is told to create a new token and no retry loop runs.
+- [x] L2-027 AC4: Given a `429`, when received, then the host waits for `Retry-After`.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

@@ -7,7 +7,13 @@ namespace TuttiBot.Application.Engine;
 
 /// <summary>Checks an address and token with Tutti and keeps them only when Tutti knows the client (L2-027).</summary>
 public sealed class EngineConnection(
-    IEngineClient engine, ISettingStore settings, ISecretStore secrets, EngineStatus status, ChangeFeed changes)
+    IEngineClient engine,
+    ISettingStore settings,
+    ISecretStore secrets,
+    EngineGate gate,
+    EngineStatus status,
+    EngineSender sender,
+    ChangeFeed changes)
 {
     public string? Address => settings.Get(SettingKeys.EngineAddress);
 
@@ -42,7 +48,9 @@ public sealed class EngineConnection(
         secrets.Set(SecretNames.TuttiToken, token);
         settings.Set(SettingKeys.EngineAddress, uri.ToString());
         settings.Set(SettingKeys.EngineClientName, client.Name);
+        gate.Open();
         status.Report(EngineState.Connected);
+        sender.Resume();
         changes.Publish("health");
         return client;
     }

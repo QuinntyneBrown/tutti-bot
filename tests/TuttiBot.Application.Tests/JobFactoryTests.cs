@@ -153,8 +153,9 @@ public sealed class JobFactoryTests
     {
         var dispatcher = new JobResultDispatcher(
             requests, [], new CheckSignals(), new NoCrashPoint(), TimeProvider.System, NullLogger<JobResultDispatcher>.Instance);
+        var gate = new EngineGate(new InMemorySettings(), TimeProvider.System);
         return new EngineSender(
-            requests, engine, new EngineStatus(changes, new InMemorySettings(), TimeProvider.System), signals,
+            requests, engine, gate, new EngineStatus(changes, new InMemorySettings(), gate, TimeProvider.System), signals,
             new JobUpdates(requests, dispatcher, changes), new FixedCallbackAddress(), secret, TimeProvider.System,
             NullLogger<EngineSender>.Instance).SendDueAsync(default);
     }

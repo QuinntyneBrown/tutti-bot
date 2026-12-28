@@ -45,7 +45,8 @@ public sealed class ReplyStatus(IWakeStore wakes, IEngineRequestStore requests, 
         var stopped = engine.State switch
         {
             EngineState.Unreachable => "Tutti isn’t answering. The message is kept and will be tried again.",
-            EngineState.TokenRejected => "Tutti refused the token.",
+            EngineState.TokenRejected => 
+                "Tutti rejected this computer’s token. The message is kept. Create a new token in Tutti and enter it at Set up.",
             EngineState.NotConfigured => "Tutti isn’t set up yet. The message is kept.",
             _ => null,
         };

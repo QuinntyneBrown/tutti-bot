@@ -8,6 +8,7 @@ namespace TuttiBot.Application.Engine;
 public sealed partial class EngineSender(
     IEngineRequestStore requests,
     IEngineClient engine,
+    EngineGate gate,
     EngineStatus status,
     RequestSignals signals,
     JobUpdates updates,
@@ -24,13 +25,26 @@ public sealed partial class EngineSender(
     {
         foreach (var due in requests.DueToSend(clock.GetUtcNow()))
         {
-            if (callbacks.For(due.Id) is null)
+            // The host may not listen yet, or Tutti may not be called; the next round follows soon.
+            if (callbacks.For(due.Id) is null || gate.Closed)
             {
-                return; // The host does not listen yet; the next round follows soon.
+                return;
             }
 
             await SendAsync(due, cancellation);
         }
+    }
+
+    /// <summary>Tries each waiting request at once, because Tutti accepted a token.</summary>
+    public void Resume()
+    {
+        foreach (var waiting in requests.DueToSend(DateTimeOffset.MaxValue))
+        {
+            updates.Change(waiting.Id, saved => saved.JobId is not null ? saved : saved with { NextTryAt = null });
+        }
+
+        signals.SendNow();
+        signals.FollowNow();
     }
 
     private async Task SendAsync(EngineRequest request, CancellationToken cancellation)
