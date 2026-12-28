@@ -77,6 +77,15 @@ export class ChatPage {
     return this.messages.filter({ has: this.page.getByText(text, { exact: true }) });
   }
 
+  /** Says that the message did not reach the owner's other channel. */
+  undelivered(text: string): Locator {
+    return this.message(text).getByRole('status');
+  }
+
+  deliverAgain(text: string): Locator {
+    return this.message(text).getByRole('button', { name: 'Try again' });
+  }
+
   /** Makes the next request for earlier messages fail. */
   async failEarlierOnce(): Promise<void> {
     await this.page.route('**/api/bots/*/messages?before=*', (route) => route.abort(), { times: 1 });

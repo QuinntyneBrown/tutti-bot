@@ -26,8 +26,12 @@ public sealed class WatchTests : HostTest
         await Task.Delay(300);
         Assert.Single(Checks(host));
 
-        host.Clock.Advance(TimeSpan.FromMinutes(6));
-        await Poll.UntilAsync(() => Checks(host).Count == 2);
+        // In steps, as the next heartbeat is counted from the end of the one before.
+        await Poll.UntilAsync(() =>
+        {
+            host.Clock.Advance(TimeSpan.FromMinutes(1));
+            return Checks(host).Count == 2;
+        });
         host.Clock.Advance(TimeSpan.FromMinutes(6));
         await Task.Delay(300);
 

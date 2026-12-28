@@ -10,6 +10,7 @@ public sealed class ChannelsModule : IServiceModule
         services.AddSingleton<OwnerNumber>();
         services.AddSingleton<WhatsAppPairing>();
         services.AddSingleton<ChannelRouter>();
+        services.AddSingleton<SystemNotices>();
         services.AddSingleton<IDeliveryChannel, WhatsAppChannel>();
         services.AddSingleton<IInboundWhatsApp, NoInboundWhatsApp>();
     }

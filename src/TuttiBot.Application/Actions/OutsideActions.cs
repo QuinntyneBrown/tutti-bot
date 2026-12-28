@@ -76,7 +76,10 @@ public sealed partial class OutsideActions(
 
     private void End(BotAction action, OutsideOutcome outcome, string? say)
     {
-        var message = say is null ? null : new Message(Guid.NewGuid(), action.BotId, Sender.Host, MessageChannel.Ui, say, clock.GetUtcNow()) { Notice = true };
+        var message = say is null ? null : new Message(Guid.NewGuid(), action.BotId, Sender.Host, MessageChannel.Ui, say, clock.GetUtcNow())
+        {
+            Notice = outcome == OutsideOutcome.Unclear ? NoticeKind.UnclearOutcome : NoticeKind.Plain,
+        };
         if (attempts.End(action.Id, outcome, message))
         {
             changes.Publish("work", action.BotId);

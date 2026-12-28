@@ -12,13 +12,13 @@ import {
   viewChild,
 } from '@angular/core';
 import {
-  Badge,
   Button,
   Card,
   Chat,
   ChatMessage,
   EmptyState,
   InlineMessage,
+  InlineStatus,
 } from '@tutti/components';
 import { type EarlierState } from '../earlier-state';
 import { type Message } from '../message';
@@ -32,7 +32,6 @@ import { type SavingMessage } from '../saving-message';
   templateUrl: './chat-transcript.html',
   styleUrl: './chat-transcript.scss',
   imports: [
-    Badge,
     Button,
     Card,
     Chat,
@@ -40,6 +39,7 @@ import { type SavingMessage } from '../saving-message';
     DatePipe,
     EmptyState,
     InlineMessage,
+    InlineStatus,
     ProgressList,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -54,6 +54,8 @@ export class ChatTranscript {
   readonly waiting = input<string | null>(null);
   readonly earlierState = input<EarlierState>('idle');
   readonly earlier = output();
+  /** An undelivered message is to be sent once more. */
+  readonly again = output<Message>();
 
   private readonly locale = inject(LOCALE_ID);
   private readonly earlierButton = viewChild<string, ElementRef<HTMLElement>>('earlierButton', {
@@ -98,7 +100,35 @@ export class ChatTranscript {
     }
   }
 
-  protected sourceOf({ tuttiStopped, readAt }: Progress): string {
+  /** The channel, or what a progress answer was read from. */
+  protected sourceOf({ channel, delivery, progress }: Message): string | undefined {
+    if (progress) return this.readFrom(progress);
+    const other = delivery?.channel ?? channel;
+    return other === 'Ui' ? undefined : other;
+  }
+
+  protected undelivered({ delivery }: Message): string {
+    switch (delivery?.state) {
+      case 'Failed':
+        return delivery.channel === 'Email'
+          ? 'Not delivered by email. It stays here.'
+          : 'Not delivered to WhatsApp. It stays here.';
+      case 'Unclear':
+        return delivery.channel === 'Email'
+          ? 'It isn’t clear if the email was sent. It stays here.'
+          : 'It isn’t clear if this reached WhatsApp. It stays here.';
+      default:
+        return '';
+    }
+  }
+
+  /** The button goes when the message is on its way, so the message takes the focus. */
+  protected deliver(event: Event, message: Message): void {
+    (event.target as HTMLElement).closest('li')?.focus();
+    this.again.emit(message);
+  }
+
+  private readFrom({ tuttiStopped, readAt }: Progress): string {
     const saved = 'from saved job states · no model call';
     if (!tuttiStopped) return saved;
     return readAt

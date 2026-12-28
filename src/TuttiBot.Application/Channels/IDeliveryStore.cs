@@ -11,6 +11,12 @@ public interface IDeliveryStore
 
     void End(Guid id, DeliveryState state);
 
+    /// <summary>Moves a message that failed or is unclear back to Pending. False if it is neither.</summary>
+    bool TryAgain(Guid messageId);
+
+    /// <summary>How far each of these messages has come; none for one that only this app shows.</summary>
+    IReadOnlyDictionary<Guid, MessageDelivery> Of(IReadOnlyList<Guid> messageIds);
+
     /// <summary>After a stop: what was being sent may have gone out.</summary>
     void EndSendingAsUnclear();
 }

@@ -9,6 +9,7 @@ using TuttiBot.Application.Think;
 using TuttiBot.Domain;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Domain.Bots;
+using TuttiBot.Domain.Chat;
 using TuttiBot.Domain.Engine;
 using TuttiBot.Domain.Wake;
 
@@ -155,7 +156,7 @@ public sealed partial class WakeUpHandler(
             wakes.SetState(wakeUp.Id, WakeState.Held, HeldReason.DailyLimit, today);
             if (wakes.TryTellLimit(bot.Id, today))
             {
-                Say(bot, "I’ve reached today’s limit, so I’ll answer after midnight.");
+                voice.Say(bot.Id, "I’ve reached today’s limit, so I’ll answer after midnight.", NoticeKind.DailyLimit);
             }
 
             return null;

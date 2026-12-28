@@ -39,16 +39,27 @@
       [author]="author(message)"
       [time]="(message.at | date: 'HH:mm') ?? undefined"
       [own]="message.sender === 'Owner'"
-      [channel]="message.progress ? sourceOf(message.progress) : undefined"
+      [channel]="sourceOf(message)"
       [list]="!!message.progress?.items?.length"
+      tabindex="-1"
     >
       @if (message.progress; as progress) {
         <app-progress-list tuttiChatList [progress]="progress" />
       }
       @if (message.untrusted) {
-        <tutti-badge tuttiChatFlag tone="warning">From the web · unconfirmed</tutti-badge>
+        <tutti-inline-status tuttiChatFlag tone="warning"
+          >From the web · unconfirmed</tutti-inline-status
+        >
       }
       {{ message.text }}
+      @if (undelivered(message); as words) {
+        <tutti-inline-status tuttiChatStatus tone="danger" role="status">
+          <span>{{ words }}</span>
+          <button tutti-button variant="link" size="sm" (click)="deliver($event, message)">
+            Try again
+          </button>
+        </tutti-inline-status>
+      }
     </li>
   }
   @if (saving(); as saving) {

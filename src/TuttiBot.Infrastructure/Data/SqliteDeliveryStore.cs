@@ -10,12 +10,13 @@ namespace TuttiBot.Infrastructure.Data;
 public sealed class SqliteDeliveryStore(Database database, TimeProvider clock) : IDeliveryStore
 {
     public IReadOnlyList<Delivery> Pending() => database.Query(
-        "SELECT d.id, d.channel, b.name, m.text, p.content, p.expires_at FROM deliveries d "
+        "SELECT d.id, d.channel, coalesce(b.name, 'Tutti Bot'), coalesce(m.text, n.text), p.content, p.expires_at, m.notice FROM deliveries d "
         + "LEFT JOIN messages m ON m.id = d.message_id LEFT JOIN approvals p ON p.id = d.approval_id "
-        + "JOIN bots b ON b.id = coalesce(m.bot_id, p.bot_id) WHERE d.state = 'Pending' ORDER BY d.rowid",
+        + "LEFT JOIN notices n ON n.id = d.notice_id LEFT JOIN bots b ON b.id = coalesce(m.bot_id, p.bot_id) WHERE d.state = 'Pending' ORDER BY d.rowid",
         row => new Delivery(
             row.Id(0), Enum.Parse<NoticeChannel>(row.GetString(1)), row.GetString(2), row.TextOrNull(3),
-            row.TextOrNull(4) is { } content ? JsonSerializer.Deserialize<ActionContent>(content) : null, row.TimeOrNull(5)));
+            row.TextOrNull(4) is { } content ? JsonSerializer.Deserialize<ActionContent>(content) : null, row.TimeOrNull(5),
+            row.TextOrNull(6) is { } kind ? Enum.Parse<NoticeKind>(kind) : null));
 
     public bool Claim(Delivery delivery) => database.InTransaction(connection =>
     {
@@ -39,6 +40,14 @@ public sealed class SqliteDeliveryStore(Database database, TimeProvider clock) :
         "UPDATE deliveries SET state = $state, sent_at = $sent WHERE id = $id AND state = 'Sending'",
         ("$id", id), ("$state", state), ("$sent", state == DeliveryState.Sent ? clock.GetUtcNow() : null));
 
+    public bool TryAgain(Guid messageId) => database.Execute(
+        "UPDATE deliveries SET state = 'Pending' WHERE message_id = $id AND state IN ('Failed', 'Unclear')", ("$id", messageId)) == 1;
+
+    public IReadOnlyDictionary<Guid, MessageDelivery> Of(IReadOnlyList<Guid> messageIds) => database.Query(
+        "SELECT message_id, channel, state FROM deliveries WHERE message_id IN (SELECT value FROM json_each($ids))",
+        row => (Id: row.Id(0), Delivery: new MessageDelivery(Enum.Parse<NoticeChannel>(row.GetString(1)), Enum.Parse<DeliveryState>(row.GetString(2)))),
+        ("$ids", JsonSerializer.Serialize(messageIds))).ToDictionary(row => row.Id, row => row.Delivery);
+
     public void EndSendingAsUnclear() => database.Execute("UPDATE deliveries SET state = 'Unclear' WHERE state = 'Sending'");
 
     /// <summary>An answer goes where it was asked, and a notice where the owner chose.</summary>
@@ -48,7 +57,7 @@ public sealed class SqliteDeliveryStore(Database database, TimeProvider clock) :
         {
             Insert(connection, NoticeChannel.WhatsApp, "message", message.Id);
         }
-        else if (message.Notice && Chosen(connection) is { } channel)
+        else if (message.Notice is not null && Chosen(connection) is { } channel)
         {
             Insert(connection, channel, "message", message.Id);
         }
@@ -59,6 +68,14 @@ public sealed class SqliteDeliveryStore(Database database, TimeProvider clock) :
         if (Chosen(connection) is { } channel)
         {
             Insert(connection, channel, "approval", request.Id);
+        }
+    }
+
+    internal static void RouteNotice(SqliteConnection connection, Guid id)
+    {
+        if (Chosen(connection) is { } channel)
+        {
+            Insert(connection, channel, "notice", id);
         }
     }
 

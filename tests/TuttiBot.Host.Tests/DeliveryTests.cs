@@ -1,6 +1,9 @@
+using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
+using TuttiBot.Application.Chat;
+using TuttiBot.Application.Engine;
 using TuttiBot.Application.Settings;
 using TuttiBot.Infrastructure.Data;
 using TuttiBot.Testing;
@@ -72,11 +75,78 @@ public sealed class DeliveryTests : HostTest
         Choose(host, "whatsapp");
         var bot = await host.CreateBotAsync();
 
-        host.App.Services.GetRequiredService<Application.Chat.HostVoice>().Say(bot, "Synthetic notice");
+        host.App.Services.GetRequiredService<HostVoice>().Say(bot, "Synthetic notice");
 
         await Poll.UntilAsync(() => States(host) is ["Failed"]);
         Assert.Contains("Synthetic notice", await host.Client.GetStringAsync($"/api/bots/{bot}/messages"));
         Assert.Empty((await FakeSidecarControl.CallAsync(Folder.Path, "/")).GetProperty("sent").EnumerateArray());
+    }
+
+    // Traces to: L2-045
+    [Fact]
+    public async Task A_failed_message_is_sent_once_however_often_the_owner_asks_for_it_again()
+    {
+        await using var host = await WhatsAppAsync();
+        Choose(host, "whatsapp");
+        var bot = await host.CreateBotAsync("Pippa");
+        host.App.Services.GetRequiredService<HostVoice>().Say(bot, "Synthetic notice");
+        await Poll.UntilAsync(() => States(host) is ["Failed"]);
+        await FakeSidecarControl.CallAsync(Folder.Path, "/connect");
+
+        await DeliverAsync(HttpStatusCode.NoContent);
+        await DeliverAsync(HttpStatusCode.NoContent);
+        await Poll.UntilAsync(() => States(host) is ["Sent"]);
+        await DeliverAsync(HttpStatusCode.NoContent);
+        await Task.Delay(300);
+
+        var sent = Assert.Single((await FakeSidecarControl.CallAsync(Folder.Path, "/")).GetProperty("sent").EnumerateArray());
+        Assert.Equal("Pippa: Synthetic notice", sent.GetProperty("text").GetString());
+        var other = await host.CreateBotAsync("Finch");
+        await DeliverAsync(HttpStatusCode.NotFound, other);
+
+        async Task DeliverAsync(HttpStatusCode expected, Guid? of = null)
+        {
+            var id = Rows(host, "SELECT id FROM messages")[0];
+            using var answer = await host.Client.PostAsync($"/api/bots/{of ?? bot}/messages/{id}/deliver", null);
+            Assert.Equal(expected, answer.StatusCode);
+        }
+    }
+
+    // Traces to: L2-045
+    [Fact]
+    public async Task The_owner_is_told_once_that_Tutti_stopped_and_not_of_a_short_stop()
+    {
+        await using var smtp = await FakeSmtpProcess.StartAsync();
+        await using var host = await MailHost.StartAsync(Folder.Path, Tutti, smtp);
+        Choose(host, "email");
+        var bot = await host.CreateBotAsync("Pippa");
+        await Tutti.HoldAsync();
+        await host.SendAsync(bot, "Hello");
+        await Poll.UntilAsync(() => Rows(host, "SELECT state FROM engine_requests") is ["Accepted"]);
+
+        await Tutti.StopAsync();
+        await Poll.UntilAsync(() => host.App.Services.GetRequiredService<EngineStatus>().State == EngineState.Unreachable);
+        await Task.Delay(300);
+        Assert.Empty(States(host));
+        for (var minutes = 0; minutes < 5; minutes++)
+        {
+            host.Clock.Advance(TimeSpan.FromMinutes(1));
+            await Task.Delay(200);
+        }
+
+        await Poll.UntilAsync(() => States(host) is ["Sent"]);
+        var mail = Assert.Single(await smtp.MessagesAsync()).GetProperty("data").GetString()!;
+        Assert.Contains("Subject: Tutti Bot: a message", mail);
+        Assert.Contains("Tutti is stopped.", mail);
+        Assert.Equal(["tutti"], Rows(host, "SELECT kind FROM notices WHERE ended_at IS NULL"));
+
+        await Tutti.ResumeAsync();
+        await Poll.UntilAsync(() => host.App.Services.GetRequiredService<EngineStatus>().State == EngineState.Connected);
+        await Poll.UntilAsync(() =>
+        {
+            host.Clock.Advance(TimeSpan.FromSeconds(2));
+            return Rows(host, "SELECT kind FROM notices WHERE ended_at IS NULL").Count == 0;
+        });
     }
 
     // Traces to: L2-045, L2-062

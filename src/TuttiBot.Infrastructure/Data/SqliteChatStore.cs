@@ -9,7 +9,7 @@ namespace TuttiBot.Infrastructure.Data;
 
 public sealed class SqliteChatStore(Database database) : IChatStore
 {
-    internal const string Columns = "SELECT id, bot_id, sender, channel, text, at, untrusted, too_long, progress FROM messages";
+    internal const string Columns = "SELECT id, bot_id, sender, channel, text, at, untrusted, too_long, progress, notice FROM messages";
 
     public void Add(Message message, WakeUp? wakeUp = null) => database.InTransaction(connection =>
     {
@@ -41,8 +41,8 @@ public sealed class SqliteChatStore(Database database) : IChatStore
         return newest;
     }
 
-    public Message? LatestReply() => database.Query(
-        Columns + " WHERE sender = 'Bot' AND meeting_id IS NULL ORDER BY rowid DESC LIMIT 1", Read).SingleOrDefault();
+    public Message? LatestNews() => database.Query(
+        Columns + " WHERE (sender = 'Bot' OR notice IS NOT NULL) AND meeting_id IS NULL ORDER BY rowid DESC LIMIT 1", Read).SingleOrDefault();
 
     public Message? Find(BotScope scope, Guid id) => database.Query(
         Columns + " WHERE id = $id AND bot_id = $bot", Read, ("$id", id), ("$bot", scope.BotId)).SingleOrDefault();
@@ -55,13 +55,14 @@ public sealed class SqliteChatStore(Database database) : IChatStore
             + "ON CONFLICT (bot_id) WHERE meeting_id IS NULL DO UPDATE SET quiet_since = $at",
             ("$id", Guid.NewGuid()), ("$bot", message.BotId), ("$at", message.At));
         var added = connection.Execute(
-            "INSERT INTO messages (id, conversation_id, bot_id, sender, channel, text, at, untrusted, too_long, action_id, progress) "
-            + "SELECT $id, id, $bot, $sender, $channel, $text, $at, $untrusted, $long, $action, $progress "
+            "INSERT INTO messages (id, conversation_id, bot_id, sender, channel, text, at, untrusted, too_long, action_id, progress, notice) "
+            + "SELECT $id, id, $bot, $sender, $channel, $text, $at, $untrusted, $long, $action, $progress, $notice "
             + "FROM conversations WHERE bot_id = $bot AND meeting_id IS NULL "
             + "ON CONFLICT (action_id) DO NOTHING",
             ("$id", message.Id), ("$bot", message.BotId), ("$sender", message.Sender), ("$channel", message.Channel),
             ("$text", message.Text), ("$at", message.At), ("$untrusted", message.Untrusted), ("$long", message.TooLong),
-            ("$action", actionId), ("$progress", message.Progress is { } progress ? JsonSerializer.Serialize(progress) : null));
+            ("$action", actionId), ("$progress", message.Progress is { } progress ? JsonSerializer.Serialize(progress) : null),
+            ("$notice", message.Notice));
         if (added == 1)
         {
             SqliteDeliveryStore.Route(connection, message);
@@ -73,5 +74,6 @@ public sealed class SqliteChatStore(Database database) : IChatStore
         Database.Time(r.GetString(5)), r.GetBoolean(6), r.GetBoolean(7))
     {
         Progress = r.TextOrNull(8) is { } progress ? JsonSerializer.Deserialize<Progress>(progress) : null,
+        Notice = r.TextOrNull(9) is { } notice ? Enum.Parse<NoticeKind>(notice) : null,
     };
 }

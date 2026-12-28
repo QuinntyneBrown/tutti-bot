@@ -1,6 +1,9 @@
 using System.Net;
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
+using TuttiBot.Application.Bots;
+using TuttiBot.Application.Chat;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Infrastructure.Data;
 using TuttiBot.Testing;
@@ -21,6 +24,7 @@ public sealed class ControlServer : IAsyncDisposable
         var builder = WebApplication.CreateSlimBuilder();
         builder.Logging.ClearProviders();
         builder.WebHost.ConfigureKestrel(kestrel => kestrel.Listen(IPAddress.Loopback, 0));
+        builder.Services.ConfigureHttpJsonOptions(json => json.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
         var app = builder.Build();
         app.MapPost("/test/link", () => Results.Ok(new { link = host.SignInLink() }));
         app.MapPost("/test/clock", (ClockJump jump) =>
@@ -35,6 +39,12 @@ public sealed class ControlServer : IAsyncDisposable
             return Results.Ok();
         });
         app.MapPost("/test/sql", (SqlCommand command) => Results.Ok(database.Execute(command.Sql)));
+        app.MapPost("/test/say", (HostWords words) =>
+        {
+            var bot = host.App.Services.GetRequiredService<IBotStore>().List().Single(bot => bot.Name == words.Bot);
+            host.App.Services.GetRequiredService<HostVoice>().Say(bot.Id, words.Text, words.Kind);
+            return Results.Ok();
+        });
         app.MapPost("/test/executed", () =>
         {
             // The host may add to it meanwhile.

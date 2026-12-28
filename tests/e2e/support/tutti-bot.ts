@@ -86,6 +86,11 @@ export class TuttiBot {
     await this.control('sql', { sql });
   }
 
+  /** Has the host tell the owner something of its own in a bot's chat. */
+  async say(bot: string, kind: string, text: string): Promise<void> {
+    await this.control('say', { bot, kind, text });
+  }
+
   /** What the recording handlers were given: the actions that ran. */
   async executed(): Promise<{ kind: string; values: string }[]> {
     return (await this.control('executed')) as { kind: string; values: string }[];

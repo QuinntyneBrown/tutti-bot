@@ -30,6 +30,7 @@
     [saving]="saving()"
     [waiting]="waiting()"
     (earlier)="showEarlier()"
+    (again)="deliverAgain($event)"
   />
   @if (reply.reason === 'InvalidAnswer') {
     <app-reply-status [botId]="botId()" [botName]="name" [reply]="reply" />

@@ -19,8 +19,10 @@ needs none. A reply goes to the channel of the message it answers. A notice goes
 chosen channel: `ui`, `whatsapp` or `email`. Deliveries are `Pending`, `Sending`, `Sent`, `Failed` or
 `Unclear`. `DeliveryService` sends `Pending` ones. A `Sending` row found at start becomes `Unclear` and is not
 resent. A failed delivery leaves the message in the UI marked "not delivered". What a bot writes without being asked is a
-notice too. Until the owner chooses, notices stay in the UI. Each message and each request has at most one delivery
-(these three choices are proposed by an agent).
+notice too. Until the owner chooses, notices stay in the UI. Each message and each request has at most one delivery,
+and `POST /api/bots/{id}/messages/{id}/deliver` sends a failed or unclear one once more. A condition that the banners
+show, such as a stopped Tutti, is a notice of the whole host after it has held for a minute, once while it holds. Only
+outside this app is it sent as a notice (these choices are proposed by an agent).
 
 **WhatsApp down.** The sidecar status, 60 s without an answer to `GET /status`, or a send that the sidecar
 refuses as not connected sets `Disconnected` with the time. While so, a due WhatsApp notice is sent by email once, without an approval code, and recorded as a

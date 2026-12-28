@@ -90,6 +90,9 @@ public sealed class TuttiEngineClient(HttpClient http, ISettingStore settings, I
         using var response = await SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellation);
         await using var stream = await response.Content.ReadAsStreamAsync(cancellation);
         using var reader = new StreamReader(stream);
+
+        // The answer alone tells that Tutti is there. A job with nothing new says no more for a while.
+        yield return new JobEvent(null, "keepalive", "");
         string? id = null;
         string? type = null;
         var data = new StringBuilder();

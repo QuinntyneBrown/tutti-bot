@@ -39,7 +39,12 @@ public sealed class AgentStateTests : HostTest
         // The owner signs in, so the job that waited runs, and what was found meanwhile wakes each bot once.
         await Tutti.WaitAsync(null);
         await host.TranscriptAsync(scout, messages => messages.Count >= 4);
-        await Poll.UntilAsync(() => Origins(host).Count(origin => origin == "Timer") == 2);
+        // In steps, as a bot's heartbeats are counted from when the host first saw it.
+        await Poll.UntilAsync(() =>
+        {
+            host.Clock.Advance(TimeSpan.FromMinutes(1));
+            return Origins(host).Count(origin => origin == "Timer") == 2;
+        });
         await host.TranscriptAsync(finch, messages => messages.Count == 1);
         Assert.Null(await ConditionAsync(host));
     }

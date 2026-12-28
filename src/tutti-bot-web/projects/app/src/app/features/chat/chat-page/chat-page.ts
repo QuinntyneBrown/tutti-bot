@@ -49,8 +49,11 @@ export class ChatPage {
     }),
     computation: ({ botId, page }, previous) => {
       const seen = previous?.source.botId === botId ? previous.value : [];
-      const known = new Set(seen.map((message) => message.id));
-      return [...seen, ...(page?.items ?? []).filter((message) => !known.has(message.id))];
+      // One that is read again may have been delivered since.
+      const fresh = new Map((page?.items ?? []).map((message) => [message.id, message]));
+      const kept = seen.map((message) => fresh.get(message.id) ?? message);
+      for (const { id } of seen) fresh.delete(id);
+      return [...kept, ...fresh.values()];
     },
   });
   private readonly earlierMore = linkedSignal<string, boolean | null>({
@@ -109,6 +112,12 @@ export class ChatPage {
         this.draft.update((written) => (written ? `${text}\n${written}` : text));
       },
     });
+  }
+
+  protected deliverAgain({ id }: Message): void {
+    this.api
+      .deliver(this.botId(), id)
+      .subscribe({ complete: () => this.latest.reload(), error: () => this.latest.reload() });
   }
 
   protected askProgress(): void {

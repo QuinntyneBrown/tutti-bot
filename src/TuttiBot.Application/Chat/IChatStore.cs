@@ -13,7 +13,7 @@ public interface IChatStore
     IReadOnlyList<Message> Page(BotScope scope, Guid? before, int limit);
 
     /// <summary>The newest message that a bot wrote in its chat.</summary>
-    Message? LatestReply();
+    Message? LatestNews();
 
     /// <summary>The newest messages for a prompt, oldest first, without those that a deleted memory came from.</summary>
     IReadOnlyList<Message> ForPrompt(BotScope scope, int count);

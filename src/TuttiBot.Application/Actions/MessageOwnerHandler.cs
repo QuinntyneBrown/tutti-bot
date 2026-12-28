@@ -34,7 +34,7 @@ public sealed class MessageOwnerHandler(
         var reply = new Message(
             Guid.NewGuid(), action.BotId, Sender.Bot, MessageChannel.Ui, text.GetString()!, clock.GetUtcNow(), action.Tainted)
         {
-            Notice = wake?.Origin != WakeOrigin.Message,
+            Notice = wake?.Origin == WakeOrigin.Message ? null : NoticeKind.Plain,
         };
         actions.CompleteWithMessage(action.Id, reply, Timing(action, wake, reply));
         crash.Reach(CrashPoints.AfterReply);
