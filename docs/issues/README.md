@@ -32,3 +32,5 @@ and a numeric estimate in days for Effort. Only slices contribute to journey tot
 Record a blocker in Notes and leave the issue open until its criteria pass.
 
 ## Index
+
+- [191 Concurrent retry](191-concurrent-retry.md)

@@ -24,7 +24,8 @@ public sealed class UnclearActions(
 
         if (attempts.Unclear().SingleOrDefault(action => action.Id == actionId) is not { } old)
         {
-            return null;
+            // A concurrent retry can remove the action from Unclear after the first lookup.
+            return approvals.RetryOf(actionId);
         }
 
         var again = old with
