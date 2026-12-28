@@ -4,6 +4,9 @@ public static class SettingKeys
 {
     public const string EngineAddress = "engine.address";
 
+    /// <summary>What Tutti calls this client.</summary>
+    public const string EngineClientName = "engine.client-name";
+
     /// <summary>When Tutti last answered, to the minute.</summary>
     public const string EngineReadAt = "engine.read-at";
 

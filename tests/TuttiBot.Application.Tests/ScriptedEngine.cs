@@ -20,6 +20,9 @@ internal sealed class ScriptedEngine : IEngineClient
 
     public static JsonElement Draft(string body) => JsonDocument.Parse(body).RootElement;
 
+    public Task<EngineClientInfo> CheckClientAsync(Uri address, string token, CancellationToken cancellation) =>
+        throw new NotSupportedException();
+
     public Task<EngineClientInfo> GetClientAsync(CancellationToken cancellation) => throw new NotSupportedException();
 
     public Task<IReadOnlyList<JobSummary>> FindJobsAsync(string query, CancellationToken cancellation) => throw new NotSupportedException();

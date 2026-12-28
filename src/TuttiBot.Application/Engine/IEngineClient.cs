@@ -5,6 +5,9 @@ public interface IEngineClient
 {
     Task<EngineClientInfo> GetClientAsync(CancellationToken cancellation);
 
+    /// <summary>The same, with an address and token that are not saved yet.</summary>
+    Task<EngineClientInfo> CheckClientAsync(Uri address, string token, CancellationToken cancellation);
+
     Task<CreatedJob> CreateJobAsync(string body, string key, CancellationToken cancellation);
 
     Task<IReadOnlyList<JobSummary>> FindJobsAsync(string query, CancellationToken cancellation);

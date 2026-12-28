@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Runtime.CompilerServices;
+using System.Security.Authentication;
 using System.Text;
 using System.Text.Json;
 using TuttiBot.Application.Engine;
@@ -19,7 +20,22 @@ public sealed class TuttiEngineClient(HttpClient http, ISettingStore settings, I
     public async Task<EngineClientInfo> GetClientAsync(CancellationToken cancellation)
     {
         using var json = await ReadAsync(HttpMethod.Get, "api/client", null, null, cancellation);
-        return new EngineClientInfo(json.RootElement.GetProperty("id").GetGuid(), json.RootElement.GetProperty("name").GetString()!);
+        return Client(json.RootElement);
+    }
+
+    public async Task<EngineClientInfo> CheckClientAsync(Uri address, string token, CancellationToken cancellation)
+    {
+        using var request = Request(HttpMethod.Get, "api/client", address, token);
+        using var response = await SendAsync(request, HttpCompletionOption.ResponseContentRead, cancellation);
+        try
+        {
+            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellation));
+            return Client(json.RootElement);
+        }
+        catch (Exception strange) when (strange is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
+        {
+            throw new EngineRefusedException((int)response.StatusCode, "The answer is not Tutti's.");
+        }
     }
 
     public async Task<CreatedJob> CreateJobAsync(string body, string key, CancellationToken cancellation)
@@ -132,6 +148,9 @@ public sealed class TuttiEngineClient(HttpClient http, ISettingStore settings, I
             .ToList();
     }
 
+    private static EngineClientInfo Client(JsonElement client) =>
+        new(client.GetProperty("id").GetGuid(), client.GetProperty("name").GetString()!);
+
     private static JobStatus Status(JsonElement job) => Enum.Parse<JobStatus>(job.GetProperty("status").GetString()!);
 
     private static DateTimeOffset? Time(JsonElement job, string name) =>
@@ -160,7 +179,12 @@ public sealed class TuttiEngineClient(HttpClient http, ISettingStore settings, I
             throw new EngineUnavailableException("Tutti is not set up yet.", EngineState.NotConfigured);
         }
 
-        var request = new HttpRequestMessage(method, new Uri(new Uri(address), path));
+        return Request(method, path, new Uri(address), token);
+    }
+
+    private static HttpRequestMessage Request(HttpMethod method, string path, Uri address, string token)
+    {
+        var request = new HttpRequestMessage(method, new Uri(address, path));
         // The token goes over HTTPS, or over HTTP to this computer only.
         if (request.RequestUri!.Scheme != Uri.UriSchemeHttps && !request.RequestUri.IsLoopback)
         {
@@ -181,7 +205,12 @@ public sealed class TuttiEngineClient(HttpClient http, ISettingStore settings, I
         }
         catch (HttpRequestException failure)
         {
-            throw new EngineUnavailableException(failure.Message);
+            // Other failures to set up TLS, such as a server that speaks plain HTTP, name no certificate.
+            var untrusted = failure.InnerException is AuthenticationException refused
+                && refused.Message.Contains("certificate", StringComparison.OrdinalIgnoreCase);
+            throw untrusted
+                ? new EngineUnavailableException("This computer does not trust Tutti's certificate.", EngineState.CertificateNotTrusted)
+                : new EngineUnavailableException(failure.Message);
         }
         catch (TaskCanceledException) when (!cancellation.IsCancellationRequested)
         {

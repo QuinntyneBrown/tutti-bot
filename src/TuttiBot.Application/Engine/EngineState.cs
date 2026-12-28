@@ -7,4 +7,5 @@ public enum EngineState
     Unreachable,
     TokenRejected,
     NotConfigured,
+    CertificateNotTrusted,
 }

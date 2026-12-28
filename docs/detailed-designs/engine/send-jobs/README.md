@@ -82,8 +82,10 @@ differences.
 **Tutti stopped.** On `Unavailable` the request stays `Saved` or `Unknown`. `NextTryAt` doubles from 5 s to
 5 minutes. `OutageTracker` raises one notice for each outage and clears on the first success.
 
-**Settings.** `POST /api/settings/engine` takes the address and token, stores the token in the credential
-store and calls `GetClientAsync`; the screen shows the returned client name.
+**Settings.** `POST /api/settings/engine` takes the address and token and calls `GET /api/client` with
+them. Only when Tutti knows the client does it store the token in the credential store and the address in the
+database; the screen shows the returned client name. Without a token it uses the stored one, and only for the
+address that one was checked with.
 
 ## Requirements
 

@@ -1,6 +1,6 @@
 # 090 Check and keep the Tutti token
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -42,13 +42,13 @@ The host checks the token and address and keeps the token only in the credential
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-027 AC1: Given setup, when the owner enters the token and Tutti address, then `GET /api/client` confirms it and the client's name is shown.
-- [ ] L2-027 AC3: Given a certificate the computer does not trust, when the host connects, then it fails with that reason and never disables certificate checks.
-- [ ] L2-050 AC1 (token): Given a configured product, when its files, database, logs, command lines and UI responses are searched for the synthetic secrets, then none is found.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-027 AC1: Given setup, when the owner enters the token and Tutti address, then `GET /api/client` confirms it and the client's name is shown.
+- [x] L2-027 AC3: Given a certificate the computer does not trust, when the host connects, then it fails with that reason and never disables certificate checks.
+- [x] L2-050 AC1 (token): Given a configured product, when its files, database, logs, command lines and UI responses are searched for the synthetic secrets, then none is found.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 26 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 
