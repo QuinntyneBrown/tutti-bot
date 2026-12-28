@@ -7,9 +7,9 @@ using TuttiBot.Domain.Memories;
 
 namespace TuttiBot.Application.Memory;
 
-/// <summary>Saves what an extraction found, or has the same messages read again later.</summary>
+/// <summary>Saves what an extraction found to be compared, or has the same messages read again later.</summary>
 public sealed partial class ExtractionResultHandler(
-    IMemoryStore memories, IEmbeddingModel model, SecretGuard guard, TimeProvider clock, ILogger<ExtractionResultHandler> logger) : IJobResultHandler
+    IMemoryStore memories, ComparisonService comparison, SecretGuard guard, TimeProvider clock, ILogger<ExtractionResultHandler> logger) : IJobResultHandler
 {
     public RequestPurpose Purpose => RequestPurpose.Extract;
 
@@ -30,13 +30,14 @@ public sealed partial class ExtractionResultHandler(
         }
 
         using var output = JsonDocument.Parse(request.Result!);
-        memories.Complete(batch, [.. Items(batch, output.RootElement.GetProperty("items"))]);
+        memories.Read(batch, [.. Items(batch, output.RootElement.GetProperty("items"))]);
+        comparison.StartDue();
     }
 
     /// <summary>Drops an item that cites a message the job was not given, holds a secret or repeats a record.</summary>
-    private IEnumerable<Domain.Memories.Memory> Items(ExtractionBatch batch, JsonElement items)
+    private IEnumerable<ComparedItem> Items(ExtractionBatch batch, JsonElement items)
     {
-        var (citable, records, now) = (memories.Citable(batch), memories.RecordValues(batch.BotId), clock.GetUtcNow());
+        var (citable, records, ordinal) = (memories.Citable(batch), memories.RecordValues(batch.BotId), 0);
         foreach (var item in items.EnumerateArray())
         {
             var text = item.GetProperty("text").GetString()!.Trim();
@@ -45,12 +46,7 @@ public sealed partial class ExtractionResultHandler(
             if (text.Length > 0 && sources.All(citable.Contains) && !records.Contains(text) && !guard.Holds(text))
             {
                 yield return new(
-                    Guid.NewGuid(), batch.BotId, Enum.Parse<MemoryType>(item.GetProperty("type").GetString()!, ignoreCase: true),
-                    text, sources, now, now)
-                {
-                    Vector = model.Available ? model.Embed(text) : null,
-                    Model = model.Available ? model.Name : null,
-                };
+                    ++ordinal, Enum.Parse<MemoryType>(item.GetProperty("type").GetString()!, ignoreCase: true), text, sources, []);
             }
         }
     }

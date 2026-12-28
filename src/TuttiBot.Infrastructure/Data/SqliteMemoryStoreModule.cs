@@ -6,5 +6,9 @@ namespace TuttiBot.Infrastructure.Data;
 
 public sealed class SqliteMemoryStoreModule : IServiceModule
 {
-    public void AddServices(IServiceCollection services) => services.AddSingleton<IMemoryStore, SqliteMemoryStore>();
+    public void AddServices(IServiceCollection services)
+    {
+        services.AddSingleton<IMemoryStore, SqliteMemoryStore>();
+        services.AddSingleton<IMemoryVectorIndex, SqliteMemoryVectorIndex>();
+    }
 }

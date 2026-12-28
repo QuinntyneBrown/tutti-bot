@@ -2,6 +2,9 @@ namespace TuttiBot.Application.Settings;
 
 public static class SettingKeys
 {
+    /// <summary>The least similarity, 0 to 1, for a memory to be recalled.</summary>
+    public const string SimilarityFloor = "memory.similarity-floor";
+
     public const string EngineAddress = "engine.address";
 
     /// <summary>What Tutti calls this client.</summary>

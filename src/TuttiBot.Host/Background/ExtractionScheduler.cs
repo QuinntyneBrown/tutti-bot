@@ -2,12 +2,14 @@ using TuttiBot.Application.Memory;
 
 namespace TuttiBot.Host.Background;
 
-/// <summary>Looks for conversations that went quiet.</summary>
-public sealed class ExtractionScheduler(ExtractionService extraction, TimeProvider clock, ILogger<ExtractionScheduler> logger)
+/// <summary>Looks for conversations that went quiet and comparisons to ask again.</summary>
+public sealed class ExtractionScheduler(
+    ExtractionService extraction, ComparisonService comparison, TimeProvider clock, ILogger<ExtractionScheduler> logger)
     : RepeatingService(logger)
 {
     protected override Task RunOnceAsync(CancellationToken stopping)
     {
+        comparison.StartDue();
         extraction.StartDue();
         return Task.CompletedTask;
     }

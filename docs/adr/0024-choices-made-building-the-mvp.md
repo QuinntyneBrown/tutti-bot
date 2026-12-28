@@ -17,6 +17,7 @@ here with its reason. None changes the architecture.
 | 3 | Setup says "Checked with the first job" for a profile that no job has needed yet. A profile is missing while a job waits with `missing-capabilities` and available once a job of its kind has run. | Tutti's client API does not list profiles, and a trial job before the data statement would break `L2-053`. |
 | 4 | The first sign-in, while no Tutti address is stored, opens setup. | Nothing else works before it. |
 | 5 | The Edit goal dialog has "Place in the list" and "Delete…". | `L2-003` lets the owner order goals, and no mock shows a control for it. A field needs no new pattern and works with a keyboard and on a phone. |
+| 6 | A comparison can add, replace or ignore, never delete. A replaced memory keeps its earlier texts and all its sources, which go with it when it is deleted. | Architecture section 6 names those three. One wrong answer of a model must not erase what the owner said, and a deletion must also cover the message that the first text came from (`L2-022`). |
 
 ## Consequences
 

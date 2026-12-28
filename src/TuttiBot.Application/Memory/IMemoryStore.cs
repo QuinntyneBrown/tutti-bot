@@ -28,11 +28,30 @@ public interface IMemoryStore
     IReadOnlySet<string> RecordValues(Guid botId);
 
     /// <summary>
-    /// Saves the memories, marks the batch's messages as read and clears its job's texts, in one transaction. Does
-    /// nothing if the batch is no longer open.
+    /// Saves what the job found, marks the batch's messages as read and clears the job's texts, in one transaction.
+    /// Does nothing if the batch is no longer open.
     /// </summary>
-    void Complete(ExtractionBatch batch, IReadOnlyList<Domain.Memories.Memory> memories);
+    void Read(ExtractionBatch batch, IReadOnlyList<ComparedItem> found);
 
     /// <summary>Leaves the messages unread until the next try and clears the job's texts.</summary>
     void Fail(ExtractionBatch batch, DateTimeOffset nextTryAt);
+
+    /// <summary>Batches with items to compare, due and with no comparison job running.</summary>
+    IReadOnlyList<ExtractionBatch> ToCompare(DateTimeOffset now);
+
+    List<ComparedItem> Items(Guid batchId);
+
+    /// <summary>Saves items as new memories and ends the batch when none is left.</summary>
+    void Add(ExtractionBatch batch, IReadOnlyList<(ComparedItem Item, Domain.Memories.Memory Memory)> added);
+
+    /// <summary>Saves what the job may choose from together with the job.</summary>
+    void Offer(IReadOnlyList<ComparedItem> items, EngineRequest request);
+
+    /// <summary>
+    /// Saves each decision, a null for none, in one transaction and only while its item still waits. A memory that the
+    /// owner corrected gives way only to what the owner wrote later. A replaced text is kept as an earlier version.
+    /// </summary>
+    void Apply(ExtractionBatch batch, IReadOnlyList<(ComparedItem Item, Domain.Memories.Memory? Memory)> decided);
+
+    void CompareLater(ExtractionBatch batch, DateTimeOffset nextTryAt);
 }

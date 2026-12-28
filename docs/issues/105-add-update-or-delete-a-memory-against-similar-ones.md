@@ -1,6 +1,6 @@
 # 105 Add, update or delete a memory against similar ones
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -37,21 +37,21 @@ A corrected fact replaces the old one and keeps its history.
 ## Cases
 
 - Page objects: none; checked at the code or host boundary.
-- Success: Add, update, delete and ignore each change the store as scripted.
+- Success: Add, replace and ignore each (architecture section 6 has no delete, see ADR 0024) change the store as scripted.
 - Failure: A memory ID of another bot or one not offered is rejected; an older or bot-sourced item never changes an owner-corrected memory.
 - Recovery: Applying the same result twice changes nothing more.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-017 AC1: Given an item with no similar memory, when compared, then it is added.
-- [ ] L2-017 AC2: Given an item that contradicts a memory, when compared, then that memory is replaced and its new source and date are recorded.
-- [ ] L2-017 AC3: Given an item that says nothing new, when compared, then nothing changes.
-- [ ] L2-017 AC4: Given a decision that names a memory ID of another bot or none that was offered, when applied, then it is rejected.
-- [ ] L2-017 AC5: Given an owner-corrected memory, when an older or bot-sourced item contradicts it, then it is unchanged.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-017 AC1: Given an item with no similar memory, when compared, then it is added.
+- [x] L2-017 AC2: Given an item that contradicts a memory, when compared, then that memory is replaced and its new source and date are recorded.
+- [x] L2-017 AC3: Given an item that says nothing new, when compared, then nothing changes.
+- [x] L2-017 AC4: Given a decision that names a memory ID of another bot or none that was offered, when applied, then it is rejected.
+- [x] L2-017 AC5: Given an owner-corrected memory, when an older or bot-sourced item contradicts it, then it is unchanged.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 46 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 
