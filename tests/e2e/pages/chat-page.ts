@@ -8,7 +8,10 @@ export class ChatPage {
   /** The status under a message that is not saved yet. */
   readonly saving: Locator;
   readonly emptyState: Locator;
-  private readonly messages: Locator;
+  readonly earlierButton: Locator;
+  readonly earlierFailed: Locator;
+  readonly tryAgain: Locator;
+  readonly messages: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { level: 1 });
@@ -17,6 +20,9 @@ export class ChatPage {
     this.messages = page.getByRole('list', { name: /^Messages with / }).getByRole('listitem');
     this.saving = this.messages.getByText('Saving…');
     this.replyStatus = this.messages.getByRole('status').filter({ hasNotText: 'Saving…' });
+    this.earlierButton = page.getByRole('button', { name: 'Show 50 earlier messages' });
+    this.earlierFailed = page.getByRole('alert').filter({ hasText: 'Earlier messages didn’t load.' });
+    this.tryAgain = page.getByRole('button', { name: 'Try again' });
     this.emptyState = page.getByText(/^Say hello to /);
   }
 
@@ -42,5 +48,31 @@ export class ChatPage {
 
   message(text: string): Locator {
     return this.messages.filter({ has: this.page.getByText(text, { exact: true }) });
+  }
+
+  /** Makes the next request for earlier messages fail. */
+  async failEarlierOnce(): Promise<void> {
+    await this.page.route('**/api/bots/*/messages?before=*', (route) => route.abort(), { times: 1 });
+  }
+
+  /** Milliseconds from a key press to the frame that shows it. */
+  async typingDelay(key: string): Promise<number> {
+    await this.composer.focus();
+    await this.composer.evaluate((field) => {
+      const state = window as unknown as { shownAfter: Promise<number> };
+      state.shownAfter = new Promise((resolve) => {
+        let pressed = 0;
+        field.addEventListener('keydown', () => (pressed = performance.now()), { once: true });
+        field.addEventListener(
+          'input',
+          () => requestAnimationFrame(() => setTimeout(() => resolve(performance.now() - pressed))),
+          { once: true },
+        );
+      });
+    });
+    await this.page.keyboard.press(key);
+    return this.page.evaluate(
+      () => (window as unknown as { shownAfter: Promise<number> }).shownAfter,
+    );
   }
 }

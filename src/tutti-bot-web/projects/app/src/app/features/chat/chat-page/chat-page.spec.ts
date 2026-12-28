@@ -141,4 +141,25 @@ describe('ChatPage', () => {
     expect(items[1]).toContain('newer');
     expect(button('Show 50 earlier messages')).toBeUndefined();
   });
+
+  it('keeps the messages when an earlier page fails and loads it once on Try again', async () => {
+    await load([message('2', 'Bot', 'newer')], true);
+    button('Show 50 earlier messages')!.click();
+    server.expectOne(`${MESSAGES}?before=2`).flush(null, { status: 500, statusText: 'No' });
+    await settle();
+
+    expect(page.textContent).toContain('Earlier messages didn’t load.');
+    expect(page.textContent).toContain('newer');
+
+    button('Try again')!.click();
+    server.expectOne(`${MESSAGES}?before=2`).flush({
+      items: [message('1', 'Owner', 'older')],
+      more: false,
+      reply: { pending: false, detail: null },
+    });
+    await settle();
+    const items = [...page.querySelectorAll('li')].map((item) => item.textContent);
+    expect(items.length).toBe(2);
+    expect(page.textContent).not.toContain('didn’t load');
+  });
 });

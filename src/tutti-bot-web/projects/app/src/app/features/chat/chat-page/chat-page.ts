@@ -13,6 +13,7 @@ import { BotsApi } from '../../bots/bots-api';
 import { ChatApi } from '../chat-api';
 import { ChatComposer } from '../chat-composer/chat-composer';
 import { ChatTranscript } from '../chat-transcript/chat-transcript';
+import { type EarlierState } from '../earlier-state';
 import { type Message } from '../message';
 import { ReplyStatus } from '../reply-status/reply-status';
 import { type SavingMessage } from '../saving-message';
@@ -52,6 +53,10 @@ export class ChatPage {
   private readonly earlierMore = linkedSignal<string, boolean | null>({
     source: this.botId,
     computation: () => null,
+  });
+  protected readonly earlierState = linkedSignal<string, EarlierState>({
+    source: this.botId,
+    computation: () => 'idle',
   });
   protected readonly more = computed(
     () => this.earlierMore() ?? (this.latest.hasValue() && this.latest.value().more),
@@ -94,11 +99,19 @@ export class ChatPage {
   }
 
   protected showEarlier(): void {
+    if (this.earlierState() === 'loading') return;
     const botId = this.botId();
-    this.api.before(botId, this.messages()[0].id).subscribe((page) => {
-      if (botId !== this.botId()) return;
-      this.messages.update((shown) => [...page.items, ...shown]);
-      this.earlierMore.set(page.more);
+    this.earlierState.set('loading');
+    this.api.before(botId, this.messages()[0].id).subscribe({
+      next: (page) => {
+        if (botId !== this.botId()) return;
+        this.messages.update((shown) => [...page.items, ...shown]);
+        this.earlierMore.set(page.more);
+        this.earlierState.set('idle');
+      },
+      error: () => {
+        if (botId === this.botId()) this.earlierState.set('failed');
+      },
     });
   }
 }

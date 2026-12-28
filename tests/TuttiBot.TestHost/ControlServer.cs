@@ -1,6 +1,7 @@
 using System.Net;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
+using TuttiBot.Infrastructure.Data;
 using TuttiBot.Testing;
 
 namespace TuttiBot.TestHost;
@@ -26,6 +27,13 @@ public sealed class ControlServer : IAsyncDisposable
             host.Clock.Advance(TimeSpan.FromSeconds(jump.Seconds));
             return Results.Ok();
         });
+        var database = host.App.Services.GetRequiredService<Database>();
+        app.MapPost("/test/chat", (ChatSeed seed) =>
+        {
+            ChatSeeder.Fill(database, seed.BotId, seed.Count);
+            return Results.Ok();
+        });
+        app.MapPost("/test/sql", (SqlCommand command) => Results.Ok(database.Execute(command.Sql)));
         await app.StartAsync();
         return new ControlServer(app);
     }

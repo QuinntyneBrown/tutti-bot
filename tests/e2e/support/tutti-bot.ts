@@ -22,11 +22,22 @@ interface Host {
   control: string;
 }
 
+async function post<Answer>(url: string, body: unknown): Promise<Answer> {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) throw new Error(`${url} answered ${response.status}: ${await response.text()}`);
+  const text = await response.text();
+  return (text ? JSON.parse(text) : undefined) as Answer;
+}
+
 /** The real host over a temporary data folder, with its doubles, each on a free port. */
 export class TuttiBot {
   private constructor(
     private readonly data: string,
-    private readonly tutti: TestProcess<Tutti>,
+    private readonly tuttiProcess: TestProcess<Tutti>,
     private host: TestProcess<Host>,
   ) {}
 
@@ -45,8 +56,31 @@ export class TuttiBot {
 
   /** A fresh one-use sign-in link. */
   async signInLink(): Promise<string> {
-    const response = await fetch(`${this.host.ready.control}/test/link`, { method: 'POST' });
-    return ((await response.json()) as { link: string }).link;
+    return ((await this.control('link')) as { link: string }).link;
+  }
+
+  /** Fills a bot's chat with "message 1" to "message n". */
+  async fillChat(botId: string, count: number): Promise<void> {
+    await this.control('chat', { botId, count });
+  }
+
+  /** Changes this journey's own temporary database. */
+  async sql(sql: string): Promise<void> {
+    await this.control('sql', { sql });
+  }
+
+  /** Moves the host's clock. */
+  async passTime(seconds: number): Promise<void> {
+    await this.control('clock', { seconds });
+  }
+
+  /** Drives the Tutti double: `script`, `hold`, `release`, `wait`, `fault`, `jobs`, … */
+  async tutti<Answer = unknown>(command: string, body: unknown = {}): Promise<Answer> {
+    return post<Answer>(`${this.tuttiProcess.ready.controlUrl}/${command}`, body);
+  }
+
+  private control(command: string, body: unknown = {}): Promise<unknown> {
+    return post(`${this.host.ready.control}/test/${command}`, body);
   }
 
   async stopHost(): Promise<void> {
@@ -56,12 +90,12 @@ export class TuttiBot {
   /** Starts the host again over the same data, at the same address. */
   async startHost(): Promise<void> {
     const port = new URL(this.url).port;
-    this.host = await TuttiBot.startHost(this.data, this.tutti.ready, port);
+    this.host = await TuttiBot.startHost(this.data, this.tuttiProcess.ready, port);
   }
 
   async stop(): Promise<void> {
     await this.host.stop();
-    await this.tutti.stop();
+    await this.tuttiProcess.stop();
     await rm(this.data, { recursive: true, force: true, maxRetries: 5 });
   }
 

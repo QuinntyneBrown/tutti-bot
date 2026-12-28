@@ -1,9 +1,22 @@
 @if (more()) {
-  <div>
-    <button tutti-button variant="ghost" size="sm" (click)="earlier.emit()">
-      Show 50 earlier messages
-    </button>
-  </div>
+  @if (earlierState() === 'failed') {
+    <tutti-inline-message tone="danger" lead="Earlier messages didn’t load.">
+      <button tutti-button size="sm" (click)="earlier.emit()">Try again</button>
+    </tutti-inline-message>
+  } @else {
+    <div>
+      <button
+        #earlierButton
+        tutti-button
+        variant="ghost"
+        size="sm"
+        [busy]="earlierState() === 'loading'"
+        (click)="earlier.emit()"
+      >
+        Show 50 earlier messages
+      </button>
+    </div>
+  }
 }
 
 @if (messages().length === 0 && !saving()) {
