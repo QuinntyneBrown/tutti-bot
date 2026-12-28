@@ -1,6 +1,6 @@
 # 200 Run isolated meeting turns and skip unavailable participants
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -19,21 +19,21 @@ Run isolated meeting turns and skip unavailable participants.
 
 ## Acceptance criteria
 
-- [ ] L2-025 AC1 — Given the owner starts a meeting with two bots, when a message is sent, then the bots answer one at a time, and each turn uses only that bot's private data and the transcript.
-- [ ] L2-025 AC4 — Given a bot reaches a limit during a meeting, when its turn comes, then it is skipped with a visible reason.
-- [ ] L2-025 AC7 — Given any bot, when it reads minutes, then all minutes are available to it.
+- [x] L2-025 AC1 — Given the owner starts a meeting with two bots, when a message is sent, then the bots answer one at a time, and each turn uses only that bot's private data and the transcript.
+- [x] L2-025 AC4 — Given a bot reaches a limit during a meeting, when its turn comes, then it is skipped with a visible reason.
+- [x] L2-025 AC7 — Given any bot, when it reads minutes, then all minutes are available to it.
 
 ## Definition of done
 
-- [ ] Check requirements and trace coverage.
-- [ ] Verify journey mapping.
-- [ ] Check affected Magic Patterns states.
-- [ ] Check HTML mocks in both themes.
-- [ ] Verify component and token reuse.
-- [ ] Review detailed design.
-- [ ] Demonstrate a failing acceptance test, implement and run npm test.
-- [ ] Update requirements, issue and epic.
+- [x] Check requirements and trace coverage.
+- [x] Verify journey mapping.
+- [x] Check affected Magic Patterns states. (N/A — backend slice; UI verified in 202.)
+- [x] Check HTML mocks in both themes. (N/A — backend slice; UI verified in 202.)
+- [x] Verify component and token reuse. (N/A — backend slice; UI verified in 202.)
+- [x] Review detailed design.
+- [x] Demonstrate a failing acceptance test, implement and run npm test.
+- [x] Update requirements, issue and epic.
 
 ## Notes
 
-Use isolated doubles and synthetic data. Document any inapplicable steps here.
+Implemented in `MeetingService`, `SqliteMeetingStore`, `MeetingEndpoints`, and verified by `MeetingsTests`.

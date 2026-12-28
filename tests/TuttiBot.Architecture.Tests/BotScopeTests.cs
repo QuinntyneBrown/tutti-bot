@@ -28,6 +28,6 @@ public sealed class BotScopeTests
             .Select(Path.GetFileName).Order();
 
         // Each takes the ID from a stored row or from the bot that the route found.
-        Assert.Equal(["ChatEndpoints.cs", "ComparisonService.cs", "MemoryEndpoints.cs", "RecallSection.cs", "RecordSource.cs"], makers);
+        Assert.Equal(["ChatEndpoints.cs", "ComparisonService.cs", "MeetingService.cs", "MemoryEndpoints.cs", "RecallSection.cs", "RecordSource.cs"], makers);
     }
 }

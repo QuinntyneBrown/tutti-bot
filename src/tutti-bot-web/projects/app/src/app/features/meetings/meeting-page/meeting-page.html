@@ -1,2 +1,89 @@
-<h1>Meeting</h1>
-<tutti-empty-state heading="Not built yet" text="The record of one meeting will be here." />
+<a routerLink="/meetings" class="meeting__back">Back to meetings</a>
+
+@if (meeting.isLoading()) {
+  <h1>Meeting</h1>
+  <p>Loading meeting…</p>
+} @else if (meeting.error()) {
+  <h1>Meeting</h1>
+  <tutti-inline-message tone="danger" title="Could not load meeting">
+    <button tutti-button variant="secondary" (click)="meeting.reload()">Try again</button>
+  </tutti-inline-message>
+} @else if (meeting.hasValue()) {
+  @let data = meeting.value();
+  <header class="meeting__header">
+    <div>
+      <h1>{{ data.title }}</h1>
+      <p class="page-subtitle">Started {{ data.startedAt.slice(0, 10) }}</p>
+    </div>
+    <div class="meeting__actions">
+      <tutti-inline-status [tone]="data.state === 'Done' ? 'success' : data.state === 'Processing' ? 'warning' : 'neutral'">
+        {{ data.state }}
+      </tutti-inline-status>
+      @if (data.state === 'Open') {
+        <button
+          tutti-button
+          variant="secondary"
+          [disabled]="busy() || !connection.reachable()"
+          (click)="endMeeting()"
+        >
+          End meeting
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (actionError()) {
+    <tutti-inline-message tone="danger" [title]="actionError()!" />
+  }
+
+  @if (data.minutesError) {
+    <tutti-inline-message tone="danger" [title]="data.minutesError" />
+  }
+
+  <section tutti-card flush aria-label="Participants">
+    <ul tutti-list aria-label="Participant list">
+      @for (participant of data.participants; track participant.botId) {
+        <li>
+          <div tutti-list-item wrap [label]="participant.name" [meta]="participant.skipReason ?? 'Participating'">
+            @if (participant.skipReason) {
+              <tutti-inline-status tuttiListTrail tone="warning">Skipped</tutti-inline-status>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+
+  @if (data.minutes) {
+    <section tutti-card aria-label="Minutes" class="meeting__minutes">
+      <h2>Minutes</h2>
+      <p class="meeting__minutes-text">{{ data.minutes.text }}</p>
+    </section>
+  }
+
+  <section tutti-card flush aria-label="Transcript">
+    <ul tutti-list aria-label="Meeting transcript">
+      @for (message of data.messages; track message.id) {
+        <li>
+          <div tutti-list-item wrap [label]="message.sender" [meta]="message.text"></div>
+        </li>
+      }
+    </ul>
+  </section>
+
+  @if (data.state === 'Open') {
+    <form class="meeting__composer" (submit)="$event.preventDefault(); sendMessage()">
+      <tutti-form-field label="Message to the meeting">
+        <tutti-text-field [(value)]="draft" [maxlength]="2000" />
+      </tutti-form-field>
+      <button
+        tutti-button
+        type="submit"
+        variant="primary"
+        [disabled]="busy() || !draft().trim() || !connection.reachable()"
+      >
+        Send
+      </button>
+    </form>
+  }
+}

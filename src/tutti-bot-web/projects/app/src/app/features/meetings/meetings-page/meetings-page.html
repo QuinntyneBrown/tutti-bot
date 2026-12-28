@@ -1,2 +1,98 @@
-<h1>Meetings</h1>
-<tutti-empty-state heading="Not built yet" text="Meetings between your bots will be here." />
+<header class="meetings__header">
+  <div>
+    <h1>Meetings</h1>
+    <p class="page-subtitle">Hold a live discussion between two or more bots and revisit the minutes.</p>
+  </div>
+  <button
+    tutti-button
+    variant="primary"
+    [disabled]="!connection.reachable()"
+    (click)="openStart()"
+  >
+    Start meeting
+  </button>
+</header>
+
+@if (meetings.isLoading()) {
+  <p>Loading meetings…</p>
+} @else if (meetings.error()) {
+  <tutti-inline-message tone="danger" lead="Could not load meetings.">
+    <button tutti-button variant="secondary" (click)="meetings.reload()">Try again</button>
+  </tutti-inline-message>
+} @else if (meetings.hasValue()) {
+  @let rows = meetings.value();
+  @if (rows.length) {
+    <section tutti-card flush aria-label="Meetings">
+      <ul tutti-list aria-label="Meeting list">
+        @for (meeting of rows; track meeting.id) {
+          <li>
+            <button
+              tutti-list-item
+              interactive
+              wrap
+              [label]="meeting.title"
+              [meta]="participantNames(meeting) + ' · ' + meeting.startedAt.slice(0, 10)"
+              (click)="router.navigate(['/meetings', meeting.id])"
+            >
+              <tutti-inline-status tuttiListTrail [tone]="toneFor(meeting.state)">
+                {{ meeting.state }}
+              </tutti-inline-status>
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  } @else {
+    <tutti-empty-state heading="No meetings yet">
+      Start a meeting with two or more bots to discuss a topic together.
+      <button tutti-button variant="primary" (click)="openStart()">Start meeting</button>
+    </tutti-empty-state>
+  }
+}
+
+<tutti-dialog
+  [open]="dialogOpen()"
+  heading="Start a meeting"
+  [busy]="busy()"
+  (closed)="closeStart()"
+>
+  <div class="meetings__dialog-body">
+    <tutti-inline-message tone="warning" lead="Private memories may be shared.">
+      What a bot says during a meeting can carry its private memories to the other bots.
+    </tutti-inline-message>
+
+    @if (error()) {
+      <tutti-inline-message tone="danger" lead="Not started.">{{ error() }}</tutti-inline-message>
+    }
+
+    <tutti-form-field label="Meeting title">
+      <tutti-text-field [(value)]="title" [maxlength]="120" />
+    </tutti-form-field>
+
+    <fieldset class="meetings__participants">
+      <legend>Participants (choose at least two)</legend>
+      @if (bots.hasValue()) {
+        @for (bot of bots.value(); track bot.id) {
+          <tutti-checkbox
+            [checked]="isSelected(bot.id)"
+            (checkedChange)="toggleBot(bot.id, $event)"
+          >
+            {{ bot.name }}
+          </tutti-checkbox>
+        }
+      }
+    </fieldset>
+  </div>
+
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" [disabled]="busy()" (click)="closeStart()">Cancel</button>
+    <button
+      tutti-button
+      variant="primary"
+      [disabled]="!canStart()"
+      (click)="startMeeting()"
+    >
+      Start meeting
+    </button>
+  </ng-container>
+</tutti-dialog>
