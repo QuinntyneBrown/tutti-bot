@@ -15,6 +15,9 @@ public sealed record HostSettings
     /// <summary>The WhatsApp sidecar is not started when this file is absent.</summary>
     public string SidecarScript { get; init; } = Path.Combine(AppContext.BaseDirectory, "sidecar", "sidecar.js");
 
+    /// <summary>Holds the memory model's two files.</summary>
+    public string ModelFolder { get; init; } = Path.Combine(AppContext.BaseDirectory, "model");
+
     public string NodePath { get; init; } = "node";
 
     /// <summary>How often unfinished jobs are read.</summary>

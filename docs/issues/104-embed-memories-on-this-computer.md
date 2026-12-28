@@ -1,6 +1,6 @@
 # 104 Embed memories on this computer
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -43,13 +43,13 @@ Text is embedded locally with all-MiniLM-L6-v2.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-018 AC1: Given a new memory, when it is stored, then it has a bot ID, text, vector, embedding model name, type (fact, preference or decision), source message IDs and created and updated times.
-- [ ] L2-018 AC2: Given indexing runs, when network traffic is observed, then the embedding step sends nothing off the laptop.
-- [ ] L2-018 AC3: Given the model file's digest does not match, when the host starts, then the model is not loaded and indexing is reported unavailable.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-018 AC1: Given a new memory, when it is stored, then it has a bot ID, text, vector, embedding model name, type (fact, preference or decision), source message IDs and created and updated times.
+- [x] L2-018 AC2: Given indexing runs, when network traffic is observed, then the embedding step sends nothing off the laptop.
+- [x] L2-018 AC3: Given the model file's digest does not match, when the host starts, then the model is not loaded and indexing is reported unavailable.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 28 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

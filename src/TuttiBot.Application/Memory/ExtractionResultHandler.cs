@@ -9,7 +9,7 @@ namespace TuttiBot.Application.Memory;
 
 /// <summary>Saves what an extraction found, or has the same messages read again later.</summary>
 public sealed partial class ExtractionResultHandler(
-    IMemoryStore memories, SecretGuard guard, TimeProvider clock, ILogger<ExtractionResultHandler> logger) : IJobResultHandler
+    IMemoryStore memories, IEmbeddingModel model, SecretGuard guard, TimeProvider clock, ILogger<ExtractionResultHandler> logger) : IJobResultHandler
 {
     public RequestPurpose Purpose => RequestPurpose.Extract;
 
@@ -46,7 +46,11 @@ public sealed partial class ExtractionResultHandler(
             {
                 yield return new(
                     Guid.NewGuid(), batch.BotId, Enum.Parse<MemoryType>(item.GetProperty("type").GetString()!, ignoreCase: true),
-                    text, sources, now, now);
+                    text, sources, now, now)
+                {
+                    Vector = model.Available ? model.Embed(text) : null,
+                    Model = model.Available ? model.Name : null,
+                };
             }
         }
     }

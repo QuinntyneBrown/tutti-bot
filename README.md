@@ -83,6 +83,8 @@ npm start -- --data /tmp/tutti-bot-try --port 7421
 npm run open -- --data /tmp/tutti-bot-try
 ```
 
+A bot remembers only with the embedding model on this computer: run `npm run fetch:model` once before `npm start`.
+
 ## Packaging
 
 ```sh
@@ -165,7 +167,7 @@ research will read the web through the provider's agent.
 | Command | Effect |
 | --- | --- |
 | `npm run build` | Builds the web application and the sidecar. |
-| `npm run fetch:model` | Downloads the 90 MB embedding model into `models/` and checks its SHA-256. `npm run package` puts it in each package. |
+| `npm run fetch:model` | Downloads the 90 MB embedding model into `models/` and checks its SHA-256. `npm run package` puts it in each package, `npm start` uses it, and `npm test` gets it when it is not there. |
 | `npm run issues` | Browses the issues at <http://127.0.0.1:4321>. Set `PORT` to use another port. |
 | `npm run test:performance` | Times a search of 10,000 synthetic vectors, for the planned memory search. |
 

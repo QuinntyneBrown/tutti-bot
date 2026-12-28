@@ -15,6 +15,7 @@ namespace TuttiBot.Application.Memory;
 /// </summary>
 public sealed class ExtractionService(
     IMemoryStore memories,
+    IEmbeddingModel model,
     IBotStore bots,
     CallBudget calls,
     JobFactory jobs,
@@ -27,6 +28,11 @@ public sealed class ExtractionService(
 
     public void StartDue()
     {
+        if (!model.Available)
+        {
+            return; // What it would find could not be compared with what is known.
+        }
+
         var now = clock.GetUtcNow();
         foreach (var conversation in memories.Quiet(now - QuietPeriod))
         {

@@ -24,6 +24,11 @@ if (Value("--sidecar") is { } sidecar)
     options = options with { SidecarScript = Path.GetFullPath(sidecar) };
 }
 
+if (Value("--model") is { } model)
+{
+    options = options with { ModelFolder = Path.GetFullPath(model) };
+}
+
 if (command == "open")
 {
     return await OpenCommand.RunAsync(options.DataFolder, print: args.Contains("--print"));
@@ -31,7 +36,7 @@ if (command == "open")
 
 if (command != "run")
 {
-    Console.Error.WriteLine("Usage: TuttiBot.Host [open [--print]] [--data <folder>] [--port <port>] [--ui <folder>] [--sidecar <script>]");
+    Console.Error.WriteLine("Usage: TuttiBot.Host [open [--print]] [--data <folder>] [--port <port>] [--ui <folder>] [--sidecar <script>] [--model <folder>]");
     return 1;
 }
 

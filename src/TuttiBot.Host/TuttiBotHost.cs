@@ -9,6 +9,7 @@ using TuttiBot.Application.Wake;
 using TuttiBot.Host.Security;
 using TuttiBot.Host.Ui;
 using TuttiBot.Infrastructure.Data;
+using TuttiBot.Infrastructure.Embeddings;
 using TuttiBot.Infrastructure.Secrets;
 
 namespace TuttiBot.Host;
@@ -98,6 +99,7 @@ public static class TuttiBotHost
         builder.Services.ConfigureHttpJsonOptions(json => json.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
         builder.Services.AddSingleton(options);
         builder.Services.AddSingleton(folder);
+        builder.Services.AddSingleton(new EmbeddingFiles(options.ModelFolder));
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddSingleton<ICrashPoint, NoCrashPoint>();
         builder.Services.AddSingleton<ISecretStore, UnavailableSecretStore>();

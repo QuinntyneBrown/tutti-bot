@@ -11,11 +11,15 @@ public sealed class FakeEmbeddingModel : IEmbeddingModel
 
     public bool Available { get; set; } = true;
 
+    public string? Problem => Available ? null : "The fake embedding model is switched off.";
+
+    public bool TryLoad() => Available;
+
     public float[] Embed(string text)
     {
         if (!Available)
         {
-            throw new InvalidOperationException("The fake embedding model is switched off.");
+            throw new InvalidOperationException(Problem);
         }
 
         var vector = new float[IEmbeddingModel.Dimensions];

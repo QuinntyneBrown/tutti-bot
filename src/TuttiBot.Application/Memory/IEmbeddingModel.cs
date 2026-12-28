@@ -9,5 +9,11 @@ public interface IEmbeddingModel
 
     bool Available { get; }
 
+    /// <summary>In plain words why it is not available, or null.</summary>
+    string? Problem { get; }
+
+    /// <summary>Loads the model unless it is loaded. False when that is not possible now.</summary>
+    bool TryLoad();
+
     float[] Embed(string text);
 }

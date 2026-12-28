@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using Microsoft.Data.Sqlite;
 using TuttiBot.Application.Memory;
@@ -69,8 +70,10 @@ public sealed class SqliteMemoryStore(Database database) : IMemoryStore
         foreach (var memory in memories)
         {
             connection.Execute(
-                "INSERT INTO memories (id, bot_id, type, text, created_at, updated_at) VALUES ($id, $bot, $type, $text, $created, $updated)",
+                "INSERT INTO memories (id, bot_id, type, text, vector, model, created_at, updated_at) "
+                + "VALUES ($id, $bot, $type, $text, $vector, $model, $created, $updated)",
                 ("$id", memory.Id), ("$bot", memory.BotId), ("$type", memory.Type), ("$text", memory.Text),
+                ("$vector", memory.Vector is { } vector ? MemoryMarshal.AsBytes<float>(vector).ToArray() : null), ("$model", memory.Model),
                 ("$created", memory.CreatedAt), ("$updated", memory.UpdatedAt));
             foreach (var source in memory.Sources)
             {

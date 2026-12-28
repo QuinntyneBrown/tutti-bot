@@ -29,7 +29,8 @@ public sealed class ExtractionTests : HostTest
         host.Clock.Advance(TimeSpan.FromMinutes(1.5));
         await Poll.UntilAsync(() => Rows(host, "SELECT id FROM memories").Count == 1);
 
-        Assert.Equal(["Preference|Takes tea without sugar"], Rows(host, "SELECT type || '|' || text FROM memories WHERE created_at > ''"));
+        Assert.Equal(["Preference|Takes tea without sugar"], Rows(host, "SELECT type || '|' || text FROM memories WHERE created_at > '' AND updated_at > ''"));
+        Assert.Equal(["1536|fake-hashed-words"], Rows(host, "SELECT length(vector) || '|' || model FROM memories"));
         Assert.Equal([source], Rows(host, "SELECT message_id FROM memory_sources"));
         Assert.All(["without sugar", "Noted", source], held => Assert.Contains(held, Assert.Single(PromptsAsync().Result)));
 
