@@ -54,6 +54,22 @@ public sealed class SidecarTests : IDisposable
         Assert.Equal("Hello", answer.GetProperty("sent")[0].GetProperty("text").GetString());
     }
 
+    // Traces to: L2-054, L2-046
+    [Fact]
+    public async Task A_program_that_does_not_start_is_tried_again()
+    {
+        var missing = Path.Combine(data.Path, OperatingSystem.IsWindows() ? "node.exe" : "node");
+        await using var host = await TestHosting.StartAsync(Settings with { NodePath = missing });
+        await host.SignInAsync();
+        await WhatsAppStateAsync(host, "notRunning");
+
+        var node = Environment.GetEnvironmentVariable("PATH")!.Split(Path.PathSeparator)
+            .Select(folder => Path.Combine(folder, Path.GetFileName(missing))).First(File.Exists);
+        File.Copy(node, missing);
+
+        await WhatsAppStateAsync(host, "disconnected");
+    }
+
     // Traces to: L2-046
     [Fact]
     public async Task The_real_sidecar_starts_and_with_no_linked_account_connects_to_nothing()

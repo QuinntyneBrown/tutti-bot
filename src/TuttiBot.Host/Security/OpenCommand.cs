@@ -1,5 +1,5 @@
-using System.Diagnostics;
 using System.IO.Pipes;
+using TuttiBot.Infrastructure.Processes;
 
 namespace TuttiBot.Host.Security;
 
@@ -28,7 +28,7 @@ public static class OpenCommand
         Console.WriteLine(link);
         if (!print && link is not null)
         {
-            Process.Start(new ProcessStartInfo(link) { UseShellExecute = true });
+            ProcessRunner.OpenInBrowser(new Uri(link));
         }
 
         return 0;

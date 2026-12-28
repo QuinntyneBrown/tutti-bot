@@ -1,9 +1,10 @@
 using System.Diagnostics;
 using System.Text.Json;
+using TuttiBot.Infrastructure.Processes;
 
 namespace TuttiBot.Infrastructure.Channels;
 
-/// <summary>One run of the sidecar, started with no shell. It ends when its standard input closes.</summary>
+/// <summary>One run of the sidecar. It ends when its standard input closes.</summary>
 public sealed class SidecarProcess : IAsyncDisposable
 {
     private static readonly TimeSpan Patience = TimeSpan.FromSeconds(30);
@@ -20,13 +21,7 @@ public sealed class SidecarProcess : IAsyncDisposable
     public static async Task<SidecarProcess> StartAsync(
         string node, string script, SidecarStart start, CancellationToken stopping)
     {
-        var process = Process.Start(new ProcessStartInfo(node, [script])
-        {
-            RedirectStandardInput = true,
-            RedirectStandardOutput = true,
-            UseShellExecute = false,
-            CreateNoWindow = true,
-        })!;
+        var process = ProcessRunner.StartChild(node, script);
         try
         {
             await process.StandardInput.WriteLineAsync(JsonSerializer.Serialize(start, JsonSerializerOptions.Web));
