@@ -42,7 +42,8 @@ test('a failed earlier page keeps the messages and loads once on Try again', asy
   await expect(chat.messages).toHaveCount(50);
   await chat.failEarlierOnce();
 
-  await chat.earlierButton.click();
+  // Coming into view is enough to load; a click would race with the message that takes the button's place.
+  await chat.earlierButton.scrollIntoViewIfNeeded();
   await expect(chat.earlierFailed).toBeVisible();
   await expect(chat.messages).toHaveCount(50);
 
