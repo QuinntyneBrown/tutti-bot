@@ -22,6 +22,7 @@
             [reachable]="connection.reachable()"
             (approve)="answer(approval, 'approve')"
             (decline)="answer(approval, 'decline')"
+            (tryAgain)="unclear.set(approval)"
           />
         </div>
       </tutti-split-view>
@@ -57,3 +58,9 @@
     </div>
   }
 }
+
+<app-send-again-dialog
+  [approval]="unclear()"
+  (closed)="unclear.set(null)"
+  (asked)="asked($event)"
+/>

@@ -1,6 +1,6 @@
 # 022 Settle an unclear outcome
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ After a doubtful send, choose whether to try again.
 
 ## Acceptance criteria
 
-- [ ] [126 Try an unclear send again only with a new approval](126-try-an-unclear-send-again-only-with-a-new-approval.md)
+- [x] [126 Try an unclear send again only with a new approval](126-try-an-unclear-send-again-only-with-a-new-approval.md)
 
 ## Notes
 

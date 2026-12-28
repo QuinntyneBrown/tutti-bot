@@ -3,6 +3,7 @@ import { type ApprovalFile } from './approval-file';
 /** A request as the host shows it. `digest` stands for exactly this content. */
 export interface Approval {
   readonly id: string;
+  readonly actionId: string;
   readonly botId: string;
   readonly bot: string;
   readonly kind: string;
@@ -18,4 +19,6 @@ export interface Approval {
   readonly expiresAt: string;
   /** The action was proposed after reading outside text. */
   readonly untrusted: boolean;
+  /** When the approved action ended without anyone knowing whether it happened. */
+  readonly unclearAt: string | null;
 }

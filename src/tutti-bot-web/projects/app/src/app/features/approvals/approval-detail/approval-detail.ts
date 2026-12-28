@@ -41,11 +41,20 @@ export class ApprovalDetail {
   readonly reachable = input(true);
   readonly approve = output();
   readonly decline = output();
+  readonly tryAgain = output();
 
   protected readonly seen = signal(false);
 
   protected readonly title = computed(() => this.approval().title);
   protected readonly expired = computed(() => this.approval().state === 'Expired');
+  protected readonly tried = computed(() => {
+    const { unclearAt } = this.approval();
+    return unclearAt && when(new Date(unclearAt));
+  });
+  protected readonly actions = computed(() => {
+    if (this.tried()) return 'retry';
+    return this.expired() ? 'none' : 'decide';
+  });
   protected readonly expires = computed(() => when(new Date(this.approval().expiresAt)));
   protected readonly content = computed(() => contentFacts(this.approval()));
   protected readonly approveLabel = computed(() => approveLabelOf(this.approval()));

@@ -16,6 +16,12 @@ public sealed class SqliteOutsideAttemptStore(Database database, TimeProvider cl
         SqliteActionStore.Columns + " WHERE state = 'Running' AND id IN (SELECT action_id FROM outside_attempts WHERE finished_at IS NULL) ORDER BY rowid",
         SqliteActionStore.Read);
 
+    public IReadOnlyList<BotAction> Unclear() => database.QueryReadable(
+        "actions",
+        SqliteActionStore.Columns + " WHERE state = 'Failed' AND id IN (SELECT action_id FROM outside_attempts WHERE outcome = 'Unclear') "
+        + "AND id NOT IN (SELECT retry_of FROM actions WHERE retry_of IS NOT NULL) ORDER BY ended_at DESC",
+        SqliteActionStore.Read);
+
     public void Forget(Guid actionId) => database.Execute(
         "DELETE FROM outside_attempts WHERE action_id = $id AND finished_at IS NULL", ("$id", actionId));
 

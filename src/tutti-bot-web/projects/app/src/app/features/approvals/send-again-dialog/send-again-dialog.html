@@ -1,0 +1,34 @@
+<tutti-dialog
+  heading="Try sending again?"
+  [open]="approval() !== null"
+  [busy]="busy()"
+  (closed)="closed.emit()"
+>
+  <div class="send-again">
+    @if (failed()) {
+      <tutti-inline-message tone="danger" lead="No new request was made.">
+        Nothing was sent. Try again.
+      </tutti-inline-message>
+    }
+    <p>
+      The first email may already have reached
+      <strong class="send-again__to">{{ to() }}</strong>. Check with them before sending a second
+      one.
+    </p>
+    <p>A new request appears here and needs its own approval. Nothing is sent by this button.</p>
+  </div>
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" [disabled]="busy()" (click)="closed.emit()">
+      Don’t send
+    </button>
+    <button
+      tutti-button
+      variant="primary"
+      [busy]="busy()"
+      [disabled]="!connection.reachable()"
+      (click)="ask()"
+    >
+      {{ busy() ? 'Making the request…' : 'Make a new request' }}
+    </button>
+  </ng-container>
+</tutti-dialog>

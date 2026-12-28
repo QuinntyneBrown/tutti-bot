@@ -3,7 +3,7 @@ import { Badge, Card, KindTag, List, SelectableRow } from '@tutti/components';
 import { when } from '../../../shared/when';
 import { type Approval } from '../approval';
 
-/** The waiting requests and those that expired lately. Choosing one shows it in full beside the list. */
+/** The waiting requests, then those with an unclear outcome and those that expired lately. Choosing one shows it in full beside the list. */
 @Component({
   selector: 'app-approval-list',
   templateUrl: './approval-list.html',
@@ -22,7 +22,12 @@ export class ApprovalList {
       kind: approval.kind,
       title: approval.title,
       expired: approval.state === 'Expired',
-      meta: `${approval.bot} · ${approval.state === 'Expired' ? 'expired' : 'Expires'} ${when(new Date(approval.expiresAt))}`,
+      meta: `${approval.bot} · ${time(approval)}`,
     })),
   );
+}
+
+function time({ state, expiresAt, unclearAt }: Approval): string {
+  if (unclearAt) return `outcome unclear, tried ${when(new Date(unclearAt))}`;
+  return `${state === 'Expired' ? 'expired' : 'Expires'} ${when(new Date(expiresAt))}`;
 }

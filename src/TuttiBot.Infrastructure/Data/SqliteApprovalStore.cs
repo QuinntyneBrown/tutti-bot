@@ -63,13 +63,32 @@ public sealed class SqliteApprovalStore(Database database, TimeProvider clock) :
         {
             connection.Execute(
                 "UPDATE approvals SET state = 'Superseded' WHERE action_id = $id AND state = 'Approved'", ("$id", old.Id));
-            var place = connection.Query(
-                "SELECT MAX(ordinal) + 1 FROM actions WHERE wake_up_id = $wake AND step = $step", r => r.GetInt32(0),
-                ("$wake", old.WakeUpId), ("$step", old.Step)).Single();
-            SqliteActionStore.Insert(connection, again with { Ordinal = place });
+            InsertAfter(connection, old, again);
             Insert(connection, fresh);
         }
     });
+
+    public void AskAgain(BotAction failed, BotAction again, ApprovalRequest fresh) => database.InTransaction(connection =>
+    {
+        if (connection.Query("SELECT 1 FROM actions WHERE retry_of = $id", r => r.GetInt32(0), ("$id", failed.Id)).Count == 0)
+        {
+            InsertAfter(connection, failed, again);
+            connection.Execute("UPDATE actions SET retry_of = $old WHERE id = $id", ("$old", failed.Id), ("$id", again.Id));
+            Insert(connection, fresh);
+        }
+    });
+
+    public ApprovalRequest? RetryOf(Guid actionId) => database.Query(
+        Columns + " WHERE a.retry_of = $id ORDER BY p.rowid DESC LIMIT 1", Read, ("$id", actionId)).SingleOrDefault();
+
+    /// <summary>The action takes the next free place in the step of the one it follows.</summary>
+    private static void InsertAfter(SqliteConnection connection, BotAction old, BotAction again)
+    {
+        var place = connection.Query(
+            "SELECT MAX(ordinal) + 1 FROM actions WHERE wake_up_id = $wake AND step = $step", r => r.GetInt32(0),
+            ("$wake", old.WakeUpId), ("$step", old.Step)).Single();
+        SqliteActionStore.Insert(connection, again with { Ordinal = place });
+    }
 
     private static void Insert(SqliteConnection connection, ApprovalRequest request) => connection.Execute(
         "INSERT INTO approvals (id, bot_id, action_id, digest, content, state, expires_at) "

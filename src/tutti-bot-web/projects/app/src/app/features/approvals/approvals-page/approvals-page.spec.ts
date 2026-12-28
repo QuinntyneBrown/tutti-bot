@@ -8,6 +8,7 @@ import { ApprovalsPage } from './approvals-page';
 
 const REQUEST: Approval = {
   id: 'r1',
+  actionId: 'a1',
   botId: 'b1',
   bot: 'Pippa',
   kind: 'email.send',
@@ -26,6 +27,7 @@ const REQUEST: Approval = {
   state: 'Pending',
   expiresAt: new Date(Date.now() + 3_600_000).toISOString(),
   untrusted: false,
+  unclearAt: null,
 };
 
 describe('ApprovalsPage', () => {

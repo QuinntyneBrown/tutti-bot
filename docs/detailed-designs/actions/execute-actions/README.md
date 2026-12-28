@@ -41,8 +41,8 @@ as a refused connection, gives `Failed` with its reason. Neither is retried by t
 
 A stop before anything was handed over takes the attempt back, and the next start makes it (proposed by an agent).
 
-**Try again.** `POST /api/actions/{id}/retry` creates a new action with the same values, which goes through
-the gate. For outside kinds that always makes a new approval request, even if the bot's override says run.
+**Try again.** `POST /api/actions/{id}/retry` creates a new action with the same values and always
+a new approval request, even if the bot's override says run. It answers with that request. A second call for the same action finds it by `actions.retry_of` and makes no other.
 
 ## Requirements
 

@@ -13,6 +13,7 @@ public sealed class ActionsModule : IServiceModule
         services.AddSingleton<ActionGate>();
         services.AddSingleton<ApprovalDrafter>();
         services.AddSingleton<ApprovalService>();
+        services.AddSingleton<UnclearActions>();
         services.AddSingleton<IRecoveryStep, UnclearRecoveryStep>();
     }
 }

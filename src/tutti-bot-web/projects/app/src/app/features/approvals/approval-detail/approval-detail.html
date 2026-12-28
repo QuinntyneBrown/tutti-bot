@@ -3,18 +3,24 @@
   [heading]="title()"
   [kind]="approval().kind"
   [approveLabel]="approveLabel()"
-  [actions]="expired() ? 'none' : 'decide'"
+  [actions]="actions()"
   [answering]="answering()"
   [disabled]="!seen() || !reachable()"
   (approve)="approve.emit()"
   (decline)="decline.emit()"
+  (retry)="tryAgain.emit()"
 >
   @if (notice(); as notice) {
     <tutti-inline-message [tone]="notice.tone" [lead]="notice.lead">
       {{ notice.text }}
     </tutti-inline-message>
   }
-  @if (expired()) {
+  @if (tried()) {
+    <tutti-inline-message tone="danger" lead="Failed: outcome unclear.">
+      The mail server didn’t confirm in time. The email may or may not have arrived. It won’t be
+      sent again by itself.
+    </tutti-inline-message>
+  } @else if (expired()) {
     <tutti-inline-message lead="This request expired.">
       It was older than 24 hours, so nothing ran and it can’t be approved.
     </tutti-inline-message>
@@ -27,7 +33,11 @@
   <dl tutti-description-list>
     <div tutti-fact term="Bot">{{ approval().bot }}</div>
     <div tutti-fact term="Why">{{ approval().reason }}</div>
-    <div tutti-fact term="Expires">{{ expired() ? 'Expired' : 'Expires' }} {{ expires() }}</div>
+    @if (tried(); as time) {
+      <div tutti-fact term="Tried">{{ time }}</div>
+    } @else {
+      <div tutti-fact term="Expires">{{ expired() ? 'Expired' : 'Expires' }} {{ expires() }}</div>
+    }
     @for (fact of content(); track $index) {
       <div tutti-fact [term]="fact.term">
         <span class="approval-detail__content">{{ fact.text }}</span>

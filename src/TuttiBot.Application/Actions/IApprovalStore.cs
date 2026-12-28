@@ -35,4 +35,10 @@ public interface IApprovalStore
     /// a Running action never waits again (L2-035).
     /// </summary>
     void AskAnew(BotAction old, BotAction again, ApprovalRequest fresh);
+
+    /// <summary>Saves a waiting action with its request that repeats a failed one. Changes nothing if one does already.</summary>
+    void AskAgain(BotAction failed, BotAction again, ApprovalRequest fresh);
+
+    /// <summary>The last request of the action that repeats this one, or null.</summary>
+    ApprovalRequest? RetryOf(Guid actionId);
 }

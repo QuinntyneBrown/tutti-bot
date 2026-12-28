@@ -39,4 +39,8 @@ internal sealed class ListedApprovals(IActionStore actions) : IApprovalStore, IA
     public bool TryKeep(Guid actionId, IReadOnlyList<string> paths) => throw new NotSupportedException();
 
     public byte[] Read(Guid actionId, ActionFile file) => throw new NotSupportedException();
+
+    public void AskAgain(BotAction failed, BotAction again, ApprovalRequest fresh) => throw new NotSupportedException();
+
+    public ApprovalRequest? RetryOf(Guid actionId) => throw new NotSupportedException();
 }

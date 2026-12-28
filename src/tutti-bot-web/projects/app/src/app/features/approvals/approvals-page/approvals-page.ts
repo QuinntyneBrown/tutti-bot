@@ -29,6 +29,7 @@ import { ApprovalList } from '../approval-list/approval-list';
 import { type ApprovalNotice } from '../approval-notice';
 import { ApprovalsApi } from '../approvals-api';
 import { contentFacts } from '../content-facts';
+import { SendAgainDialog } from '../send-again-dialog/send-again-dialog';
 
 /** The actions that wait for the owner, and the whole of the chosen one. */
 @Component({
@@ -43,6 +44,7 @@ import { contentFacts } from '../content-facts';
     EmptyState,
     InlineMessage,
     RouterLink,
+    SendAgainDialog,
     Skeleton,
     SplitView,
   ],
@@ -61,6 +63,8 @@ export class ApprovalsPage {
   protected readonly state = loadState(this.approvals);
   protected readonly answering = signal<ApprovalAnswer | null>(null);
   protected readonly notice = signal<ApprovalNotice | null>(null);
+  /** The one the owner is asked about before it is requested again. */
+  protected readonly unclear = signal<Approval | null>(null);
   private readonly region = viewChild<ElementRef<HTMLElement>>('region');
   protected readonly chosen = computed(() => {
     const all = this.approvals.hasValue() ? this.approvals.value() : [];
@@ -95,6 +99,15 @@ export class ApprovalsPage {
         else this.failed(approval);
       },
     });
+  }
+
+  /** The new request takes the place of the one that failed and needs its own answer. */
+  protected asked(request: Approval): void {
+    const old = this.unclear();
+    this.unclear.set(null);
+    if (!old) return;
+    this.replace(old, request);
+    void this.router.navigate(['/approvals', request.id]);
   }
 
   private answered(approval: Approval, answer: ApprovalAnswer): void {

@@ -81,6 +81,7 @@ public sealed partial class OutsideActions(
         {
             changes.Publish("work", action.BotId);
             changes.Publish("messages", action.BotId);
+            changes.Publish("approvals", action.BotId);
         }
     }
 

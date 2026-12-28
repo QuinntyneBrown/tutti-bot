@@ -12,6 +12,9 @@ public interface IOutsideAttemptStore
     /// <summary>Running actions whose attempt began and never ended.</summary>
     IReadOnlyList<BotAction> Open();
 
+    /// <summary>Failed actions with an unclear outcome that were not tried again, the last one first.</summary>
+    IReadOnlyList<BotAction> Unclear();
+
     /// <summary>Takes back an attempt during which surely nothing happened.</summary>
     void Forget(Guid actionId);
 
