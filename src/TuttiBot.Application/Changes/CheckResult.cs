@@ -7,4 +7,7 @@ public sealed record CheckResult(IReadOnlyList<DetectedChange> Changes, string M
 {
     /// <summary>When watched items are checked next, saved with the marker.</summary>
     public IReadOnlyDictionary<Guid, DateTimeOffset> NextChecks { get; init; } = new Dictionary<Guid, DateTimeOffset>();
+
+    /// <summary>The files that are new no more.</summary>
+    public IReadOnlyList<FoundFile> SeenFiles { get; init; } = [];
 }

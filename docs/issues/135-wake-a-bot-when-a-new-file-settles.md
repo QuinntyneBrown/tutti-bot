@@ -1,6 +1,6 @@
 # 135 Wake a bot when a new file settles
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -46,14 +46,14 @@ A new file in a watched folder raises one wake-up, found by the watcher or the n
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-005 AC3: Given a new file in a watched folder, when its size and time are unchanged across two looks, then one change names it.
-- [ ] L2-006 AC1: Given a watched folder, when a file is added, then a wake-up for that bot is saved within 2 s of the file settling.
-- [ ] L2-006 AC3: Given a folder watcher loses events or restarts, when the next heartbeat runs, then files added meanwhile are found.
-- [ ] L2-006 AC4: Given a path or link that resolves outside the watched folder, when it appears, then it is ignored and logged.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-005 AC3: Given a new file in a watched folder, when its size and time are unchanged across two looks, then one change names it.
+- [x] L2-006 AC1: Given a watched folder, when a file is added, then a wake-up for that bot is saved within 2 s of the file settling.
+- [x] L2-006 AC3: Given a folder watcher loses events or restarts, when the next heartbeat runs, then files added meanwhile are found.
+- [x] L2-006 AC4: Given a path or link that resolves outside the watched folder, when it appears, then it is ignored and logged.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 32 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

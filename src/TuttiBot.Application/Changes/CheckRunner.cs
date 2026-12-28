@@ -25,8 +25,7 @@ public sealed partial class CheckRunner(
         try
         {
             var changes = new List<DetectedChange>();
-            var moved = new Dictionary<string, string>();
-            var nextChecks = new Dictionary<Guid, DateTimeOffset>();
+            var results = new Dictionary<string, CheckResult>();
             foreach (var check in checks.Where(check => only is null ? check.OnHeartbeat : check.Name == only))
             {
                 try
@@ -34,11 +33,7 @@ public sealed partial class CheckRunner(
                     if (await check.RunAsync(bot, markers.Find(bot.Id, check.Name), cancellation) is { } found)
                     {
                         changes.AddRange(found.Changes);
-                        moved[check.Name] = found.Marker;
-                        foreach (var (item, next) in found.NextChecks)
-                        {
-                            nextChecks[item] = next;
-                        }
+                        results[check.Name] = found;
                     }
                 }
                 catch (Exception failure) when (failure is not OperationCanceledException || !cancellation.IsCancellationRequested)
@@ -47,9 +42,9 @@ public sealed partial class CheckRunner(
                 }
             }
 
-            if (moved.Count > 0)
+            if (results.Count > 0)
             {
-                Save(bot, origin, changes, moved, nextChecks);
+                Save(bot, origin, changes, results);
             }
         }
         finally
@@ -58,15 +53,14 @@ public sealed partial class CheckRunner(
         }
     }
 
-    private void Save(
-        Bot bot, WakeOrigin origin, List<DetectedChange> changes, Dictionary<string, string> moved, Dictionary<Guid, DateTimeOffset> nextChecks)
+    private void Save(Bot bot, WakeOrigin origin, List<DetectedChange> changes, Dictionary<string, CheckResult> results)
     {
         var id = Guid.NewGuid();
         var wakeUp = changes.Count == 0
             ? null
             : new WakeUp(id, bot.Id, origin, WakeState.Pending, $"changes:{id:N}", clock.GetUtcNow()) { Changes = changes };
         crash.Reach(CrashPoints.BeforeChangesSaved);
-        markers.Save(bot.Id, wakeUp, moved, nextChecks);
+        markers.Save(bot.Id, wakeUp, results);
         crash.Reach(CrashPoints.AfterChangesSaved);
         if (wakeUp is not null)
         {

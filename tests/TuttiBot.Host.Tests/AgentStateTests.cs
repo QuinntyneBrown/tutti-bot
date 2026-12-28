@@ -59,7 +59,7 @@ public sealed class AgentStateTests : HostTest
         {
             Changes = [new("prices", "a price")],
         };
-        host.App.Services.GetRequiredService<ICheckMarkerStore>().Save(finch, wake, new Dictionary<string, string>());
+        host.App.Services.GetRequiredService<ICheckMarkerStore>().Save(finch, wake, new Dictionary<string, CheckResult>());
         host.App.Services.GetRequiredService<Application.Wake.WakeQueue>().Enqueue(wake);
         await Poll.UntilAsync(() => Database(host).Query("SELECT held_reason FROM wake_ups WHERE state = 'Held'", row => row.GetString(0)) is ["AgentPaused"]);
         Assert.Equal(1, (await Tutti.JobsAsync()).GetArrayLength());
