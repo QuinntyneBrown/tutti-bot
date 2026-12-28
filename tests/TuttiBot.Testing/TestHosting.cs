@@ -19,6 +19,8 @@ public static class TestHosting
     {
         var pump = new ClockPump();
         var secrets = new InMemorySecretStore();
+        // As in the computer's own store, it is the same after a restart.
+        secrets.Set(SecretNames.CallbackMaster, "synthetic-callback-master");
         if (token is not null)
         {
             secrets.Set(SecretNames.TuttiToken, token);

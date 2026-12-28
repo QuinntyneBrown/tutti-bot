@@ -8,6 +8,7 @@ public sealed class EngineModule : IServiceModule
     public void AddServices(IServiceCollection services)
     {
         services.AddSingleton<EngineStatus>();
+        services.AddSingleton<JobUpdates>();
         services.AddSingleton<CallBudget>();
         services.AddSingleton<JobFactory>();
         services.AddSingleton<RequestPlanner>();

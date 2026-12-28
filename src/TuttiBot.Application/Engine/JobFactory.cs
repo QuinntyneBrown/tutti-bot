@@ -16,7 +16,7 @@ public sealed class JobFactory
     public const int MaxBody = 128 * 1024;
 
     // Text in any script keeps its size: the default encoder makes six bytes of each character that is not ASCII.
-    private static readonly JsonSerializerOptions Json = new(JsonSerializerOptions.Default)
+    internal static readonly JsonSerializerOptions Json = new(JsonSerializerOptions.Default)
     {
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
@@ -65,7 +65,7 @@ public sealed class JobFactory
         }
 
         var body = draft.ToJsonString(Json);
-        var fits = draft["prompt"]!.GetValue<string>().Length <= ContextBuilder.Budget && Encoding.UTF8.GetByteCount(body) <= MaxBody;
+        var fits = draft["prompt"]!.GetValue<string>().Length <= ContextBuilder.Budget && Encoding.UTF8.GetByteCount(body) <= MaxBody - CallbackDraft.Room;
         return new EngineRequest(
             id, spec.BotId, spec.Purpose, fits ? body : "", id.ToString("N"), fits ? RequestState.Saved : RequestState.Refused,
             spec.WakeUpId, spec.Step, spec.Attempt)

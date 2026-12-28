@@ -7,6 +7,9 @@ public static class SecretNames
     /// <summary>Encrypts the sidecar's WhatsApp sign-in state.</summary>
     public const string WhatsAppStateKey = "TuttiBot/whatsapp-state-key";
 
+    /// <summary>The secret of each Tutti callback is derived from it.</summary>
+    public const string CallbackMaster = "TuttiBot/callback-master";
+
     /// <summary>None of these may reach a prompt.</summary>
-    public static readonly IReadOnlyList<string> All = [TuttiToken, WhatsAppStateKey];
+    public static readonly IReadOnlyList<string> All = [TuttiToken, WhatsAppStateKey, CallbackMaster];
 }

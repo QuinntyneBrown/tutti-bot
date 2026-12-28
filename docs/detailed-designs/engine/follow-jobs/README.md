@@ -43,7 +43,14 @@ with no result. A handler that throws is retried next round and holds back no ot
    `t` more than 300 s away. Either failure answers `401`.
 3. An unknown request ID, or a `jobId` that is not the request's, answers `200` and changes nothing. A request
    with no job ID yet adopts the one the signed body names.
-4. Insert `Tutti-Delivery` under a unique key and apply the result in the same transaction, then answer `200`.
+4. Read the job for its times and output; if Tutti does not answer in 3 s, use the signed body. Apply the result,
+   then save `Tutti-Delivery` and answer `200`. After a stop between the two, Tutti repeats the callback, which
+   changes nothing, because an ended state never changes. Deliveries are kept for 7 days.
+
+`JobUpdates` makes every change to a sent request, on the row as it is saved at that moment, so the sender, the
+follower and a callback cannot undo each other. Only a job with `localOnly` gets a `callback`, because the address
+is on this computer's loopback. The address goes into the saved draft just before the first send and stays the same
+for each retry; a callback to an old port is lost, and the follower finds the end.
 
 **Native workflows and schedules** (`L2-032`, Full release). `IWorkScheduler` has `LinkingWorkScheduler`, the
 MVP implementation that orders jobs with `dependsOn` and keeps schedules in the host. A

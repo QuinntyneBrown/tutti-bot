@@ -12,6 +12,7 @@ namespace TuttiBot.Application.Tests;
 public sealed class JobFactoryTests
 {
     private static readonly Guid Bot = Guid.NewGuid();
+    private readonly CallbackSecret secret = new(new ListedMessages());
     private readonly ListedRequests requests = new();
     private readonly ListedMessages chats = new();
     private readonly ChangeFeed changes = new();
@@ -148,7 +149,13 @@ public sealed class JobFactoryTests
         return request;
     }
 
-    private Task SendAsync() => new EngineSender(
-        requests, engine, new EngineStatus(changes, new InMemorySettings(), TimeProvider.System), signals, TimeProvider.System,
-        NullLogger<EngineSender>.Instance).SendDueAsync(default);
+    private Task SendAsync()
+    {
+        var dispatcher = new JobResultDispatcher(
+            requests, [], new CheckSignals(), new NoCrashPoint(), TimeProvider.System, NullLogger<JobResultDispatcher>.Instance);
+        return new EngineSender(
+            requests, engine, new EngineStatus(changes, new InMemorySettings(), TimeProvider.System), signals,
+            new JobUpdates(requests, dispatcher, changes), new FixedCallbackAddress(), secret, TimeProvider.System,
+            NullLogger<EngineSender>.Instance).SendDueAsync(default);
+    }
 }

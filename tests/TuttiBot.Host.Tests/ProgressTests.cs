@@ -79,8 +79,9 @@ public sealed class ProgressTests : HostTest
         await Tutti.ReleaseAsync();
         await Tutti.ScriptAsync();
         await Tutti.ResumeAsync();
-        await Poll.UntilAsync(async () => !Items(await AskAsync(host, bot)).Single().Contains("|Running|"));
-        Assert.False(Progress(await AskAsync(host, bot)).GetProperty("tuttiStopped").GetBoolean());
+        await Poll.UntilAsync(async () => !Items(await AskAsync(host, bot)).Single(item => item.StartsWith("Research: ", StringComparison.Ordinal)).Contains("|Running|"));
+        // The job's callback can end it before Tutti is next read.
+        await Poll.UntilAsync(async () => !Progress(await AskAsync(host, bot)).GetProperty("tuttiStopped").GetBoolean());
     }
 
     // Traces to: L2-012, L2-014

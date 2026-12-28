@@ -40,10 +40,10 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
     public IReadOnlyList<EngineRequest> Accepted() => database.Query(Columns + " WHERE state = 'Accepted' ORDER BY rowid", Read);
 
     public void Save(EngineRequest request) => database.Execute(
-        "UPDATE engine_requests SET state = $state, job_id = $job, first_sent_at = $first, next_try_at = $next, "
+        "UPDATE engine_requests SET state = $state, body = $body, job_id = $job, first_sent_at = $first, next_try_at = $next, "
         + "send_failures = $failures, job_status = $status, job_attempt = $jobAttempt, waiting_message = $waiting, "
         + "result = $result, queued_ms = $queued, run_ms = $run, job_ms = $total, started_at = $started, problem = $problem WHERE id = $id",
-        ("$id", request.Id), ("$state", request.State), ("$job", request.JobId), ("$first", request.FirstSentAt),
+        ("$id", request.Id), ("$state", request.State), ("$body", request.Body), ("$job", request.JobId), ("$first", request.FirstSentAt),
         ("$next", request.NextTryAt), ("$failures", request.SendFailures), ("$status", request.JobStatus),
         ("$jobAttempt", request.JobAttempt), ("$waiting", request.WaitingMessage), ("$result", request.Result),
         ("$queued", request.QueuedMs), ("$run", request.RunMs), ("$total", request.JobMs),

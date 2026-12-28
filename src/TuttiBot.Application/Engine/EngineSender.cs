@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using TuttiBot.Application.Secrets;
 using TuttiBot.Domain.Engine;
 
 namespace TuttiBot.Application.Engine;
@@ -9,6 +10,9 @@ public sealed partial class EngineSender(
     IEngineClient engine,
     EngineStatus status,
     RequestSignals signals,
+    JobUpdates updates,
+    ICallbackAddress callbacks,
+    CallbackSecret secret,
     TimeProvider clock,
     ILogger<EngineSender> logger)
 {
@@ -20,6 +24,11 @@ public sealed partial class EngineSender(
     {
         foreach (var due in requests.DueToSend(clock.GetUtcNow()))
         {
+            if (callbacks.For(due.Id) is null)
+            {
+                return; // The host does not listen yet; the next round follows soon.
+            }
+
             await SendAsync(due, cancellation);
         }
     }
@@ -47,9 +56,16 @@ public sealed partial class EngineSender(
                 }
             }
 
-            request = request with { State = RequestState.Sending, FirstSentAt = request.FirstSentAt ?? now };
+            // The address goes in once: a retry with another body would be refused (ADR 0006).
+            request = request with
+            {
+                State = RequestState.Sending,
+                FirstSentAt = request.FirstSentAt ?? now,
+                Body = request.FirstSentAt is null ? CallbackDraft.Add(request.Body, callbacks.For(request.Id)) : request.Body,
+            };
             requests.Save(request);
-            var created = await engine.CreateJobAsync(request.Body, request.Key, cancellation);
+            var body = CallbackDraft.WithSecret(request.Body, () => secret.For(request.Id));
+            var created = await engine.CreateJobAsync(body, request.Key, cancellation);
             Accept(request, created.JobId, created.Waiting?.Message);
         }
         catch (EngineUnavailableException failure)
@@ -57,17 +73,22 @@ public sealed partial class EngineSender(
             status.Report(failure.State);
             var failures = request.SendFailures + 1;
             var delay = failure.RetryAfter ?? TimeSpan.FromSeconds(Math.Min(300, 5 * Math.Pow(2, Math.Min(failures, 7) - 1)));
-            requests.Save(request with
+            updates.Change(request.Id, saved => saved.JobId is not null ? saved : saved with
             {
-                State = request.FirstSentAt is null ? RequestState.Saved : RequestState.Unknown,
+                State = saved.FirstSentAt is null ? RequestState.Saved : RequestState.Unknown,
                 SendFailures = failures,
                 NextTryAt = now + delay,
             });
         }
+        catch (SecretStoreUnavailableException)
+        {
+            status.Report(EngineState.NotConfigured);
+            updates.Change(request.Id, saved => saved with { State = RequestState.Unknown, NextTryAt = now + TimeSpan.FromSeconds(30) });
+        }
         catch (EngineRefusedException refusal)
         {
             LogRefused(logger, request.Id, refusal.Status);
-            requests.Save(request with { State = RequestState.Refused });
+            updates.Change(request.Id, saved => saved with { State = RequestState.Refused });
             signals.Ended(request.Id);
         }
     }
@@ -75,7 +96,11 @@ public sealed partial class EngineSender(
     private void Accept(EngineRequest request, Guid jobId, string? waiting)
     {
         status.Report(EngineState.Connected);
-        requests.Save(request with { State = RequestState.Accepted, JobId = jobId, NextTryAt = null, WaitingMessage = waiting });
+        // A callback may already have reported the job, even its end.
+        updates.Change(request.Id, saved => saved.JobId is not null ? saved : saved with
+        {
+            State = RequestState.Accepted, JobId = jobId, NextTryAt = null, WaitingMessage = waiting,
+        });
     }
 
     [LoggerMessage(1, LogLevel.Error, "Tutti refused request {RequestId} with status {Status}")]
