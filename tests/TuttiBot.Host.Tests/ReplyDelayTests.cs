@@ -58,7 +58,9 @@ public sealed class ReplyDelayTests : HostTest
         var run = Figure(latency, "run", "medianMs");
         Assert.InRange(queued, 300, 5000);
         Assert.InRange(run, 300, 5000);
-        Assert.InRange(Figure(latency, "total", "medianMs") - queued - run - Figure(latency, "host", "medianMs"), 0, 2);
+
+        // The test's clock moves in steps of about 50 ms, and Tutti's with the real time.
+        Assert.InRange(Figure(latency, "total", "medianMs") - queued - run - Figure(latency, "host", "medianMs"), -100, 2);
     }
 
     // Traces to: L2-070
