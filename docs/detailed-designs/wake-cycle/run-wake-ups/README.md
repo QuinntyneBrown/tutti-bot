@@ -36,7 +36,9 @@ bots run independently. For each step it:
 6. continues only if the answer sets `more` and the step count is below the limit.
 
 The wake-up is marked `Done` after its last step. Jobs that actions create are not awaited: their end raises a
-new wake-up. A wake-up resumed after a crash starts at the saved step count and replays no saved action.
+new wake-up. A wake-up resumed after a crash starts at the saved step count and replays no saved action. One whose
+handling fails keeps its stage, is queued again after a minute up to three times and else waits for the next start,
+while later ones go on (proposed by an agent).
 
 A thinking job can wait in Tutti's queue for long. The bot's later wake-ups wait with it, which keeps one at a
 time. A `Held` wake-up leaves the channel, so it blocks nothing.
