@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using TuttiBot.Application.Engine;
+using TuttiBot.Application.Think;
 
 namespace TuttiBot.Application.Memory;
 
@@ -10,6 +11,8 @@ public sealed class MemoryModule : IServiceModule
         services.AddSingleton<ExtractionService>();
         services.AddSingleton<IJobResultHandler, ExtractionResultHandler>();
         services.AddSingleton<SimilarityFloor>();
+        services.AddSingleton<RecallService>();
+        services.AddSingleton<IPromptSection, RecallSection>();
         services.AddSingleton<ComparisonService>();
         services.AddSingleton<IJobResultHandler, ComparisonApplier>();
     }

@@ -30,7 +30,8 @@ public sealed class SqliteMemoryVectorIndex(Database database) : IMemoryVectorIn
         while (best.TryDequeue(out var id, out var score))
         {
             found.AddRange(database.Query(
-                "SELECT text FROM memories WHERE id = $id AND bot_id = $bot", r => new MemoryMatch(id, r.GetString(0), score),
+                "SELECT text, untrusted FROM memories WHERE id = $id AND bot_id = $bot",
+                r => new MemoryMatch(id, r.GetString(0), score, r.GetBoolean(1)),
                 ("$id", id), ("$bot", scope.BotId)));
         }
 

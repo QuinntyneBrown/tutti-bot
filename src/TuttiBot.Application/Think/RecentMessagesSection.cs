@@ -11,5 +11,5 @@ public sealed class RecentMessagesSection(IChatStore chats) : IPromptSection
         .Where(m => m.Id != wakeUp.MessageId && !m.TooLong)
         .TakeLast(20)
         .Select(m => new PromptPart(
-            "Recent messages", $"{m.Sender}: {m.Text}", 9, m.Untrusted ? $"{m.Channel} message" : null));
+            "Recent messages", $"{m.Sender}: {m.Text}", 20, m.Untrusted ? $"{m.Channel} message" : null));
 }

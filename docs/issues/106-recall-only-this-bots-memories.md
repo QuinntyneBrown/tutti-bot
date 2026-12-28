@@ -1,6 +1,6 @@
 # 106 Recall only this bot's memories
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -44,16 +44,16 @@ One bot can never recall another bot's memories (key test 3).
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-019 AC1: Given more than 8 relevant memories, when a prompt is built, then at most 8 are included, most similar first.
-- [ ] L2-019 AC2: Given no memory above the similarity floor, when recalled, then none is included.
-- [ ] L2-020 AC1: Given bots A and B with near-identical memories, when A recalls, then only A's memories are returned.
-- [ ] L2-020 AC2: Given a model answer that contains B's ID or memory IDs, when A's actions are processed, then nothing of B's is read or changed.
-- [ ] L2-020 AC3: Given the MemoryService interface, when it is reviewed by an architecture test, then no recall method takes a bot ID from model output or request bodies.
-- [ ] L2-072 AC2 (test 3): Given the six tests, when run, then each passes: no model call on an unchanged heartbeat; no handler without a matching approval; no cross-bot recall; no loss or duplicate over restarts; no outside action from a hostile page; no recall after deletion.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-019 AC1: Given more than 8 relevant memories, when a prompt is built, then at most 8 are included, most similar first.
+- [x] L2-019 AC2: Given no memory above the similarity floor, when recalled, then none is included.
+- [x] L2-020 AC1: Given bots A and B with near-identical memories, when A recalls, then only A's memories are returned.
+- [x] L2-020 AC2: Given a model answer that contains B's ID or memory IDs, when A's actions are processed, then nothing of B's is read or changed.
+- [x] L2-020 AC3: Given the MemoryService interface, when it is reviewed by an architecture test, then no recall method takes a bot ID from model output or request bodies.
+- [x] L2-072 AC2 (test 3): Given the six tests, when run, then each passes: no model call on an unchanged heartbeat; no handler without a matching approval; no cross-bot recall; no loss or duplicate over restarts; no outside action from a hostile page; no recall after deletion.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 
