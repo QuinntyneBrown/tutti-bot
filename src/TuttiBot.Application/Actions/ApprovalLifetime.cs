@@ -17,7 +17,7 @@ public sealed class ApprovalLifetime(ISettingStore settings)
     {
         if (hours is not { } number || number is < 1 or > MostHours || number != Math.Floor(number))
         {
-            throw new DomainException("hours", $"Enter a number from 1 to {MostHours}.");
+            throw new DomainException("hours", $"Enter a number of hours from 1 to {MostHours}.");
         }
 
         settings.Set(SettingKeys.ApprovalLifetime, number.ToString(CultureInfo.InvariantCulture));

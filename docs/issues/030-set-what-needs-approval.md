@@ -1,6 +1,6 @@
 # 030 Set what needs approval
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ Choose run or ask by action and bot; set expiry.
 
 ## Acceptance criteria
 
-- [ ] [143 Set what needs approval](143-set-what-needs-approval.md)
+- [x] [143 Set what needs approval](143-set-what-needs-approval.md)
 
 ## Notes
 

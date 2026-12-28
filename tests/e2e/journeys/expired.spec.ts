@@ -36,7 +36,7 @@ test('an expired request says so and offers no Approve', async ({ context, page,
   await expect(approvals.summary).toHaveText('1 waiting · requests expire after 24 hours');
   await row.click();
   await expect(approvals.notice).toHaveText(
-    /This request expired\. It was older than 24 hours, so nothing ran and it can’t be approved\./,
+    /This request expired\. It wasn’t answered in time, so nothing ran and it can’t be approved\./,
   );
   await expect(approvals.fact('Expires')).toHaveText(/^Expired yesterday/);
   await expect(approvals.fact('Body')).toContainText(anEmail.body.split('\n')[0]);

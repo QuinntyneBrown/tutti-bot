@@ -1,0 +1,17 @@
+<ul tutti-list aria-label="Action kinds">
+  @for (rule of rules(); track rule.kind) {
+    <li tutti-list-item wrap [label]="rule.title" [meta]="rule.kind">
+      @if (rule.outside) {
+        <tutti-inline-status tuttiListTrail tone="warning">Outside action</tutti-inline-status>
+      }
+      <tutti-select
+        size="sm"
+        [ariaLabel]="rule.title + ': policy'"
+        [options]="options(rule)"
+        [value]="choices()[rule.kind]"
+        [disabled]="readonly()"
+        (valueChange)="chosen.emit({ kind: rule.kind, choice: $event })"
+      />
+    </li>
+  }
+</ul>

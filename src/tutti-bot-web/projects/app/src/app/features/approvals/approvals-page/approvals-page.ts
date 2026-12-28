@@ -23,6 +23,7 @@ import {
 import { HostConnection } from '../../../core/events/host-connection';
 import { loadState } from '../../../shared/load-state';
 import { reloadOnChange } from '../../../shared/reload-on-change';
+import { PolicyApi } from '../../policy/policy-api';
 import { type Approval } from '../approval';
 import { ApprovalDetail } from '../approval-detail/approval-detail';
 import { ApprovalList } from '../approval-list/approval-list';
@@ -60,6 +61,7 @@ export class ApprovalsPage {
   readonly id = input<string>();
 
   protected readonly approvals = this.api.list();
+  private readonly lifetime = inject(PolicyApi).lifetime();
   protected readonly state = loadState(this.approvals);
   protected readonly answering = signal<ApprovalAnswer | null>(null);
   protected readonly notice = signal<ApprovalNotice | null>(null);
@@ -71,11 +73,12 @@ export class ApprovalsPage {
     return all.find((approval) => approval.id === this.id()) ?? all.at(0);
   });
   protected readonly summary = computed(() => {
-    if (!this.approvals.hasValue()) return 'Requests expire after 24 hours';
+    const { hours } = this.lifetime.hasValue() ? this.lifetime.value() : { hours: null };
+    const expiry = hours && `requests expire after ${hours === 1 ? '1 hour' : `${hours} hours`}`;
+    if (!this.approvals.hasValue()) return expiry ? expiry[0].toUpperCase() + expiry.slice(1) : '';
     const waiting = this.approvals.value().filter(({ state }) => state === 'Pending').length;
-    return waiting === 0
-      ? 'Nothing is waiting for you'
-      : `${waiting} waiting · requests expire after 24 hours`;
+    if (waiting === 0) return 'Nothing is waiting for you';
+    return `${waiting} waiting` + (expiry ? ` · ${expiry}` : '');
   });
 
   constructor() {

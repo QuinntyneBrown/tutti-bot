@@ -72,6 +72,9 @@ never goes back to `Waiting` (proposed by an agent).
 before any answer is accepted, and every minute. Each answer also checks the time.
 
 **Policy editing.** Only `PUT /api/policy` and `PUT /api/bots/{id}/policy` write policy. No action kind does.
+The screen lists the registered kinds only, so `photos.edit`, `job.run`, `account.signup` and `money.spend` appear once
+they are built (proposed by an agent). An expired request says that it was not answered in time, not after how many
+hours, because the lifetime may have changed since.
 
 **Log.** `ActionLog` appends an entry at each step: bot, kind, content, reason, policy result, approval
 decision and channel, outcome, times. The API offers `GET /api/log` with `bot`, `kind`, `outcome` and `page`

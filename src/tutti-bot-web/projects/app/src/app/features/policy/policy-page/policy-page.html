@@ -1,5 +1,98 @@
-<h1>Policy</h1>
-<tutti-empty-state
-  heading="Not built yet"
-  text="Which actions need your approval will be set here."
-/>
+<header class="policy__header">
+  <div>
+    <h1>Policy</h1>
+    <p class="page-subtitle">
+      Which actions run on their own and which wait for you. Only you can change this.
+    </p>
+  </div>
+  <tutti-select
+    size="sm"
+    ariaLabel="Applies to"
+    [options]="who()"
+    [value]="botId()"
+    [disabled]="saving()"
+    (valueChange)="show($event)"
+  />
+</header>
+
+@if (rules.hasValue() && lifetime.hasValue()) {
+  <form tutti-form (submit)="save()">
+    @if (failed() === 'some') {
+      <tutti-inline-message tone="danger" lead="Not all was saved.">
+        What you changed is still here. Try again.
+      </tutti-inline-message>
+    } @else if (failed()) {
+      <tutti-inline-message tone="danger" lead="Not saved.">
+        The old policy still applies. Try again.
+      </tutti-inline-message>
+    }
+    @if (botId()) {
+      <tutti-inline-message [lead]="'Overrides for ' + botName() + '.'">
+        “Default” follows the setting for all bots.
+      </tutti-inline-message>
+    }
+    @if (unasked(); as actions) {
+      <tutti-inline-message tone="warning" lead="Outside text still asks.">
+        {{ botId() ? botName() : 'Any bot' }} may {{ actions }} on its own, except when it was
+        proposed after reading a web page, a file or someone else’s message.
+      </tutti-inline-message>
+    }
+    <div tutti-card flush>
+      <app-policy-list
+        [rules]="rules.value()"
+        [choices]="choices()"
+        [ofBot]="botId() !== ''"
+        [readonly]="saving()"
+        (chosen)="choose($event)"
+      />
+    </div>
+    <section tutti-card heading="Approval lifetime" [headingLevel]="2">
+      <tutti-form-field
+        label="Requests expire after (hours)"
+        help="1 to 168."
+        [error]="form.hours().errors()[0]?.message ?? ''"
+      >
+        <tutti-number-field
+          [formField]="form.hours"
+          (badInputChange)="form.hours().value.set(null)"
+        />
+      </tutti-form-field>
+    </section>
+    <p class="page-subtitle">
+      A kind with no setting asks. An action Tutti Bot doesn’t recognise is refused.
+    </p>
+    <tutti-form-actions>
+      <button tutti-button variant="ghost" type="button" [disabled]="saving()" (click)="discard()">
+        Discard changes
+      </button>
+      <button
+        tutti-button
+        variant="primary"
+        type="submit"
+        [attr.aria-busy]="saving() || null"
+        [disabled]="!connection.reachable()"
+      >
+        {{ saving() ? 'Saving…' : 'Save policy' }}
+      </button>
+    </tutti-form-actions>
+  </form>
+} @else if (rules.error() || lifetime.error()) {
+  <tutti-inline-message tone="danger" lead="The policy didn’t load.">
+    The host returned an error. Nothing was changed.
+  </tutti-inline-message>
+  <div>
+    <button tutti-button variant="primary" (click)="reload()">Try again</button>
+  </div>
+} @else {
+  <div
+    tutti-card
+    class="policy__loading"
+    role="status"
+    aria-label="Loading the policy"
+    aria-busy="true"
+  >
+    @for (row of [1, 2, 3, 4]; track row) {
+      <tutti-skeleton width="fill" />
+    }
+  </div>
+}

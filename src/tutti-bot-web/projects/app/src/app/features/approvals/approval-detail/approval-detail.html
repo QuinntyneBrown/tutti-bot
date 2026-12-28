@@ -22,7 +22,7 @@
     </tutti-inline-message>
   } @else if (expired()) {
     <tutti-inline-message lead="This request expired.">
-      It was older than 24 hours, so nothing ran and it can’t be approved.
+      It wasn’t answered in time, so nothing ran and it can’t be approved.
     </tutti-inline-message>
   } @else if (approval().untrusted) {
     <tutti-inline-message tone="warning" lead="Asked because of outside text.">
