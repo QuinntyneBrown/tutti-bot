@@ -1,0 +1,23 @@
+<tutti-form-row layout="3">
+  <tutti-form-field label="Bot">
+    <tutti-select
+      [options]="botOptions()"
+      [value]="filter().bot"
+      (valueChange)="set({ bot: $event })"
+    />
+  </tutti-form-field>
+  <tutti-form-field label="Kind">
+    <tutti-select
+      [options]="kindOptions()"
+      [value]="filter().kind"
+      (valueChange)="set({ kind: $event })"
+    />
+  </tutti-form-field>
+  <tutti-form-field label="Outcome">
+    <tutti-select
+      [options]="outcomes"
+      [value]="filter().outcome"
+      (valueChange)="set({ outcome: $event })"
+    />
+  </tutti-form-field>
+</tutti-form-row>

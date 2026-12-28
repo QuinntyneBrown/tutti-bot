@@ -48,7 +48,7 @@
       </ul>
     </section>
     <div class="memories__pages">
-      <p class="page-subtitle" role="status">{{ range(shown.value) }}</p>
+      <p class="page-subtitle" role="status">{{ pageRange(shown.value) }}</p>
       @if (pageCount(shown.value) > 1) {
         <tutti-pagination
           [page]="shown.value.page"

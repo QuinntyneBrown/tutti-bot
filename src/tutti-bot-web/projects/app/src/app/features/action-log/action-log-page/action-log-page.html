@@ -1,2 +1,76 @@
-<h1>Action log</h1>
-<tutti-empty-state heading="Not built yet" text="Everything the bots did will be here." />
+<header>
+  <h1 #heading tabindex="-1">Action log</h1>
+  <p class="page-subtitle">
+    Every action, why it was proposed and what happened. Entries can’t be edited or deleted.
+  </p>
+</header>
+
+@let shown = state();
+@if (narrowed() || shown.kind === 'content') {
+  <app-log-filters [bots]="bots()" [kinds]="kinds()" [(filter)]="filter" />
+}
+@switch (shown.kind) {
+  @case ('content') {
+    <div tutti-card flush>
+      <ul tutti-list aria-label="Actions">
+        @for (row of shown.value.items; track row.id) {
+          <li
+            tutti-list-item
+            wrap
+            class="action-log__row"
+            [label]="titleOf(row)"
+            [meta]="meta(row)"
+          >
+            <tutti-kind-tag tuttiListTrail [kind]="row.kind ?? 'unknown'" />
+            <tutti-inline-status tuttiListTrail [tone]="toneOf(row.outcome)">
+              {{ row.outcome }}
+            </tutti-inline-status>
+          </li>
+        }
+      </ul>
+    </div>
+    <div class="action-log__pages">
+      <p class="page-subtitle" role="status">{{ pageRange(shown.value) }}</p>
+      @if (pageCount(shown.value) > 1) {
+        <tutti-pagination
+          [page]="shown.value.page"
+          [pageCount]="pageCount(shown.value)"
+          (pageChange)="turn($event)"
+        />
+      }
+    </div>
+  }
+  @case ('empty') {
+    @if (narrowed()) {
+      <tutti-empty-state heading="No entries match" [text]="nothing()">
+        <button tutti-button (click)="clear()">Clear filters</button>
+      </tutti-empty-state>
+    } @else {
+      <tutti-empty-state
+        heading="No actions yet"
+        text="Each action a bot proposes is recorded here, including the ones that are refused."
+      />
+    }
+  }
+  @case ('failed') {
+    <tutti-inline-message tone="danger" lead="The action log didn’t load.">
+      The host returned an error. Nothing was changed.
+    </tutti-inline-message>
+    <div>
+      <button tutti-button variant="primary" (click)="entries.reload()">Try again</button>
+    </div>
+  }
+  @default {
+    <div
+      tutti-card
+      class="action-log__loading"
+      role="status"
+      aria-label="Loading the action log"
+      aria-busy="true"
+    >
+      @for (row of [1, 2, 3, 4]; track row) {
+        <tutti-skeleton width="fill" />
+      }
+    </div>
+  }
+}

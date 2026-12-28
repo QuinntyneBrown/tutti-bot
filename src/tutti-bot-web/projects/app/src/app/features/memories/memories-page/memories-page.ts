@@ -26,6 +26,7 @@ import {
 import { HostConnection } from '../../../core/events/host-connection';
 import { BotPicker } from '../../../shared/bot-picker/bot-picker';
 import { type LoadState } from '../../../shared/load-state';
+import { pageCount, pageRange } from '../../../shared/page-listing';
 import { reloadOnChange } from '../../../shared/reload-on-change';
 import { shortDay } from '../../../shared/short-day';
 import { BotsApi } from '../../bots/bots-api';
@@ -34,8 +35,6 @@ import { DeleteMemoryDialog } from '../delete-memory-dialog/delete-memory-dialog
 import { MemoriesApi } from '../memories-api';
 import { type Memory } from '../memory';
 import { type MemoryListing } from '../memory-listing';
-
-const PAGE_SIZE = 50;
 
 /** What a bot keeps from its conversations, each with its type, where it is from and when. */
 @Component({
@@ -64,6 +63,9 @@ const PAGE_SIZE = 50;
 export class MemoriesPage {
   private readonly toasts = inject(ToastService);
   protected readonly connection = inject(HostConnection);
+
+  protected readonly pageRange = pageRange;
+  protected readonly pageCount = pageCount;
 
   readonly botId = input.required<string>();
 
@@ -109,15 +111,6 @@ export class MemoriesPage {
   constructor() {
     reloadOnChange(this.bot, () => this.connection.revision('bots'));
     reloadOnChange(this.memories, () => this.connection.revision('memories'));
-  }
-
-  protected range({ items, page, total }: MemoryListing): string {
-    const before = (page - 1) * PAGE_SIZE;
-    return `${before + 1}–${before + items.length} of ${total}`;
-  }
-
-  protected pageCount({ total }: MemoryListing): number {
-    return Math.ceil(total / PAGE_SIZE);
   }
 
   protected turn(page: number): void {
