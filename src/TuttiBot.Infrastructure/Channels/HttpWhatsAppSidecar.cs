@@ -6,6 +6,20 @@ namespace TuttiBot.Infrastructure.Channels;
 
 public sealed class HttpWhatsAppSidecar(HttpClient http, SidecarSession session) : IWhatsAppSidecar
 {
+    private static readonly TimeSpan Patience = TimeSpan.FromSeconds(10);
+
+    public async Task ReadyAsync(CancellationToken stopping)
+    {
+        try
+        {
+            await session.ReadyAsync(stopping).WaitAsync(Patience, stopping);
+        }
+        catch (TimeoutException late)
+        {
+            throw new SidecarUnavailableException("The WhatsApp helper didn’t start.", late);
+        }
+    }
+
     public Task PairAsync(CancellationToken stopping) => PostAsync("pair", null, stopping);
 
     public Task UnpairAsync(CancellationToken stopping) => PostAsync("unpair", null, stopping);

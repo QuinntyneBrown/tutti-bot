@@ -48,6 +48,22 @@ test('shows the code, then connected, and saves the sign-in', async (t) => {
   assert.deepEqual(events.filter((event) => event.type === 'status').map((event) => event.state), ['pairing', 'connected']);
 });
 
+test('stops when no code was scanned, and pairs again when asked', async (t) => {
+  const { transport, sockets, events } = await start(t);
+  await transport.pair();
+  sockets[0].ev.emit('connection.update', { qr: 'synthetic-code' });
+
+  sockets[0].ev.emit('connection.update', { connection: 'close', lastDisconnect: { error: { output: { statusCode: 408 } } } });
+  await new Promise((resolve) => setTimeout(resolve, 40));
+  assert.equal(sockets.length, 1);
+  assert.equal(events.at(-1).state, 'disconnected');
+
+  await transport.pair();
+  assert.equal(sockets.length, 2);
+  sockets[1].ev.emit('connection.update', { connection: 'close', lastDisconnect: { error: { output: { statusCode: 515 } } } });
+  await until(() => sockets.length === 3);
+});
+
 test('reconnects after a lost connection and forgets the sign-in when logged out', async (t) => {
   const { transport, sockets, events } = await start(t);
   await transport.pair();

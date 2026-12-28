@@ -1,6 +1,6 @@
 # 035 Set up WhatsApp
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,8 +18,8 @@ Scan a code; choose your number and default bot.
 
 ## Acceptance criteria
 
-- [ ] [150 Keep the sidecar closed, plain and encrypted](150-keep-the-sidecar-closed-plain-and-encrypted.md)
-- [ ] [151 Pair WhatsApp](151-pair-whatsapp.md)
+- [x] [150 Keep the sidecar closed, plain and encrypted](150-keep-the-sidecar-closed-plain-and-encrypted.md)
+- [x] [151 Pair WhatsApp](151-pair-whatsapp.md)
 
 ## Notes
 

@@ -1,0 +1,120 @@
+<section tutti-card heading="WhatsApp" [headingLevel]="2" tabindex="-1">
+  @if (view() !== 'linked') {
+    <tutti-badge tuttiCardAside>Not linked</tutti-badge>
+  } @else if (link().state === 'connected') {
+    <tutti-inline-status tuttiCardAside tone="success">Connected</tutti-inline-status>
+  } @else {
+    <tutti-inline-status tuttiCardAside tone="warning">Disconnected</tutti-inline-status>
+  }
+  <div class="whatsapp">
+    @switch (view()) {
+      @case ('starting') {
+        <tutti-inline-status>
+          <tutti-spinner />
+          <span role="status">Starting the WhatsApp helper…</span>
+        </tutti-inline-status>
+      }
+      @case ('code') {
+        <tutti-qr-code [modules]="modules()" label="QR code to link WhatsApp" />
+        <tutti-steps>
+          <li tuttiStep>On your phone, open WhatsApp.</li>
+          <li tuttiStep>Open Linked devices and choose Link a device.</li>
+          <li tuttiStep>Point the camera at this code.</li>
+        </tutti-steps>
+        <p class="page-subtitle" role="status">
+          Waiting for your phone · a new code appears if this one times out
+        </p>
+        @if (failed() === 'cancel') {
+          <tutti-inline-message tone="danger" lead="Not cancelled.">
+            The WhatsApp helper didn’t answer. Try again.
+          </tutti-inline-message>
+        }
+        <div>
+          <button tutti-button variant="ghost" (click)="cancel()">Cancel</button>
+        </div>
+      }
+      @case ('linked') {
+        <dl tutti-description-list>
+          <div tutti-fact term="Your number">{{ link().ownerNumber }}</div>
+        </dl>
+        <div>
+          <button tutti-button [disabled]="!connection.reachable()" (click)="pair()">
+            Link again
+          </button>
+        </div>
+      }
+      @case ('stopped') {
+        <tutti-inline-message tone="danger" lead="The WhatsApp helper stopped.">
+          It restarts by itself within {{ link().restartsInSeconds }} s. Your bots keep working in
+          this app.
+        </tutti-inline-message>
+        <div>
+          <button tutti-button [disabled]="!connection.reachable()" (click)="pair()">
+            Try now
+          </button>
+        </div>
+      }
+      @case ('failed') {
+        <tutti-inline-message tone="danger" lead="The WhatsApp helper didn’t start.">
+          Nothing was linked. Your bots keep working in this app.
+        </tutti-inline-message>
+        <div>
+          <button tutti-button [disabled]="!connection.reachable()" (click)="pair()">
+            Try now
+          </button>
+        </div>
+      }
+      @case ('form') {
+        <p class="page-subtitle">
+          Link your own number to chat with your bots and answer approvals from your phone. Tutti
+          Bot uses an unofficial WhatsApp client, which WhatsApp can restrict.
+        </p>
+        <form tutti-form (submit)="saveAndPair()">
+          @if (failed() === 'save') {
+            <tutti-inline-message tone="danger" lead="Not saved.">
+              Nothing was linked. Try again.
+            </tutti-inline-message>
+          }
+          <tutti-form-field
+            label="Your WhatsApp number"
+            help="Messages from any other number or a group are dropped."
+            [error]="form.number().errors()[0]?.message ?? ''"
+          >
+            <tutti-text-field type="tel" autocomplete="tel" [formField]="form.number" />
+          </tutti-form-field>
+          <div>
+            <button
+              tutti-button
+              variant="primary"
+              type="submit"
+              [disabled]="!connection.reachable()"
+            >
+              Show pairing code
+            </button>
+          </div>
+        </form>
+      }
+      @default {
+        @if (view() === 'expired') {
+          <tutti-inline-message tone="warning" lead="The code expired.">
+            Nothing was linked.
+          </tutti-inline-message>
+        } @else {
+          <tutti-inline-message tone="warning" lead="WhatsApp can’t be reached.">
+            Nothing was linked.
+          </tutti-inline-message>
+        }
+        <div>
+          <button
+            tutti-button
+            variant="primary"
+            [disabled]="!connection.reachable()"
+            (click)="pair()"
+          >
+            Show a new code
+          </button>
+        </div>
+      }
+    }
+  </div>
+</section>

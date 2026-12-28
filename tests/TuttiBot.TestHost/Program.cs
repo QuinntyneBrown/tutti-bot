@@ -18,6 +18,7 @@ var settings = new HostSettings
     DataFolder = data,
     Port = int.Parse(Value("--port") ?? "0", System.Globalization.CultureInfo.InvariantCulture),
     PollInterval = TimeSpan.FromMilliseconds(100),
+    SidecarScript = FakeSidecarControl.Script,
 };
 if (Value("--ui") is { } ui)
 {

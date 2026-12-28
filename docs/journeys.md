@@ -34,7 +34,7 @@
 | Learn of an unusable model answer | One retry happens, then you are told and nothing runs. | 1 d | 100% |
 | Reach a usage limit | Learn why work stopped; held work resumes after midnight. | 1 d | 100% |
 | Hear about a stalled job | A stuck job wakes the bot with Tutti's reason. | 1 d | 100% |
-| Set up WhatsApp | Scan a code; choose your number and default bot. | 1.5 d | 33% |
+| Set up WhatsApp | Scan a code; choose your number and default bot. | 1.5 d | 100% |
 | Chat on WhatsApp | Message any bot from your phone and get replies. | 3 d | 0% |
 | Decide a request on WhatsApp | Reply YES or NO with its code; wrong codes pause. | 1 d | 0% |
 | Set up email notices | Save secure mail settings and receive notices by email. | 1 d | 0% |

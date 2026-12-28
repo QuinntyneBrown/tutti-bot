@@ -3,13 +3,15 @@ import type { SidecarEvent } from './sidecar-event.js';
 const LONGEST_DELAY_MS = 30_000;
 
 /**
- * Passes events to the host, retrying until it answers 2xx. Messages keep their order. A state or pairing code
- * does not wait behind them, and one that a newer one replaces is no longer retried.
+ * Passes events to the host, retrying until it answers 2xx. Messages keep their order, and so do states and
+ * pairing codes, which do not wait behind messages. One that a newer one replaces is no longer retried.
  */
 export class HostForwarder {
   private readonly closing = new AbortController();
   private readonly latest = new Map<string, SidecarEvent>();
   private messages: Promise<void> = Promise.resolve();
+  private states: Promise<void> = Promise.resolve();
+  private hurry = (): void => {};
 
   constructor(private readonly options: { hostUrl: string; secret: string; firstDelayMs?: number }) {}
 
@@ -19,7 +21,8 @@ export class HostForwarder {
       return;
     }
     this.latest.set(event.type, event);
-    void this.deliver(event, () => this.latest.get(event.type) === event);
+    this.states = this.states.then(() => this.deliver(event, () => this.latest.get(event.type) === event));
+    this.hurry();
   }
 
   close(): void {
@@ -42,7 +45,11 @@ export class HostForwarder {
       } catch {
         // The host is not answering; try again.
       }
-      await new Promise((resolve) => setTimeout(resolve, delay).unref());
+      await new Promise<void>((resolve) => {
+        setTimeout(resolve, delay).unref();
+        // A newer state need not wait for this one's next try.
+        if (event.type !== 'message') this.hurry = resolve;
+      });
       delay = Math.min(delay * 2, LONGEST_DELAY_MS);
     }
   }

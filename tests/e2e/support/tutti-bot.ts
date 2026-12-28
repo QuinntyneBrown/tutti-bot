@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,13 @@ interface Tutti {
   url: string;
   token: string;
   controlUrl: string;
+}
+
+/** What the fake sidecar says of itself. */
+interface FakeWhatsApp {
+  pid: number;
+  state: string;
+  sent: { to: string; text: string }[];
 }
 
 interface Host {
@@ -106,6 +113,26 @@ export class TuttiBot {
   /** Drives the Tutti double: `script`, `hold`, `release`, `wait`, `fault`, `jobs`, … */
   async tutti<Answer = unknown>(command: string, body: unknown = {}): Promise<Answer> {
     return post<Answer>(`${this.tuttiProcess.ready.controlUrl}/${command}`, body);
+  }
+
+  /** Drives the fake sidecar: `connect`, `disconnect`, `receive`, or nothing to ask what it sent. */
+  async whatsApp(command = '', body: unknown = {}): Promise<FakeWhatsApp> {
+    const patience = Date.now() + 15_000;
+    for (;;) {
+      try {
+        const file = await readFile(join(this.data, 'whatsapp', 'fake-control.json'), 'utf8');
+        return await post<FakeWhatsApp>(`${(JSON.parse(file) as { url: string }).url}/${command}`, body);
+      } catch (failure) {
+        // It is starting, or starting again.
+        if (Date.now() > patience) throw failure;
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+    }
+  }
+
+  /** Ends the fake sidecar as if it had crashed. */
+  async stopWhatsAppHelper(): Promise<void> {
+    await this.whatsApp('exit');
   }
 
   private control(command: string, body: unknown = {}): Promise<unknown> {

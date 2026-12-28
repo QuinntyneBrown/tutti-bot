@@ -8,6 +8,12 @@ public static class SettingKeys
     /// <summary>The mail server, account and owner's address as JSON; the password is not in it (L2-048).</summary>
     public const string Email = "channels.email";
 
+    /// <summary>The owner's WhatsApp number, "+" and digits (L2-046).</summary>
+    public const string OwnerNumber = "channels.owner-number";
+
+    /// <summary>"1" while a WhatsApp account is linked.</summary>
+    public const string WhatsAppLinked = "channels.whatsapp-linked";
+
     public const string EngineAddress = "engine.address";
 
     /// <summary>What Tutti calls this client.</summary>

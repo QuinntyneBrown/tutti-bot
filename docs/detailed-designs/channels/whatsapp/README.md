@@ -34,6 +34,12 @@ so that the sidecar does not retry it for ever.
 | sidecar to host | `status` | `{ state: pairing, connected, disconnected or loggedOut, at }` |
 | sidecar to host | `qr` | `{ code, expiresAt }` |
 
+**Pairing** — `POST /api/whatsapp/pair` needs a saved owner number. It ends a wait for the next start, unlinks what was
+linked, and asks for a code; `POST /api/whatsapp/unpair` cancels. `GET /api/whatsapp` gives the number, state, code, how
+pairing ended (`expired`, or `unreachable` when no code came) and the seconds to the next start. States and codes reach
+the host in order. When WhatsApp stops offering codes, the sidecar stops too, until the owner asks again. That an account
+is linked is kept as a setting (these choices are proposed by an agent).
+
 The sidecar forwards inbound text unchanged and retries until the host answers `2xx`; the host drops a repeated
 `id`. It remembers `deliveryId`s it has sent for the life of the process.
 

@@ -60,7 +60,9 @@ public sealed partial class SidecarSupervisor(
                 LogFailed(logger, failure);
             }
 
-            await Task.Delay(delay.After(time.GetElapsedTime(began)), time, stoppingToken);
+            var rest = delay.After(time.GetElapsedTime(began));
+            whatsApp.WillRestart(time.GetUtcNow() + rest);
+            await session.RestAsync(rest, time, stoppingToken);
         }
     }
 
@@ -79,6 +81,7 @@ public sealed partial class SidecarSupervisor(
             await using var sidecar = await SidecarProcess.StartAsync(
                 settings.NodePath, settings.SidecarScript, start, stopping);
             session.Listening(sidecar.Port);
+            whatsApp.WillRestart(null);
             // The sidecar reports each change; until the first one it is not connected.
             if (whatsApp.State == "notRunning")
             {

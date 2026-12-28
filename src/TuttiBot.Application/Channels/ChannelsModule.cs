@@ -7,6 +7,8 @@ public sealed class ChannelsModule : IServiceModule
     public void AddServices(IServiceCollection services)
     {
         services.AddSingleton<WhatsAppState>();
+        services.AddSingleton<OwnerNumber>();
+        services.AddSingleton<WhatsAppPairing>();
         services.AddSingleton<IInboundWhatsApp, NoInboundWhatsApp>();
     }
 }

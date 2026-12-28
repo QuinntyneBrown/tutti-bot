@@ -23,6 +23,7 @@ export class WhatsAppSocket implements WhatsAppTransport {
   private socket: SocketLike | null = null;
   private retry: NodeJS.Timeout | undefined;
   private delay: number;
+  private linked = false;
 
   constructor(
     private readonly store: EncryptedAuthState,
@@ -35,7 +36,8 @@ export class WhatsAppSocket implements WhatsAppTransport {
   async start(report: (event: SidecarEvent) => void): Promise<void> {
     this.report = report;
     const { state } = await baileysAuth(this.store);
-    if (state.creds.me) await this.open();
+    this.linked = Boolean(state.creds.me);
+    if (this.linked) await this.open();
   }
 
   async pair(): Promise<void> {
@@ -50,6 +52,7 @@ export class WhatsAppSocket implements WhatsAppTransport {
     // The phone forgets the link if it can be told; the keys are removed either way.
     await socket?.logout().catch(() => {});
     await this.store.clear();
+    this.linked = false;
     this.change('loggedOut');
   }
 
@@ -94,6 +97,7 @@ export class WhatsAppSocket implements WhatsAppTransport {
     }
     if (update.connection === 'open') {
       this.delay = this.firstDelay;
+      this.linked = true;
       this.change('connected');
     }
     if (update.connection !== 'close') return;
@@ -105,7 +109,10 @@ export class WhatsAppSocket implements WhatsAppTransport {
       return;
     }
     // WhatsApp asks for a restart straight after pairing; anything else backs off.
-    if (reason !== DisconnectReason.restartRequired) this.change('disconnected');
+    if (reason === DisconnectReason.restartRequired) this.linked = true;
+    else this.change('disconnected');
+    // The codes ran out before one was scanned. Only the owner starts pairing again.
+    if (!this.linked) return;
     this.retry = setTimeout(
       () => void this.open().catch(() => this.change('disconnected')),
       reason === DisconnectReason.restartRequired ? 0 : this.delay,
