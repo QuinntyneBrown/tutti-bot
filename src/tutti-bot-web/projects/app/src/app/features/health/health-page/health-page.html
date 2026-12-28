@@ -1,5 +1,78 @@
-<h1>Health</h1>
-<tutti-empty-state
-  heading="Not built yet"
-  text="The state of the host and its connections will be here."
-/>
+<header class="health__header">
+  <div>
+    <h1>Health</h1>
+    <p class="page-subtitle">Service status, reply timings and recent redacted diagnostic events.</p>
+  </div>
+  <button tutti-button variant="secondary" (click)="refreshAll()">Refresh</button>
+</header>
+
+<section tutti-card aria-label="Services" class="health__card">
+  <h2>Services</h2>
+  @if (health.isLoading()) {
+    <p>Checking services…</p>
+  } @else if (health.error()) {
+    <tutti-inline-message tone="danger" lead="Could not load health status.">
+      <button tutti-button variant="secondary" (click)="health.reload()">Try again</button>
+    </tutti-inline-message>
+  } @else if (health.hasValue()) {
+    @let status = health.value();
+    <dl tutti-description-list>
+      <div tutti-fact term="Database">
+        <tutti-inline-status tone="success">Schema v{{ status.database.schema }}</tutti-inline-status>
+      </div>
+      <div tutti-fact term="Tutti engine">
+        <tutti-inline-status [tone]="status.engine.state === 'Connected' ? 'success' : 'warning'">
+          {{ status.engine.state }}
+        </tutti-inline-status>
+        @if (status.engine.checkedAt) {
+          <p>Checked {{ status.engine.checkedAt }}</p>
+        }
+      </div>
+      <div tutti-fact term="WhatsApp">
+        <tutti-inline-status [tone]="status.whatsapp.state === 'Connected' ? 'success' : 'neutral'">
+          {{ status.whatsapp.state }}
+        </tutti-inline-status>
+      </div>
+    </dl>
+  }
+</section>
+
+<section tutti-card aria-label="Reply timings" class="health__card">
+  <h2>Reply timings</h2>
+  @if (latency.isLoading()) {
+    <p>Loading timings…</p>
+  } @else if (latency.hasValue()) {
+    @let figures = latency.value();
+    @if (!figures.measured) {
+      <tutti-inline-message tone="info">
+        Unmeasured. No real Tutti measurement has been recorded yet. Targets are 20 s median and 60 s at the 95th percentile.
+      </tutti-inline-message>
+    }
+    <dl tutti-description-list>
+      <div tutti-fact term="Recorded replies">{{ figures.replies }}</div>
+      <div tutti-fact term="Median reply delay">
+        {{ formatSeconds(figures.total.medianMs) }} (target {{ formatSeconds(figures.medianTargetMs) }})
+      </div>
+      <div tutti-fact term="95th percentile reply delay">
+        {{ formatSeconds(figures.total.p95Ms) }} (target {{ formatSeconds(figures.p95TargetMs) }})
+      </div>
+    </dl>
+  }
+</section>
+
+<section tutti-card flush aria-label="Diagnostic logs">
+  <div class="health__section-head">
+    <h2>Diagnostic logs (14-day retention)</h2>
+  </div>
+  @if (logs.hasValue() && logs.value().length) {
+    <ul tutti-list aria-label="Diagnostic entries">
+      @for (entry of logs.value(); track entry.id) {
+        <li>
+          <div tutti-list-item wrap [label]="entry.level + ': ' + entry.message" [meta]="entry.at"></div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="health__empty">No diagnostic events recorded.</p>
+  }
+</section>

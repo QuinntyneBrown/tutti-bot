@@ -39,6 +39,20 @@ public sealed class BotService(IBotStore bots, ChangeFeed changes)
         return bots.Find(id);
     }
 
+    /// <summary>Changes a bot's active/paused state (L2-001 AC3).</summary>
+    public Bot? SetStatus(Guid id, BotStatus status)
+    {
+        if (bots.Find(id) is not { } bot)
+        {
+            return null;
+        }
+
+        var updated = bot with { Status = status };
+        bots.Update(updated);
+        changes.Publish("bots", id);
+        return updated;
+    }
+
     /// <summary>The store refuses a used name too; here it is said together with the other fields to fix.</summary>
     private void Check(Guid? id, string? name, string? purpose, string? agentsFile)
     {

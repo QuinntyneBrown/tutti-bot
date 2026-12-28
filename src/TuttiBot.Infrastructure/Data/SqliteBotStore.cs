@@ -24,7 +24,8 @@ public sealed class SqliteBotStore(Database database) : IBotStore
         ("$heartbeat", bot.Limits.HeartbeatMinutes));
 
     public void Update(Bot bot) => Save(
-        "UPDATE bots SET name = $name, name_key = $key, purpose = $purpose, agents_file = $agents WHERE id = $id", bot);
+        "UPDATE bots SET name = $name, name_key = $key, purpose = $purpose, agents_file = $agents, status = $status WHERE id = $id",
+        bot, ("$status", bot.Status));
 
     public void SaveLimits(Guid id, BotLimits limits) => database.Execute(
         "UPDATE bots SET steps_per_wake_up = $steps, daily_calls = $calls, heartbeat_minutes = $heartbeat, running_stall_minutes = $running, "
