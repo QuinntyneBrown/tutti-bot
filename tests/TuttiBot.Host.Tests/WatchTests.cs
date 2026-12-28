@@ -19,7 +19,12 @@ public sealed class WatchTests : HostTest
         await using var host = await SignedInAsync();
         var bot = await host.CreateBotAsync();
         await AddAsync(host, bot, new { description = "Mirrorless camera body", interval = "daily" });
-        await Poll.UntilAsync(() => Checks(host).Count == 1);
+        // A new bot's heartbeat starts when the service first sees it, possibly after the item was added.
+        await Poll.UntilAsync(() =>
+        {
+            host.Clock.Advance(TimeSpan.FromMinutes(1));
+            return Checks(host).Count == 1;
+        });
         var first = Items(host, bot).Single().NextCheckAt;
 
         host.Clock.Advance(first - host.Clock.GetUtcNow() - TimeSpan.FromMinutes(1));
@@ -143,7 +148,6 @@ public sealed class WatchTests : HostTest
         await Tutti.ScriptAsync(Propose("watchlist.add", values));
         await host.SendAsync(bot, "Watch it");
         await Poll.UntilAsync(() => Items(host, bot).Count == 1);
-        host.Clock.Advance(TimeSpan.FromMinutes(6));
     }
 
     private async Task<List<string>> PromptsAsync() =>

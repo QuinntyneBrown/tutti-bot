@@ -15,7 +15,9 @@ test('settings lists both profiles with their instructions at every width', asyn
   await expect(settings.tutti).toContainText('Connected');
   await expect(settings.tutti).toContainText('Test client');
   await expect(settings.tutti).toContainText(tuttiBot.tuttiUrl);
-  await expect(settings.tutti).toContainText('Stored in the credential store');
+  const store = process.platform === 'darwin' ? 'the Keychain'
+    : process.platform === 'win32' ? 'Windows Credential Manager' : 'the credential store';
+  await expect(settings.tutti).toContainText(`Stored in ${store}`);
   await expect(settings.data).toContainText('Prompts, including recalled memories, go to your AI provider.');
   await expect(settings.data).toContainText(/Acknowledged \d+ \w+ \d{4}/);
   await expect(settings.profile('tutti-bot-think')).toContainText('Checked with the first job');

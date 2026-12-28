@@ -12,8 +12,8 @@ test('a bot looks for news at a research time and reports in the chat', async ({
   await bots.create(aBot.name, aBot.purpose);
   await limits.open(aBot.name);
   await expect(limits.noTimes).toBeVisible();
-  // The host's own clock, an hour on, so that the time has not passed today or passes just after midnight.
-  const at = new Date(Date.now() + 3_600_000).toTimeString().slice(0, 5);
+  // The test host uses a UTC clock, an hour on, so that the time has not passed today or passes just after midnight.
+  const at = new Date(Date.now() + 3_600_000).toISOString().slice(11, 16);
   await limits.addResearchTime(at);
   await limits.save.click();
   await expect(limits.saved).toBeVisible();
