@@ -1,6 +1,6 @@
 # 124 Ride out a Tutti outage
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -44,16 +44,16 @@ While Tutti is down work is kept, retried with the same key, and the owner is to
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-058 AC1: Given Tutti is unreachable or answers 502 or 503, when a job is sent, then the action is kept as unsent and the owner is told once for the outage.
-- [ ] L2-058 AC2: Given retries, when they run, then the delay doubles from 5 s to at most 5 minutes and each uses the same key and body.
-- [ ] L2-058 AC3: Given Tutti returns, when the next retry runs, then the job is created once.
-- [ ] L2-058 AC4: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
-- [ ] L2-072 AC3 (Tutti is stopped): Given each of the six rows of the failure table, when its test runs, then the stated behaviour is observed.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-058 AC1: Given Tutti is unreachable or answers 502 or 503, when a job is sent, then the action is kept as unsent and the owner is told once for the outage.
+- [x] L2-058 AC2: Given retries, when they run, then the delay doubles from 5 s to at most 5 minutes and each uses the same key and body.
+- [x] L2-058 AC3: Given Tutti returns, when the next retry runs, then the job is created once.
+- [x] L2-058 AC4: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
+- [x] L2-072 AC3 (Tutti is stopped): Given each of the six rows of the failure table, when its test runs, then the stated behaviour is observed.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

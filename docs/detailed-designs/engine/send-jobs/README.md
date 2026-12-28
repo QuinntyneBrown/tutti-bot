@@ -80,7 +80,7 @@ If the job list cannot be read, nothing is sent. The one hour margin below the 2
 differences.
 
 **Tutti stopped.** On `Unavailable` the request stays `Saved` or `Unknown`. `NextTryAt` doubles from 5 s to
-5 minutes. `OutageTracker` raises one notice for each outage and clears on the first success.
+5 minutes. `EngineStatusSource`, the `OutageTracker` of the diagrams, shows one banner while an outage holds work up, and it goes at the first success.
 
 **Settings.** `POST /api/settings/engine` takes the address and token and calls `GET /api/client` with
 them. Only when Tutti knows the client does it store the token in the credential store and the address in the

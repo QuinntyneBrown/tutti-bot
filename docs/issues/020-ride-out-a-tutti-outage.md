@@ -1,6 +1,6 @@
 # 020 Ride out a Tutti outage
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ Hear Tutti stopped; kept work is sent once it returns.
 
 ## Acceptance criteria
 
-- [ ] [124 Ride out a Tutti outage](124-ride-out-a-tutti-outage.md)
+- [x] [124 Ride out a Tutti outage](124-ride-out-a-tutti-outage.md)
 
 ## Notes
 
