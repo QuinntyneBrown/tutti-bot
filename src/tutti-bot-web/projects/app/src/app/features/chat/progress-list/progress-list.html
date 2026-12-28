@@ -1,0 +1,9 @@
+<div tutti-card flush>
+  <ul tutti-list aria-label="Job progress">
+    @for (item of progress().items; track $index) {
+      <li tutti-list-item wrap [label]="item.title" [meta]="item.detail">
+        <tutti-status-label tuttiListTrail [status]="labels[item.state]" />
+      </li>
+    }
+  </ul>
+</div>

@@ -25,8 +25,10 @@ export async function startTuttiDouble({ token = 'tutti_test_token', waiting, co
   const undocumented = [];
   const faults = [];
   let refusedAt = [];
+  let stopped = false;
 
   async function handle(request, response) {
+    if (stopped) return request.socket.destroy();
     let raw = '';
     for await (const chunk of request) raw += chunk;
     let body = null;
@@ -131,6 +133,9 @@ export async function startTuttiDouble({ token = 'tutti_test_token', waiting, co
     wait: book.wait,
     advance: book.advance,
     say: book.say,
+    /** Until `start`, no call is answered, as when Tutti's service is stopped. */
+    stop: () => { stopped = true; },
+    start: () => { stopped = false; },
     /** The calls that are not in the client API, which Tutti answers with 403. */
     undocumented: () => undocumented,
     /** `{ kind: 'lose-reply' }` drops the next create's answer; `{ kind: 'status', status }` answers the next request so. */

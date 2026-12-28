@@ -11,6 +11,7 @@ const REQUEST: Approval = {
   botId: 'b1',
   bot: 'Pippa',
   kind: 'email.send',
+  title: 'Send an email: Renewal',
   reason: 'The insurance ends.',
   values: {
     to: 'a@x.example',
@@ -69,7 +70,7 @@ describe('ApprovalsPage', () => {
   it('shows the request in the address, else the first', async () => {
     await answer([
       REQUEST,
-      { ...REQUEST, id: 'r2', kind: 'future.kind', values: {}, untrusted: true },
+      { ...REQUEST, id: 'r2', kind: 'future.kind', title: 'future.kind', values: {}, untrusted: true },
     ]);
     expect(page.querySelector('h2')?.textContent).toBe('Send an email: Renewal');
 

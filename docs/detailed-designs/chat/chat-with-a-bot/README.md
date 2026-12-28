@@ -26,8 +26,10 @@ wake-up is tainted, and gives it to `ChannelRouter`. The mark never clears on a 
 
 **Progress.** `ProgressQuestion.Matches` normalises the text: lower case, letters only, so that `howsitgoing`
 matches. `ProgressReport` lists the bot's unfinished and recent engine requests and actions: queued, running,
-waiting for approval, done and failed, each with Tutti's `waiting.message`. If Tutti is unreachable it adds
-"last read at" and the time. A job raised from a chat carries `conversation_id`, and its end posts the result
+waiting for approval, done and failed, each with Tutti's `waiting.message`. Recent means the last 24 hours, and
+at most 20 entries are listed. Replies to the owner are left out, because the chat shows them. If Tutti is
+unreachable it adds "last read at" and the time. The answer is a host message whose `progress` column holds the
+list as it was; its text says the same for a channel that shows no list. A job raised from a chat carries `conversation_id`, and its end posts the result
 there.
 
 **Delay.** `ReplyTiming` records, for each reply, `queued_ms` (Tutti `createdAt` to `startedAt`), `run_ms`,

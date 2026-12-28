@@ -37,5 +37,10 @@ public sealed record EngineRequest(
     /// <summary>From the job's creation to its end.</summary>
     public long? JobMs { get; init; }
 
+    /// <summary>When a computer took the job, as Tutti reports it.</summary>
+    public DateTimeOffset? StartedAt { get; init; }
+
+    public DateTimeOffset? HandledAt { get; init; }
+
     public bool Ended => State is RequestState.Succeeded or RequestState.Failed or RequestState.Cancelled or RequestState.Refused;
 }

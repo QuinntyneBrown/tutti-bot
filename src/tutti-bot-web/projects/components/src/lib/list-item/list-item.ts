@@ -14,6 +14,7 @@ import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@an
   host: {
     class: 'list__item',
     '[class.list__item--interactive]': 'interactive()',
+    '[class.list__item--wrap]': 'wrap()',
   },
 })
 export class ListItem {
@@ -21,5 +22,7 @@ export class ListItem {
   readonly label = input.required<string>();
   /** Facts joined with " · ". */
   readonly meta = input<string>();
+  /** Puts the trail below the text where both do not fit, and shows the meta in full. */
+  readonly wrap = input(false, { transform: booleanAttribute });
   readonly interactive = input(false, { transform: booleanAttribute });
 }

@@ -6,6 +6,7 @@ import { ChatMessage } from './chat-message';
 @Component({ imports: [ChatMessage], templateUrl: './chat-message.spec.host.html' })
 class Host {
   readonly own = signal(false);
+  readonly list = signal(false);
   readonly channel = signal<string | undefined>(undefined);
   readonly status = signal<string | undefined>(undefined);
   readonly pending = signal<string | undefined>(undefined);
@@ -45,6 +46,16 @@ describe('ChatMessage', () => {
     await fixture.whenStable();
     expect(item.querySelector('.chat__status')?.textContent).toBe('Saving…');
     expect(item.querySelector('.chat__status')?.getAttribute('role')).toBe('status');
+  });
+
+  it('shows a list in place of the text', async () => {
+    const { fixture, host, item } = await render();
+    expect(item.querySelector('#list')).toBeNull();
+    host.list.set(true);
+    await fixture.whenStable();
+    expect(item.querySelector('#list')).not.toBeNull();
+    expect(item.querySelector('.chat__bubble')).toBeNull();
+    expect(item.querySelector('.chat__meta')?.textContent).toContain('Pippa');
   });
 
   it('shows only a spinner and a status while pending', async () => {

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.Data.Sqlite;
 using TuttiBot.Application.Bots;
 using TuttiBot.Application.Chat;
@@ -8,7 +9,7 @@ namespace TuttiBot.Infrastructure.Data;
 
 public sealed class SqliteChatStore(Database database) : IChatStore
 {
-    private const string Columns = "SELECT id, bot_id, sender, channel, text, at, untrusted, too_long FROM messages";
+    private const string Columns = "SELECT id, bot_id, sender, channel, text, at, untrusted, too_long, progress FROM messages";
 
     public void Add(Message message, WakeUp? wakeUp = null) => database.InTransaction(connection =>
     {
@@ -41,16 +42,19 @@ public sealed class SqliteChatStore(Database database) : IChatStore
             + "ON CONFLICT (bot_id) WHERE meeting_id IS NULL DO UPDATE SET quiet_since = $at",
             ("$id", Guid.NewGuid()), ("$bot", message.BotId), ("$at", message.At));
         connection.Execute(
-            "INSERT INTO messages (id, conversation_id, bot_id, sender, channel, text, at, untrusted, too_long, action_id) "
-            + "SELECT $id, id, $bot, $sender, $channel, $text, $at, $untrusted, $long, $action "
+            "INSERT INTO messages (id, conversation_id, bot_id, sender, channel, text, at, untrusted, too_long, action_id, progress) "
+            + "SELECT $id, id, $bot, $sender, $channel, $text, $at, $untrusted, $long, $action, $progress "
             + "FROM conversations WHERE bot_id = $bot AND meeting_id IS NULL "
             + "ON CONFLICT (action_id) DO NOTHING",
             ("$id", message.Id), ("$bot", message.BotId), ("$sender", message.Sender), ("$channel", message.Channel),
             ("$text", message.Text), ("$at", message.At), ("$untrusted", message.Untrusted), ("$long", message.TooLong),
-            ("$action", actionId));
+            ("$action", actionId), ("$progress", message.Progress is { } progress ? JsonSerializer.Serialize(progress) : null));
     }
 
     private static Message Read(SqliteDataReader r) => new(
         r.Id(0), r.Id(1), Enum.Parse<Sender>(r.GetString(2)), Enum.Parse<MessageChannel>(r.GetString(3)), r.GetString(4),
-        Database.Time(r.GetString(5)), r.GetBoolean(6), r.GetBoolean(7));
+        Database.Time(r.GetString(5)), r.GetBoolean(6), r.GetBoolean(7))
+    {
+        Progress = r.TextOrNull(8) is { } progress ? JsonSerializer.Deserialize<Progress>(progress) : null,
+    };
 }

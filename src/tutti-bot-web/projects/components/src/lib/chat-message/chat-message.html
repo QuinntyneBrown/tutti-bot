@@ -14,9 +14,13 @@
     }
     <ng-content select="[tuttiChatFlag]" />
   </div>
-  <div class="chat__bubble">
-    <p class="chat__text"><ng-content /></p>
-  </div>
+  @if (list()) {
+    <ng-content select="[tuttiChatList]" />
+  } @else {
+    <div class="chat__bubble">
+      <p class="chat__text"><ng-content /></p>
+    </div>
+  }
   @if (status(); as status) {
     <span class="chat__status" role="status">{{ status }}</span>
   }

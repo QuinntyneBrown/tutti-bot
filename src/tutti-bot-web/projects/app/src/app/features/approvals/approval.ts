@@ -6,6 +6,8 @@ export interface Approval {
   readonly botId: string;
   readonly bot: string;
   readonly kind: string;
+  /** The kind in plain words, then what it is about. */
+  readonly title: string;
   readonly reason: string;
   readonly values: Readonly<Record<string, unknown>>;
   readonly files: readonly ApprovalFile[];

@@ -17,7 +17,7 @@ import {
 import { when } from '../../../shared/when';
 import { type Approval } from '../approval';
 import { type ApprovalNotice } from '../approval-notice';
-import { approveLabelOf, titleOf } from '../approval-words';
+import { approveLabelOf } from '../approval-words';
 import { contentFacts } from '../content-facts';
 
 /**
@@ -44,7 +44,7 @@ export class ApprovalDetail {
 
   protected readonly seen = signal(false);
 
-  protected readonly title = computed(() => titleOf(this.approval()));
+  protected readonly title = computed(() => this.approval().title);
   protected readonly expires = computed(() => when(new Date(this.approval().expiresAt)));
   protected readonly content = computed(() => contentFacts(this.approval()));
   protected readonly approveLabel = computed(() => approveLabelOf(this.approval()));

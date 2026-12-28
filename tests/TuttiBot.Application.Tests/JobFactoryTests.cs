@@ -149,6 +149,6 @@ public sealed class JobFactoryTests
     }
 
     private Task SendAsync() => new EngineSender(
-        requests, engine, new EngineStatus(changes, TimeProvider.System), signals, TimeProvider.System,
+        requests, engine, new EngineStatus(changes, new InMemorySettings(), TimeProvider.System), signals, TimeProvider.System,
         NullLogger<EngineSender>.Instance).SendDueAsync(default);
 }

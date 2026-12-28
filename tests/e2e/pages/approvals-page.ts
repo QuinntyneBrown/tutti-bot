@@ -71,7 +71,9 @@ export class ApprovalsPage {
       .locator('xpath=following-sibling::dd[1]');
   }
 
-  async failOnce(): Promise<void> {
-    await this.page.route('**/api/approvals', (route) => route.fulfill({ status: 500 }), { times: 1 });
+  /** Makes every read of the requests fail until the returned function is called. */
+  async failReads(): Promise<() => Promise<void>> {
+    await this.page.route('**/api/approvals', (route) => route.fulfill({ status: 500 }));
+    return () => this.page.unroute('**/api/approvals');
   }
 }

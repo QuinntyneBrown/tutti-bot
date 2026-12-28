@@ -16,12 +16,20 @@ export class ChatPage {
   readonly earlierFailed: Locator;
   readonly tryAgain: Locator;
   readonly messages: Locator;
+  /** “Scout is thinking…” */
+  readonly pending: Locator;
+  /** The list of each answer to a progress question, and what is said about where it comes from. */
+  readonly progress: Locator;
+  readonly source: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { level: 1 });
     this.composer = page.getByRole('textbox', { name: /^Message to / });
     this.sendButton = page.getByRole('button', { name: 'Send' });
     this.messages = page.getByRole('list', { name: /^Messages with / }).getByRole('listitem');
+    this.pending = this.messages.getByText(/is thinking…$/);
+    this.progress = page.getByRole('list', { name: 'Job progress' });
+    this.source = this.messages.getByText(/^from saved job states/);
     this.saving = this.messages.getByText('Saving…');
     this.replyStatus = this.messages.getByRole('status').filter({ hasNotText: 'Saving…' });
     this.reason = page.locator('app-reply-status').locator('p, .inline-message__body').first();

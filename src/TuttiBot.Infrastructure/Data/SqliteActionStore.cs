@@ -6,10 +6,10 @@ using TuttiBot.Domain.Chat;
 
 namespace TuttiBot.Infrastructure.Data;
 
-public sealed class SqliteActionStore(Database database) : IActionStore
+public sealed class SqliteActionStore(Database database, TimeProvider clock) : IActionStore
 {
     internal const string Columns =
-        "SELECT id, bot_id, wake_up_id, step, ordinal, kind, \"values\", reason, state, tainted FROM actions";
+        "SELECT id, bot_id, wake_up_id, step, ordinal, kind, \"values\", reason, state, tainted, ended_at FROM actions";
 
     public BotAction? Find(Guid actionId) => database.Query(Columns + " WHERE id = $id", Read, ("$id", actionId)).SingleOrDefault();
 
@@ -19,11 +19,14 @@ public sealed class SqliteActionStore(Database database) : IActionStore
 
     // Compare and set.
     public bool TryTransition(Guid actionId, ActionState from, ActionState to) => BotAction.Allows(from, to) && database.Execute(
-        "UPDATE actions SET state = $to WHERE id = $id AND state = $from", ("$id", actionId), ("$from", from), ("$to", to)) == 1;
+        "UPDATE actions SET state = $to, ended_at = $ended WHERE id = $id AND state = $from", ("$id", actionId), ("$from", from), ("$to", to),
+        ("$ended", to is ActionState.Done or ActionState.Failed ? clock.GetUtcNow() : null)) == 1;
 
     public void CompleteWithMessage(Guid actionId, Message message, ReplyTiming? timing = null) => database.InTransaction(connection =>
     {
-        if (connection.Execute("UPDATE actions SET state = 'Done' WHERE id = $id AND state = 'Running'", ("$id", actionId)) == 1)
+        if (connection.Execute(
+                "UPDATE actions SET state = 'Done', ended_at = $now WHERE id = $id AND state = 'Running'",
+                ("$id", actionId), ("$now", clock.GetUtcNow())) == 1)
         {
             SqliteChatStore.Insert(connection, message, actionId);
             if (timing is not null)
@@ -35,7 +38,10 @@ public sealed class SqliteActionStore(Database database) : IActionStore
 
     internal static BotAction Read(SqliteDataReader r) => new(
         r.Id(0), r.Id(1), r.Id(2), r.GetInt32(3), r.GetInt32(4), r.GetString(5), r.GetString(6), r.GetString(7),
-        Enum.Parse<ActionState>(r.GetString(8)), r.GetBoolean(9));
+        Enum.Parse<ActionState>(r.GetString(8)), r.GetBoolean(9))
+    {
+        EndedAt = r.TextOrNull(10) is { } ended ? Database.Time(ended) : null,
+    };
 
     internal static void Insert(SqliteConnection connection, BotAction action) => connection.Execute(
         "INSERT INTO actions (id, bot_id, wake_up_id, step, ordinal, kind, \"values\", reason, state, tainted) "

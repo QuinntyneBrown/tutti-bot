@@ -43,6 +43,11 @@ public sealed class TuttiDoubleProcess : IAsyncDisposable
             said.RootElement.GetProperty("token").GetString()!);
     }
 
+    /// <summary>Tutti answers no call until <see cref="ResumeAsync"/>.</summary>
+    public Task StopAsync() => SendAsync("stop", new { });
+
+    public Task ResumeAsync() => SendAsync("start", new { });
+
     public Task HoldAsync() => SendAsync("hold", new { });
 
     public Task ReleaseAsync() => SendAsync("release", new { });
@@ -70,14 +75,14 @@ public sealed class TuttiDoubleProcess : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         var strays = process.HasExited ? [] : await UndocumentedAsync();
-        await StopAsync();
+        await EndAsync();
         if (strays.Count > 0)
         {
             throw new InvalidOperationException($"Not in Tutti's client API: {string.Join(", ", strays)}.");
         }
     }
 
-    private async Task StopAsync()
+    private async Task EndAsync()
     {
         control.Dispose();
         process.StandardInput.Close();

@@ -40,6 +40,19 @@
   }
 }
 
+.list__item--wrap {
+  flex-wrap: wrap;
+
+  > .list__body {
+    flex-basis: 12rem;
+  }
+
+  .list__meta {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
 .list__body {
   flex: 1;
   min-inline-size: 0;

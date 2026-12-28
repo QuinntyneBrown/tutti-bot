@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { Card, KindTag, List, SelectableRow } from '@tutti/components';
 import { when } from '../../../shared/when';
 import { type Approval } from '../approval';
-import { titleOf } from '../approval-words';
 
 /** The waiting requests. Choosing one shows it in full beside the list. */
 @Component({
@@ -21,7 +20,7 @@ export class ApprovalList {
     this.approvals().map((approval) => ({
       id: approval.id,
       kind: approval.kind,
-      title: titleOf(approval),
+      title: approval.title,
       meta: `${approval.bot} · Expires ${when(new Date(approval.expiresAt))}`,
     })),
   );

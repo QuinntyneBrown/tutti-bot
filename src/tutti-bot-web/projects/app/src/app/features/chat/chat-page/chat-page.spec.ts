@@ -9,7 +9,7 @@ const SCOUT = { id: 'b1', name: 'Scout', purpose: 'Watch synthetic prices', stat
 const MESSAGES = '/api/bots/b1/messages';
 
 function message(id: string, sender: string, text: string) {
-  return { id, sender, text, at: '2026-05-01T09:12:00Z', untrusted: false };
+  return { id, sender, text, at: '2026-05-01T09:12:00Z', untrusted: false, progress: null };
 }
 
 describe('ChatPage', () => {

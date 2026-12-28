@@ -6,10 +6,10 @@ namespace TuttiBot.Infrastructure.Data;
 
 public sealed class SqliteEngineRequestStore(Database database) : IEngineRequestStore
 {
-    private const string Columns =
+    internal const string Columns =
         "SELECT id, bot_id, purpose, body, key, state, wake_up_id, step, attempt, job_id, first_sent_at, next_try_at, "
         + "send_failures, job_status, job_attempt, waiting_message, result, action_id, conversation_id, batch_id, "
-        + "retry_of, queued_ms, run_ms, job_ms FROM engine_requests";
+        + "retry_of, queued_ms, run_ms, job_ms, started_at, handled_at FROM engine_requests";
 
     public void Add(EngineRequest request) => database.Execute(
         "INSERT INTO engine_requests (id, bot_id, purpose, body, key, state, wake_up_id, step, attempt, job_status, "
@@ -42,11 +42,12 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
     public void Save(EngineRequest request) => database.Execute(
         "UPDATE engine_requests SET state = $state, job_id = $job, first_sent_at = $first, next_try_at = $next, "
         + "send_failures = $failures, job_status = $status, job_attempt = $jobAttempt, waiting_message = $waiting, "
-        + "result = $result, queued_ms = $queued, run_ms = $run, job_ms = $total WHERE id = $id",
+        + "result = $result, queued_ms = $queued, run_ms = $run, job_ms = $total, started_at = $started WHERE id = $id",
         ("$id", request.Id), ("$state", request.State), ("$job", request.JobId), ("$first", request.FirstSentAt),
         ("$next", request.NextTryAt), ("$failures", request.SendFailures), ("$status", request.JobStatus),
         ("$jobAttempt", request.JobAttempt), ("$waiting", request.WaitingMessage), ("$result", request.Result),
-        ("$queued", request.QueuedMs), ("$run", request.RunMs), ("$total", request.JobMs));
+        ("$queued", request.QueuedMs), ("$run", request.RunMs), ("$total", request.JobMs),
+        ("$started", request.StartedAt));
 
     public IReadOnlyList<EngineRequest> Unhandled() => database.Query(
         Columns + " WHERE state IN ('Succeeded', 'Failed', 'Cancelled', 'Refused') AND handled_at IS NULL ORDER BY rowid", Read);
@@ -54,7 +55,7 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
     public void MarkHandled(Guid id, DateTimeOffset at) => database.Execute(
         "UPDATE engine_requests SET handled_at = $at WHERE id = $id AND handled_at IS NULL", ("$id", id), ("$at", at));
 
-    private static EngineRequest Read(SqliteDataReader r) => new(
+    internal static EngineRequest Read(SqliteDataReader r) => new(
         r.Id(0), r.Id(1), Enum.Parse<RequestPurpose>(r.GetString(2)), r.GetString(3), r.GetString(4),
         Enum.Parse<RequestState>(r.GetString(5)), r.IdOrNull(6), r.IsDBNull(7) ? null : r.GetInt32(7),
         r.GetInt32(8), r.IdOrNull(9),
@@ -69,5 +70,7 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
         QueuedMs = r.LongOrNull(21),
         RunMs = r.LongOrNull(22),
         JobMs = r.LongOrNull(23),
+        StartedAt = r.TextOrNull(24) is { } started ? Database.Time(started) : null,
+        HandledAt = r.TextOrNull(25) is { } handled ? Database.Time(handled) : null,
     };
 }

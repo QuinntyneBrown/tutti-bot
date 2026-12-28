@@ -18,7 +18,7 @@ Ask "How's it going?" and see where each job stands.
 
 ## Acceptance criteria
 
-- [ ] [079 Answer "How's it going?" from saved state](079-answer-hows-it-going-from-saved-state.md)
+- [x] [079 Answer "How's it going?" from saved state](079-answer-hows-it-going-from-saved-state.md)
 - [ ] [080 Ask for progress with one button](080-ask-for-progress-with-one-button.md)
 
 ## Notes

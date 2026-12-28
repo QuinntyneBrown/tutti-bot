@@ -48,11 +48,12 @@ test('a waiting email request shows recipient, subject and body in full', async 
 
 test('requests that do not load can be read after Try again', async ({ page }) => {
   const approvals = new ApprovalsPage(page);
-  await approvals.failOnce();
+  const recover = await approvals.failReads();
   await approvals.open();
   await expect(approvals.failed).toBeVisible();
   await expectAccessible(page);
 
+  await recover();
   await approvals.tryAgain.click();
 
   await expect(page.getByText('Nothing needs you')).toBeVisible();

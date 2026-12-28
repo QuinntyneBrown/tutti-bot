@@ -65,6 +65,7 @@ public sealed class EngineFollower(
             JobAttempt = job.Attempt,
             WaitingMessage = job.Waiting?.Message,
             Result = result,
+            StartedAt = job.StartedAt,
             QueuedMs = Length(job.CreatedAt, job.StartedAt),
             RunMs = Length(job.StartedAt, job.CompletedAt),
             JobMs = Length(job.CreatedAt, job.CompletedAt),

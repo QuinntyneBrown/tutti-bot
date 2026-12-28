@@ -37,6 +37,8 @@ for each application's address.
 | `src/tutti-bot-web/projects/components/src/lib/icon/icons/registry.ts` | `83cac0351fb9` | It lists the icons of the Tutti Bot screens. |
 | `src/tutti-bot-web/projects/components/src/lib/icon/icons/tutti-bot.ts` | `d11b26d2b5f1` | Added: the Lucide icons that the mocks of Tutti Bot draw and Tutti lacks. |
 | `src/tutti-bot-web/projects/components/src/lib/install-app/install-app.html` | `738802b56329` | Product name: offers to install Tutti Bot. |
+| `src/tutti-bot-web/projects/components/src/lib/list-item/list-item.ts` | `843a10a29191` | `wrap` puts the trail below the text where both do not fit, as in the mocks. |
+| `src/tutti-bot-web/projects/components/src/lib/list/list.scss` | `3e346d4cf084` | `wrap` puts the trail below the text where both do not fit, as in the mocks. |
 | `src/tutti-bot-web/projects/components/src/lib/lockup/lockup.html` | `0cf9534b3ed0` | Product name: the wordmark reads "tutti bot" and is named "Tutti Bot" ([ADR 0005](../adr/0005-product-name-in-the-brand-lockup.md)). |
 | `src/tutti-bot-web/projects/components/src/lib/lockup/lockup.spec.ts` | `54d29aebbaf9` | Expects the accessible name "Tutti Bot". |
 | `src/tutti-bot-web/projects/components/src/lib/mark/mark.html` | `7fae78007f28` | Product name: the accessible name is "Tutti Bot". |
@@ -73,11 +75,11 @@ for each application's address.
 | `src/tutti-bot-web/projects/components/src/lib/centered-screen/centered-screen.spec.host.html` | `aad75cfc2abc` | Added: the centered screen component. |
 | `src/tutti-bot-web/projects/components/src/lib/centered-screen/centered-screen.spec.ts` | `021c7c97f344` | Added: the centered screen component. |
 | `src/tutti-bot-web/projects/components/src/lib/centered-screen/centered-screen.ts` | `0d18314ee4b9` | Added: the centered screen component. |
-| `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.html` | `6cb8787a7ba5` | Added: the chat message component. It shows a quiet status such as “Saving…”. |
+| `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.html` | `1f92d0417a1d` | Added: the chat message component. It shows a quiet status such as “Saving…”. `list` shows a list in place of the text, for the answer to a progress question. |
 | `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.scss` | `9ce39c561c55` | Added: the chat message component. It shows a quiet status such as “Saving…”. |
-| `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.spec.host.html` | `54bc9f6c2b23` | Added: the chat message component. It shows a quiet status such as “Saving…”. |
-| `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.spec.ts` | `b3961c1c3fec` | Added: the chat message component. It shows a quiet status such as “Saving…”. |
-| `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.ts` | `c9b8d64c4c85` | Added: the chat message component. It shows a quiet status such as “Saving…”. |
+| `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.spec.host.html` | `f48e1328bbff` | Added: the chat message component. It shows a quiet status such as “Saving…”. `list` shows a list in place of the text, for the answer to a progress question. |
+| `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.spec.ts` | `6d09238e5bcd` | Added: the chat message component. It shows a quiet status such as “Saving…”. `list` shows a list in place of the text, for the answer to a progress question. |
+| `src/tutti-bot-web/projects/components/src/lib/chat-message/chat-message.ts` | `03cb213f64b8` | Added: the chat message component. It shows a quiet status such as “Saving…”. `list` shows a list in place of the text, for the answer to a progress question. |
 | `src/tutti-bot-web/projects/components/src/lib/chat/chat.html` | `77cd6175dd59` | Added: the chat component. |
 | `src/tutti-bot-web/projects/components/src/lib/chat/chat.scss` | `51a4300f9f88` | Added: the chat component. |
 | `src/tutti-bot-web/projects/components/src/lib/chat/chat.spec.host.html` | `32e8b06d406e` | Added: the chat component. |

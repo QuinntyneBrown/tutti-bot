@@ -1,10 +1,12 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, formatDate } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  LOCALE_ID,
   afterRenderEffect,
   computed,
+  inject,
   input,
   output,
   viewChild,
@@ -20,6 +22,8 @@ import {
 } from '@tutti/components';
 import { type EarlierState } from '../earlier-state';
 import { type Message } from '../message';
+import { type Progress } from '../progress';
+import { ProgressList } from '../progress-list/progress-list';
 import { type SavingMessage } from '../saving-message';
 
 /** The messages, oldest first, then the one being saved and the reply to come. Text is only ever bound as text. */
@@ -27,7 +31,17 @@ import { type SavingMessage } from '../saving-message';
   selector: 'app-chat-transcript',
   templateUrl: './chat-transcript.html',
   styleUrl: './chat-transcript.scss',
-  imports: [Badge, Button, Card, Chat, ChatMessage, DatePipe, EmptyState, InlineMessage],
+  imports: [
+    Badge,
+    Button,
+    Card,
+    Chat,
+    ChatMessage,
+    DatePipe,
+    EmptyState,
+    InlineMessage,
+    ProgressList,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(window:scroll)': 'scrolled()' },
 })
@@ -40,6 +54,7 @@ export class ChatTranscript {
   readonly earlierState = input<EarlierState>('idle');
   readonly earlier = output();
 
+  private readonly locale = inject(LOCALE_ID);
   private readonly earlierButton = viewChild<string, ElementRef<HTMLElement>>('earlierButton', {
     read: ElementRef,
   });
@@ -80,6 +95,14 @@ export class ChatTranscript {
     ) {
       this.earlier.emit();
     }
+  }
+
+  protected sourceOf({ tuttiStopped, readAt }: Progress): string {
+    const saved = 'from saved job states · no model call';
+    if (!tuttiStopped) return saved;
+    return readAt
+      ? `${saved} · Tutti is stopped, read at ${formatDate(readAt, 'HH:mm', this.locale)}`
+      : `${saved} · Tutti is stopped`;
   }
 
   protected author(message: Message): string {

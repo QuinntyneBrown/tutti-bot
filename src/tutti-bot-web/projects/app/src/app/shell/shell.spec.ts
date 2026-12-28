@@ -67,6 +67,7 @@ describe('Shell', () => {
       id: 'r',
       bot: 'Pippa',
       kind: 'job.run',
+      title: 'Run a general job',
       values: {},
       expiresAt: '2026-12-28T10:00:00Z',
     };

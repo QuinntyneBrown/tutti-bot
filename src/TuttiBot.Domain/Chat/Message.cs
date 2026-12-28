@@ -11,4 +11,7 @@ public sealed record Message(
     bool TooLong = false)
 {
     public const int TextLength = 4000;
+
+    /// <summary>Set on an answer to a progress question; <see cref="Text"/> says the same.</summary>
+    public Progress? Progress { get; init; }
 }

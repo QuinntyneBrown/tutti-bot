@@ -39,7 +39,12 @@
       [author]="author(message)"
       [time]="(message.at | date: 'HH:mm') ?? undefined"
       [own]="message.sender === 'Owner'"
+      [channel]="message.progress ? sourceOf(message.progress) : undefined"
+      [list]="!!message.progress?.items?.length"
     >
+      @if (message.progress; as progress) {
+        <app-progress-list tuttiChatList [progress]="progress" />
+      }
       @if (message.untrusted) {
         <tutti-badge tuttiChatFlag tone="warning">From the web · unconfirmed</tutti-badge>
       }

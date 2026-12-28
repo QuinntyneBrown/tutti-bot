@@ -3,7 +3,6 @@ import { Injectable, computed, effect, inject, linkedSignal, untracked } from '@
 import { Router } from '@angular/router';
 import { ToastService } from '@tutti/components';
 import { HostConnection } from '../core/events/host-connection';
-import { titleOf } from '../features/approvals/approval-words';
 import { reloadOnChange } from '../shared/reload-on-change';
 import { type ApprovalCount } from './approval-count';
 
@@ -42,7 +41,7 @@ export class WaitingApprovals {
     }
     this.toasts.show({
       title: `${newest.bot} needs your approval`,
-      text: titleOf(newest),
+      text: newest.title,
       action: 'Review',
       onAction: () => void this.router.navigate(['/approvals', newest.id]),
     });

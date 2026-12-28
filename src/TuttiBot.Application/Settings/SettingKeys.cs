@@ -4,6 +4,9 @@ public static class SettingKeys
 {
     public const string EngineAddress = "engine.address";
 
+    /// <summary>When Tutti last answered, to the minute.</summary>
+    public const string EngineReadAt = "engine.read-at";
+
     /// <summary>The CLI and date of the owner's containment check; research waits for it (L2-051).</summary>
     public const string ContainmentCheck = "research.containment";
 

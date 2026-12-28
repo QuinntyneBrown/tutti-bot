@@ -10,6 +10,8 @@ export async function startControl(double) {
     fault: (fault) => double.fault(fault),
     wait: (waiting) => double.wait(waiting?.reason ? waiting : null),
     advance: ({ seconds }) => double.advance(seconds),
+    stop: () => double.stop(),
+    start: () => double.start(),
     jobs: () => [...double.jobs.values()].map(({ id, draft, status, cancelled }) => ({ id, draft, status, cancelled })),
     requests: () => double.requests,
     say: ({ id, line }) => double.say(id, line),
