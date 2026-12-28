@@ -24,7 +24,7 @@ The test scenarios for every acceptance criterion are in [tests.md](tests.md).
 | `NewFileCheck` | `seen_files` path, size, time | a file whose size and time match across two looks 1 s apart |
 | `FollowUpCheck` | `reported_for` date | goal or shared record follow-up due |
 | `WatchItemCheck` | `next_check_at` | item due for a recheck |
-| `ResearchTimeCheck` | `research_runs` | research time reached |
+| `ResearchTimeCheck` | local date and time that ran last | research time reached |
 
 `HeartbeatService` runs a bot's checks every `HeartbeatMinutes` (default 5). `ResearchScheduler` ticks every
 15 s so that a research time does not wait for a heartbeat. Each check runs in its own `try`; a failure is
@@ -46,8 +46,9 @@ loses speed, since `NewFileCheck` scans the folder. `EngineFollower` and `Callba
 ended job; its end is handled once, so one wake-up is raised.
 
 **Research times.** `ResearchSchedule` computes the due instants in the computer's time zone. A time that a
-clock change skips runs at the next minute that exists. A repeated time runs once, because `research_runs` is
-unique on bot, local date and time. All times missed while stopped become one wake-up, and each is recorded.
+clock change skips runs at the next minute that exists. A repeated time runs once, because the marker
+is the local time that ran last. All times missed while stopped become one wake-up. `ResearchScheduler` runs the
+check alone, so its wake-up holds nothing from outside; `ContextBuilder` leaves the rest of that out (as built).
 
 ## Requirements
 

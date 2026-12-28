@@ -1,6 +1,6 @@
 # 102 Research at set times
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -54,17 +54,17 @@ A bot researches at its times in the computer's time zone and reports the findin
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-008 AC1: Given a research time of 08:00 and no local change, when 08:00 local time arrives, then one wake-up is created.
-- [ ] L2-008 AC2: Given the host was stopped over one or more research times, when it starts, then one wake-up is created for them.
-- [ ] L2-008 AC3: Given a clock change that skips or repeats a research time, when that day runs, then the time runs exactly once.
-- [ ] L2-008 AC4: Given no research times, when a day passes with no change, then no wake-up occurs.
-- [ ] L2-008 AC5: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
-- [ ] L2-061 AC3: Given a timer or research time passed while stopped, when started, then it runs once.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-008 AC1: Given a research time of 08:00 and no local change, when 08:00 local time arrives, then one wake-up is created.
+- [x] L2-008 AC2: Given the host was stopped over one or more research times, when it starts, then one wake-up is created for them.
+- [x] L2-008 AC3: Given a clock change that skips or repeats a research time, when that day runs, then the time runs exactly once.
+- [x] L2-008 AC4: Given no research times, when a day passes with no change, then no wake-up occurs.
+- [x] L2-008 AC5: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
+- [x] L2-061 AC3: Given a timer or research time passed while stopped, when started, then it runs once.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 46 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

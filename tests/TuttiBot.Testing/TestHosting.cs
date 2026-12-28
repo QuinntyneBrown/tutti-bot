@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Time.Testing;
 using TuttiBot.Application;
 using TuttiBot.Application.Engine;
 using TuttiBot.Application.Memory;
@@ -17,9 +18,10 @@ public static class TestHosting
         string? token = null,
         ICrashPoint? crash = null,
         Action<IServiceCollection>? replace = null,
-        bool acknowledged = true)
+        bool acknowledged = true,
+        FakeTimeProvider? clock = null)
     {
-        var pump = new ClockPump();
+        var pump = new ClockPump(clock);
         var secrets = new InMemorySecretStore();
         // As in the computer's own store, it is the same after a restart.
         secrets.Set(SecretNames.CallbackMaster, "synthetic-callback-master");

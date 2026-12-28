@@ -21,7 +21,9 @@ public sealed class ContextBuilder(IEnumerable<IPromptSection> sections, SecretG
             .AppendLine(data.Rule)
             .AppendLine("To reply to the owner, propose the action {\"kind\":\"message.owner\",\"values\":{\"text\":\"…\"},\"reason\":\"…\"}.")
             .ToString();
-        var parts = guard.Screen(sections.SelectMany(s => s.Parts(bot, wakeUp)));
+        var parts = guard.Screen(sections.SelectMany(s => s.Parts(bot, wakeUp))
+            // Outside text could steer what is looked up on the web (ADR 0015).
+            .Where(part => part.Source is null || wakeUp.Origin != WakeOrigin.Research));
         string text;
         while ((text = head + Render(data, parts)).Length > Budget)
         {

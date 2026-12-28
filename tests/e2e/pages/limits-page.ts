@@ -1,0 +1,41 @@
+import { type Locator, type Page } from '@playwright/test';
+
+export class LimitsPage {
+  readonly times: Locator;
+  readonly noTimes: Locator;
+  readonly newTime: Locator;
+  readonly addTime: Locator;
+  readonly discard: Locator;
+  readonly save: Locator;
+  readonly saved: Locator;
+  readonly alert: Locator;
+  readonly tryAgain: Locator;
+
+  constructor(private readonly page: Page) {
+    this.times = page.getByRole('list', { name: 'Research times' }).getByRole('listitem');
+    this.noTimes = page.getByText('No research times.');
+    this.newTime = page.getByLabel('New research time');
+    this.addTime = page.getByRole('button', { name: 'Add time' });
+    this.discard = page.getByRole('button', { name: 'Discard changes' });
+    this.save = page.getByRole('button', { name: 'Save' });
+    this.saved = page.locator('tutti-toast').filter({ hasText: 'Limits saved' });
+    this.alert = page.getByRole('main').getByRole('alert');
+    this.tryAgain = page.getByRole('button', { name: 'Try again' });
+  }
+
+  /** From the bots screen. */
+  async open(botName: string): Promise<void> {
+    await this.page.getByRole('region', { name: botName }).getByRole('link', { name: 'Set up' }).click();
+    await this.page.getByRole('tab', { name: 'Schedule and limits' }).click();
+  }
+
+  /** `time` as "08:00". It is not saved yet. */
+  async addResearchTime(time: string): Promise<void> {
+    await this.newTime.fill(time);
+    await this.addTime.click();
+  }
+
+  removeTime(time: string): Locator {
+    return this.page.getByRole('button', { name: `Remove ${time}` });
+  }
+}

@@ -17,7 +17,7 @@ public sealed partial class CheckRunner(
     // Two runs side by side would compare with the same marker and report a change twice.
     private readonly SemaphoreSlim one = new(1, 1);
 
-    /// <summary>Runs all checks, or only the one named.</summary>
+    /// <summary>Runs the checks of a heartbeat, or only the one named.</summary>
     public async Task RunAsync(Bot bot, WakeOrigin origin, CancellationToken cancellation, string? only = null)
     {
         await one.WaitAsync(cancellation);
@@ -25,7 +25,7 @@ public sealed partial class CheckRunner(
         {
             var changes = new List<DetectedChange>();
             var moved = new Dictionary<string, string>();
-            foreach (var check in checks.Where(check => only is null || check.Name == only))
+            foreach (var check in checks.Where(check => only is null ? check.OnHeartbeat : check.Name == only))
             {
                 try
                 {

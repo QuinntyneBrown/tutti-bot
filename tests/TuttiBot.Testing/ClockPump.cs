@@ -14,9 +14,10 @@ public sealed class ClockPump : IDisposable
     private readonly ITimer timer;
     private TimeSpan passed;
 
-    public ClockPump()
+    /// <param name="clock">One that a test has set to its own time and zone; otherwise it starts now.</param>
+    public ClockPump(FakeTimeProvider? clock = null)
     {
-        Clock = new FakeTimeProvider(DateTimeOffset.UtcNow);
+        Clock = clock ?? new FakeTimeProvider(DateTimeOffset.UtcNow);
         timer = TimeProvider.System.CreateTimer(_ => Pass(), null, Tick, Tick);
     }
 

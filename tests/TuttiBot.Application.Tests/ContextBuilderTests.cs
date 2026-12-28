@@ -43,6 +43,20 @@ public sealed class ContextBuilderTests
         Assert.DoesNotContain(bot.AgentsFile, Builder(chats).Build(other, WakeFor(current) with { BotId = other.Id }).Text);
     }
 
+    // Traces to: L2-008, L2-052
+    [Fact]
+    public void A_research_time_prompt_leaves_out_text_from_outside()
+    {
+        var own = Say(Sender.Bot, "My own words");
+        Say(Sender.Bot, "Words from a page", untrusted: true);
+
+        var (prompt, tainted) = Builder(chats).Build(bot, WakeFor(own) with { MessageId = null, Origin = WakeOrigin.Research });
+
+        Assert.False(tainted);
+        Assert.Contains("My own words", prompt);
+        Assert.DoesNotContain("Words from a page", prompt);
+    }
+
     // Traces to: L2-009
     [Fact]
     public void The_oldest_messages_are_dropped_to_fit_24000_characters()

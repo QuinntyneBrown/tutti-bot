@@ -1,6 +1,6 @@
 # 012 Get research at set times
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ At chosen times, the bot reads the web and reports.
 
 ## Acceptance criteria
 
-- [ ] [102 Research at set times](102-research-at-set-times.md)
+- [x] [102 Research at set times](102-research-at-set-times.md)
 
 ## Notes
 

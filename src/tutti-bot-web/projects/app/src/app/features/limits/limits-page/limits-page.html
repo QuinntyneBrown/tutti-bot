@@ -1,2 +1,44 @@
-<h1>Limits</h1>
-<tutti-empty-state heading="Not built yet" text="The bot's daily limits will be here." />
+<app-bot-setup current="limits" [botId]="botId()" [bot]="bot">
+  @if (stored.hasValue()) {
+    <form tutti-form (submit)="save()">
+      @if (failed()) {
+        <tutti-inline-message tone="danger" lead="Not saved.">
+          The old limits still apply. Try again.
+        </tutti-inline-message>
+      }
+      <app-research-times [botName]="botName()" [(times)]="times" [readonly]="saving()" />
+      <tutti-form-actions>
+        <button
+          tutti-button
+          variant="ghost"
+          type="button"
+          [disabled]="saving()"
+          (click)="discard()"
+        >
+          Discard changes
+        </button>
+        <button
+          tutti-button
+          variant="primary"
+          type="submit"
+          [attr.aria-busy]="saving() || null"
+          [disabled]="!connection.reachable()"
+        >
+          {{ saving() ? 'Saving…' : 'Save' }}
+        </button>
+      </tutti-form-actions>
+    </form>
+  } @else if (stored.error()) {
+    <tutti-inline-message tone="danger" lead="Limits didn’t load.">
+      The host returned an error. Nothing was changed.
+    </tutti-inline-message>
+    <div>
+      <button tutti-button variant="primary" (click)="stored.reload()">Try again</button>
+    </div>
+  } @else {
+    <section tutti-card role="status" aria-label="Loading limits" aria-busy="true">
+      <tutti-skeleton width="fill" />
+      <tutti-skeleton width="fill" />
+    </section>
+  }
+</app-bot-setup>

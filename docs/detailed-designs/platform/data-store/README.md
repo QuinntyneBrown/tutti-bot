@@ -50,7 +50,7 @@ macOS. The host sets mode `0700` on macOS and an owner-only access list on Windo
 | --- | --- | --- |
 | `bots` | private | `id`, `name` unique ignoring case, `purpose`, `agents_file`, `status`, limit columns |
 | `goals`, `goal_notes` | private | `bot_id`, `title`, `description`, `status`, `follow_up_on`, `untrusted` |
-| `research_times`, `research_runs` | private | `bot_id`, `local_time`; runs unique on `(bot_id, local_date, local_time)` |
+| `research_times` | private | `bot_id`, `local_time`, `added_at` |
 | `watched_folders`, `seen_files`, `check_markers` | private | `bot_id`, path or check name, marker |
 | `wake_ups`, `wake_steps` | private | `bot_id`, `state`, `dedupe_key` unique, `step_count`, `tainted` |
 | `conversations`, `messages` | private, or shared for a meeting | `bot_id`, `meeting_id`, `sender`, `channel`, `text`, `untrusted`, `too_long`, unique `external_id` and `action_id` |
