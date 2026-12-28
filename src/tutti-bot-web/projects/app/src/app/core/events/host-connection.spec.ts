@@ -30,10 +30,20 @@ describe('HostConnection', () => {
   }
 
   it('counts the changes of each area', async () => {
+    await emit('heartbeat');
     await emit('changed', { area: 'messages', botId: 'b' });
 
+    expect(connection.revision('messages')).toBe(2);
+    expect(connection.revision('bots')).toBe(1);
+  });
+
+  it('refreshes everything once a stream is open, as a change before that was not heard', async () => {
+    expect(connection.revision('messages')).toBe(0);
+
+    await emit('heartbeat');
+    await emit('heartbeat');
+
     expect(connection.revision('messages')).toBe(1);
-    expect(connection.revision('bots')).toBe(0);
   });
 
   it('stays reachable while heartbeats arrive', async () => {
@@ -55,6 +65,6 @@ describe('HostConnection', () => {
 
     expect(stream.opened).toBe(2);
     expect(connection.reachable()).toBe(true);
-    expect(connection.revision('bots')).toBe(1);
+    expect(connection.revision('bots')).toBe(2);
   });
 });

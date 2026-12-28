@@ -11,7 +11,8 @@ const RETRY_MS = 1_000;
 
 /**
  * Follows the host's events. The host sends a heartbeat every 5 s, so 10 s of silence means it has
- * stopped answering. After that, the first event back counts as a change to everything.
+ * stopped answering. The first event of each stream counts as a change to everything, because what
+ * changed between a screen's first read and the opening of the stream was not heard.
  */
 @Injectable({ providedIn: 'root' })
 export class HostConnection {
@@ -60,7 +61,12 @@ export class HostConnection {
     while (!stopped.aborted) {
       this.attempt = new AbortController();
       try {
-        for await (const event of this.stream.read(this.attempt.signal)) this.receive(event);
+        let open = false;
+        for await (const event of this.stream.read(this.attempt.signal)) {
+          if (!open) this.bump(...AREAS);
+          open = true;
+          this.receive(event);
+        }
       } catch (error) {
         if (error instanceof EventStreamRefused && error.status === 401) {
           this.stop();
@@ -75,10 +81,7 @@ export class HostConnection {
 
   private receive(event: ServerEvent): void {
     this.listenForSilence();
-    if (!this.answering()) {
-      this.answering.set(true);
-      this.bump(...AREAS);
-    }
+    this.answering.set(true);
     if (event.name === 'changed') {
       this.bump((JSON.parse(event.data) as { area: Area }).area);
     }
