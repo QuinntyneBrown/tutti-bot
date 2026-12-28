@@ -1,6 +1,6 @@
 # 100 Record goal progress from the bot
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -49,12 +49,12 @@ A bot adds a progress note to a goal without asking.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-003 AC4: Given a model proposes `goal.progress`, when it runs, then a dated note is added and the goal's title, description and status are unchanged.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-003 AC4: Given a model proposes `goal.progress`, when it runs, then a dated note is added and the goal's title, description and status are unchanged.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 24 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

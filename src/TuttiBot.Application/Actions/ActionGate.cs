@@ -73,7 +73,7 @@ public sealed partial class ActionGate(
         }
 
         using var values = JsonDocument.Parse(action.Values);
-        return kind.Refuse(values.RootElement) ?? (Handler(action) is null ? "The kind cannot run yet" : null);
+        return kind.Refuse(values.RootElement, action.BotId) ?? (Handler(action) is null ? "The kind cannot run yet" : null);
     }
 
     [LoggerMessage(1, LogLevel.Warning, "Action {ActionId} was rejected")]

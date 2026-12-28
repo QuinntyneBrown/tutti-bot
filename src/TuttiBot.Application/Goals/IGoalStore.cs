@@ -15,4 +15,12 @@ public interface IGoalStore
 
     /// <summary>Deletes the goal and its notes. False when the bot has no such goal.</summary>
     bool Delete(Guid botId, Guid goalId);
+
+    /// <summary>The newest notes of each goal of the bot, oldest first.</summary>
+    IReadOnlyList<GoalNote> Notes(Guid botId, int perGoal);
+
+    /// <summary>
+    /// Adds the note once and marks the action with its ID as done, in one transaction. False when the bot has no such goal.
+    /// </summary>
+    bool TryAddNote(Guid botId, GoalNote note);
 }

@@ -15,6 +15,11 @@ export class BotsPage {
     this.dialog = page.getByRole('dialog', { name: 'New bot' });
   }
 
+  async open(): Promise<void> {
+    await this.page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Bots' }).click();
+    await this.heading.waitFor();
+  }
+
   async create(name: string, purpose: string): Promise<void> {
     await this.newBot.click();
     await this.dialog.getByRole('textbox', { name: 'Name' }).fill(name);

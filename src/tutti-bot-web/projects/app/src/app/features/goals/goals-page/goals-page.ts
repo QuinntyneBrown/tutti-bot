@@ -24,6 +24,7 @@ import { HostConnection } from '../../../core/events/host-connection';
 import { BotSetup } from '../../../shared/bot-setup/bot-setup';
 import { loadState } from '../../../shared/load-state';
 import { reloadOnChange } from '../../../shared/reload-on-change';
+import { when } from '../../../shared/when';
 import { BotsApi } from '../../bots/bots-api';
 import { DeleteGoalDialog } from '../delete-goal-dialog/delete-goal-dialog';
 import { type Goal } from '../goal';
@@ -83,7 +84,9 @@ export class GoalsPage {
     reloadOnChange(this.goals, () => this.connection.revision('bots'));
   }
 
-  protected meta({ description, followUpOn }: Goal): string {
+  /** The bot's newest note stands for the description, which the dialog still shows. */
+  protected meta({ description, followUpOn, lastNote }: Goal): string {
+    if (lastNote) return `Note added ${when(new Date(lastNote.at))}: ${lastNote.text}`;
     const followUp = followUpOn
       ? `follow up ${formatDate(followUpOn, 'd MMM y', this.locale)}`
       : '';

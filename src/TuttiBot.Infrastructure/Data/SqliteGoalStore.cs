@@ -46,6 +46,24 @@ public sealed class SqliteGoalStore(Database database) : IGoalStore
     public bool Delete(Guid botId, Guid goalId) =>
         database.Execute("DELETE FROM goals WHERE id = $id AND bot_id = $bot", ("$id", goalId), ("$bot", botId)) == 1;
 
+    public IReadOnlyList<GoalNote> Notes(Guid botId, int perGoal) => database.Query(
+        "SELECT id, goal_id, at, text, untrusted FROM ("
+        + "SELECT *, rowid AS made, ROW_NUMBER() OVER (PARTITION BY goal_id ORDER BY rowid DESC) AS age FROM goal_notes WHERE bot_id = $bot"
+        + ") WHERE age <= $most ORDER BY made",
+        r => new GoalNote(r.Id(0), r.Id(1), Database.Time(r.GetString(2)), r.GetString(3), r.GetBoolean(4)),
+        ("$bot", botId), ("$most", perGoal));
+
+    public bool TryAddNote(Guid botId, GoalNote note) => database.InTransaction(connection =>
+    {
+        connection.Execute(
+            "INSERT INTO goal_notes (id, bot_id, goal_id, at, text, untrusted) SELECT $id, $bot, $goal, $at, $text, $untrusted "
+            + "WHERE EXISTS (SELECT 1 FROM goals WHERE id = $goal AND bot_id = $bot) ON CONFLICT DO NOTHING",
+            ("$id", note.Id), ("$bot", botId), ("$goal", note.GoalId), ("$at", note.At), ("$text", note.Text), ("$untrusted", note.Untrusted));
+        return connection.Execute(
+            "UPDATE actions SET state = 'Done', ended_at = $at WHERE id = $id AND state = 'Running' "
+            + "AND EXISTS (SELECT 1 FROM goal_notes WHERE id = $id)", ("$id", note.Id), ("$at", note.At)) == 1;
+    });
+
     private static (string, object?)[] Values(Goal goal) =>
     [
         ("$id", goal.Id), ("$bot", goal.BotId), ("$title", goal.Title), ("$description", goal.Description),
