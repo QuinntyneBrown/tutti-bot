@@ -10,7 +10,7 @@
 | Connect to Tutti | Enter Tutti's token and accept where your data goes. | 3 d | 100% |
 | Set up restricted agent profiles | Configure both Tutti profiles and record the containment check. | 1.5 d | 100% |
 | Create or rename a bot | Name a bot, say what it is for, rename later. | 1 d | 100% |
-| Give a bot direction | Set its standing instructions and goals for later work. | 3.5 d | 28% |
+| Give a bot direction | Set its standing instructions and goals for later work. | 3.5 d | 57% |
 | Get research at set times | At chosen times, the bot reads the web and reports. | 1 d | 0% |
 | Be remembered by a bot | The bot keeps facts and preferences, then recalls them. | 5 d | 0% |
 | Withstand hostile content | A page's hidden instructions cannot act without your approval. | 4 d | 0% |

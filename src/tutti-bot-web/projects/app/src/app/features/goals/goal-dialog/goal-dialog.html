@@ -1,5 +1,10 @@
 @let saving = form().submitting();
-<tutti-dialog heading="Add a goal" [open]="open()" [busy]="saving" (closed)="close()">
+<tutti-dialog
+  [heading]="goal() ? 'Edit goal' : 'Add a goal'"
+  [open]="open()"
+  [busy]="saving"
+  (closed)="close()"
+>
   <div class="goal-form">
     @if (failed()) {
       <tutti-inline-message tone="danger" lead="Not saved.">
@@ -28,8 +33,23 @@
         <tutti-text-field type="date" [formField]="form.followUpOn" />
       </tutti-form-field>
     </tutti-form-row>
+    @if (goal()) {
+      <tutti-form-field label="Place in the list">
+        <tutti-select [formField]="form.place" [options]="places()" />
+      </tutti-form-field>
+    }
   </div>
   <ng-container tuttiDialogFooter>
+    @if (goal(); as goal) {
+      <button
+        tutti-button
+        variant="danger-quiet"
+        [disabled]="saving || !connection.reachable()"
+        (click)="askToDelete(goal)"
+      >
+        Delete…
+      </button>
+    }
     <button tutti-button variant="ghost" (click)="close()">Cancel</button>
     <button
       tutti-button

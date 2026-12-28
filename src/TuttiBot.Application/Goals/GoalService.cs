@@ -26,6 +26,37 @@ public sealed class GoalService(IGoalStore goals, IBotStore bots, ChangeFeed cha
         return goal;
     }
 
+    /// <param name="place">Where it stands among the bot's goals, from 1; null leaves it there.</param>
+    /// <returns>Null when the bot has no such goal.</returns>
+    public Goal? Edit(
+        Guid botId, Guid goalId, string? title, string? description, GoalStatus status, DateOnly? followUpOn, int? place)
+    {
+        if (bots.Find(botId) is not { } bot || goals.List(botId).FirstOrDefault(goal => goal.Id == goalId) is not { } goal)
+        {
+            return null;
+        }
+
+        var edited = goal.Edit(title, description, status, followUpOn);
+        if (!goals.TryUpdate(edited, place))
+        {
+            throw TooMany(bot.Name);
+        }
+
+        changes.Publish("bots", botId);
+        return edited;
+    }
+
+    public bool Delete(Guid botId, Guid goalId)
+    {
+        var deleted = goals.Delete(botId, goalId);
+        if (deleted)
+        {
+            changes.Publish("bots", botId);
+        }
+
+        return deleted;
+    }
+
     private static DomainException TooMany(string bot) => new(
         "status", $"{bot} already has {Goal.MostActive} active goals. Pause or finish one before adding another.");
 }

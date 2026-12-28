@@ -4,7 +4,7 @@
     tutti-button
     variant="primary"
     [disabled]="!connection.reachable()"
-    (click)="editing.set(true)"
+    (click)="edit(null)"
   >
     Add goal
   </button>
@@ -14,10 +14,20 @@
       <section tutti-card flush>
         <ul tutti-list aria-label="Goals">
           @for (goal of shown.value; track goal.id) {
-            <li tutti-list-item wrap [label]="goal.title" [meta]="meta(goal)">
-              <tutti-inline-status tuttiListTrail [tone]="tones[goal.status]">
-                {{ goal.status }}
-              </tutti-inline-status>
+            <li>
+              <button
+                type="button"
+                tutti-list-item
+                interactive
+                wrap
+                [label]="goal.title"
+                [meta]="meta(goal)"
+                (click)="edit(goal)"
+              >
+                <tutti-inline-status tuttiListTrail [tone]="tones[goal.status]">
+                  {{ goal.status }}
+                </tutti-inline-status>
+              </button>
             </li>
           }
         </ul>
@@ -32,7 +42,7 @@
           ' what to work towards. Every active goal goes into each prompt.'
         "
       >
-        <button tutti-button variant="primary" (click)="editing.set(true)">Add a goal</button>
+        <button tutti-button variant="primary" (click)="edit(null)">Add a goal</button>
       </tutti-empty-state>
     }
     @case ('failed') {
@@ -51,4 +61,17 @@
     }
   }
 </app-bot-setup>
-<app-goal-dialog [botId]="botId()" [(open)]="editing" (saved)="saved()" />
+<app-goal-dialog
+  [botId]="botId()"
+  [goals]="goals.hasValue() ? goals.value() : []"
+  [goal]="chosen()"
+  [(open)]="editing"
+  (saved)="changed('Goal saved')"
+  (deleting)="deleting.set($event)"
+/>
+<app-delete-goal-dialog
+  [botId]="botId()"
+  [goal]="deleting()"
+  (closed)="deleting.set(null)"
+  (deleted)="deleting.set(null); changed('Goal deleted')"
+/>

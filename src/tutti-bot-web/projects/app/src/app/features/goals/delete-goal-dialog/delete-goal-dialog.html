@@ -1,0 +1,27 @@
+<tutti-dialog
+  [heading]="'Delete ' + goal()?.title + '?'"
+  [open]="goal() !== null"
+  [busy]="busy()"
+  (closed)="closed.emit()"
+>
+  <div class="delete-goal">
+    @if (failed()) {
+      <tutti-inline-message tone="danger" lead="Not deleted.">
+        The goal is still here. Try again.
+      </tutti-inline-message>
+    }
+    <p>The goal and its progress notes are erased for good. To keep them, mark it done instead.</p>
+  </div>
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" (click)="closed.emit()">Keep</button>
+    <button
+      tutti-button
+      variant="danger"
+      [attr.aria-busy]="busy() || null"
+      [disabled]="!connection.reachable()"
+      (click)="delete()"
+    >
+      Delete goal
+    </button>
+  </ng-container>
+</tutti-dialog>

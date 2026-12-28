@@ -16,6 +16,7 @@ here with its reason. None changes the architecture.
 | 2 | A rejected token closes every call to Tutti, also after a restart, until the owner connects again. `Retry-After` closes every call for that long. | `L2-027` forbids a retry loop, and Tutti locks an address out after ten failed sign-ins. |
 | 3 | Setup says "Checked with the first job" for a profile that no job has needed yet. A profile is missing while a job waits with `missing-capabilities` and available once a job of its kind has run. | Tutti's client API does not list profiles, and a trial job before the data statement would break `L2-053`. |
 | 4 | The first sign-in, while no Tutti address is stored, opens setup. | Nothing else works before it. |
+| 5 | The Edit goal dialog has "Place in the list" and "Delete…". | `L2-003` lets the owner order goals, and no mock shows a control for it. A field needs no new pattern and works with a keyboard and on a phone. |
 
 ## Consequences
 

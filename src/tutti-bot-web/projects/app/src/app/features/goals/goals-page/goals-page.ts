@@ -25,6 +25,7 @@ import { BotSetup } from '../../../shared/bot-setup/bot-setup';
 import { loadState } from '../../../shared/load-state';
 import { reloadOnChange } from '../../../shared/reload-on-change';
 import { BotsApi } from '../../bots/bots-api';
+import { DeleteGoalDialog } from '../delete-goal-dialog/delete-goal-dialog';
 import { type Goal } from '../goal';
 import { GoalDialog } from '../goal-dialog/goal-dialog';
 import { type GoalStatus } from '../goal-fields';
@@ -44,6 +45,7 @@ const TONES: Readonly<Record<GoalStatus, InlineStatusTone>> = {
     BotSetup,
     Button,
     Card,
+    DeleteGoalDialog,
     EmptyState,
     GoalDialog,
     InlineMessage,
@@ -65,6 +67,8 @@ export class GoalsPage {
   protected readonly goals = inject(GoalsApi).list(() => this.botId());
   protected readonly state = loadState(this.goals);
   protected readonly editing = signal(false);
+  protected readonly chosen = signal<Goal | null>(null);
+  protected readonly deleting = signal<Goal | null>(null);
   protected readonly tones = TONES;
   protected readonly summary = computed(() => {
     const goals = this.goals.hasValue() ? this.goals.value() : [];
@@ -86,8 +90,13 @@ export class GoalsPage {
     return [description, followUp].filter(Boolean).join(' · ');
   }
 
-  protected saved(): void {
+  protected edit(goal: Goal | null): void {
+    this.chosen.set(goal);
+    this.editing.set(true);
+  }
+
+  protected changed(title: string): void {
     this.goals.reload();
-    this.toasts.show({ tone: 'success', title: 'Goal saved' });
+    this.toasts.show({ tone: 'success', title });
   }
 }

@@ -22,6 +22,30 @@ public sealed class SqliteGoalStore(Database database) : IGoalStore
         + "(SELECT COALESCE(MAX(position), 0) + 1 FROM goals WHERE bot_id = $bot) WHERE " + HasRoom,
         [.. Values(goal), ("$untrusted", goal.Untrusted)]) == 1;
 
+    public bool TryUpdate(Goal goal, int? place) => database.InTransaction(connection =>
+    {
+        var saved = connection.Execute(
+            "UPDATE goals SET title = $title, description = $description, status = $status, follow_up_on = $on "
+            + "WHERE id = $id AND bot_id = $bot AND " + HasRoom,
+            Values(goal)) == 1;
+        if (saved && place is { } to)
+        {
+            var order = connection.Query(
+                "SELECT id FROM goals WHERE bot_id = $bot AND id <> $id ORDER BY position, rowid",
+                r => r.Id(0), ("$bot", goal.BotId), ("$id", goal.Id));
+            order.Insert(Math.Clamp(to - 1, 0, order.Count), goal.Id);
+            for (var at = 0; at < order.Count; at++)
+            {
+                connection.Execute("UPDATE goals SET position = $at WHERE id = $id", ("$at", at + 1), ("$id", order[at]));
+            }
+        }
+
+        return saved;
+    });
+
+    public bool Delete(Guid botId, Guid goalId) =>
+        database.Execute("DELETE FROM goals WHERE id = $id AND bot_id = $bot", ("$id", goalId), ("$bot", botId)) == 1;
+
     private static (string, object?)[] Values(Goal goal) =>
     [
         ("$id", goal.Id), ("$bot", goal.BotId), ("$title", goal.Title), ("$description", goal.Description),

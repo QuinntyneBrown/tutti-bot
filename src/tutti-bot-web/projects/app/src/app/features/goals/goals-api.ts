@@ -16,4 +16,13 @@ export class GoalsApi {
   add(botId: string, goal: GoalFields) {
     return this.http.post<Goal>(address(botId), goal);
   }
+
+  /** `place` is where it stands in the list, from 1. */
+  edit(botId: string, goalId: string, goal: GoalFields, place: number) {
+    return this.http.put<Goal>(`${address(botId)}/${goalId}`, { ...goal, place });
+  }
+
+  delete(botId: string, goalId: string) {
+    return this.http.delete<void>(`${address(botId)}/${goalId}`);
+  }
 }
