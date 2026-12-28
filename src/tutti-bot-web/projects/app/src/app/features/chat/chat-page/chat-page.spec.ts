@@ -39,7 +39,7 @@ describe('ChatPage', () => {
   async function load(
     items: unknown[],
     more = false,
-    reply = { pending: false, reason: null, detail: null },
+    reply = { pending: false, reason: null, detail: null, queuedSince: null },
   ) {
     server.expectOne('/api/bots/b1').flush(SCOUT);
     server.expectOne(MESSAGES).flush({ items, more, reply });
@@ -91,7 +91,7 @@ describe('ChatPage', () => {
     server.expectOne(MESSAGES).flush({
       items: [message('1', 'Owner', 'Is it cheaper?')],
       more: false,
-      reply: { pending: true, reason: null, detail: null },
+      reply: { pending: true, reason: null, detail: null, queuedSince: null },
     });
     await settle();
 
@@ -136,7 +136,7 @@ describe('ChatPage', () => {
     server.expectOne(`${MESSAGES}?before=2`).flush({
       items: [message('1', 'Owner', 'older')],
       more: false,
-      reply: { pending: false, reason: null, detail: null },
+      reply: { pending: false, reason: null, detail: null, queuedSince: null },
     });
     await settle();
 
@@ -159,7 +159,7 @@ describe('ChatPage', () => {
     server.expectOne(`${MESSAGES}?before=2`).flush({
       items: [message('1', 'Owner', 'older')],
       more: false,
-      reply: { pending: false, reason: null, detail: null },
+      reply: { pending: false, reason: null, detail: null, queuedSince: null },
     });
     await settle();
     const items = [...page.querySelectorAll('li')].map((item) => item.textContent);

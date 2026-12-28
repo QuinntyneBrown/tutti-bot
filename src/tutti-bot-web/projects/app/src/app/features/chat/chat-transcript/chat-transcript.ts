@@ -50,7 +50,8 @@ export class ChatTranscript {
   readonly messages = input.required<readonly Message[]>();
   readonly more = input(false);
   readonly saving = input<SavingMessage | null>(null);
-  readonly thinking = input(false);
+  /** What the reply to come waits for, or null when none is to come. */
+  readonly waiting = input<string | null>(null);
   readonly earlierState = input<EarlierState>('idle');
   readonly earlier = output();
 

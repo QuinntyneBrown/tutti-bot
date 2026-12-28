@@ -1,12 +1,14 @@
+import { formatDate } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  LOCALE_ID,
   computed,
   inject,
   input,
   linkedSignal,
 } from '@angular/core';
-import { Button, Card, InlineMessage, Skeleton } from '@tutti/components';
+import { Button, Card, Icon, InlineMessage, Skeleton } from '@tutti/components';
 import { HostConnection } from '../../../core/events/host-connection';
 import { reloadOnChange } from '../../../shared/reload-on-change';
 import { BotsApi } from '../../bots/bots-api';
@@ -23,11 +25,12 @@ import { type TranscriptPage } from '../transcript-page';
   selector: 'app-chat-page',
   templateUrl: './chat-page.html',
   styleUrl: './chat-page.scss',
-  imports: [Button, Card, ChatComposer, ChatTranscript, InlineMessage, ReplyStatus, Skeleton],
+  imports: [Button, Card, ChatComposer, ChatTranscript, Icon, InlineMessage, ReplyStatus, Skeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChatPage {
   private readonly api = inject(ChatApi);
+  private readonly locale = inject(LOCALE_ID);
   protected readonly connection = inject(HostConnection);
 
   readonly botId = input.required<string>();
@@ -66,6 +69,16 @@ export class ChatPage {
     source: this.botId,
     computation: () => null,
   });
+  /** What the reply waits for, while one is to come. */
+  protected readonly waiting = computed(() => {
+    const reply = this.latest.hasValue() ? this.latest.value().reply : null;
+    if (!reply?.pending) return null;
+    return reply.queuedSince
+      ? `Still waiting in Tutti’s queue since ${formatDate(reply.queuedSince, 'HH:mm', this.locale)}: “${reply.detail}”`
+      : `${this.bot.value()?.name} is thinking…`;
+  });
+  protected readonly asking = linkedSignal({ source: this.botId, computation: () => false });
+  protected readonly notRead = linkedSignal({ source: this.botId, computation: () => false });
   protected readonly notSent = linkedSignal({ source: this.botId, computation: () => false });
 
   constructor() {
@@ -83,9 +96,7 @@ export class ChatPage {
       next: (message) => {
         if (botId !== this.botId()) return;
         this.saving.set(null);
-        this.messages.update((shown) =>
-          shown.some(({ id }) => id === message.id) ? shown : [...shown, message],
-        );
+        this.show(message);
         this.latest.reload();
       },
       error: () => {
@@ -96,6 +107,31 @@ export class ChatPage {
         this.draft.update((written) => (written ? `${text}\n${written}` : text));
       },
     });
+  }
+
+  protected askProgress(): void {
+    if (this.asking()) return;
+    const botId = this.botId();
+    this.asking.set(true);
+    this.notRead.set(false);
+    this.api.progress(botId).subscribe({
+      next: (answer) => {
+        if (botId !== this.botId()) return;
+        this.asking.set(false);
+        this.show(answer);
+      },
+      error: () => {
+        if (botId !== this.botId()) return;
+        this.asking.set(false);
+        this.notRead.set(true);
+      },
+    });
+  }
+
+  private show(message: Message): void {
+    this.messages.update((shown) =>
+      shown.some(({ id }) => id === message.id) ? shown : [...shown, message],
+    );
   }
 
   protected showEarlier(): void {

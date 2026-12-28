@@ -41,13 +41,18 @@ public sealed class ReplyStatus(IWakeStore wakes, IEngineRequestStore requests, 
 
     private ReplyState Waiting(WakeUp wake)
     {
-        var detail = engine.State switch
+        var job = requests.FindStep(wake.Id, wake.StepCount + 1);
+        var stopped = engine.State switch
         {
             EngineState.Unreachable => "Tutti isn’t answering. The message is kept and will be tried again.",
             EngineState.TokenRejected => "Tutti refused the token.",
             EngineState.NotConfigured => "Tutti isn’t set up yet. The message is kept.",
-            _ => requests.FindStep(wake.Id, wake.StepCount + 1)?.WaitingMessage,
+            _ => null,
         };
-        return new(true, detail is null ? null : ReplyReason.Waiting, detail);
+        var detail = stopped ?? job?.WaitingMessage;
+        return new(true, detail is null ? null : ReplyReason.Waiting, detail)
+        {
+            QueuedSince = stopped is null && detail is not null ? job!.FirstSentAt : null,
+        };
     }
 }

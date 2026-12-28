@@ -21,6 +21,11 @@ export class ChatApi {
     return this.http.post<Message>(this.url(botId), { text });
   }
 
+  /** Asks “How’s it going?”. The host answers in the chat, from what it has saved. */
+  progress(botId: string): Observable<Message> {
+    return this.http.post<Message>(`/api/bots/${encodeURIComponent(botId)}/progress`, {});
+  }
+
   private url(botId: string): string {
     return `/api/bots/${encodeURIComponent(botId)}/messages`;
   }

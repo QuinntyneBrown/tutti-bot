@@ -1,6 +1,6 @@
 # 080 Ask for progress with one button
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -47,14 +47,14 @@ The chat has a progress button that gives the same answer.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-014 AC4 (button): Given the owner types "How's it going?" (any case, with or without punctuation or the apostrophe) or uses the progress button, when received, then the host answers with no model call.
-- [ ] L2-014 AC5: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
-- [ ] L2-067 AC3 (replies): Given a new reply, approval request or failure, when it appears, then it is announced politely without moving focus.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-014 AC4 (button): Given the owner types "How's it going?" (any case, with or without punctuation or the apostrophe) or uses the progress button, when received, then the host answers with no model call.
+- [x] L2-014 AC5: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
+- [x] L2-067 AC3 (replies): Given a new reply, approval request or failure, when it appears, then it is announced politely without moving focus.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 49 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

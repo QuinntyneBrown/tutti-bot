@@ -1,11 +1,25 @@
 @if (bot.hasValue() && latest.hasValue()) {
   @let name = bot.value().name;
   <header class="chat-page__header">
-    <h1>Chat with {{ name }}</h1>
+    <h1 class="chat-page__title">Chat with {{ name }}</h1>
+    <button
+      tutti-button
+      [attr.aria-busy]="asking() || null"
+      [disabled]="!connection.reachable()"
+      (click)="askProgress()"
+    >
+      <tutti-icon name="gauge" />
+      How’s it going?
+    </button>
   </header>
+  @if (notRead()) {
+    <tutti-inline-message tone="danger" lead="The progress wasn’t read.">
+      Try again.
+    </tutti-inline-message>
+  }
 
   @let reply = latest.value().reply;
-  @if (reply.detail && reply.reason !== 'InvalidAnswer') {
+  @if (reply.detail && !reply.queuedSince && reply.reason !== 'InvalidAnswer') {
     <app-reply-status [botId]="botId()" [botName]="name" [reply]="reply" />
   }
   <app-chat-transcript
@@ -14,7 +28,7 @@
     [more]="more()"
     [earlierState]="earlierState()"
     [saving]="saving()"
-    [thinking]="reply.pending"
+    [waiting]="waiting()"
     (earlier)="showEarlier()"
   />
   @if (reply.reason === 'InvalidAnswer') {

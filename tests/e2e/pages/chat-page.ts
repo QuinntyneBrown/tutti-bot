@@ -18,6 +18,9 @@ export class ChatPage {
   readonly messages: Locator;
   /** “Scout is thinking…” */
   readonly pending: Locator;
+  /** The list that announces new messages. */
+  readonly live: Locator;
+  readonly progressButton: Locator;
   /** The list of each answer to a progress question, and what is said about where it comes from. */
   readonly progress: Locator;
   readonly source: Locator;
@@ -27,7 +30,9 @@ export class ChatPage {
     this.composer = page.getByRole('textbox', { name: /^Message to / });
     this.sendButton = page.getByRole('button', { name: 'Send' });
     this.messages = page.getByRole('list', { name: /^Messages with / }).getByRole('listitem');
-    this.pending = this.messages.getByText(/is thinking…$/);
+    this.live = page.getByRole('list', { name: /^Messages with / });
+    this.progressButton = page.getByRole('button', { name: 'How’s it going?' });
+    this.pending = this.messages.getByText(/is thinking…$|^Still waiting/);
     this.progress = page.getByRole('list', { name: 'Job progress' });
     this.source = this.messages.getByText(/^from saved job states/);
     this.saving = this.messages.getByText('Saving…');
@@ -59,6 +64,10 @@ export class ChatPage {
       return end === 'abort' ? route.abort() : route.continue();
     });
     return decide;
+  }
+
+  async failProgressOnce(): Promise<void> {
+    await this.page.route('**/api/bots/*/progress', (route) => route.abort(), { times: 1 });
   }
 
   message(text: string): Locator {

@@ -62,7 +62,7 @@
       {{ saving.text }}
     </li>
   }
-  @if (thinking()) {
-    <li tutti-chat-message [pending]="botName() + ' is thinking…'"></li>
+  @if (waiting(); as waiting) {
+    <li tutti-chat-message [pending]="waiting"></li>
   }
 </ol>
