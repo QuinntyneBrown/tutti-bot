@@ -1,0 +1,49 @@
+<section tutti-card heading="Watched folders" [headingLevel]="2">
+  <div class="watched-folders">
+    <p class="page-subtitle">
+      A new file here wakes {{ botName() }}. Links that lead outside the folder are ignored.
+    </p>
+    @if (folders().length > 0) {
+      <div tutti-card flush>
+        <ul tutti-list aria-label="Watched folders">
+          @for (folder of folders(); track folder) {
+            <li tutti-list-item [label]="folder">
+              <button
+                tuttiListTrail
+                tutti-icon-button
+                [label]="'Stop watching ' + folder"
+                tooltip="Stop watching"
+                [disabled]="readonly()"
+                (click)="remove(folder)"
+              >
+                <tutti-icon name="x" />
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    } @else {
+      <p class="page-subtitle">No folders are watched.</p>
+    }
+    <tutti-form-row layout="fill-auto" alignEnd>
+      <tutti-form-field label="Folder path" [error]="problem()">
+        <tutti-text-field
+          mono
+          [(value)]="added"
+          [readonly]="readonly() || checking()"
+          (keydown.enter)="$event.preventDefault(); add()"
+        />
+      </tutti-form-field>
+      <button
+        tutti-button
+        type="button"
+        [busy]="checking()"
+        [disabled]="readonly() || !connection.reachable()"
+        (click)="add()"
+      >
+        <tutti-icon name="plus" />
+        Watch folder
+      </button>
+    </tutti-form-row>
+  </div>
+</section>

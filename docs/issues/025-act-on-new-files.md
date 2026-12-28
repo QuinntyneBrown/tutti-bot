@@ -18,7 +18,7 @@ A new file in a watched folder wakes the bot.
 
 ## Acceptance criteria
 
-- [ ] [134 Choose watched folders](134-choose-watched-folders.md)
+- [x] [134 Choose watched folders](134-choose-watched-folders.md)
 - [ ] [135 Wake a bot when a new file settles](135-wake-a-bot-when-a-new-file-settles.md)
 
 ## Notes

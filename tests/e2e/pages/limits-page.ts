@@ -5,6 +5,10 @@ export class LimitsPage {
   readonly noTimes: Locator;
   readonly newTime: Locator;
   readonly addTime: Locator;
+  readonly folders: Locator;
+  readonly noFolders: Locator;
+  readonly newFolder: Locator;
+  readonly addFolderButton: Locator;
   readonly discard: Locator;
   readonly save: Locator;
   readonly saved: Locator;
@@ -16,6 +20,10 @@ export class LimitsPage {
     this.noTimes = page.getByText('No research times.');
     this.newTime = page.getByLabel('New research time');
     this.addTime = page.getByRole('button', { name: 'Add time' });
+    this.folders = page.getByRole('list', { name: 'Watched folders' }).getByRole('listitem');
+    this.noFolders = page.getByText('No folders are watched.');
+    this.newFolder = page.getByLabel('Folder path');
+    this.addFolderButton = page.getByRole('button', { name: 'Watch folder' });
     this.discard = page.getByRole('button', { name: 'Discard changes' });
     this.save = page.getByRole('button', { name: 'Save' });
     this.saved = page.locator('tutti-toast').filter({ hasText: 'Limits saved' });
@@ -33,6 +41,16 @@ export class LimitsPage {
   async addResearchTime(time: string): Promise<void> {
     await this.newTime.fill(time);
     await this.addTime.click();
+  }
+
+  /** It is checked at once and not saved yet. */
+  async addFolder(path: string): Promise<void> {
+    await this.newFolder.fill(path);
+    await this.addFolderButton.click();
+  }
+
+  removeFolder(path: string): Locator {
+    return this.page.getByRole('button', { name: `Stop watching ${path}` });
   }
 
   removeTime(time: string): Locator {

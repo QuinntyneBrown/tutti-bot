@@ -6,6 +6,7 @@ public sealed class ChangesModule : IServiceModule
 {
     public void AddServices(IServiceCollection services)
     {
+        services.AddSingleton<WatchedFolderService>();
         services.AddSingleton<ChangeFeed>();
         services.AddSingleton<CheckRunner>();
         services.AddSingleton<CheckSignals>();

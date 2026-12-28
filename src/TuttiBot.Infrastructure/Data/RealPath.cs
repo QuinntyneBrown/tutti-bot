@@ -29,6 +29,8 @@ public static class RealPath
     /// <summary>Is <paramref name="real"/> inside <paramref name="folder"/>? Both are real paths.</summary>
     public static bool IsInside(string folder, string real) => real.StartsWith(Path.TrimEndingDirectorySeparator(folder) + Path.DirectorySeparatorChar, Compared);
 
+    public static bool IsOther(string path, string other) => !path.Equals(other, Compared);
+
     private static string? Follow(string path, int links)
     {
         if (Path.GetDirectoryName(path) is not { } above)

@@ -24,7 +24,7 @@
 | Settle an unclear outcome | After a doubtful send, choose whether to try again. | 1 d | 100% |
 | Watch a price or item | Add an item and see dated prices with sources. | 3 d | 100% |
 | Be reminded of follow-ups | A due goal or record date wakes the right bot. | 3 d | 100% |
-| Act on new files | A new file in a watched folder wakes the bot. | 2 d | 0% |
+| Act on new files | A new file in a watched folder wakes the bot. | 2 d | 50% |
 | Set research times, folders and limits | Choose when a bot looks and how much it may use. | 1 d | 0% |
 | Follow and cancel jobs | Watch job states and cancel an unwanted job. | 2 d | 0% |
 | Correct a memory | View what a bot remembers and fix wrong text. | 2 d | 0% |
