@@ -24,5 +24,7 @@ internal sealed class ListedMessages : IChatStore, ISecretStore
     public IReadOnlyList<Message> Page(BotScope scope, Guid? before, int limit) =>
         Messages.Where(message => message.BotId == scope.BotId).TakeLast(limit).ToList();
 
+    public Message? LatestReply() => Messages.LastOrDefault(message => message.Sender == Sender.Bot);
+
     public Message? Find(BotScope scope, Guid id) => Messages.SingleOrDefault(m => m.Id == id && m.BotId == scope.BotId);
 }

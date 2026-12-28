@@ -12,5 +12,8 @@ public interface IChatStore
     /// <summary>The messages before <paramref name="before"/>, or the newest, oldest first.</summary>
     IReadOnlyList<Message> Page(BotScope scope, Guid? before, int limit);
 
+    /// <summary>The newest message that a bot wrote in its chat.</summary>
+    Message? LatestReply();
+
     Message? Find(BotScope scope, Guid id);
 }

@@ -13,6 +13,9 @@ public interface IWakeStore
     /// <summary>The wake-up of the owner's newest message to the bot.</summary>
     WakeUp? LastFromOwner(Guid botId);
 
+    /// <summary>The wake-up in which a bot wrote the message.</summary>
+    WakeUp? OfReply(Guid messageId);
+
     IReadOnlyList<WakeUp> Held(HeldReason reason);
 
     void SetState(Guid id, WakeState state, HeldReason? reason = null, DateOnly? heldOn = null);

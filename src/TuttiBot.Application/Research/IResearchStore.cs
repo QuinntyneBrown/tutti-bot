@@ -9,6 +9,9 @@ public interface IResearchStore
     /// <summary>Saves the result and marks its action Done, in one transaction and only once.</summary>
     void Save(ResearchResult result, Guid? actionId);
 
+    /// <summary>The result of the request with this ID.</summary>
+    ResearchResult? Find(Guid id);
+
     /// <summary>The bot's results, newest first.</summary>
     IReadOnlyList<ResearchResult> Latest(Guid botId, int limit);
 }

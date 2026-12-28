@@ -8,5 +8,7 @@ public sealed class ChangesModule : IServiceModule
     {
         services.AddSingleton<ChangeFeed>();
         services.AddSingleton<CheckRunner>();
+        services.AddSingleton<CheckSignals>();
+        services.AddSingleton<ICheck, JobEndedCheck>();
     }
 }

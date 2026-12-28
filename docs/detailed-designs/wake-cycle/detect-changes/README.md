@@ -19,7 +19,7 @@ The test scenarios for every acceptance criterion are in [tests.md](tests.md).
 
 | Check | Marker | Change reported |
 | --- | --- | --- |
-| `JobEndedCheck` | ended *action* jobs (research, photo, general) with no `job:<id>:ended` wake-up | job name and result, once |
+| `JobEndedCheck` | `handled_number` of the last ended *action* job (research, photo, general) that was reported | job name and result, once |
 | `StalledJobCheck` | per job, `stall_reported_at` | running with no status change and no `last_output_at` for 30 min, or queued and waiting for 10 min, with Tutti's reason |
 | `NewFileCheck` | `seen_files` path, size, time | a file whose size and time match across two looks 1 s apart |
 | `FollowUpCheck` | `reported_for` date | goal or shared record follow-up due |
@@ -32,15 +32,18 @@ logged and leaves that marker unchanged.
 
 **Model jobs.** Thinking, extraction, comparison and minutes jobs belong to work that is already waiting for
 them. Their end raises no wake-up, or a bot would wake itself without limit. A stalled one raises an owner
-notice instead of a wake-up. `JobEndedCheck` and `EngineFollower` share the key `job:<id>:ended`.
+notice instead of a wake-up. Each handled end gets the next `handled_number`, and the marker of `JobEndedCheck`
+is the last number it reported. `CheckSignals` has the check run as soon as an end was handled; after a stop the
+heartbeat finds it.
 
 **Saving.** One transaction inserts the wake-up and advances the markers. The marker therefore moves only when
-the wake-up is saved, and a repeat finds the same `dedupe_key`.
+the wake-up is saved. Runs of a bot's checks never overlap, so no two compare with the same marker. One run
+raises one wake-up that lists everything its checks found.
 
 **Watchers.** `FolderWatcher` wraps `FileSystemWatcher`. It waits for the file to settle, resolves links and
 the full path, and ignores and logs anything outside the watched folder. A watcher error or restart only
 loses speed, since `NewFileCheck` scans the folder. `EngineFollower` and `CallbackEndpoint` both report an
-ended job; the dedupe key `job:<id>:ended` makes one wake-up.
+ended job; its end is handled once, so one wake-up is raised.
 
 **Research times.** `ResearchSchedule` computes the due instants in the computer's time zone. A time that a
 clock change skips runs at the next minute that exists. A repeated time runs once, because `research_runs` is

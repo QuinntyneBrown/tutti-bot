@@ -19,7 +19,7 @@ A finished job wakes the bot, which reports back.
 ## Acceptance criteria
 
 - [x] [081 Run heartbeat checks, silent when nothing changed](081-run-heartbeat-checks-silent-when-nothing-changed.md)
-- [ ] [082 Wake the bot when its job ends and post the result in the chat](082-wake-the-bot-when-its-job-ends-and-post-the-result-in-the-chat.md)
+- [x] [082 Wake the bot when its job ends and post the result in the chat](082-wake-the-bot-when-its-job-ends-and-post-the-result-in-the-chat.md)
 - [ ] [083 Accept Tutti's signed callbacks](083-accept-tuttis-signed-callbacks.md)
 - [ ] [084 Follow job status live](084-follow-job-status-live.md)
 

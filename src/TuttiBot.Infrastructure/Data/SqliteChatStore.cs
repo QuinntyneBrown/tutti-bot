@@ -31,6 +31,9 @@ public sealed class SqliteChatStore(Database database) : IChatStore
         return page;
     }
 
+    public Message? LatestReply() => database.Query(
+        Columns + " WHERE sender = 'Bot' AND meeting_id IS NULL ORDER BY rowid DESC LIMIT 1", Read).SingleOrDefault();
+
     public Message? Find(BotScope scope, Guid id) => database.Query(
         Columns + " WHERE id = $id AND bot_id = $bot", Read, ("$id", id), ("$bot", scope.BotId)).SingleOrDefault();
 

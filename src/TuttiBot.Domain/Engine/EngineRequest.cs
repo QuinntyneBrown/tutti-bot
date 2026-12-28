@@ -29,6 +29,9 @@ public sealed record EngineRequest(
     /// <summary>The request whose invalid answer this one asks for again.</summary>
     public Guid? RetryOf { get; init; }
 
+    /// <summary>What Tutti says of a job that did not succeed. An agent can have written it, so it is outside text.</summary>
+    public string? Problem { get; init; }
+
     /// <summary>How long the ended job waited, as Tutti reports it. Null if it reported no start.</summary>
     public long? QueuedMs { get; init; }
 

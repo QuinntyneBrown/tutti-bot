@@ -36,7 +36,7 @@ public sealed class ResearchJobTests : HostTest
         var results = await ResultsAsync(host, bot);
 
         var draft = (await Tutti.JobsAsync()).EnumerateArray().Select(job => job.GetProperty("draft"))
-            .Single(job => job.GetProperty("title").GetString()!.Contains("research"));
+            .Single(job => job.GetProperty("title").GetString()!.Contains("tutti-bot research"));
         var prompt = draft.GetProperty("prompt").GetString()!;
         Assert.Equal(["agent:tutti-bot-research"], draft.GetProperty("requiredCapabilities").EnumerateArray().Select(c => c.GetString()));
         Assert.Equal("json", draft.GetProperty("output").GetProperty("format").GetString());
@@ -48,7 +48,7 @@ public sealed class ResearchJobTests : HostTest
         Assert.Equal("It costs 99 EUR", result.Summary);
         Assert.Equal(Page, JsonDocument.Parse(result.Findings).RootElement[0].GetProperty("url").GetString());
         Assert.Equal("research.run|Done", State(host));
-        Assert.Single(await host.TranscriptAsync(bot, _ => true));
+        Assert.DoesNotContain(await host.TranscriptAsync(bot, _ => true), message => message.Text.Contains("99 EUR"));
     }
 
     // Traces to: L2-051
@@ -104,7 +104,8 @@ public sealed class ResearchJobTests : HostTest
         await Task.Delay(300);
 
         Assert.Single(await ResultsAsync(second, bot));
-        Assert.Equal(2, (await Tutti.JobsAsync()).GetArrayLength());
+        Assert.Single((await Tutti.JobsAsync()).EnumerateArray(), job =>
+            job.GetProperty("draft").GetProperty("title").GetString()!.Contains("tutti-bot research"));
         Assert.Equal("research.run|Done", State(second));
     }
 
@@ -125,5 +126,5 @@ public sealed class ResearchJobTests : HostTest
     }
 
     private static string State(RunningHost host) => host.App.Services.GetRequiredService<Database>()
-        .Query("SELECT kind || '|' || state FROM actions", row => row.GetString(0)).Single();
+        .Query("SELECT kind || '|' || state FROM actions WHERE kind = 'research.run'", row => row.GetString(0)).Single();
 }

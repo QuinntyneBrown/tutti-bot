@@ -19,6 +19,7 @@ import { filter, map } from 'rxjs';
 import { HostConnection } from '../core/events/host-connection';
 import { ApprovalBadge } from './approval-badge/approval-badge';
 import { NAVIGATION } from './navigation';
+import { NewReplies } from './new-replies';
 import { WaitingApprovals } from './waiting-approvals';
 
 /** The frame around every signed-in screen: top bar, sidebar or drawer, and banners. */
@@ -40,13 +41,15 @@ import { WaitingApprovals } from './waiting-approvals';
     ToastRegion,
     TopBar,
   ],
-  providers: [WaitingApprovals],
+  providers: [NewReplies, WaitingApprovals],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Shell {
   private readonly router = inject(Router);
   protected readonly connection = inject(HostConnection);
 
+  /** Announces new replies for as long as the shell is there. */
+  protected readonly replies = inject(NewReplies);
   protected readonly waiting = inject(WaitingApprovals).waiting;
 
   protected readonly menuOpen = signal(false);

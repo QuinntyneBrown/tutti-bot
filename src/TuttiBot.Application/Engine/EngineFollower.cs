@@ -65,6 +65,7 @@ public sealed class EngineFollower(
             JobAttempt = job.Attempt,
             WaitingMessage = job.Waiting?.Message,
             Result = result,
+            Problem = state is RequestState.Failed or RequestState.Cancelled ? job.Summary : null,
             StartedAt = job.StartedAt,
             QueuedMs = Length(job.CreatedAt, job.StartedAt),
             RunMs = Length(job.StartedAt, job.CompletedAt),

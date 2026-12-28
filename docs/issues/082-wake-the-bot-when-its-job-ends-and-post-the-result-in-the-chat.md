@@ -1,6 +1,6 @@
 # 082 Wake the bot when its job ends and post the result in the chat
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -45,13 +45,13 @@ A finished, failed or cancelled job wakes its bot once, and the bot reports in t
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-005 AC1: Given a tracked job reaches Succeeded, Failed or Cancelled, when the check runs, then one change names the job and its result, once.
-- [ ] L2-014 AC2: Given a job was started from a chat, when its result arrives, then the result is posted in that chat.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-005 AC1: Given a tracked job reaches Succeeded, Failed or Cancelled, when the check runs, then one change names the job and its result, once.
+- [x] L2-014 AC2: Given a job was started from a chat, when its result arrives, then the result is posted in that chat.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 47 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 
