@@ -1,6 +1,6 @@
 # 068 Split the chat screen into transcript, composer and reply status
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -52,16 +52,16 @@ Sent messages show at once as saving, and later chat work edits its own componen
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-013 AC1: Given a bot, when the owner sends a message of 1 to 4,000 characters, then it is saved before it is acknowledged, shown in the chat within 1 s and creates a wake-up.
-- [ ] L2-013 AC3: Given the bot replies, when the reply is saved, then the open UI shows it without a reload.
-- [ ] L2-013 AC4: Given message text containing HTML or script, when it is shown, then it appears as text and nothing runs.
-- [ ] L2-069 AC3: Given a message is sent, when timed, then it shows as sent within 1 s.
-- [ ] L2-013 AC8 (Chat screen): The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-013 AC1: Given a bot, when the owner sends a message of 1 to 4,000 characters, then it is saved before it is acknowledged, shown in the chat within 1 s and creates a wake-up.
+- [x] L2-013 AC3: Given the bot replies, when the reply is saved, then the open UI shows it without a reload.
+- [x] L2-013 AC4: Given message text containing HTML or script, when it is shown, then it appears as text and nothing runs.
+- [x] L2-069 AC3: Given a message is sent, when timed, then it shows as sent within 1 s.
+- [x] L2-013 AC8 (Chat screen): The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 35 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

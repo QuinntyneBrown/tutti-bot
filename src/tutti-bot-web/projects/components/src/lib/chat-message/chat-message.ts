@@ -25,6 +25,8 @@ export class ChatMessage {
   /** Where it came from, when not this app: "WhatsApp". */
   readonly channel = input<string>();
   readonly own = input(false, { transform: booleanAttribute });
+  /** "Saving…": a quiet status under the message. */
+  readonly status = input<string>();
   /** "Pippa is thinking": shows instead of a message. */
   readonly pending = input<string>();
 }

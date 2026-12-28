@@ -47,6 +47,11 @@
   white-space: pre-wrap;
 }
 
+.chat__status {
+  color: var(--color-fg-subtle);
+  font: var(--text-body-sm);
+}
+
 .chat__pending {
   display: inline-flex;
   align-items: center;

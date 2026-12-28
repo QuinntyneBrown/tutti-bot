@@ -17,5 +17,8 @@
   <div class="chat__bubble">
     <p class="chat__text"><ng-content /></p>
   </div>
+  @if (status(); as status) {
+    <span class="chat__status" role="status">{{ status }}</span>
+  }
   <ng-content select="[tuttiChatStatus]" />
 }

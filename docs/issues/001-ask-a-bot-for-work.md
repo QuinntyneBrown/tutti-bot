@@ -25,7 +25,7 @@ Send a message; the bot replies and starts Tutti jobs.
 - [x] [065 Hand each ended job to a handler for its purpose](065-hand-each-ended-job-to-a-handler-for-its-purpose.md)
 - [x] [066 Draft any job from its purpose within Tutti's limits](066-draft-any-job-from-its-purpose-within-tuttis-limits.md)
 - [x] [067 Run research the bot proposes as a restricted Tutti job](067-run-research-the-bot-proposes-as-a-restricted-tutti-job.md)
-- [ ] [068 Split the chat screen into transcript, composer and reply status](068-split-the-chat-screen-into-transcript-composer-and-reply-status.md)
+- [x] [068 Split the chat screen into transcript, composer and reply status](068-split-the-chat-screen-into-transcript-composer-and-reply-status.md)
 - [ ] [069 Keep a long chat quick](069-keep-a-long-chat-quick.md)
 - [ ] [070 Say why no reply will follow](070-say-why-no-reply-will-follow.md)
 - [ ] [071 Record how long each chat reply takes](071-record-how-long-each-chat-reply-takes.md)

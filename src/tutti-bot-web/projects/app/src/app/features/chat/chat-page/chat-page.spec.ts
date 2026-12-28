@@ -1,4 +1,4 @@
-// Traces to: L2-004, L2-041
+// Traces to: L2-013, L2-041, L2-069
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -77,6 +77,9 @@ describe('ChatPage', () => {
 
     button('Send')!.click();
     await settle();
+    expect(page.querySelector('li')?.textContent).toContain('Is it cheaper?');
+    expect(page.querySelector('li')?.textContent).toContain('Saving…');
+    expect(page.querySelector('textarea')?.value).toBe('');
     const request = server.expectOne({ method: 'POST', url: MESSAGES });
     expect(request.request.body).toEqual({ text: 'Is it cheaper?' });
     request.flush(message('1', 'Owner', 'Is it cheaper?'), { status: 202, statusText: 'Accepted' });
@@ -88,23 +91,26 @@ describe('ChatPage', () => {
     });
     await settle();
 
-    expect(page.querySelector('textarea')?.value).toBe('');
+    expect(page.querySelectorAll('li[tutti-chat-message]').length).toBe(2);
+    expect(page.textContent).not.toContain('Saving…');
     expect(page.textContent).toContain('Scout is thinking');
   });
 
-  it('keeps the message when sending fails', async () => {
+  it('keeps the message, and what was written meanwhile, when sending fails', async () => {
     await load([]);
     type('Keep me');
     await settle();
 
     button('Send')!.click();
     await settle();
+    type('and this');
     server
       .expectOne({ method: 'POST', url: MESSAGES })
       .flush(null, { status: 500, statusText: 'No' });
     await settle();
 
-    expect(page.querySelector('textarea')?.value).toBe('Keep me');
+    expect(page.querySelector('textarea')?.value).toBe('Keep me\nand this');
+    expect(page.querySelector('li')).toBeNull();
     expect(page.textContent).toContain('Not sent');
   });
 
@@ -114,7 +120,9 @@ describe('ChatPage', () => {
     await settle();
 
     expect(button('Send')!.disabled).toBe(true);
-    expect(page.textContent).toContain('4,000 characters at most');
+    expect(page.textContent).toContain(
+      'Shorten this to 4,000 characters or fewer. It is 4,001 now.',
+    );
   });
 
   it('loads earlier messages before the ones shown', async () => {

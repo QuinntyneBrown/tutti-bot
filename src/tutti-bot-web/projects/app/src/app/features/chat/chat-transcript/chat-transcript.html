@@ -1,0 +1,50 @@
+@if (more()) {
+  <div>
+    <button tutti-button variant="ghost" size="sm" (click)="earlier.emit()">
+      Show 50 earlier messages
+    </button>
+  </div>
+}
+
+@if (messages().length === 0 && !saving()) {
+  <section tutti-card>
+    <tutti-empty-state
+      icon="message-square"
+      [heading]="'Say hello to ' + botName()"
+      [text]="
+        'Ask for something, or tell ' +
+        botName() +
+        ' something worth remembering. Every message is saved.'
+      "
+    />
+  </section>
+}
+<ol tutti-chat [attr.aria-label]="'Messages with ' + botName()">
+  @for (message of messages(); track message.id) {
+    <li
+      tutti-chat-message
+      [author]="author(message)"
+      [time]="(message.at | date: 'HH:mm') ?? undefined"
+      [own]="message.sender === 'Owner'"
+    >
+      @if (message.untrusted) {
+        <tutti-badge tuttiChatFlag tone="warning">From the web · unconfirmed</tutti-badge>
+      }
+      {{ message.text }}
+    </li>
+  }
+  @if (saving(); as saving) {
+    <li
+      tutti-chat-message
+      author="You"
+      [time]="(saving.at | date: 'HH:mm') ?? undefined"
+      own
+      status="Saving…"
+    >
+      {{ saving.text }}
+    </li>
+  }
+  @if (thinking()) {
+    <li tutti-chat-message [pending]="botName() + ' is thinking…'"></li>
+  }
+</ol>

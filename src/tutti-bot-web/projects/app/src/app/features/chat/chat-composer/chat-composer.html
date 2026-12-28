@@ -1,0 +1,20 @@
+<form class="chat-composer" (submit)="submit($event)">
+  @if (notSent()) {
+    <tutti-inline-message tone="danger" lead="Not sent.">
+      Your message is still here.
+    </tutti-inline-message>
+  }
+  <tutti-form-field
+    [label]="'Message to ' + botName()"
+    help="Up to 4,000 characters. Prompts, including recalled memories, go to your AI provider."
+    [error]="error()"
+  >
+    <tutti-textarea [(value)]="text" [rows]="2" />
+  </tutti-form-field>
+  <div class="chat-composer__actions">
+    <button tutti-button variant="primary" type="submit" [busy]="saving()" [disabled]="!canSend()">
+      <tutti-icon name="send" />
+      Send
+    </button>
+  </div>
+</form>

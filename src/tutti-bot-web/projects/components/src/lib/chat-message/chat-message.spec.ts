@@ -7,6 +7,7 @@ import { ChatMessage } from './chat-message';
 class Host {
   readonly own = signal(false);
   readonly channel = signal<string | undefined>(undefined);
+  readonly status = signal<string | undefined>(undefined);
   readonly pending = signal<string | undefined>(undefined);
 }
 
@@ -36,6 +37,14 @@ describe('ChatMessage', () => {
     await fixture.whenStable();
     expect(item.classList).toContain('chat__item--own');
     expect(item.querySelector('.chat__meta')?.textContent).toContain('WhatsApp');
+  });
+
+  it('says quietly below the message what happens to it', async () => {
+    const { fixture, host, item } = await render();
+    host.status.set('Saving…');
+    await fixture.whenStable();
+    expect(item.querySelector('.chat__status')?.textContent).toBe('Saving…');
+    expect(item.querySelector('.chat__status')?.getAttribute('role')).toBe('status');
   });
 
   it('shows only a spinner and a status while pending', async () => {

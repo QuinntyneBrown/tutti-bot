@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,47 +6,23 @@ import {
   input,
   linkedSignal,
 } from '@angular/core';
-import { FormField as BoundField, form, maxLength, submit } from '@angular/forms/signals';
-import {
-  Alert,
-  AlertActions,
-  Badge,
-  Button,
-  Chat,
-  ChatMessage,
-  EmptyState,
-  FormField,
-  Skeleton,
-  Textarea,
-} from '@tutti/components';
-import { firstValueFrom } from 'rxjs';
+import { Button, Card, InlineMessage, Skeleton } from '@tutti/components';
 import { HostConnection } from '../../../core/events/host-connection';
 import { reloadOnChange } from '../../../shared/reload-on-change';
 import { BotsApi } from '../../bots/bots-api';
 import { ChatApi } from '../chat-api';
+import { ChatComposer } from '../chat-composer/chat-composer';
+import { ChatTranscript } from '../chat-transcript/chat-transcript';
 import { type Message } from '../message';
+import { ReplyStatus } from '../reply-status/reply-status';
+import { type SavingMessage } from '../saving-message';
 import { type TranscriptPage } from '../transcript-page';
-
-const LONGEST = 4000;
 
 @Component({
   selector: 'app-chat-page',
   templateUrl: './chat-page.html',
   styleUrl: './chat-page.scss',
-  imports: [
-    Alert,
-    AlertActions,
-    Badge,
-    BoundField,
-    Button,
-    Chat,
-    ChatMessage,
-    DatePipe,
-    EmptyState,
-    FormField,
-    Skeleton,
-    Textarea,
-  ],
+  imports: [Button, Card, ChatComposer, ChatTranscript, InlineMessage, ReplyStatus, Skeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChatPage {
@@ -81,15 +56,12 @@ export class ChatPage {
   protected readonly more = computed(
     () => this.earlierMore() ?? (this.latest.hasValue() && this.latest.value().more),
   );
-  private readonly draft = linkedSignal({ source: this.botId, computation: () => ({ text: '' }) });
-  protected readonly composer = form(this.draft, (path) => {
-    maxLength(path.text, LONGEST, { message: '4,000 characters at most.' });
+  protected readonly draft = linkedSignal({ source: this.botId, computation: () => '' });
+  protected readonly saving = linkedSignal<string, SavingMessage | null>({
+    source: this.botId,
+    computation: () => null,
   });
   protected readonly notSent = linkedSignal({ source: this.botId, computation: () => false });
-  protected readonly canSend = computed(
-    () =>
-      this.draft().text.trim().length > 0 && this.composer().valid() && this.connection.reachable(),
-  );
 
   constructor() {
     reloadOnChange(this.latest, () => this.connection.revision('messages'));
@@ -97,24 +69,27 @@ export class ChatPage {
     reloadOnChange(this.bot, () => this.connection.revision('bots'));
   }
 
-  protected author(message: Message, botName: string): string {
-    return message.sender === 'Owner' ? 'You' : message.sender === 'Bot' ? botName : 'Tutti Bot';
-  }
-
-  protected send(event: Event): void {
-    event.preventDefault();
-    if (!this.canSend()) return;
+  protected send(text: string): void {
     const botId = this.botId();
     this.notSent.set(false);
-    void submit(this.composer, async () => {
-      try {
-        await firstValueFrom(this.api.send(botId, this.draft().text));
-      } catch {
+    this.saving.set({ text, at: new Date() });
+    this.draft.set('');
+    this.api.send(botId, text).subscribe({
+      next: (message) => {
+        if (botId !== this.botId()) return;
+        this.saving.set(null);
+        this.messages.update((shown) =>
+          shown.some(({ id }) => id === message.id) ? shown : [...shown, message],
+        );
+        this.latest.reload();
+      },
+      error: () => {
+        if (botId !== this.botId()) return;
+        this.saving.set(null);
         this.notSent.set(true);
-        return;
-      }
-      this.draft.set({ text: '' });
-      this.latest.reload();
+        // Anything written meanwhile is kept after it.
+        this.draft.update((written) => (written ? `${text}\n${written}` : text));
+      },
     });
   }
 
