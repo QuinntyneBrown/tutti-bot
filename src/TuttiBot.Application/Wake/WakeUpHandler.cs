@@ -4,6 +4,7 @@ using TuttiBot.Application.Bots;
 using TuttiBot.Application.Changes;
 using TuttiBot.Application.Chat;
 using TuttiBot.Application.Engine;
+using TuttiBot.Application.Recovery;
 using TuttiBot.Application.Think;
 using TuttiBot.Domain;
 using TuttiBot.Domain.Actions;
@@ -87,7 +88,7 @@ public sealed partial class WakeUpHandler(
             return false;
         }
 
-        crash.Reach("after-think-request");
+        crash.Reach(CrashPoints.AfterThinkRequest);
         request = await signals.WhenEndedAsync(request.Id, stopping);
         if (request.Withdrawn)
         {
@@ -100,8 +101,9 @@ public sealed partial class WakeUpHandler(
                 Guid.NewGuid(), bot.Id, wakeUp.Id, step, ordinal, proposal.Kind,
                 (kinds.Find(proposal.Kind)?.Settle(proposal.Values) ?? proposal.Values).GetRawText(),
                 proposal.Reason, ActionState.Proposed, wakes.Find(wakeUp.Id)!.Tainted)).ToList();
+            crash.Reach(CrashPoints.BeforeStepSaved);
             wakes.SaveStep(wakeUp, step, request.Id, answer.More, actions);
-            crash.Reach("after-step-saved");
+            crash.Reach(CrashPoints.AfterStepSaved);
             return true;
         }
 

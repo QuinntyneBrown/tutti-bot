@@ -158,7 +158,7 @@ public sealed class JobFactoryTests
         consent.Give();
         return new EngineSender(
             requests, engine, gate, consent, new EngineStatus(changes, new InMemorySettings(), gate, TimeProvider.System), signals,
-            new JobUpdates(requests, dispatcher, changes), new FixedCallbackAddress(), secret, TimeProvider.System,
+            new JobUpdates(requests, dispatcher, changes), new FixedCallbackAddress(), secret, new NoCrashPoint(), TimeProvider.System,
             NullLogger<EngineSender>.Instance).SendDueAsync(default);
     }
 }

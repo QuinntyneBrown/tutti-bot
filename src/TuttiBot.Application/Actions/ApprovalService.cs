@@ -1,15 +1,18 @@
 using TuttiBot.Application.Changes;
+using TuttiBot.Application.Recovery;
 using TuttiBot.Domain.Actions;
 
 namespace TuttiBot.Application.Actions;
 
 /// <summary>Takes the owner's answers. No action kind leads here, so a model cannot approve anything (L2-036).</summary>
 public sealed class ApprovalService(
-    IApprovalStore approvals, IActionStore actions, ApprovalDrafter drafter, ActionGate gate, ChangeFeed changes, TimeProvider clock)
+    IApprovalStore approvals, IActionStore actions, ApprovalDrafter drafter, ActionGate gate, ChangeFeed changes, ICrashPoint crash,
+    TimeProvider clock)
 {
     /// <summary>Runs the action once if its content is still what <paramref name="digest"/> stands for.</summary>
     public ApprovalAnswer? Approve(Guid id, string digest)
     {
+        crash.Reach(CrashPoints.BeforeApproval);
         if (approvals.Find(id) is not { } request)
         {
             return null;
@@ -41,6 +44,7 @@ public sealed class ApprovalService(
         }
         else if (approvals.Approve(request))
         {
+            crash.Reach(CrashPoints.AfterApproval);
             Changed(request);
             gate.Run(action with { State = ActionState.Running });
             return new(true, approvals.Find(id)!);

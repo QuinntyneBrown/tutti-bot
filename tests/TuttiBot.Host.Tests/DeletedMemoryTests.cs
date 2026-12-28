@@ -15,6 +15,7 @@ public sealed class DeletedMemoryTests : HostTest
 
     // Traces to: L2-022, L2-072
     [Fact]
+    [KeyTest]
     public async Task A_deleted_memory_is_not_recalled()
     {
         Guid bot, memory;

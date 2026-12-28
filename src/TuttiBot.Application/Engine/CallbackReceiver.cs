@@ -1,4 +1,5 @@
 using System.Text.Json;
+using TuttiBot.Application.Recovery;
 using TuttiBot.Domain.Engine;
 
 namespace TuttiBot.Application.Engine;
@@ -26,7 +27,7 @@ public sealed class CallbackReceiver(
             ? now with { State = RequestState.Accepted, JobId = jobId, NextTryAt = null }
             : now);
         updates.Apply(requestId, await report.ReadAsync(jobId, request, body, cancellation));
-        crash.Reach("after-callback-applied");
+        crash.Reach(CrashPoints.AfterCallbackApplied);
         deliveries.Add(deliveryId, clock.GetUtcNow());
         dispatcher.Dispatch();
     }

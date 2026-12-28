@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using TuttiBot.Application.Changes;
+using TuttiBot.Application.Recovery;
 using TuttiBot.Domain.Actions;
 
 namespace TuttiBot.Application.Actions;
@@ -16,6 +17,7 @@ public sealed partial class ActionGate(
     ActionKindRegistry kinds,
     IEnumerable<IActionHandler> handlers,
     ChangeFeed changes,
+    ICrashPoint crash,
     ILogger<ActionGate> logger)
 {
     public void Decide(Guid wakeUpId)
@@ -28,6 +30,7 @@ public sealed partial class ActionGate(
                 continue;
             }
 
+            crash.Reach(CrashPoints.BeforeDecision);
             var why = Refusal(action) ?? FilesRefusal(action);
             if (why is not null)
             {
@@ -42,10 +45,12 @@ public sealed partial class ActionGate(
             if (decision == PolicyDecision.Ask)
             {
                 approvals.Ask(drafter.Draft(action));
+                crash.Reach(CrashPoints.AfterWaiting);
                 changes.Publish("approvals", action.BotId);
             }
             else if (actions.TryTransition(action.Id, ActionState.Proposed, ActionState.Running))
             {
+                crash.Reach(CrashPoints.AfterDecision);
                 Run(action with { State = ActionState.Running });
             }
         }

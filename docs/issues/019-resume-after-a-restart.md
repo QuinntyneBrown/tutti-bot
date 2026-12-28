@@ -1,6 +1,6 @@
 # 019 Resume after a restart
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -21,7 +21,7 @@ Waiting work continues, with nothing lost or done twice.
 - [x] [120 Keep wake-ups durable and ordered](120-keep-wake-ups-durable-and-ordered.md)
 - [x] [121 Reload unfinished work at start](121-reload-unfinished-work-at-start.md)
 - [x] [122 Mark a send with an unknown outcome and never repeat it](122-mark-a-send-with-an-unknown-outcome-and-never-repeat-it.md)
-- [ ] [123 Lose and duplicate nothing at any crash point](123-lose-and-duplicate-nothing-at-any-crash-point.md)
+- [x] [123 Lose and duplicate nothing at any crash point](123-lose-and-duplicate-nothing-at-any-crash-point.md)
 
 ## Notes
 

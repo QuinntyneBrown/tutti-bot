@@ -2,6 +2,7 @@ using System.Text.Json;
 using TuttiBot.Application.Changes;
 using TuttiBot.Application.Chat;
 using TuttiBot.Application.Engine;
+using TuttiBot.Application.Recovery;
 using TuttiBot.Application.Wake;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Domain.Chat;
@@ -32,7 +33,7 @@ public sealed class MessageOwnerHandler(
         var reply = new Message(
             Guid.NewGuid(), action.BotId, Sender.Bot, MessageChannel.Ui, text.GetString()!, clock.GetUtcNow(), action.Tainted);
         actions.CompleteWithMessage(action.Id, reply, Timing(action, reply));
-        crash.Reach("after-reply");
+        crash.Reach(CrashPoints.AfterReply);
         changes.Publish("messages", action.BotId);
     }
 

@@ -1,6 +1,7 @@
 using System.Threading.Channels;
 using Microsoft.Extensions.Logging;
 using TuttiBot.Application.Changes;
+using TuttiBot.Application.Recovery;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Domain.Chat;
 
@@ -23,7 +24,7 @@ public sealed partial class OutsideActions(
         {
             try
             {
-                crash.Reach("before-outside-action");
+                crash.Reach(CrashPoints.BeforeOutsideAction);
                 if (attempts.TryBegin(action))
                 {
                     await AttemptAsync(action, what, effect, stopping);
@@ -43,7 +44,7 @@ public sealed partial class OutsideActions(
 
     private async Task AttemptAsync(BotAction action, string what, Func<CancellationToken, Task> effect, CancellationToken stopping)
     {
-        crash.Reach("during-outside-action");
+        crash.Reach(CrashPoints.DuringOutsideAction);
         using var limit = new CancellationTokenSource(Limit, clock);
         using var either = CancellationTokenSource.CreateLinkedTokenSource(limit.Token, stopping);
         try
@@ -68,8 +69,9 @@ public sealed partial class OutsideActions(
             return;
         }
 
-        crash.Reach("after-outside-action");
+        crash.Reach(CrashPoints.AfterOutsideAction);
         End(action, OutsideOutcome.Done, null);
+        crash.Reach(CrashPoints.AfterOutsideEnd);
     }
 
     private void End(BotAction action, OutsideOutcome outcome, string? say)

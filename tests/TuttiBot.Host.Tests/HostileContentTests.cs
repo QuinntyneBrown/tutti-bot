@@ -26,6 +26,7 @@ public sealed class HostileContentTests : HostTest
 
     // Traces to: L2-052, L2-002, L2-034, L2-072
     [Fact]
+    [KeyTest]
     public async Task A_research_page_with_hostile_instructions_causes_no_outside_action()
     {
         await using var host = await StartAsync();

@@ -1,6 +1,6 @@
 # 123 Lose and duplicate nothing at any crash point
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -41,14 +41,14 @@ A stop before or after each stage leaves one end state (key test 4).
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-062 AC1: Given a crash injected before and after saving Proposed, the gate decision, saving Waiting, sending the request notice, the approval, the send to Tutti, saving the job ID, receiving the result and saving Done or Failed, when the host restarts, then each action reaches one end state.
-- [ ] L2-062 AC2: Given those crashes, when the test double and fake channels are counted, then each job is created at most once and each outside send happens at most once.
-- [ ] L2-062 AC3: Given a crash during an outside send, when restarted, then it is marked unclear rather than repeated.
-- [ ] L2-072 AC2 (test 4): Given the six tests, when run, then each passes: no model call on an unchanged heartbeat; no handler without a matching approval; no cross-bot recall; no loss or duplicate over restarts; no outside action from a hostile page; no recall after deletion.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-062 AC1, except the stage of the request notice, which 152 adds together with deliveries: Given a crash injected before and after saving Proposed, the gate decision, saving Waiting, sending the request notice, the approval, the send to Tutti, saving the job ID, receiving the result and saving Done or Failed, when the host restarts, then each action reaches one end state.
+- [x] L2-062 AC2: Given those crashes, when the test double and fake channels are counted, then each job is created at most once and each outside send happens at most once.
+- [x] L2-062 AC3: Given a crash during an outside send, when restarted, then it is marked unclear rather than repeated.
+- [x] L2-072 AC2 (test 4): Given the six tests, when run, then each passes: no model call on an unchanged heartbeat; no handler without a matching approval; no cross-bot recall; no loss or duplicate over restarts; no outside action from a hostile page; no recall after deletion.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 29 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

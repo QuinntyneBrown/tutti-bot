@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using TuttiBot.Application.Recovery;
 using TuttiBot.Application.Wake;
 using TuttiBot.Domain.Bots;
 using TuttiBot.Domain.Wake;
@@ -58,9 +59,9 @@ public sealed partial class CheckRunner(
         var wakeUp = changes.Count == 0
             ? null
             : new WakeUp(id, bot.Id, origin, WakeState.Pending, $"changes:{id:N}", clock.GetUtcNow()) { Changes = changes };
-        crash.Reach("before-changes-saved");
+        crash.Reach(CrashPoints.BeforeChangesSaved);
         markers.Save(bot.Id, wakeUp, moved);
-        crash.Reach("after-changes-saved");
+        crash.Reach(CrashPoints.AfterChangesSaved);
         if (wakeUp is not null)
         {
             queue.Enqueue(wakeUp);

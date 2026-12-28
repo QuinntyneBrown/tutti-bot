@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using TuttiBot.Application.Recovery;
 using TuttiBot.Application.Secrets;
 using TuttiBot.Domain.Engine;
 
@@ -15,6 +16,7 @@ public sealed partial class EngineSender(
     JobUpdates updates,
     ICallbackAddress callbacks,
     CallbackSecret secret,
+    ICrashPoint crash,
     TimeProvider clock,
     ILogger<EngineSender> logger)
 {
@@ -135,7 +137,9 @@ public sealed partial class EngineSender(
             };
             requests.Save(request);
             var body = CallbackDraft.WithSecret(request.Body, () => secret.For(request.Id));
+            crash.Reach(CrashPoints.BeforeJobSent);
             var created = await engine.CreateJobAsync(body, request.Key, cancellation);
+            crash.Reach(CrashPoints.AfterJobSent);
             Accept(request, created.JobId, created.Waiting);
         }
         catch (EngineUnavailableException failure)
@@ -172,6 +176,7 @@ public sealed partial class EngineSender(
             State = RequestState.Accepted, JobId = jobId, NextTryAt = null, WaitingMessage = waiting?.Message,
             WaitingReason = waiting?.Reason,
         });
+        crash.Reach(CrashPoints.AfterJobId);
         signals.FollowNow();
     }
 

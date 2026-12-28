@@ -12,6 +12,7 @@ public sealed class MemoryIsolationTests : HostTest
 {
     // Traces to: L2-019, L2-020, L2-072
     [Fact]
+    [KeyTest]
     public async Task One_bot_cannot_recall_another_bots_memories()
     {
         var folder = Folder.Path;

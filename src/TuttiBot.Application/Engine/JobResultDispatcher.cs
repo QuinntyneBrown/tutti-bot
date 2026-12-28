@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using Json.Schema;
 using Microsoft.Extensions.Logging;
 using TuttiBot.Application.Changes;
+using TuttiBot.Application.Recovery;
 using TuttiBot.Domain.Engine;
 
 namespace TuttiBot.Application.Engine;
@@ -54,8 +55,9 @@ public sealed partial class JobResultDispatcher(
 
                 try
                 {
-                    crash.Reach("before-handling");
+                    crash.Reach(CrashPoints.BeforeHandling);
                     entry.Handler.Handle(request);
+                    crash.Reach(CrashPoints.AfterHandling);
                     requests.MarkHandled(request.Id, clock.GetUtcNow());
                     if (request.ActionId is not null)
                     {
