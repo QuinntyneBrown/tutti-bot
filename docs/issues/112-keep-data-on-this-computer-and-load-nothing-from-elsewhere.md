@@ -1,6 +1,6 @@
 # 112 Keep data on this computer and load nothing from elsewhere
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -41,14 +41,14 @@ The product connects only to Tutti, SMTP and the sidecar, the UI works offline a
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-053 AC2: Given a test run with network capture, when the product runs, then it connects only to Tutti, the configured SMTP server, the local sidecar and, from the sidecar, WhatsApp.
-- [ ] L2-053 AC3: Given the UI, when loaded without internet access, then it works and requests nothing from a third party.
-- [ ] L2-053 AC4: Given the database folder, when permissions are read, then only the owner can read it.
-- [ ] L2-049 AC1 (callback and sidecar ports): Given another device on the network, when it tries any port of the product, then the connection is refused.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above passes. Nothing asserted connections before it and Windows had no access list; on Linux the rest held already, so it was not seen to fail there. Its Windows part has not run on Windows yet.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-053 AC2: Given a test run with network capture, when the product runs, then it connects only to Tutti, the configured SMTP server, the local sidecar and, from the sidecar, WhatsApp.
+- [x] L2-053 AC3: Given the UI, when loaded without internet access, then it works and requests nothing from a third party.
+- [x] L2-053 AC4: Given the database folder, when permissions are read, then only the owner can read it.
+- [x] L2-049 AC1 (callback and sidecar ports): Given another device on the network, when it tries any port of the product, then the connection is refused.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

@@ -22,7 +22,7 @@ A page's hidden instructions cannot act without your approval.
 - [x] [109 Ask before research that follows outside text](109-ask-before-research-that-follows-outside-text.md)
 - [x] [110 Validate every boundary and hide internals in errors](110-validate-every-boundary-and-hide-internals-in-errors.md)
 - [x] [111 Start processes without a shell](111-start-processes-without-a-shell.md)
-- [ ] [112 Keep data on this computer and load nothing from elsewhere](112-keep-data-on-this-computer-and-load-nothing-from-elsewhere.md)
+- [x] [112 Keep data on this computer and load nothing from elsewhere](112-keep-data-on-this-computer-and-load-nothing-from-elsewhere.md)
 - [ ] [113 Mark and confirm goals made from outside text](113-mark-and-confirm-goals-made-from-outside-text.md)
 
 ## Notes
