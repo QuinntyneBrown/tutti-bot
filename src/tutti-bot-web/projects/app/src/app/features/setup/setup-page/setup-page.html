@@ -1,2 +1,36 @@
-<h1>Set up Tutti Bot</h1>
-<tutti-empty-state heading="Not built yet" text="First-run setup will be here." />
+<tutti-app-frame>
+  <tutti-top-bar brandHref="/bots" [themeToggle]="false">
+    <tutti-theme-toggle />
+  </tutti-top-bar>
+  <main tutti-centered-screen>
+    <div class="setup">
+      <header class="setup__header">
+        <h1>Set up Tutti Bot</h1>
+        <p class="page-subtitle" aria-live="polite">{{ place() }}</p>
+        <tutti-progress label="Setup" [value]="done()" [max]="steps.length" />
+      </header>
+      <section tutti-card>
+        @let shown = state();
+        @switch (shown.kind) {
+          @case ('content') {
+            <app-connect-step [settings]="shown.value" (finished)="next()" />
+          }
+          @case ('failed') {
+            <tutti-alert tone="danger" heading="Setup didn’t load">
+              Nothing was changed.
+              <ng-container tuttiAlertActions>
+                <button tutti-button size="sm" (click)="engine.reload()">Try again</button>
+              </ng-container>
+            </tutti-alert>
+          }
+          @default {
+            <div role="status" aria-label="Loading setup" aria-busy="true">
+              <tutti-skeleton shape="title" width="w-2-3" />
+              <tutti-skeleton width="fill" />
+            </div>
+          }
+        }
+      </section>
+    </div>
+  </main>
+</tutti-app-frame>

@@ -55,6 +55,15 @@ export class TuttiBot {
     return this.host.ready.url;
   }
 
+  /** Where the Tutti double is, and the token that it knows. */
+  get tuttiUrl(): string {
+    return this.tuttiProcess.ready.url;
+  }
+
+  get tuttiToken(): string {
+    return this.tuttiProcess.ready.token;
+  }
+
   /** A fresh one-use sign-in link. */
   async signInLink(): Promise<string> {
     return ((await this.control('link')) as { link: string }).link;

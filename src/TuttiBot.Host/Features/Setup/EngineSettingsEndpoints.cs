@@ -9,7 +9,7 @@ public sealed class EngineSettingsEndpoints : IEndpointModule
     public void MapEndpoints(IEndpointRouteBuilder routes)
     {
         routes.MapGet("/api/settings/engine", (EngineConnection connection) =>
-            new { address = connection.Address, clientName = connection.ClientName });
+            new { address = connection.Address, clientName = connection.ClientName, tokenStore = TokenStoreName.Here });
         routes.MapPost("/api/settings/engine", ConnectAsync);
     }
 

@@ -18,7 +18,7 @@ import {
 import { firstValueFrom } from 'rxjs';
 import { HostConnection } from '../../../core/events/host-connection';
 import { BotsApi } from '../bots-api';
-import { type FieldErrors } from '../field-errors';
+import { type FieldErrors } from '../../../shared/field-errors';
 import { type NewBot } from '../new-bot';
 
 const EMPTY: NewBot = { name: '', purpose: '' };

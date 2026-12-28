@@ -1,0 +1,30 @@
+<form tutti-form (submit)="connect()">
+  @if (clientName(); as name) {
+    <tutti-inline-message tone="success" lead="Connected.">
+      Tutti knows this client as “{{ name }}”.
+    </tutti-inline-message>
+  } @else if (failure(); as why) {
+    <tutti-inline-message tone="danger" [lead]="why.title">{{ why.detail }}</tutti-inline-message>
+  }
+  <p class="connect-step__text">
+    In Tutti’s settings, create a client for Tutti Bot and paste its token here.
+  </p>
+  <tutti-form-field label="Tutti address" [error]="form.address().errors()[0]?.message ?? ''">
+    <tutti-text-field [formField]="form.address" mono autocomplete="off" />
+  </tutti-form-field>
+  <tutti-form-field
+    label="Client token"
+    [help]="tokenHelp()"
+    [error]="form.token().errors()[0]?.message ?? ''"
+  >
+    <tutti-text-field [formField]="form.token" type="password" autocomplete="off" />
+  </tutti-form-field>
+  <tutti-form-actions>
+    <button tutti-button variant="primary" type="submit" [attr.aria-busy]="connecting() || null">
+      @if (connecting()) {
+        <tutti-icon name="loader-circle" />
+      }
+      {{ clientName() ? 'Continue' : connecting() ? 'Connecting…' : 'Connect' }}
+    </button>
+  </tutti-form-actions>
+</form>
