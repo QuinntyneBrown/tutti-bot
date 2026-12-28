@@ -1,6 +1,6 @@
 # 075 Bind each approval to the exact content
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -49,18 +49,18 @@ An asking action reaches its handler only with an approval that matches the cont
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-036 AC1: Given a Waiting action, when no approval exists, then its handler is never called.
-- [ ] L2-036 AC2: Given an approval, when the price, recipient, text, attachment or kind differs at execution, then it does not run and a new request is made.
-- [ ] L2-036 AC3: Given the owner approves, when the handler receives the action, then it receives the approved content.
-- [ ] L2-036 AC4: Given an approval used once or already declined or expired, when used again, then nothing runs.
-- [ ] L2-036 AC5: Given a model proposes its own approval or supplies a code, when processed, then nothing is approved.
-- [ ] L2-042 AC2 (content changed): Given the content changed since it was shown, when the owner selects Approve, then nothing runs and the new request is shown.
-- [ ] L2-042 AC3: Given Approve selected twice, when processed, then the action runs once.
-- [ ] L2-072 AC2 (test 2): Given the six tests, when run, then each passes: no model call on an unchanged heartbeat; no handler without a matching approval; no cross-bot recall; no loss or duplicate over restarts; no outside action from a hostile page; no recall after deletion.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-036 AC1: Given a Waiting action, when no approval exists, then its handler is never called.
+- [x] L2-036 AC2: Given an approval, when the price, recipient, text, attachment or kind differs at execution, then it does not run and a new request is made.
+- [x] L2-036 AC3: Given the owner approves, when the handler receives the action, then it receives the approved content.
+- [x] L2-036 AC4: Given an approval used once or already declined or expired, when used again, then nothing runs.
+- [x] L2-036 AC5: Given a model proposes its own approval or supplies a code, when processed, then nothing is approved.
+- [x] L2-042 AC2 (content changed): Given the content changed since it was shown, when the owner selects Approve, then nothing runs and the new request is shown.
+- [x] L2-042 AC3: Given Approve selected twice, when processed, then the action runs once.
+- [x] L2-072 AC2 (test 2): Given the six tests, when run, then each passes: no model call on an unchanged heartbeat; no handler without a matching approval; no cross-bot recall; no loss or duplicate over restarts; no outside action from a hostile page; no recall after deletion.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 47 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

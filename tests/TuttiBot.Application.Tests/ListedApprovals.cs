@@ -1,0 +1,34 @@
+using TuttiBot.Application.Actions;
+using TuttiBot.Domain.Actions;
+
+namespace TuttiBot.Application.Tests;
+
+/// <summary>Keeps the requests the gate makes and moves their actions to Waiting. Nothing is ever approved.</summary>
+internal sealed class ListedApprovals(IActionStore actions) : IApprovalStore, IActionFiles
+{
+    public List<ApprovalRequest> Asked { get; } = [];
+
+    public ApprovalRequest? Find(Guid id) => Asked.SingleOrDefault(request => request.Id == id);
+
+    public ApprovalRequest? PendingFor(Guid actionId) => Asked.SingleOrDefault(request => request.ActionId == actionId);
+
+    public IReadOnlyList<ApprovalRequest> Pending() => Asked;
+
+    public ActionContent? Approved(Guid actionId) => null;
+
+    public IReadOnlyList<BotAction> ApprovedAndRunning() => [];
+
+    public IReadOnlyList<ActionFile> Of(Guid actionId) => [];
+
+    public void Ask(ApprovalRequest request)
+    {
+        Asked.Add(request);
+        actions.TryTransition(request.ActionId, ActionState.Proposed, ActionState.Waiting);
+    }
+
+    public bool Approve(ApprovalRequest request) => throw new NotSupportedException();
+
+    public bool Close(ApprovalRequest request, ApprovalState state, ActionState action) => throw new NotSupportedException();
+
+    public void Supersede(ApprovalRequest old, ApprovalRequest fresh) => throw new NotSupportedException();
+}

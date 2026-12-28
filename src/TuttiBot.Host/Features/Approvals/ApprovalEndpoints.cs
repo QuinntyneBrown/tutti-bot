@@ -1,0 +1,32 @@
+using TuttiBot.Application.Actions;
+using TuttiBot.Application.Bots;
+using TuttiBot.Domain.Actions;
+
+namespace TuttiBot.Host.Features.Approvals;
+
+public sealed class ApprovalEndpoints : IEndpointModule
+{
+    public void MapEndpoints(IEndpointRouteBuilder routes)
+    {
+        routes.MapGet("/api/approvals", (IApprovalStore approvals, IBotStore bots) =>
+            approvals.Pending().Select(request => View(request, bots)));
+        routes.MapGet("/api/approvals/{id:guid}", (Guid id, IApprovalStore approvals, IBotStore bots) =>
+            approvals.Find(id) is { } request ? Results.Ok(View(request, bots)) : Results.NotFound());
+        routes.MapPost("/api/approvals/{id:guid}/approve", (Guid id, Approval answer, ApprovalService service, IBotStore bots) =>
+            Answer(service.Approve(id, answer.Digest ?? ""), bots));
+    }
+
+    /// <summary>409 carries the request the owner should look at now.</summary>
+    private static IResult Answer(ApprovalAnswer? answer, IBotStore bots) => answer switch
+    {
+        null => Results.NotFound(),
+        { Accepted: true } => Results.Ok(View(answer.Request, bots)),
+        _ => Results.Problem(
+            answer.Request.State == ApprovalState.Pending ? "The content changed after it was shown." : "This request is closed.",
+            statusCode: StatusCodes.Status409Conflict,
+            extensions: new Dictionary<string, object?> { ["request"] = View(answer.Request, bots) }),
+    };
+
+    private static ApprovalView View(ApprovalRequest request, IBotStore bots) =>
+        ApprovalView.Of(request, bots.Find(request.BotId)?.Name ?? "");
+}

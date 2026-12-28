@@ -52,9 +52,13 @@ public sealed class PolicyTests : IActionStore, IActionLog, IPolicyStore, IActio
     private void Decide(string kind, ActionState state)
     {
         action = new(default, default, default, 1, 0, kind, "{}", "Test", state);
-        new ActionGate(this, this, this, new([this]), [this], NullLogger<ActionGate>.Instance).Decide(default);
+        var approvals = new ListedApprovals(this);
+        new ActionGate(
+            this, this, this, approvals, new(approvals, TimeProvider.System), new([this]), [this], new(),
+            NullLogger<ActionGate>.Instance).Decide(default);
     }
 
+    BotAction? IActionStore.Find(Guid actionId) => action;
     public IReadOnlyList<BotAction> Unfinished(Guid wakeUpId) => [action];
 
     public bool TryTransition(Guid actionId, ActionState from, ActionState to)

@@ -10,5 +10,7 @@ public sealed class ActionsModule : IServiceModule
         services.AddSingleton<ActionKindRegistry>();
         services.AddSingleton<IActionHandler, MessageOwnerHandler>();
         services.AddSingleton<ActionGate>();
+        services.AddSingleton<ApprovalDrafter>();
+        services.AddSingleton<ApprovalService>();
     }
 }

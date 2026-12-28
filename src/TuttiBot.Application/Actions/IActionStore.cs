@@ -6,6 +6,8 @@ namespace TuttiBot.Application.Actions;
 
 public interface IActionStore
 {
+    BotAction? Find(Guid actionId);
+
     /// <summary>Proposed and Running actions, in order.</summary>
     IReadOnlyList<BotAction> Unfinished(Guid wakeUpId);
 

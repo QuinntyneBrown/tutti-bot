@@ -36,9 +36,9 @@ public sealed class MessageOwnerHandler(
         changes.Publish("messages", action.BotId);
     }
 
-    /// <summary>Only an answer to the owner has a delay to measure.</summary>
+    /// <summary>Only an answer to the owner has a delay to measure, and not one that waited for an approval.</summary>
     private ReplyTiming? Timing(BotAction action, Message reply) =>
-        wakes.Find(action.WakeUpId) is { Origin: WakeOrigin.Message } wake
+        !action.Approved && wakes.Find(action.WakeUpId) is { Origin: WakeOrigin.Message } wake
             ? ReplyTiming.Of(reply.Id, reply.BotId, reply.At - wake.CreatedAt, requests.Thinking(wake.Id))
             : null;
 }

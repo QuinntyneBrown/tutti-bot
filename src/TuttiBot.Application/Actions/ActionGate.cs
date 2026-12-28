@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
+using TuttiBot.Application.Changes;
 using TuttiBot.Domain.Actions;
 
 namespace TuttiBot.Application.Actions;
@@ -9,27 +10,24 @@ public sealed partial class ActionGate(
     IActionStore actions,
     IActionLog log,
     IPolicyStore policies,
+    IApprovalStore approvals,
+    ApprovalDrafter drafter,
     ActionKindRegistry kinds,
     IEnumerable<IActionHandler> handlers,
+    ChangeFeed changes,
     ILogger<ActionGate> logger)
 {
     public void Decide(Guid wakeUpId)
     {
         foreach (var action in actions.Unfinished(wakeUpId))
         {
-            var handler = handlers.SingleOrDefault(h => h.Kind == action.Kind);
             if (action.State == ActionState.Running)
             {
-                // Left by a stop.
-                if (handler is { SafeToRepeat: true })
-                {
-                    handler.Execute(action);
-                }
-
+                Resume(action);
                 continue;
             }
 
-            var why = Refusal(action, handler);
+            var why = Refusal(action);
             if (why is not null)
             {
                 LogRejected(logger, action.Id);
@@ -38,15 +36,36 @@ public sealed partial class ActionGate(
             }
 
             var decision = policies.Find(action.BotId, action.Kind) ?? DefaultPolicy.For(action.Kind);
-            var next = decision == PolicyDecision.Run ? ActionState.Running : ActionState.Waiting;
-            if (actions.TryTransition(action.Id, ActionState.Proposed, next) && next == ActionState.Running)
+            if (decision == PolicyDecision.Ask)
             {
-                handler!.Execute(action with { State = next });
+                approvals.Ask(drafter.Draft(action));
+                changes.Publish("approvals", action.BotId);
+            }
+            else if (actions.TryTransition(action.Id, ActionState.Proposed, ActionState.Running))
+            {
+                Run(action with { State = ActionState.Running });
             }
         }
     }
 
-    private string? Refusal(BotAction action, IActionHandler? handler)
+    /// <summary>Calls the handler of a Running action, with the approved content if the owner was asked.</summary>
+    public void Run(BotAction action) => Handler(action)?.Execute(
+        approvals.Approved(action.Id) is { } content
+            ? action with { Kind = content.Kind, Values = content.Values, Approved = true }
+            : action);
+
+    /// <summary>Runs an action again that a stop left Running, if its handler says that is safe.</summary>
+    public void Resume(BotAction action)
+    {
+        if (Handler(action) is { SafeToRepeat: true })
+        {
+            Run(action);
+        }
+    }
+
+    private IActionHandler? Handler(BotAction action) => handlers.SingleOrDefault(handler => handler.Kind == action.Kind);
+
+    private string? Refusal(BotAction action)
     {
         if (kinds.Find(action.Kind) is not { } kind)
         {
@@ -54,7 +73,7 @@ public sealed partial class ActionGate(
         }
 
         using var values = JsonDocument.Parse(action.Values);
-        return kind.Refuse(values.RootElement) ?? (handler is null ? "The kind cannot run yet" : null);
+        return kind.Refuse(values.RootElement) ?? (Handler(action) is null ? "The kind cannot run yet" : null);
     }
 
     [LoggerMessage(1, LogLevel.Warning, "Action {ActionId} was rejected")]

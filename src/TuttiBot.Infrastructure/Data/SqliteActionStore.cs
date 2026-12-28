@@ -8,12 +8,13 @@ namespace TuttiBot.Infrastructure.Data;
 
 public sealed class SqliteActionStore(Database database) : IActionStore
 {
+    internal const string Columns =
+        "SELECT id, bot_id, wake_up_id, step, ordinal, kind, \"values\", reason, state, tainted FROM actions";
+
+    public BotAction? Find(Guid actionId) => database.Query(Columns + " WHERE id = $id", Read, ("$id", actionId)).SingleOrDefault();
+
     public IReadOnlyList<BotAction> Unfinished(Guid wakeUpId) => database.Query(
-        "SELECT id, bot_id, wake_up_id, step, ordinal, kind, \"values\", reason, state, tainted FROM actions "
-        + "WHERE wake_up_id = $wake AND state IN ('Proposed', 'Running') ORDER BY step, ordinal",
-        r => new BotAction(
-            r.Id(0), r.Id(1), r.Id(2), r.GetInt32(3), r.GetInt32(4), r.GetString(5), r.GetString(6), r.GetString(7),
-            Enum.Parse<ActionState>(r.GetString(8)), r.GetBoolean(9)),
+        Columns + " WHERE wake_up_id = $wake AND state IN ('Proposed', 'Running') ORDER BY step, ordinal", Read,
         ("$wake", wakeUpId));
 
     // Compare and set.
@@ -31,6 +32,10 @@ public sealed class SqliteActionStore(Database database) : IActionStore
             }
         }
     });
+
+    internal static BotAction Read(SqliteDataReader r) => new(
+        r.Id(0), r.Id(1), r.Id(2), r.GetInt32(3), r.GetInt32(4), r.GetString(5), r.GetString(6), r.GetString(7),
+        Enum.Parse<ActionState>(r.GetString(8)), r.GetBoolean(9));
 
     internal static void Insert(SqliteConnection connection, BotAction action) => connection.Execute(
         "INSERT INTO actions (id, bot_id, wake_up_id, step, ordinal, kind, \"values\", reason, state, tainted) "
