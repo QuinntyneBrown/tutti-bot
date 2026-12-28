@@ -23,7 +23,7 @@ Send a message; the bot replies and starts Tutti jobs.
 - [x] [063 Name the key tests and failure rows and keep doubles isolated](063-name-the-key-tests-and-failure-rows-and-keep-doubles-isolated.md)
 - [x] [064 Check the Tutti double against the client API](064-check-the-tutti-double-against-the-client-api.md)
 - [x] [065 Hand each ended job to a handler for its purpose](065-hand-each-ended-job-to-a-handler-for-its-purpose.md)
-- [ ] [066 Draft any job from its purpose within Tutti's limits](066-draft-any-job-from-its-purpose-within-tuttis-limits.md)
+- [x] [066 Draft any job from its purpose within Tutti's limits](066-draft-any-job-from-its-purpose-within-tuttis-limits.md)
 - [ ] [067 Run research the bot proposes as a restricted Tutti job](067-run-research-the-bot-proposes-as-a-restricted-tutti-job.md)
 - [ ] [068 Split the chat screen into transcript, composer and reply status](068-split-the-chat-screen-into-transcript-composer-and-reply-status.md)
 - [ ] [069 Keep a long chat quick](069-keep-a-long-chat-quick.md)

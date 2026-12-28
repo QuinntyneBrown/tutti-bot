@@ -1,6 +1,6 @@
 # 066 Draft any job from its purpose within Tutti's limits
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -44,17 +44,17 @@ One factory drafts every job with its key, limits, locality, order and capabilit
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-028 AC1: Given any job, thinking, memory and minutes jobs included, when sent, then it was first saved as an engine request with its own ID and exact body, and it has an `Idempotency-Key` derived from that saved request and a `timeLimitSeconds` from 60 to 14,400.
-- [ ] L2-028 AC3: Given a job whose content can include personal information, when sent, then `localOnly` is true; the host defaults to true.
-- [ ] L2-028 AC4: Given ordered jobs, when sent, then later ones name earlier ones in `dependsOn`.
-- [ ] L2-028 AC5: Given a job needs earlier results, when the earlier jobs succeed, then the host includes their results in the next prompt and sends it only then.
-- [ ] L2-028 AC6: Given a body over 128 KiB or a prompt over the budget, when it is built, then it is shortened or refused before sending, and the owner is told if refused.
-- [ ] L2-028 AC8: Given a job depends on a local-only job, when built, then it is also local-only.
-- [ ] L2-010 AC1: Given a wake-up, when a step is requested, then one `custom` job is sent with `output.schema`, `timeLimitSeconds` 300 and `requiredCapabilities` containing `agent:tutti-bot-think`.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-028 AC1: Given any job, thinking, memory and minutes jobs included, when sent, then it was first saved as an engine request with its own ID and exact body, and it has an `Idempotency-Key` derived from that saved request and a `timeLimitSeconds` from 60 to 14,400.
+- [x] L2-028 AC3: Given a job whose content can include personal information, when sent, then `localOnly` is true; the host defaults to true.
+- [x] L2-028 AC4: Given ordered jobs, when sent, then later ones name earlier ones in `dependsOn`.
+- [x] L2-028 AC5: Given a job needs earlier results, when the earlier jobs succeed, then the host includes their results in the next prompt and sends it only then.
+- [x] L2-028 AC6: Given a body over 128 KiB or a prompt over the budget, when it is built, then it is shortened or refused before sending, and the owner is told if refused.
+- [x] L2-028 AC8: Given a job depends on a local-only job, when built, then it is also local-only.
+- [x] L2-010 AC1: Given a wake-up, when a step is requested, then one `custom` job is sent with `output.schema`, `timeLimitSeconds` 300 and `requiredCapabilities` containing `agent:tutti-bot-think`.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 35 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

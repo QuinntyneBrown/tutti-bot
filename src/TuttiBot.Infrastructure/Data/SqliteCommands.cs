@@ -30,6 +30,8 @@ public static class SqliteCommands
 
     public static Guid Id(this SqliteDataReader reader, int column) => Guid.Parse(reader.GetString(column));
 
+    public static Guid? IdOrNull(this SqliteDataReader reader, int column) => reader.IsDBNull(column) ? null : reader.Id(column);
+
     private static SqliteCommand Command(SqliteConnection connection, string sql, (string Name, object? Value)[] parameters)
     {
         var command = connection.CreateCommand();

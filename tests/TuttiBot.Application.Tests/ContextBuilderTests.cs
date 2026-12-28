@@ -70,8 +70,8 @@ public sealed class ContextBuilderTests
         using var draft = JsonDocument.Parse(request.Body);
 
         Assert.Equal(
-            ["kind", "title", "prompt", "output", "timeLimitSeconds", "requiredCapabilities", "priority", "localOnly",
-                "maxAttempts", "dedupKey"],
+            ["kind", "title", "prompt", "timeLimitSeconds", "priority", "localOnly", "maxAttempts", "dedupKey", "output",
+                "requiredCapabilities"],
             draft.RootElement.EnumerateObject().Select(field => field.Name));
         Assert.Equal(request.Key, draft.RootElement.GetProperty("dedupKey").GetString());
         Assert.EndsWith(request.Id.ToString("N"), draft.RootElement.GetProperty("title").GetString());

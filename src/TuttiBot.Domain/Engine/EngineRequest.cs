@@ -8,8 +8,8 @@ public sealed record EngineRequest(
     string Body,
     string Key,
     RequestState State,
-    Guid WakeUpId,
-    int Step,
+    Guid? WakeUpId,
+    int? Step,
     int Attempt,
     Guid? JobId = null,
     DateTimeOffset? FirstSentAt = null,
@@ -20,5 +20,14 @@ public sealed record EngineRequest(
     string? WaitingMessage = null,
     string? Result = null)
 {
+    public Guid? ActionId { get; init; }
+
+    public Guid? ConversationId { get; init; }
+
+    public Guid? BatchId { get; init; }
+
+    /// <summary>The request whose invalid answer this one asks for again.</summary>
+    public Guid? RetryOf { get; init; }
+
     public bool Ended => State is RequestState.Succeeded or RequestState.Failed or RequestState.Cancelled or RequestState.Refused;
 }

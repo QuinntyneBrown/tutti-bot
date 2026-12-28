@@ -8,14 +8,18 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
 {
     private const string Columns =
         "SELECT id, bot_id, purpose, body, key, state, wake_up_id, step, attempt, job_id, first_sent_at, next_try_at, "
-        + "send_failures, job_status, job_attempt, waiting_message, result FROM engine_requests";
+        + "send_failures, job_status, job_attempt, waiting_message, result, action_id, conversation_id, batch_id, "
+        + "retry_of FROM engine_requests";
 
     public void Add(EngineRequest request) => database.Execute(
-        "INSERT INTO engine_requests (id, bot_id, purpose, body, key, state, wake_up_id, step, attempt, job_status) "
-        + "VALUES ($id, $bot, $purpose, $body, $key, $state, $wake, $step, $attempt, $status)",
+        "INSERT INTO engine_requests (id, bot_id, purpose, body, key, state, wake_up_id, step, attempt, job_status, "
+        + "action_id, conversation_id, batch_id, retry_of) "
+        + "VALUES ($id, $bot, $purpose, $body, $key, $state, $wake, $step, $attempt, $status, $action, $conversation, $batch, $retryOf)",
         ("$id", request.Id), ("$bot", request.BotId), ("$purpose", request.Purpose), ("$body", request.Body),
         ("$key", request.Key), ("$state", request.State), ("$wake", request.WakeUpId), ("$step", request.Step),
-        ("$attempt", request.Attempt), ("$status", request.JobStatus));
+        ("$attempt", request.Attempt), ("$status", request.JobStatus),
+        ("$action", request.ActionId), ("$conversation", request.ConversationId), ("$batch", request.BatchId),
+        ("$retryOf", request.RetryOf));
 
     public EngineRequest? Find(Guid id) => database.Query(Columns + " WHERE id = $id", Read, ("$id", id)).SingleOrDefault();
 
@@ -45,9 +49,15 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
 
     private static EngineRequest Read(SqliteDataReader r) => new(
         r.Id(0), r.Id(1), Enum.Parse<RequestPurpose>(r.GetString(2)), r.GetString(3), r.GetString(4),
-        Enum.Parse<RequestState>(r.GetString(5)), r.Id(6), r.GetInt32(7), r.GetInt32(8),
-        r.TextOrNull(9) is { } job ? Guid.Parse(job) : null,
+        Enum.Parse<RequestState>(r.GetString(5)), r.IdOrNull(6), r.IsDBNull(7) ? null : r.GetInt32(7),
+        r.GetInt32(8), r.IdOrNull(9),
         r.TextOrNull(10) is { } first ? Database.Time(first) : null,
         r.TextOrNull(11) is { } next ? Database.Time(next) : null,
-        r.GetInt32(12), Enum.Parse<JobStatus>(r.GetString(13)), r.GetInt32(14), r.TextOrNull(15), r.TextOrNull(16));
+        r.GetInt32(12), Enum.Parse<JobStatus>(r.GetString(13)), r.GetInt32(14), r.TextOrNull(15), r.TextOrNull(16))
+    {
+        ActionId = r.IdOrNull(17),
+        ConversationId = r.IdOrNull(18),
+        BatchId = r.IdOrNull(19),
+        RetryOf = r.IdOrNull(20),
+    };
 }

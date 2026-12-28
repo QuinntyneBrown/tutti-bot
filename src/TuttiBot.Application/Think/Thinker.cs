@@ -1,5 +1,6 @@
 using TuttiBot.Application.Engine;
 using TuttiBot.Application.Wake;
+using TuttiBot.Domain;
 using TuttiBot.Domain.Bots;
 using TuttiBot.Domain.Engine;
 using TuttiBot.Domain.Wake;
@@ -17,7 +18,10 @@ public sealed class Thinker(ContextBuilder context, JobFactory jobs, AnswerValid
             wakes.MarkTainted(wakeUp.Id);
         }
 
-        return jobs.Think(bot.Id, wakeUp, step, attempt, prompt);
+        var request = jobs.Think(bot.Id, wakeUp, step, attempt, prompt);
+        return request.State == RequestState.Refused
+            ? throw new DomainException("prompt", "Too much to take in. Try a shorter message.")
+            : request;
     }
 
     public AgentAnswer? Read(string? output) => validator.Parse(output);
