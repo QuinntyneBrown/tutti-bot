@@ -1,11 +1,22 @@
 import { type HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  viewChild,
+} from '@angular/core';
 import {
   Button,
   CodeBlock,
   DescriptionList,
   Drawer,
   DrawerEyebrow,
+  DrawerFooter,
   DrawerSection,
   Fact,
   InlineMessage,
@@ -17,6 +28,7 @@ import {
 import { HostConnection } from '../../../core/events/host-connection';
 import { reloadOnChange } from '../../../shared/reload-on-change';
 import { when } from '../../../shared/when';
+import { type Job, hasEnded } from '../job';
 import { type JobDetail } from '../job-detail';
 import { jobState } from '../job-state';
 import { JobsApi } from '../jobs-api';
@@ -32,6 +44,7 @@ import { JobsApi } from '../jobs-api';
     DescriptionList,
     Drawer,
     DrawerEyebrow,
+    DrawerFooter,
     DrawerSection,
     Fact,
     InlineMessage,
@@ -46,12 +59,26 @@ export class JobDrawer {
   /** The job to show; without one the drawer is closed. */
   readonly id = input<string>();
   readonly now = input.required<Date>();
+  /** The owner asked to cancel it, and Tutti has not said yet that it stopped. */
+  readonly cancelling = input(false);
   readonly closed = output<void>();
+  /** Asks to cancel the job. */
+  readonly cancel = output<Job>();
+
+  protected readonly connection = inject(HostConnection);
+  private readonly cancelButton = viewChild<unknown, ElementRef<HTMLElement>>('cancelButton', {
+    read: ElementRef,
+  });
+  private readonly list = viewChild<unknown, ElementRef<HTMLElement>>('list', { read: ElementRef });
 
   protected readonly resource = inject(JobsApi).one(() => this.id());
   protected readonly detail = computed(() =>
     this.resource.hasValue() ? this.resource.value() : undefined,
   );
+  protected readonly unfinished = computed(() => {
+    const job = this.detail()?.job;
+    return job && !hasEnded(job) ? job : undefined;
+  });
   protected readonly missing = computed(
     () => (this.resource.error() as HttpErrorResponse | undefined)?.status === 404,
   );
@@ -72,8 +99,18 @@ export class JobDrawer {
   });
 
   constructor() {
-    const connection = inject(HostConnection);
-    reloadOnChange(this.resource, () => connection.revision('work'));
+    reloadOnChange(this.resource, () => this.connection.revision('work'));
+    effect(() => {
+      const button = this.cancelButton()?.nativeElement;
+      // The button goes away with the end of the job, and the focus must not.
+      if (!this.unfinished() && button && button === document.activeElement) {
+        this.list()?.nativeElement.focus();
+      }
+    });
+  }
+
+  protected ask(job: Job): void {
+    if (!this.cancelling()) this.cancel.emit(job);
   }
 }
 

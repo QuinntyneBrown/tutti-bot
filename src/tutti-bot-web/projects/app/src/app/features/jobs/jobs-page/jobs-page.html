@@ -53,4 +53,11 @@
   }
 }
 
-<app-job-drawer [id]="id()" [now]="now()" (closed)="open()" />
+<app-job-drawer
+  [id]="id()"
+  [now]="now()"
+  [cancelling]="cancelling().has(id() ?? '')"
+  (closed)="open()"
+  (cancel)="asking.set($event)"
+/>
+<app-cancel-job-dialog [job]="asking()" (closed)="asking.set(null)" (asked)="asked($event)" />

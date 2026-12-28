@@ -1,10 +1,12 @@
-import { httpResource } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { HttpClient, httpResource } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
 import { type JobDetail } from './job-detail';
 import { type JobListing } from './job-listing';
 
 @Injectable({ providedIn: 'root' })
 export class JobsApi {
+  private readonly http = inject(HttpClient);
+
   list() {
     return httpResource<JobListing>(() => '/api/work');
   }
@@ -14,5 +16,10 @@ export class JobsApi {
     return httpResource<JobDetail>(() =>
       id() ? `/api/work/${encodeURIComponent(id()!)}` : undefined,
     );
+  }
+
+  /** Asks Tutti to stop the job. Its state changes once Tutti says so. */
+  cancel(id: string) {
+    return this.http.post(`/api/work/${encodeURIComponent(id)}/cancel`, null);
   }
 }

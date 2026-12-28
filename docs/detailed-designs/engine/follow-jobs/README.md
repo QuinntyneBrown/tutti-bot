@@ -35,7 +35,9 @@ purpose's `IJobResultHandler`, which must be safe to repeat. Output that fails i
 with no result. A handler that throws is retried next round and holds back no other request.
 
 **Cancel.** `POST /api/work/{id}/cancel` calls `CancelJobAsync`. The row keeps its status until Tutti reports
-`Cancelled`. `409` means the job has ended, and the next read shows how.
+`Cancelled`. `409` means the job has ended, and the next read shows how. A request that was never sent ends as Cancelled here
+(proposed by an agent), and one whose send ended unclearly can be cancelled once Tutti answers. A cancelled thinking
+job is not asked again: the bot says that it stopped.
 
 **Callbacks.** `POST /callbacks/tutti/{requestId}`, outside the UI session, on the same loopback listener.
 

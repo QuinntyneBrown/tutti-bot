@@ -5,6 +5,19 @@
       <tutti-status-label [status]="detail.job.status" />
     </ng-container>
   }
+  @if (unfinished(); as job) {
+    <button
+      #cancelButton
+      tuttiDrawerFooter
+      tutti-button
+      variant="danger-quiet"
+      [attr.aria-busy]="cancelling() || null"
+      [disabled]="!connection.reachable()"
+      (click)="ask(job)"
+    >
+      {{ cancelling() ? 'Cancelling…' : 'Cancel job…' }}
+    </button>
+  }
   @if (detail(); as detail) {
     <tutti-status-track [status]="detail.job.status" />
     @if (failure(); as failure) {
@@ -12,7 +25,7 @@
         {{ failure }}
       </tutti-inline-message>
     }
-    <dl tutti-description-list>
+    <dl tutti-description-list #list tabindex="-1" aria-label="About this job">
       @for (fact of facts(); track fact.term) {
         <div tutti-fact class="job-drawer__fact" [term]="fact.term" [mono]="fact.mono ?? false">
           {{ fact.text }}

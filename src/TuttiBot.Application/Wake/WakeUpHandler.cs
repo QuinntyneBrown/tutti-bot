@@ -115,6 +115,13 @@ public sealed partial class WakeUpHandler(
             return true;
         }
 
+        if (request.State == RequestState.Cancelled)
+        {
+            Say(bot, "The job was cancelled, so I stopped here.");
+            wakes.SetState(wakeUp.Id, WakeState.Done);
+            return false;
+        }
+
         if (request.Attempt == 1)
         {
             LogRetry(logger, request.Id);

@@ -34,7 +34,7 @@ public sealed class ReplyStatus(IWakeStore wakes, IEngineRequestStore requests, 
             WakeState.Done when wake is { More: true, StepCount: > 0 } && wake.StepCount >= bot.Limits.StepsPerWakeUp =>
                 new(false, ReplyReason.StepLimit,
                     $"{bot.Name} stopped after {Steps(wake.StepCount)}, the limit for one wake-up. Send a message to continue."),
-            WakeState.Done when wake.More && requests.FindStep(wake.Id, wake.StepCount + 1) is { Ended: true } last =>
+            WakeState.Done when wake.More && requests.FindStep(wake.Id, wake.StepCount + 1) is { Ended: true, State: not RequestState.Cancelled } last =>
                 new(false, ReplyReason.InvalidAnswer,
                     last is { JobStatus: JobStatus.Failed, Problem: { } problem } && problem != Mismatch
                         ? $"The agent failed twice, so nothing was done. Tutti says: “{problem}”"

@@ -1,5 +1,7 @@
 import { type JobStatus } from '@tutti/components';
 
+export const hasEnded = ({ status }: Job) => !['Blocked', 'Queued', 'Running'].includes(status);
+
 /** A job that a bot sent to Tutti, or is about to. */
 export interface Job {
   readonly id: string;

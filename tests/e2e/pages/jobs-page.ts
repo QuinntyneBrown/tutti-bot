@@ -10,12 +10,22 @@ export class JobsPage {
   readonly notSent: Locator;
   readonly notResent: Locator;
 
+  readonly cancelButton: Locator;
+  readonly cancelling: Locator;
+  readonly question: Locator;
+  readonly keep: Locator;
+  readonly confirmCancel: Locator;
   readonly drawer: Locator;
   readonly result: Locator;
 
   constructor(private readonly page: Page) {
     this.rows = page.getByRole('list', { name: 'Jobs' }).getByRole('button');
-    this.drawer = page.getByRole('dialog');
+    this.drawer = page.getByRole('dialog').filter({ has: page.locator('.drawer__title') });
+    this.cancelButton = this.drawer.getByRole('button', { name: 'Cancel job…' });
+    this.cancelling = this.drawer.getByRole('button', { name: 'Cancelling…' });
+    this.question = page.getByRole('dialog', { name: /^Cancel “/ });
+    this.keep = this.question.getByRole('button', { name: 'Keep running' });
+    this.confirmCancel = this.question.getByRole('button', { name: 'Cancel job' });
     this.result = this.drawer.locator('pre');
     this.none = page.getByText('No jobs yet');
     this.loading = page.getByRole('status', { name: 'Loading jobs' });
@@ -32,6 +42,12 @@ export class JobsPage {
 
   async open(): Promise<void> {
     await this.page.goto(new URL('/jobs', this.page.url()).href);
+  }
+
+  /** From the open drawer. */
+  async cancel(): Promise<void> {
+    await this.cancelButton.click();
+    await this.confirmCancel.click();
   }
 
   /** `name` as "Unfinished". */

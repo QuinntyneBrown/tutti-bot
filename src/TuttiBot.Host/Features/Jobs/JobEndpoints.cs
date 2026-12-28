@@ -23,5 +23,15 @@ public sealed class JobEndpoints : IEndpointModule
                 jobs.FirstOrDefault(job => job.TooLarge && now - job.EndedAt < TimeSpan.FromDays(1))?.Title);
         });
         routes.MapGet("/api/work/{id:guid}", (Guid id, JobViews views) => views.Find(id) is { } job ? Results.Ok(job) : Results.NotFound());
+        routes.MapPost("/api/work/{id:guid}/cancel", async (Guid id, JobCanceller jobs, CancellationToken aborted) => await jobs.CancelAsync(id, aborted) switch
+        {
+            null => Results.NotFound(),
+            CancelOutcome.Asked => Results.Accepted(),
+            CancelOutcome.AlreadyEnded => Results.Problem("The job has already ended.", statusCode: StatusCodes.Status409Conflict),
+            CancelOutcome.NotKnownYet => Unavailable("It isn’t known yet whether Tutti has it. Try again once Tutti answers."),
+            _ => Unavailable("Tutti didn’t answer, so it goes on. Try again."),
+        });
     }
+
+    private static IResult Unavailable(string why) => Results.Problem(why, statusCode: StatusCodes.Status503ServiceUnavailable);
 }

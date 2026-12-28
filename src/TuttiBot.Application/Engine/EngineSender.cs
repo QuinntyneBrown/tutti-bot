@@ -135,7 +135,12 @@ public sealed partial class EngineSender(
                 FirstSentAt = request.FirstSentAt ?? now,
                 Body = request.FirstSentAt is null ? CallbackDraft.Add(request.Body, callbacks.For(request.Id)) : request.Body,
             };
-            requests.Save(request);
+            updates.Change(request.Id, _ => request);
+            if (requests.Find(request.Id) is null or { Ended: true })
+            {
+                return; // The owner has just cancelled it.
+            }
+
             var body = CallbackDraft.WithSecret(request.Body, () => secret.For(request.Id));
             crash.Reach(CrashPoints.BeforeJobSent);
             var created = await engine.CreateJobAsync(body, request.Key, cancellation);

@@ -1,0 +1,29 @@
+<tutti-dialog
+  [heading]="'Cancel “' + (job()?.title ?? '') + '”?'"
+  [open]="job() !== null"
+  [busy]="busy()"
+  (closed)="closed.emit()"
+>
+  <div class="cancel-job">
+    @if (failure()) {
+      <tutti-inline-message tone="danger" lead="The job wasn’t cancelled.">
+        {{ failure() }}
+      </tutti-inline-message>
+    }
+    <p>Tutti stops the agent. Anything it has already written stays on disk.</p>
+  </div>
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" [disabled]="busy()" (click)="closed.emit()">
+      Keep running
+    </button>
+    <button
+      tutti-button
+      variant="danger"
+      [busy]="busy()"
+      [disabled]="!connection.reachable()"
+      (click)="cancel()"
+    >
+      {{ busy() ? 'Cancelling…' : 'Cancel job' }}
+    </button>
+  </ng-container>
+</tutti-dialog>

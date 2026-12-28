@@ -20,6 +20,7 @@ public sealed class EngineModule : IServiceModule
         services.AddSingleton<RequestPlanner>();
         services.AddSingleton<RequestSignals>();
         services.AddSingleton<EngineSender>();
+        services.AddSingleton<JobCanceller>();
         services.AddSingleton<JobResultDispatcher>();
         services.AddSingleton<EngineFollower>();
     }
