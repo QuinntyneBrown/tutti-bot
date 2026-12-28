@@ -70,14 +70,16 @@ public sealed class JobEndedTests : HostTest
     public async Task A_job_that_ended_while_the_host_was_stopped_is_reported_once()
     {
         Guid bot;
+        await Tutti.HoldAsync("tutti-bot research");
         await Tutti.ScriptAsync(Ask, Found, Reply("It costs 99 EUR."));
         await using (var first = await SignedInAsync())
         {
             bot = await ReadyAsync(first);
             await first.SendAsync(bot, "Find a synthetic price");
-            await Poll.UntilAsync(() => State(first) is "Running" or "Done");
+            await Poll.UntilAsync(() => State(first) == "Accepted");
         }
 
+        await Tutti.ReleaseAsync();
         await using (var second = await SignedInAsync())
         {
             await second.TranscriptAsync(bot, messages => messages.Count == 2);
@@ -101,7 +103,7 @@ public sealed class JobEndedTests : HostTest
     }
 
     private static string? State(RunningHost host) => host.App.Services.GetRequiredService<Database>()
-        .Query("SELECT state FROM actions", row => row.GetString(0)).SingleOrDefault();
+        .Query("SELECT state FROM engine_requests WHERE purpose = 'Research'", row => row.GetString(0)).SingleOrDefault();
 
     private static List<string> Origins(RunningHost host) => host.App.Services.GetRequiredService<Database>()
         .Query("SELECT origin FROM wake_ups ORDER BY rowid", row => row.GetString(0));

@@ -74,3 +74,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [223 Verify reflow, zoom and motion on every screen](223-verify-reflow-zoom-and-motion-on-every-screen.md)
 - [224 Check component, token and theme consistency across routes](224-check-component-token-and-theme-consistency-across-routes.md)
 - [231 Accessible Tutti screens](231-accessible-tutti-screens.md)
+- [232 Release the research result while the host is stopped](232-stop-before-result.md)
