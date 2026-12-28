@@ -33,9 +33,10 @@ it later.
 **Delete.** `DELETE` removes text and vector with `secure_delete` on, then truncates the write-ahead log, and
 records the source message IDs in `suppressed_messages`, without content. `ContextBuilder` and extraction
 leave those messages out. No other copy of the text stays in the product: a model request's body and result
-are cleared once handled, step answers are cleared when their wake-up is done, and each open request that holds
-the memory (`memory_ids`) is first settled to learn its job ID, then cancelled and built again with the next
-`rebuild` number, which leaves `attempt` for the invalid-answer retry. Also the pre-migration copy of the database is removed after a successful upgrade. The dialog states that the chat message remains and that prompts already sent stay
+are cleared once handled, step answers are cleared when their wake-up is done, and each
+open request whose prompt holds the memory, an earlier text of it or one of its source messages is withdrawn: its
+body and result are erased at once, its job is looked up if the send ended unclearly and then cancelled, and the
+prompt is built again with the next `rebuild` number, which leaves `attempt` for the invalid-answer retry. Also the pre-migration copy of the database is removed after a successful upgrade. The dialog states that the chat message remains and that prompts already sent stay
 in Tutti's history and with the AI provider.
 
 **UI.** `MemoriesPage` lists 50 a page with text, type, source and both dates, with `memory-correct-dialog`

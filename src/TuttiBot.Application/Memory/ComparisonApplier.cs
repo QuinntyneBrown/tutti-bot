@@ -21,6 +21,12 @@ public sealed partial class ComparisonApplier(
             return;
         }
 
+        if (request.Withdrawn)
+        {
+            memories.CompareLater(batch, clock.GetUtcNow());
+            return;
+        }
+
         if (request.State != RequestState.Succeeded || !model.Available)
         {
             LogFailed(logger, request.Id, batch.Attempts);

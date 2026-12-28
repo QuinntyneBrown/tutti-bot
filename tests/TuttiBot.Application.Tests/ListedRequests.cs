@@ -23,7 +23,9 @@ internal sealed class ListedRequests : IEngineRequestStore
     public EngineRequest? FindForAction(Guid actionId) => all.LastOrDefault(r => r.ActionId == actionId);
 
     public IReadOnlyList<EngineRequest> DueToSend(DateTimeOffset now) =>
-        [.. all.Where(r => r.State is RequestState.Saved or RequestState.Sending or RequestState.Unknown && !(r.NextTryAt > now))];
+        [.. all.Where(r => !r.Withdrawn && r.State is RequestState.Saved or RequestState.Sending or RequestState.Unknown && !(r.NextTryAt > now))];
+
+    public IReadOnlyList<EngineRequest> Withdrawn() => [.. all.Where(r => r.Withdrawn && !r.Ended)];
 
     public IReadOnlyList<EngineRequest> Accepted() => [.. all.Where(r => r.State == RequestState.Accepted)];
 

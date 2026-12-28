@@ -79,7 +79,7 @@ public sealed class ContextBuilderTests
     public void A_thinking_job_sets_only_the_documented_fields()
     {
         var wakeUp = WakeFor(Say(Sender.Owner, "Hello"));
-        var request = new JobFactory().Think(bot.Id, wakeUp, 1, 1, Builder(chats).Build(bot, wakeUp));
+        var request = new JobFactory().Think(bot.Id, wakeUp, 1, 1, 0, Builder(chats).Build(bot, wakeUp));
 
         using var draft = JsonDocument.Parse(request.Body);
 

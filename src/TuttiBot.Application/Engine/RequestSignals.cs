@@ -34,7 +34,7 @@ public sealed class RequestSignals(IEngineRequestStore requests)
             // Register before reading, so that an end between the two is not missed.
             var waiter = ended.GetOrAdd(requestId, _ => new(TaskCreationOptions.RunContinuationsAsynchronously));
             var request = requests.Find(requestId) ?? throw new InvalidOperationException($"No request {requestId}.");
-            if (request.Ended)
+            if (request.Ended || request.Withdrawn)
             {
                 return request;
             }

@@ -10,6 +10,7 @@ public sealed class MemoryModule : IServiceModule
     {
         services.AddSingleton<ExtractionService>();
         services.AddSingleton<IJobResultHandler, ExtractionResultHandler>();
+        services.AddSingleton<MemoryService>();
         services.AddSingleton<SimilarityFloor>();
         services.AddSingleton<RecallService>();
         services.AddSingleton<IPromptSection, RecallSection>();

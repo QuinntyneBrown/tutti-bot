@@ -35,6 +35,11 @@ public sealed class SqliteWakeStore(Database database) : IWakeStore
     public void SaveStep(WakeUp wakeUp, int step, Guid requestId, bool more, IReadOnlyList<BotAction> actions) =>
         database.InTransaction(connection =>
         {
+            if (connection.Query("SELECT 1 FROM engine_requests WHERE id = $id AND withdrawn = 1", r => 1, ("$id", requestId)).Count > 0)
+            {
+                return;
+            }
+
             connection.Execute(
                 "INSERT INTO wake_steps (wake_up_id, bot_id, number, request_id) VALUES ($wake, $bot, $number, $request)",
                 ("$wake", wakeUp.Id), ("$bot", wakeUp.BotId), ("$number", step), ("$request", requestId));

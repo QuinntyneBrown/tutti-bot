@@ -25,7 +25,7 @@ public sealed class JobFactory
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
 
-    public EngineRequest Think(Guid botId, WakeUp wakeUp, int step, int attempt, Prompt prompt) => Draft(
+    public EngineRequest Think(Guid botId, WakeUp wakeUp, int step, int attempt, int rebuild, Prompt prompt) => Draft(
         new JobSpec(botId, RequestPurpose.Think, prompt.Text)
         {
             Schema = ThinkSchema.Json,
@@ -33,6 +33,7 @@ public sealed class JobFactory
             WakeUpId = wakeUp.Id,
             Step = step,
             Attempt = attempt,
+            Rebuild = rebuild,
         });
 
     /// <summary>The request to save. It is already Refused when its prompt or body is over the limit.</summary>
@@ -78,6 +79,7 @@ public sealed class JobFactory
             ConversationId = spec.ConversationId,
             BatchId = spec.BatchId,
             RetryOf = spec.RetryOf,
+            Rebuild = spec.Rebuild,
         };
     }
 

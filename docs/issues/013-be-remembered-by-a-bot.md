@@ -1,6 +1,6 @@
 # 013 Be remembered by a bot
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -22,7 +22,7 @@ The bot keeps facts and preferences, then recalls them.
 - [x] [104 Embed memories on this computer](104-embed-memories-on-this-computer.md)
 - [x] [105 Add, update or delete a memory against similar ones](105-add-update-or-delete-a-memory-against-similar-ones.md)
 - [x] [106 Recall only this bot's memories](106-recall-only-this-bots-memories.md)
-- [ ] [107 Never recall a deleted memory](107-never-recall-a-deleted-memory.md)
+- [x] [107 Never recall a deleted memory](107-never-recall-a-deleted-memory.md)
 
 ## Notes
 

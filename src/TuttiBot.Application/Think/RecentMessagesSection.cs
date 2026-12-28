@@ -7,7 +7,7 @@ namespace TuttiBot.Application.Think;
 public sealed class RecentMessagesSection(IChatStore chats) : IPromptSection
 {
     public IEnumerable<PromptPart> Parts(Bot bot, WakeUp wakeUp) => chats
-        .Page(new(bot.Id), null, 21)
+        .ForPrompt(new(bot.Id), 21)
         .Where(m => m.Id != wakeUp.MessageId && !m.TooLong)
         .TakeLast(20)
         .Select(m => new PromptPart(

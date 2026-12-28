@@ -15,5 +15,8 @@ public interface IChatStore
     /// <summary>The newest message that a bot wrote in its chat.</summary>
     Message? LatestReply();
 
+    /// <summary>The newest messages for a prompt, oldest first, without those that a deleted memory came from.</summary>
+    IReadOnlyList<Message> ForPrompt(BotScope scope, int count);
+
     Message? Find(BotScope scope, Guid id);
 }

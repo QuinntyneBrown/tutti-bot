@@ -22,6 +22,12 @@ public sealed partial class ExtractionResultHandler(
             return;
         }
 
+        if (request.Withdrawn)
+        {
+            memories.Fail(batch, clock.GetUtcNow());
+            return;
+        }
+
         if (request.State != RequestState.Succeeded)
         {
             LogFailed(logger, request.Id, batch.Attempts);

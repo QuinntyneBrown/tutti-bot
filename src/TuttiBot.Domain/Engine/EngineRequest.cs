@@ -29,6 +29,12 @@ public sealed record EngineRequest(
     /// <summary>The request whose invalid answer this one asks for again.</summary>
     public Guid? RetryOf { get; init; }
 
+    /// <summary>Counts the prompts built again for the same attempt because the owner deleted something they held.</summary>
+    public int Rebuild { get; init; }
+
+    /// <summary>The owner deleted something its prompt held, so its answer is never used.</summary>
+    public bool Withdrawn { get; init; }
+
     /// <summary>Tutti's code for why no computer takes the job, such as <c>missing-capabilities</c>.</summary>
     public string? WaitingReason { get; init; }
 

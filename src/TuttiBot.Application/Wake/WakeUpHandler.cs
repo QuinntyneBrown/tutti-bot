@@ -75,7 +75,12 @@ public sealed partial class WakeUpHandler(
     private async Task<bool> StepAsync(Bot bot, WakeUp wakeUp, CancellationToken stopping)
     {
         var step = wakeUp.StepCount + 1;
-        var request = requests.FindStep(wakeUp.Id, step) ?? Ask(bot, wakeUp, step, attempt: 1);
+        var request = requests.FindStep(wakeUp.Id, step) switch
+        {
+            null => Ask(bot, wakeUp, step, attempt: 1),
+            { Withdrawn: true } withdrawn => Ask(bot, wakeUp, step, withdrawn.Attempt, withdrawn.Rebuild + 1),
+            var asked => asked,
+        };
         if (request is null)
         {
             return false;
@@ -83,6 +88,11 @@ public sealed partial class WakeUpHandler(
 
         crash.Reach("after-think-request");
         request = await signals.WhenEndedAsync(request.Id, stopping);
+        if (request.Withdrawn)
+        {
+            return true; // The loop asks again, without what the owner deleted.
+        }
+
         if (request.State == RequestState.Succeeded && thinker.Read(request.Result) is { } answer)
         {
             var actions = answer.Actions.Select((proposal, ordinal) => new BotAction(
@@ -105,12 +115,12 @@ public sealed partial class WakeUpHandler(
         return false;
     }
 
-    private EngineRequest? Ask(Bot bot, WakeUp wakeUp, int step, int attempt)
+    private EngineRequest? Ask(Bot bot, WakeUp wakeUp, int step, int attempt, int rebuild = 0)
     {
         EngineRequest request;
         try
         {
-            request = thinker.Ask(bot, wakeUp, step, attempt);
+            request = thinker.Ask(bot, wakeUp, step, attempt, rebuild);
         }
         catch (DomainException e)
         {

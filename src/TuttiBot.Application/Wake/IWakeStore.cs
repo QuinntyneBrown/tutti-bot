@@ -26,6 +26,7 @@ public interface IWakeStore
     /// Saves a handled thinking step in one transaction: the step, the count, a Proposed action for each
     /// proposal, and the clearing of the request's body and result.
     /// </summary>
+    /// <remarks>Does nothing if the owner deleted something the step's prompt held.</remarks>
     void SaveStep(WakeUp wakeUp, int step, Guid requestId, bool more, IReadOnlyList<BotAction> actions);
 
     /// <summary>Takes one of the bot's calls for the day, or answers false when none is left.</summary>

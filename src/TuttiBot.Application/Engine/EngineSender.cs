@@ -20,6 +20,7 @@ public sealed partial class EngineSender(
 {
     // One hour inside Tutti's 24-hour key period, to cover clock differences (ADR 0006).
     private static readonly TimeSpan KeyPeriod = TimeSpan.FromHours(23);
+    private static readonly TimeSpan ArrivesWithin = TimeSpan.FromMinutes(2);
     private static readonly TimeSpan AskAfter = TimeSpan.FromDays(7);
 
     public async Task SendDueAsync(CancellationToken cancellation)
@@ -29,6 +30,7 @@ public sealed partial class EngineSender(
             return;
         }
 
+        await SettleWithdrawnAsync(cancellation);
         foreach (var due in requests.DueToSend(clock.GetUtcNow()))
         {
             // The host may not listen yet, or Tutti may not be called; the next round follows soon.
@@ -37,7 +39,11 @@ public sealed partial class EngineSender(
                 return;
             }
 
-            await SendAsync(due, cancellation);
+            // The owner may have deleted something it holds since the list was read.
+            if (requests.Find(due.Id) is { Withdrawn: false })
+            {
+                await SendAsync(due, cancellation);
+            }
         }
     }
 
@@ -51,6 +57,50 @@ public sealed partial class EngineSender(
 
         signals.SendNow();
         signals.FollowNow();
+    }
+
+    /// <summary>
+    /// Cancels the jobs whose prompt holds something the owner deleted. One whose send ended unclearly is looked up,
+    /// not sent again: its text is gone from here.
+    /// </summary>
+    private async Task SettleWithdrawnAsync(CancellationToken cancellation)
+    {
+        foreach (var request in requests.Withdrawn())
+        {
+            try
+            {
+                if (request.FirstSentAt is { } sent)
+                {
+                    if (gate.Closed)
+                    {
+                        return;
+                    }
+
+                    var job = request.JobId ?? (await engine.FindJobsAsync(request.Id.ToString("N"), cancellation)).FirstOrDefault()?.JobId;
+                    if (job is null && clock.GetUtcNow() - sent < ArrivesWithin)
+                    {
+                        continue;
+                    }
+
+                    if (job is { } known)
+                    {
+                        await engine.CancelJobAsync(known, cancellation);
+                    }
+                }
+            }
+            catch (EngineUnavailableException failure)
+            {
+                status.Report(failure.State);
+                return;
+            }
+            catch (EngineRefusedException)
+            {
+                // The job has ended or is gone.
+            }
+
+            updates.Change(request.Id, saved => saved with { State = RequestState.Cancelled });
+            signals.Ended(request.Id);
+        }
     }
 
     private async Task SendAsync(EngineRequest request, CancellationToken cancellation)

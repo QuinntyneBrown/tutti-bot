@@ -29,6 +29,8 @@ public sealed record JobSpec(Guid BotId, RequestPurpose Purpose, string Prompt)
 
     public int Attempt { get; init; } = 1;
 
+    public int Rebuild { get; init; }
+
     public Guid? ActionId { get; init; }
 
     public Guid? ConversationId { get; init; }

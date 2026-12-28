@@ -1,3 +1,4 @@
+using TuttiBot.Application.Bots;
 using TuttiBot.Domain.Chat;
 using TuttiBot.Domain.Engine;
 using TuttiBot.Domain.Memories;
@@ -54,4 +55,11 @@ public interface IMemoryStore
     void Apply(ExtractionBatch batch, IReadOnlyList<(ComparedItem Item, Domain.Memories.Memory? Memory)> decided);
 
     void CompareLater(ExtractionBatch batch, DateTimeOffset nextTryAt);
+
+    /// <summary>
+    /// Erases the memory with its vector and earlier texts, suppresses its source messages, and withdraws the requests
+    /// in progress whose prompt holds any of it, in one transaction.
+    /// </summary>
+    /// <returns>The withdrawn requests, or null when the bot has no such memory.</returns>
+    IReadOnlyList<Guid>? Delete(BotScope scope, Guid memoryId);
 }

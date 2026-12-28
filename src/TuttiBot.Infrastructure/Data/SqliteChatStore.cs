@@ -31,6 +31,16 @@ public sealed class SqliteChatStore(Database database) : IChatStore
         return page;
     }
 
+    public IReadOnlyList<Message> ForPrompt(BotScope scope, int count)
+    {
+        var newest = database.Query(
+            Columns + " WHERE bot_id = $bot AND meeting_id IS NULL AND id NOT IN (SELECT message_id FROM suppressed_messages WHERE bot_id = $bot)"
+            + " ORDER BY rowid DESC LIMIT $count",
+            Read, ("$bot", scope.BotId), ("$count", count));
+        newest.Reverse();
+        return newest;
+    }
+
     public Message? LatestReply() => database.Query(
         Columns + " WHERE sender = 'Bot' AND meeting_id IS NULL ORDER BY rowid DESC LIMIT 1", Read).SingleOrDefault();
 

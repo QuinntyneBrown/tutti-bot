@@ -1,7 +1,10 @@
 using System.Runtime.InteropServices;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Microsoft.Data.Sqlite;
+using TuttiBot.Application.Bots;
 using TuttiBot.Application.Memory;
+using TuttiBot.Application.Think;
 using TuttiBot.Domain.Chat;
 using TuttiBot.Domain.Engine;
 using TuttiBot.Domain.Memories;
@@ -82,6 +85,7 @@ public sealed class SqliteMemoryStore(Database database) : IMemoryStore
                 ("$sources", JsonSerializer.Serialize(item.Sources)));
         }
 
+        DropSuppressed(connection, batch.BotId);
         connection.Execute($"UPDATE messages SET extracted = 1 WHERE {Covered}", ("$bot", batch.BotId), ("$last", batch.LastMessageId));
         ClearJobs(connection, batch.Id);
         EndIfDecided(connection, batch.Id);
@@ -152,6 +156,7 @@ public sealed class SqliteMemoryStore(Database database) : IMemoryStore
         connection.Execute(
             "UPDATE extraction_batches SET attempts = $attempts, next_try_at = $next WHERE id = $id AND state = 'Comparing'",
             ("$id", batch.Id), ("$attempts", batch.Attempts + 1), ("$next", nextTryAt));
+        EndIfDecided(connection, batch.Id);
     });
 
     public void Fail(ExtractionBatch batch, DateTimeOffset nextTryAt) => database.InTransaction(connection =>
@@ -165,6 +170,59 @@ public sealed class SqliteMemoryStore(Database database) : IMemoryStore
     // The prompt and answer hold what a memory says, which the owner may delete later (L2-022).
     private static void ClearJobs(SqliteConnection connection, Guid batchId) =>
         connection.Execute("UPDATE engine_requests SET body = '', result = NULL WHERE batch_id = $id", ("$id", batchId));
+
+    public IReadOnlyList<Guid>? Delete(BotScope scope, Guid memoryId)
+    {
+        var withdrawn = database.InTransaction(connection =>
+        {
+            (string, object?)[] named = [("$id", memoryId), ("$bot", scope.BotId)];
+            var held = connection.Query(
+                "SELECT text FROM memories WHERE id = $id AND bot_id = $bot "
+                + "UNION SELECT text FROM memory_versions WHERE memory_id = $id AND bot_id = $bot "
+                + "UNION SELECT m.text FROM memory_sources s JOIN messages m ON m.id = s.message_id WHERE s.memory_id = $id AND s.bot_id = $bot",
+                r => r.GetString(0), named);
+            if (held.Count == 0)
+            {
+                return null;
+            }
+
+            connection.Execute(
+                "INSERT INTO suppressed_messages (bot_id, message_id) SELECT bot_id, message_id FROM memory_sources "
+                + "WHERE memory_id = $id AND bot_id = $bot ON CONFLICT DO NOTHING", named);
+            connection.Execute("DELETE FROM memories WHERE id = $id AND bot_id = $bot", named);
+            connection.Execute(
+                "UPDATE messages SET extracted = 1 WHERE bot_id = $bot AND id IN (SELECT message_id FROM suppressed_messages WHERE bot_id = $bot)", named);
+            DropSuppressed(connection, scope.BotId);
+            return Withdraw(connection, scope.BotId, held.ConvertAll(DataBlock.Filter));
+        });
+        if (withdrawn is not null)
+        {
+            // The text is overwritten in the database file, and the log still has it until it is emptied.
+            database.Query("PRAGMA wal_checkpoint(TRUNCATE)", r => r.GetInt32(0));
+        }
+
+        return withdrawn;
+    }
+
+    /// <summary>Withdraws what has not been used yet and was given one of these texts.</summary>
+    private static List<Guid> Withdraw(SqliteConnection connection, Guid botId, List<string> held)
+    {
+        var holding = connection.Query(
+            "SELECT r.id, r.body FROM engine_requests r LEFT JOIN wake_ups w ON w.id = r.wake_up_id "
+            + "WHERE r.bot_id = $bot AND r.withdrawn = 0 AND r.body <> '' AND ((r.purpose IN ('Extract', 'Compare') AND r.handled_at IS NULL) "
+            + "OR (r.purpose = 'Think' AND w.state <> 'Done' AND r.step > w.step_count))",
+            r => (Id: r.Id(0), Prompt: JsonNode.Parse(r.GetString(1))!["prompt"]!.GetValue<string>()), ("$bot", botId))
+            .Where(request => held.Exists(text => request.Prompt.Contains(text, StringComparison.Ordinal)))
+            .Select(request => request.Id).ToList();
+        holding.ForEach(id => connection.Execute(
+            "UPDATE engine_requests SET withdrawn = 1, body = '', result = NULL WHERE id = $id", ("$id", id)));
+        return holding;
+    }
+
+    /// <summary>Forgets what a running extraction or comparison found in a message that is left out since.</summary>
+    private static void DropSuppressed(SqliteConnection connection, Guid botId) => connection.Execute(
+        "DELETE FROM compared_items WHERE bot_id = $bot AND EXISTS (SELECT 1 FROM json_each(sources) s "
+        + "JOIN suppressed_messages m ON m.message_id = s.value AND m.bot_id = $bot)", ("$bot", botId));
 
     /// <summary>False when the item was decided on before.</summary>
     private static bool Decide(SqliteConnection connection, Guid batchId, ComparedItem item) => connection.Execute(
@@ -184,6 +242,13 @@ public sealed class SqliteMemoryStore(Database database) : IMemoryStore
 
     private static void Replace(SqliteConnection connection, Memory memory)
     {
+        if (connection.Query("SELECT 1 FROM memories WHERE id = $id AND bot_id = $bot", r => 1, ("$id", memory.Id), ("$bot", memory.BotId)).Count == 0)
+        {
+            // The owner deleted the old memory since; what is new stands on its own.
+            Insert(connection, memory with { Id = Guid.NewGuid() });
+            return;
+        }
+
         connection.Execute(
             "INSERT INTO memory_versions (memory_id, bot_id, text, until) SELECT id, bot_id, text, $updated FROM memories "
             + $"WHERE {Replaceable}", Values(memory));

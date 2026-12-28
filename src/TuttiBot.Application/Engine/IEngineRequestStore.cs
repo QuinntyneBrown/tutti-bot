@@ -8,6 +8,9 @@ public interface IEngineRequestStore
 
     EngineRequest? Find(Guid id);
 
+    /// <summary>Withdrawn requests whose job is not known to have ended.</summary>
+    IReadOnlyList<EngineRequest> Withdrawn();
+
     /// <summary>The latest attempt of a wake-up's thinking step.</summary>
     EngineRequest? FindStep(Guid wakeUpId, int step);
 
@@ -17,7 +20,7 @@ public interface IEngineRequestStore
     /// <summary>The latest attempt of the job an action started.</summary>
     EngineRequest? FindForAction(Guid actionId);
 
-    /// <summary>Requests that have no job ID yet and are due to be sent, oldest first.</summary>
+    /// <summary>Requests, none withdrawn, that have no job ID yet and are due to be sent, oldest first.</summary>
     IReadOnlyList<EngineRequest> DueToSend(DateTimeOffset now);
 
     IReadOnlyList<EngineRequest> Accepted();
