@@ -4,5 +4,9 @@ namespace TuttiBot.Application.Changes;
 
 public sealed class ChangesModule : IServiceModule
 {
-    public void AddServices(IServiceCollection services) => services.AddSingleton<ChangeFeed>();
+    public void AddServices(IServiceCollection services)
+    {
+        services.AddSingleton<ChangeFeed>();
+        services.AddSingleton<CheckRunner>();
+    }
 }

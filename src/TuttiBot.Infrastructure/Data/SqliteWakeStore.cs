@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.Data.Sqlite;
 using TuttiBot.Application.Wake;
 using TuttiBot.Domain.Actions;
@@ -8,7 +9,7 @@ namespace TuttiBot.Infrastructure.Data;
 public sealed class SqliteWakeStore(Database database) : IWakeStore
 {
     private const string Columns =
-        "SELECT id, bot_id, origin, state, dedupe_key, created_at, message_id, step_count, more, tainted, held_reason, held_on FROM wake_ups";
+        "SELECT id, bot_id, origin, state, dedupe_key, created_at, message_id, step_count, more, tainted, held_reason, held_on, changes FROM wake_ups";
 
     public WakeUp? Find(Guid id) => database.Query(Columns + " WHERE id = $id", Read, ("$id", id)).SingleOrDefault();
 
@@ -59,14 +60,18 @@ public sealed class SqliteWakeStore(Database database) : IWakeStore
     });
 
     internal static void Insert(SqliteConnection connection, WakeUp wakeUp) => connection.Execute(
-        "INSERT INTO wake_ups (id, bot_id, origin, state, dedupe_key, created_at, message_id) "
-        + "VALUES ($id, $bot, $origin, $state, $key, $at, $message) ON CONFLICT (dedupe_key) DO NOTHING",
+        "INSERT INTO wake_ups (id, bot_id, origin, state, dedupe_key, created_at, message_id, changes) "
+        + "VALUES ($id, $bot, $origin, $state, $key, $at, $message, $changes) ON CONFLICT (dedupe_key) DO NOTHING",
         ("$id", wakeUp.Id), ("$bot", wakeUp.BotId), ("$origin", wakeUp.Origin), ("$state", wakeUp.State),
-        ("$key", wakeUp.DedupeKey), ("$at", wakeUp.CreatedAt), ("$message", wakeUp.MessageId));
+        ("$key", wakeUp.DedupeKey), ("$at", wakeUp.CreatedAt), ("$message", wakeUp.MessageId),
+        ("$changes", wakeUp.Changes.Count == 0 ? null : JsonSerializer.Serialize(wakeUp.Changes)));
 
     private static WakeUp Read(SqliteDataReader r) => new(
         r.Id(0), r.Id(1), Enum.Parse<WakeOrigin>(r.GetString(2)), Enum.Parse<WakeState>(r.GetString(3)), r.GetString(4),
         Database.Time(r.GetString(5)), r.TextOrNull(6) is { } message ? Guid.Parse(message) : null, r.GetInt32(7),
         r.GetBoolean(8), r.GetBoolean(9), r.TextOrNull(10) is { } reason ? Enum.Parse<HeldReason>(reason) : null,
-        r.TextOrNull(11) is { } on ? DateOnly.Parse(on, System.Globalization.CultureInfo.InvariantCulture) : null);
+        r.TextOrNull(11) is { } on ? DateOnly.Parse(on, System.Globalization.CultureInfo.InvariantCulture) : null)
+    {
+        Changes = r.TextOrNull(12) is { } changes ? JsonSerializer.Deserialize<List<DetectedChange>>(changes)! : [],
+    };
 }

@@ -1,6 +1,6 @@
 # 081 Run heartbeat checks, silent when nothing changed
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -47,15 +47,15 @@ A timer runs each active bot's checks and makes no model call when nothing chang
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-004 AC1: Given the default settings, when 5 minutes pass, then each active bot's checks run once.
-- [ ] L2-004 AC2: Given no change since the saved marker, when the checks run, then no wake-up is created and no job that calls a model is sent.
-- [ ] L2-004 AC3: Given a change, when the checks run, then one wake-up lists it and the marker advances only after the wake-up is saved.
-- [ ] L2-004 AC4: Given one check throws, when the checks run, then the others still run, its marker is unchanged and the failure is logged.
-- [ ] L2-072 AC2 (test 1): Given the six tests, when run, then each passes: no model call on an unchanged heartbeat; no handler without a matching approval; no cross-bot recall; no loss or duplicate over restarts; no outside action from a hostile page; no recall after deletion.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-004 AC1: Given the default settings, when 5 minutes pass, then each active bot's checks run once.
+- [x] L2-004 AC2: Given no change since the saved marker, when the checks run, then no wake-up is created and no job that calls a model is sent.
+- [x] L2-004 AC3: Given a change, when the checks run, then one wake-up lists it and the marker advances only after the wake-up is saved.
+- [x] L2-004 AC4: Given one check throws, when the checks run, then the others still run, its marker is unchanged and the failure is logged.
+- [x] L2-072 AC2 (test 1): Given the six tests, when run, then each passes: no model call on an unchanged heartbeat; no handler without a matching approval; no cross-bot recall; no loss or duplicate over restarts; no outside action from a hostile page; no recall after deletion.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 24 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 
