@@ -22,7 +22,7 @@ public sealed class DeletedMemoryTests : HostTest
         await using (var host = await SignedInAsync())
         {
             bot = await host.CreateBotAsync();
-            memory = Remember(host, bot, Known, Say(host, bot, Said));
+            memory = host.Remember(bot, Known, Say(host, bot, Said));
             var before = await AskAsync(host, bot, "Where does Ana park the car?");
             Assert.Contains(Known, before);
             Assert.Contains(Said, before);
@@ -48,7 +48,7 @@ public sealed class DeletedMemoryTests : HostTest
     {
         await using var host = await SignedInAsync();
         var bot = await host.CreateBotAsync();
-        var old = Remember(host, bot, "Rui drinks synthetic coffee", null);
+        var old = host.Remember(bot, "Rui drinks synthetic coffee");
         var said = Say(host, bot, Said);
         await Tutti.ScriptAsync(new
         {
@@ -84,7 +84,7 @@ public sealed class DeletedMemoryTests : HostTest
     {
         await using var host = await SignedInAsync();
         var bot = await host.CreateBotAsync();
-        var memory = Remember(host, bot, Known, null);
+        var memory = host.Remember(bot, Known);
         await Tutti.HoldAsync();
         Assert.Contains(Known, await AskAsync(host, bot, "Where does Ana park the car?"));
         await Poll.UntilAsync(() => Rows(host, "SELECT state FROM engine_requests") is ["Accepted"]);
@@ -108,7 +108,7 @@ public sealed class DeletedMemoryTests : HostTest
     {
         await using var host = await SignedInAsync();
         var bot = await host.CreateBotAsync();
-        var memory = Remember(host, bot, Known, null);
+        var memory = host.Remember(bot, Known);
         await Tutti.HoldAsync();
         await Tutti.FaultAsync(new { kind = "lose-reply" });
         await host.SendAsync(bot, "Where does Ana park the car?");
@@ -127,7 +127,7 @@ public sealed class DeletedMemoryTests : HostTest
     {
         await using var host = await SignedInAsync();
         var bot = await host.CreateBotAsync();
-        var memory = Remember(host, await host.CreateBotAsync("Finch"), Known, null);
+        var memory = host.Remember(await host.CreateBotAsync("Finch"), Known);
 
         Assert.Equal(HttpStatusCode.NotFound, await DeleteAsync(host, bot, memory));
 
@@ -165,25 +165,6 @@ public sealed class DeletedMemoryTests : HostTest
             "INSERT INTO messages (id, conversation_id, bot_id, sender, channel, text, at) "
             + "SELECT $id, id, bot_id, 'Owner', 'Ui', $text, $now FROM conversations WHERE bot_id = $bot",
             ("$id", id), ("$bot", bot), ("$text", text), ("$now", host.Clock.GetUtcNow()));
-        return id;
-    }
-
-    private static Guid Remember(RunningHost host, Guid bot, string text, Guid? source)
-    {
-        var id = Guid.NewGuid();
-        var model = host.App.Services.GetRequiredService<IEmbeddingModel>();
-        Database(host).Execute(
-            "INSERT INTO memories (id, bot_id, type, text, vector, model, created_at, updated_at) "
-            + "VALUES ($id, $bot, 'Fact', $text, $vector, $model, $now, $now)",
-            ("$id", id), ("$bot", bot), ("$text", text), ("$vector", MemoryMarshal.AsBytes<float>(model.Embed(text)).ToArray()),
-            ("$model", model.Name), ("$now", host.Clock.GetUtcNow()));
-        if (source is not null)
-        {
-            Database(host).Execute(
-                "INSERT INTO memory_sources (memory_id, bot_id, message_id) VALUES ($id, $bot, $source)",
-                ("$id", id), ("$bot", bot), ("$source", source));
-        }
-
         return id;
     }
 

@@ -18,7 +18,7 @@ View what a bot remembers and fix wrong text.
 
 ## Acceptance criteria
 
-- [ ] [140 See what a bot remembers](140-see-what-a-bot-remembers.md)
+- [x] [140 See what a bot remembers](140-see-what-a-bot-remembers.md)
 - [ ] [141 Correct a memory](141-correct-a-memory.md)
 
 ## Notes

@@ -1,0 +1,5 @@
+// A bot's long name must not push the select past the screen.
+:host {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}

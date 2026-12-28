@@ -1,2 +1,68 @@
-<h1>Memories</h1>
-<tutti-empty-state heading="Not built yet" text="What a bot remembers will be here." />
+<header class="memories__header">
+  <div>
+    <h1 #heading>Memories</h1>
+    <p class="page-subtitle">What {{ botName() }} has kept. No other bot can read these.</p>
+  </div>
+  <app-bot-picker section="memories" [botId]="botId()" />
+</header>
+
+@let shown = state();
+@switch (shown.kind) {
+  @case ('content') {
+    <section tutti-card flush aria-label="All memories">
+      <ul tutti-list [attr.aria-label]="botName() + '’s memories'">
+        @for (memory of shown.value.items; track memory.id) {
+          <li
+            tutti-list-item
+            wrap
+            class="memories__item"
+            [label]="memory.text"
+            [meta]="meta(memory)"
+          >
+            <tutti-kind-tag tuttiListTrail [kind]="memory.type.toLowerCase()" />
+            @if (memory.corrected) {
+              <tutti-badge>Corrected by you</tutti-badge>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+    <div class="memories__pages">
+      <p class="page-subtitle" role="status">{{ range(shown.value) }}</p>
+      @if (pageCount(shown.value) > 1) {
+        <tutti-pagination
+          [page]="shown.value.page"
+          [pageCount]="pageCount(shown.value)"
+          (pageChange)="turn($event)"
+        />
+      }
+    </div>
+  }
+  @case ('empty') {
+    <tutti-empty-state
+      heading="Nothing remembered yet"
+      text="Facts, preferences and decisions are picked out after a conversation has been quiet for 10 minutes."
+    />
+  }
+  @case ('failed') {
+    <tutti-inline-message tone="danger" lead="Memories didn’t load.">
+      The host returned an error. Nothing was changed.
+    </tutti-inline-message>
+    <div>
+      <button tutti-button variant="primary" (click)="memories.reload()">Try again</button>
+    </div>
+  }
+  @default {
+    <div
+      tutti-card
+      class="memories__loading"
+      role="status"
+      aria-label="Loading memories"
+      aria-busy="true"
+    >
+      @for (row of [1, 2, 3, 4]; track row) {
+        <tutti-skeleton width="fill" />
+      }
+    </div>
+  }
+}

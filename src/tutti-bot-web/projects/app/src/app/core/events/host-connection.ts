@@ -27,6 +27,7 @@ export class HostConnection {
     work: 0,
     approvals: 0,
     health: 0,
+    memories: 0,
   });
   private readonly heard = signal<Date | null>(null);
   private run: AbortController | null = null;

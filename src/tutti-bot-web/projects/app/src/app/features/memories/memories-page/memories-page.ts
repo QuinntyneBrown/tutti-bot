@@ -1,11 +1,129 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { EmptyState } from '@tutti/components';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+  viewChild,
+} from '@angular/core';
+import {
+  Badge,
+  Button,
+  Card,
+  EmptyState,
+  InlineMessage,
+  KindTag,
+  List,
+  ListItem,
+  Pagination,
+  Skeleton,
+} from '@tutti/components';
+import { HostConnection } from '../../../core/events/host-connection';
+import { BotPicker } from '../../../shared/bot-picker/bot-picker';
+import { type LoadState } from '../../../shared/load-state';
+import { reloadOnChange } from '../../../shared/reload-on-change';
+import { shortDay } from '../../../shared/short-day';
+import { BotsApi } from '../../bots/bots-api';
+import { MemoriesApi } from '../memories-api';
+import { type Memory } from '../memory';
+import { type MemoryListing } from '../memory-listing';
 
+const PAGE_SIZE = 50;
+
+/** What a bot keeps from its conversations, each with its type, where it is from and when. */
 @Component({
   selector: 'app-memories-page',
   templateUrl: './memories-page.html',
   styleUrl: './memories-page.scss',
-  imports: [EmptyState],
+  imports: [
+    Badge,
+    BotPicker,
+    Button,
+    Card,
+    EmptyState,
+    InlineMessage,
+    KindTag,
+    List,
+    ListItem,
+    Pagination,
+    Skeleton,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MemoriesPage {}
+export class MemoriesPage {
+  readonly botId = input.required<string>();
+
+  private readonly bot = inject(BotsApi).one(() => this.botId());
+  protected readonly botName = computed(() =>
+    this.bot.hasValue() ? this.bot.value().name : 'the bot',
+  );
+  protected readonly page = linkedSignal({ source: this.botId, computation: () => 1 });
+  protected readonly memories = inject(MemoriesApi).list(
+    () => this.botId(),
+    () => this.page(),
+  );
+  /** The page read last, which stays while the next one is read, but not for another bot. */
+  private readonly read = linkedSignal<
+    { botId: string; listing?: MemoryListing },
+    { botId: string; listing?: MemoryListing }
+  >({
+    source: () => ({
+      botId: this.botId(),
+      listing: this.memories.hasValue() ? this.memories.value() : undefined,
+    }),
+    computation: (now, before) =>
+      now.listing || before?.value.botId !== now.botId ? now : before.value,
+  });
+  protected readonly state = computed<LoadState<MemoryListing>>(() => {
+    const { listing } = this.read();
+    if (this.memories.error()) return { kind: 'failed' };
+    if (!listing) return { kind: 'loading' };
+    return listing.total === 0 ? { kind: 'empty' } : { kind: 'content', value: listing };
+  });
+  private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
+
+  constructor() {
+    const connection = inject(HostConnection);
+    reloadOnChange(this.bot, () => connection.revision('bots'));
+    reloadOnChange(this.memories, () => connection.revision('memories'));
+  }
+
+  protected range({ items, page, total }: MemoryListing): string {
+    const before = (page - 1) * PAGE_SIZE;
+    return `${before + 1}–${before + items.length} of ${total}`;
+  }
+
+  protected pageCount({ total }: MemoryListing): number {
+    return Math.ceil(total / PAGE_SIZE);
+  }
+
+  protected turn(page: number): void {
+    this.page.set(page);
+    // The buttons are below the list, and reading goes on at its top.
+    this.heading().nativeElement.scrollIntoView();
+  }
+
+  protected meta(memory: Memory): string {
+    const [created, updated] = [memory.createdAt, memory.updatedAt].map((at) =>
+      shortDay(new Date(at)),
+    );
+    return `${this.source(memory)} · created ${created} · updated ${updated}`;
+  }
+
+  private source({ origin, saidAt }: Memory): string {
+    switch (origin) {
+      case 'Message':
+        return 'From your message';
+      case 'WhatsApp':
+        return 'From your WhatsApp message';
+      case 'Chat':
+        return 'From a chat with you';
+      case 'Meeting':
+        return saidAt ? `From a meeting on ${shortDay(new Date(saidAt))}` : 'From a meeting';
+      case 'Unknown':
+        return 'From a message that is gone';
+    }
+  }
+}

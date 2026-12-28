@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
+using TuttiBot.Application.Changes;
 using TuttiBot.Application.Engine;
 using TuttiBot.Domain.Engine;
 using TuttiBot.Domain.Memories;
@@ -8,7 +9,7 @@ namespace TuttiBot.Application.Memory;
 
 /// <summary>Does what a comparison decided, as far as each item was offered that choice.</summary>
 public sealed partial class ComparisonApplier(
-    IMemoryStore memories, IEmbeddingModel model, TimeProvider clock, ILogger<ComparisonApplier> logger) : IJobResultHandler
+    IMemoryStore memories, IEmbeddingModel model, ChangeFeed changes, TimeProvider clock, ILogger<ComparisonApplier> logger) : IJobResultHandler
 {
     public RequestPurpose Purpose => RequestPurpose.Compare;
 
@@ -41,6 +42,7 @@ public sealed partial class ComparisonApplier(
         memories.Apply(batch, [.. memories.Items(batch.Id)
             .Where(item => item.Offered.Count > 0)
             .Select(item => (item, decisions.TryGetValue(item.Ordinal, out var decision) ? Change(batch, item, decision) : null))]);
+        changes.Publish("memories", batch.BotId);
     }
 
     /// <summary>Null changes nothing. A memory's own ID replaces it; a new one adds.</summary>

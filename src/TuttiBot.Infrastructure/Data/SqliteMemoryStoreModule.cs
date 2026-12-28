@@ -9,6 +9,7 @@ public sealed class SqliteMemoryStoreModule : IServiceModule
     public void AddServices(IServiceCollection services)
     {
         services.AddSingleton<IMemoryStore, SqliteMemoryStore>();
+        services.AddSingleton<IMemoryReader, SqliteMemoryReader>();
         services.AddSingleton<IMemoryVectorIndex, SqliteMemoryVectorIndex>();
     }
 }

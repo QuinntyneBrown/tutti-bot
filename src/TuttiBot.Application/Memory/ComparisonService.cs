@@ -40,6 +40,7 @@ public sealed class ComparisonService(
         var near = memories.Items(batch.Id)
             .ConvertAll(item => (Item: item, Near: index.Nearest(scope, model.Embed(item.Text), model.Name, MostNear, floor.Value)));
         memories.Add(batch, near.Where(pair => pair.Near.Count == 0).Select(pair => (pair.Item, New(batch, pair.Item))).ToList());
+        changes.Publish("memories", batch.BotId);
         near.RemoveAll(pair => pair.Near.Count == 0);
 
         // Those that no longer fit one prompt are compared by the next job.

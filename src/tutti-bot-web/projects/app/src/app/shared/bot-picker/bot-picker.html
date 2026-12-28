@@ -1,0 +1,9 @@
+@if (options().length > 0) {
+  <tutti-select
+    size="sm"
+    ariaLabel="Bot"
+    [options]="options()"
+    [value]="botId()"
+    (valueChange)="choose($event)"
+  />
+}
