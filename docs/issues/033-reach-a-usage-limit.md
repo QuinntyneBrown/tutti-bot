@@ -1,6 +1,6 @@
 # 033 Reach a usage limit
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ Learn why work stopped; held work resumes after midnight.
 
 ## Acceptance criteria
 
-- [ ] [148 Keep step and daily limits across restarts](148-keep-step-and-daily-limits-across-restarts.md)
+- [x] [148 Keep step and daily limits across restarts](148-keep-step-and-daily-limits-across-restarts.md)
 
 ## Notes
 

@@ -33,6 +33,9 @@ public interface IWakeStore
     /// <summary>Takes one of the bot's calls for the day, or answers false when none is left.</summary>
     bool TryReserveCall(Guid botId, DateOnly day, int limit, DateTimeOffset at);
 
+    /// <summary>True the first time that day, when the owner is to be told that no call is left.</summary>
+    bool TryTellLimit(Guid botId, DateOnly day);
+
     /// <summary>The bot's calls of the day.</summary>
     CallsToday Calls(Guid botId, DateOnly day);
 }

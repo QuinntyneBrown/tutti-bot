@@ -60,6 +60,7 @@ public sealed partial class WakeUpHandler(
 
             if (wakeUp.StepCount >= bot.Limits.StepsPerWakeUp)
             {
+                LogStepLimit(logger, wakeUp.Id, bot.Limits.StepsPerWakeUp);
                 Say(bot, "I stopped here: the step limit was reached.");
                 break;
             }
@@ -152,7 +153,11 @@ public sealed partial class WakeUpHandler(
         if (!budget.TryReserve(bot.Id))
         {
             wakes.SetState(wakeUp.Id, WakeState.Held, HeldReason.DailyLimit, today);
-            Say(bot, "I’ve reached today’s limit, so I’ll answer after midnight.");
+            if (wakes.TryTellLimit(bot.Id, today))
+            {
+                Say(bot, "I’ve reached today’s limit, so I’ll answer after midnight.");
+            }
+
             return null;
         }
 
@@ -166,6 +171,9 @@ public sealed partial class WakeUpHandler(
 
     [LoggerMessage(1, LogLevel.Warning, "Asking again after request {RequestId} gave no usable answer")]
     private static partial void LogRetry(ILogger logger, Guid requestId);
+
+    [LoggerMessage(3, LogLevel.Information, "Wake-up {WakeUpId} stopped: the step limit of {Limit} was reached")]
+    private static partial void LogStepLimit(ILogger logger, Guid wakeUpId, int limit);
 
     [LoggerMessage(2, LogLevel.Warning, "No usable answer after request {RequestId}")]
     private static partial void LogGaveUp(ILogger logger, Guid requestId);

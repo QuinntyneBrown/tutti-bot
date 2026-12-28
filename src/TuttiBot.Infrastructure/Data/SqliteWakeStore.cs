@@ -71,6 +71,10 @@ public sealed class SqliteWakeStore(Database database, TimeProvider clock) : IWa
             ("$bot", botId), ("$day", day.ToString("O")), ("$limit", limit), ("$at", at)) == 1;
     });
 
+    public bool TryTellLimit(Guid botId, DateOnly day) => database.Execute(
+        "UPDATE call_counts SET limit_told = 1 WHERE bot_id = $bot AND local_date = $day AND limit_told = 0",
+        ("$bot", botId), ("$day", day.ToString("O"))) == 1;
+
     public CallsToday Calls(Guid botId, DateOnly day) => database.Query(
         "SELECT used, last_at FROM call_counts WHERE bot_id = $bot AND local_date = $day",
         row => new CallsToday(row.GetInt32(0), row.TextOrNull(1) is { } at ? Database.Time(at) : null),

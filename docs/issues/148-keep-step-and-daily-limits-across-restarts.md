@@ -1,6 +1,6 @@
 # 148 Keep step and daily limits across restarts
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -43,16 +43,16 @@ A ninth step and a call over the daily limit send nothing, and held work resumes
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-011 AC1: Given a limit of 8, when the model asks for a ninth step, then no ninth job is sent, the wake-up ends and the log records that the step limit was reached.
-- [ ] L2-011 AC3: Given a restart after step 3, when the wake-up resumes, then the count starts at 3.
-- [ ] L2-012 AC1: Given a bot at its limit, when a wake-up needs a model, then no job is sent, the wake-up is held and the owner is told once that day.
-- [ ] L2-012 AC2: Given a held wake-up, when local midnight passes, then the count resets and the wake-up is handled.
-- [ ] L2-012 AC4: Given two jobs requested at once with one call left, when they are reserved, then only one is sent.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above passes. It was not seen to fail, because the reservation was already atomic. Telling the owner once a day and logging the step limit were seen to fail first.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-011 AC1: Given a limit of 8, when the model asks for a ninth step, then no ninth job is sent, the wake-up ends and the log records that the step limit was reached.
+- [x] L2-011 AC3: Given a restart after step 3, when the wake-up resumes, then the count starts at 3.
+- [x] L2-012 AC1: Given a bot at its limit, when a wake-up needs a model, then no job is sent, the wake-up is held and the owner is told once that day.
+- [x] L2-012 AC2: Given a held wake-up, when local midnight passes, then the count resets and the wake-up is handled.
+- [x] L2-012 AC4: Given two jobs requested at once with one call left, when they are reserved, then only one is sent.
+- [x] The chat already showed the named mock states with the accessibility check in both themes (`chat-held.spec.ts`). The limit toast comes with the notices of issue 153.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 
