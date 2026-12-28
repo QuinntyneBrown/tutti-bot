@@ -36,9 +36,15 @@ export class NumberField {
     });
   }
 
+  /** Lets a form put the focus on the field it refuses. */
+  focus(options?: FocusOptions): void {
+    this.control().nativeElement.focus(options);
+  }
+
   protected edit(input: HTMLInputElement): void {
     // An incomplete exponent or sign also reads as an empty string.
-    const invalid = input.validity.badInput || (input.value !== '' && !Number.isFinite(input.valueAsNumber));
+    const invalid =
+      input.validity.badInput || (input.value !== '' && !Number.isFinite(input.valueAsNumber));
     if (invalid !== this.badInput()) {
       this.badInput.set(invalid);
       this.badInputChange.emit(invalid);

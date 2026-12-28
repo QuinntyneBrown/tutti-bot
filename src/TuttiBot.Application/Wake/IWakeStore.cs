@@ -1,3 +1,4 @@
+using TuttiBot.Application.Bots;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Domain.Wake;
 
@@ -30,5 +31,8 @@ public interface IWakeStore
     void SaveStep(WakeUp wakeUp, int step, Guid requestId, bool more, IReadOnlyList<BotAction> actions);
 
     /// <summary>Takes one of the bot's calls for the day, or answers false when none is left.</summary>
-    bool TryReserveCall(Guid botId, DateOnly day, int limit);
+    bool TryReserveCall(Guid botId, DateOnly day, int limit, DateTimeOffset at);
+
+    /// <summary>The bot's calls of the day.</summary>
+    CallsToday Calls(Guid botId, DateOnly day);
 }

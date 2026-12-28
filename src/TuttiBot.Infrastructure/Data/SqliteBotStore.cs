@@ -8,7 +8,7 @@ namespace TuttiBot.Infrastructure.Data;
 public sealed class SqliteBotStore(Database database) : IBotStore
 {
     private const string Columns =
-        "SELECT id, name, purpose, agents_file, status, steps_per_wake_up, daily_calls, heartbeat_minutes FROM bots";
+        "SELECT id, name, purpose, agents_file, status, steps_per_wake_up, daily_calls, heartbeat_minutes, running_stall_minutes, queued_stall_minutes FROM bots";
 
     public IReadOnlyList<Bot> List() => database.Query(Columns + " ORDER BY name_key", Read);
 
@@ -25,6 +25,12 @@ public sealed class SqliteBotStore(Database database) : IBotStore
 
     public void Update(Bot bot) => Save(
         "UPDATE bots SET name = $name, name_key = $key, purpose = $purpose, agents_file = $agents WHERE id = $id", bot);
+
+    public void SaveLimits(Guid id, BotLimits limits) => database.Execute(
+        "UPDATE bots SET steps_per_wake_up = $steps, daily_calls = $calls, heartbeat_minutes = $heartbeat, running_stall_minutes = $running, "
+        + "queued_stall_minutes = $queued WHERE id = $id",
+        ("$id", id), ("$steps", limits.StepsPerWakeUp), ("$calls", limits.DailyCalls), ("$heartbeat", limits.HeartbeatMinutes),
+        ("$running", limits.RunningStallMinutes), ("$queued", limits.QueuedStallMinutes));
 
     private void Save(string sql, Bot bot, params (string, object?)[] more)
     {
@@ -44,5 +50,5 @@ public sealed class SqliteBotStore(Database database) : IBotStore
 
     private static Bot Read(SqliteDataReader r) => new(
         r.Id(0), r.GetString(1), r.GetString(2), r.GetString(3), Enum.Parse<BotStatus>(r.GetString(4)),
-        new BotLimits(r.GetInt32(5), r.GetInt32(6), r.GetInt32(7)));
+        new BotLimits(r.GetInt32(5), r.GetInt32(6), r.GetInt32(7), r.GetInt32(8), r.GetInt32(9)));
 }

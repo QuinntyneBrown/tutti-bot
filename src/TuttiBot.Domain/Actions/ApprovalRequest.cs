@@ -11,7 +11,5 @@ public sealed record ApprovalRequest(
     DateTimeOffset ExpiresAt,
     bool Untrusted = false)
 {
-    public static readonly TimeSpan DefaultLifetime = TimeSpan.FromHours(24);
-
     public string Digest { get; } = ContentDigest.Of(Content);
 }

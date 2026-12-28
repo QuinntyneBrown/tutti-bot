@@ -16,4 +16,7 @@ public interface IBotStore
 
     /// <summary>Saves the name, purpose and agents file, and refuses a name another bot has.</summary>
     void Update(Bot bot);
+
+    /// <summary>Saves the limits only.</summary>
+    void SaveLimits(Guid id, BotLimits limits);
 }

@@ -1,6 +1,6 @@
 # 026 Set research times, folders and limits
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ Choose when a bot looks and how much it may use.
 
 ## Acceptance criteria
 
-- [ ] [136 Set steps, daily calls and approval lifetime for a bot](136-set-steps-daily-calls-and-approval-lifetime-for-a-bot.md)
+- [x] [136 Set steps, daily calls and approval lifetime for a bot](136-set-steps-daily-calls-and-approval-lifetime-for-a-bot.md)
 
 ## Notes
 

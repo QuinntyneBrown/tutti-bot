@@ -9,7 +9,9 @@ public sealed class CallBudget(IWakeStore wakes, IBotStore bots, TimeProvider cl
     public DateOnly Today => DateOnly.FromDateTime(clock.GetLocalNow().DateTime);
 
     public bool TryReserve(Guid botId) =>
-        bots.Find(botId) is { } bot && wakes.TryReserveCall(botId, Today, bot.Limits.DailyCalls);
+        bots.Find(botId) is { } bot && wakes.TryReserveCall(botId, Today, bot.Limits.DailyCalls, clock.GetUtcNow());
+
+    public CallsToday UsedToday(Guid botId) => wakes.Calls(botId, Today);
 
     /// <exception cref="DomainException">The bot has no call left today.</exception>
     public void Reserve(Guid botId)

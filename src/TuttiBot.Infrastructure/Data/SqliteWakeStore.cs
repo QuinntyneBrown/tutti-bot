@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Microsoft.Data.Sqlite;
+using TuttiBot.Application.Bots;
 using TuttiBot.Application.Wake;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Domain.Wake;
@@ -60,15 +61,20 @@ public sealed class SqliteWakeStore(Database database) : IWakeStore
                 ("$request", requestId));
         });
 
-    public bool TryReserveCall(Guid botId, DateOnly day, int limit) => database.InTransaction(connection =>
+    public bool TryReserveCall(Guid botId, DateOnly day, int limit, DateTimeOffset at) => database.InTransaction(connection =>
     {
         connection.Execute(
             "INSERT INTO call_counts (bot_id, local_date, used) VALUES ($bot, $day, 0) ON CONFLICT DO NOTHING",
             ("$bot", botId), ("$day", day.ToString("O")));
         return connection.Execute(
-            "UPDATE call_counts SET used = used + 1 WHERE bot_id = $bot AND local_date = $day AND used < $limit",
-            ("$bot", botId), ("$day", day.ToString("O")), ("$limit", limit)) == 1;
+            "UPDATE call_counts SET used = used + 1, last_at = $at WHERE bot_id = $bot AND local_date = $day AND used < $limit",
+            ("$bot", botId), ("$day", day.ToString("O")), ("$limit", limit), ("$at", at)) == 1;
     });
+
+    public CallsToday Calls(Guid botId, DateOnly day) => database.Query(
+        "SELECT used, last_at FROM call_counts WHERE bot_id = $bot AND local_date = $day",
+        row => new CallsToday(row.GetInt32(0), row.TextOrNull(1) is { } at ? Database.Time(at) : null),
+        ("$bot", botId), ("$day", day.ToString("O"))).SingleOrDefault() ?? new(0, null);
 
     internal static void Insert(SqliteConnection connection, WakeUp wakeUp) => connection.Execute(
         "INSERT INTO wake_ups (id, bot_id, origin, state, dedupe_key, created_at, message_id, changes) "

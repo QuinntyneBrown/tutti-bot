@@ -1,0 +1,3 @@
+ALTER TABLE bots ADD COLUMN running_stall_minutes INTEGER NOT NULL DEFAULT 30;
+ALTER TABLE bots ADD COLUMN queued_stall_minutes INTEGER NOT NULL DEFAULT 10;
+ALTER TABLE call_counts ADD COLUMN last_at TEXT;

@@ -53,6 +53,7 @@ for each application's address.
 | `src/tutti-bot-web/projects/components/src/lib/lockup/lockup.spec.ts` | `54d29aebbaf9` | Expects the accessible name "Tutti Bot". |
 | `src/tutti-bot-web/projects/components/src/lib/mark/mark.html` | `7fae78007f28` | Product name: the accessible name is "Tutti Bot". |
 | `src/tutti-bot-web/projects/components/src/lib/mark/mark.spec.ts` | `6769228768c4` | Expects the accessible name "Tutti Bot". |
+| `src/tutti-bot-web/projects/components/src/lib/number-field/number-field.ts` | `4e4d28a80ff7` | A form can put the focus on the field it refuses. |
 | `src/tutti-bot-web/projects/components/src/lib/public-feedback.ts` | `5fa07b8f98ba` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps`. Tutti’s design system defines `.inline-status` and its library had no component for it; Tutti Bot’s mocks use it on most screens. Tutti’s design system defines `.disclosure` and its library had no component for it; Tutti Bot’s mocks use it |
 | `src/tutti-bot-web/projects/components/src/lib/settings-layout/settings-layout.ts` | `a915bcedc2cc` | Product name: the default home link label is "Tutti Bot home". |
 | `src/tutti-bot-web/projects/components/src/lib/step-item/step-item.html` | `576705d98001` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |

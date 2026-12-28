@@ -1,0 +1,63 @@
+<section tutti-card heading="Limits" [headingLevel]="2">
+  <div class="limits-form">
+    <tutti-progress label="Calls used today" [value]="used()" [max]="most()" />
+    <tutti-form-row>
+      <tutti-form-field
+        label="Calls a day"
+        help="0 to 2,000. Retries count. Resets at midnight."
+        [error]="form().dailyCalls().errors()[0]?.message ?? ''"
+      >
+        <tutti-number-field
+          [formField]="form().dailyCalls"
+          (badInputChange)="form().dailyCalls().value.set(null)"
+        />
+      </tutti-form-field>
+      <tutti-form-field
+        label="Steps per wake-up"
+        help="1 to 20."
+        [error]="form().stepsPerWakeUp().errors()[0]?.message ?? ''"
+      >
+        <tutti-number-field
+          [formField]="form().stepsPerWakeUp"
+          (badInputChange)="form().stepsPerWakeUp().value.set(null)"
+        />
+      </tutti-form-field>
+    </tutti-form-row>
+  </div>
+</section>
+<section tutti-card heading="Checks" [headingLevel]="2">
+  <div class="limits-form">
+    <tutti-form-row layout="3">
+      <tutti-form-field
+        label="Check every (minutes)"
+        help="1 to 60."
+        [error]="form().heartbeatMinutes().errors()[0]?.message ?? ''"
+      >
+        <tutti-number-field
+          [formField]="form().heartbeatMinutes"
+          (badInputChange)="form().heartbeatMinutes().value.set(null)"
+        />
+      </tutti-form-field>
+      <tutti-form-field
+        label="Running job is stalled after (min)"
+        help="5 to 240."
+        [error]="form().runningStallMinutes().errors()[0]?.message ?? ''"
+      >
+        <tutti-number-field
+          [formField]="form().runningStallMinutes"
+          (badInputChange)="form().runningStallMinutes().value.set(null)"
+        />
+      </tutti-form-field>
+      <tutti-form-field
+        label="Queued job is stalled after (min)"
+        help="1 to 240."
+        [error]="form().queuedStallMinutes().errors()[0]?.message ?? ''"
+      >
+        <tutti-number-field
+          [formField]="form().queuedStallMinutes"
+          (badInputChange)="form().queuedStallMinutes().value.set(null)"
+        />
+      </tutti-form-field>
+    </tutti-form-row>
+  </div>
+</section>

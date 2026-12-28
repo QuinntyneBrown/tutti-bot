@@ -29,6 +29,8 @@ test('the owner chooses the folders that a bot watches', async ({ page }) => {
     await limits.addFolder(school);
     await expect(limits.newFolder).toHaveAccessibleDescription('The folder wasn’t checked. Try again.');
     await limits.addFolderButton.click();
+    // The field takes no other path while one is checked.
+    await expect(limits.folders).toHaveText([school]);
     await limits.addFolder(household);
     await expect(limits.folders).toHaveText([household, school]);
     await limits.addFolder(school);

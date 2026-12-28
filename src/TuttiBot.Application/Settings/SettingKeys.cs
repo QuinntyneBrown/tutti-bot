@@ -19,6 +19,9 @@ public static class SettingKeys
     /// <summary>When Tutti last answered, to the minute.</summary>
     public const string EngineReadAt = "engine.read-at";
 
+    /// <summary>How many hours a request waits for the owner.</summary>
+    public const string ApprovalLifetime = "approvals.lifetime-hours";
+
     /// <summary>The ID of the bot that gets what is addressed to none.</summary>
     public const string DefaultBot = "bots.default";
 

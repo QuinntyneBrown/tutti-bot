@@ -31,6 +31,14 @@ public sealed class BotService(IBotStore bots, ChangeFeed changes)
         return edited;
     }
 
+    /// <returns>Null when there is no such bot.</returns>
+    public Bot? Limit(Guid id, BotLimits limits)
+    {
+        bots.SaveLimits(id, limits);
+        changes.Publish("bots", id);
+        return bots.Find(id);
+    }
+
     /// <summary>The store refuses a used name too; here it is said together with the other fields to fix.</summary>
     private void Check(Guid? id, string? name, string? purpose, string? agentsFile)
     {

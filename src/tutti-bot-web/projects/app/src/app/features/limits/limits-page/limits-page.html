@@ -1,11 +1,33 @@
-<app-bot-setup current="limits" [botId]="botId()" [bot]="bot">
-  @if (stored.hasValue() && storedFolders.hasValue()) {
+<app-bot-setup current="limits" [botId]="botId()" [bot]="bot" [subtitle]="subtitle()">
+  @if (limits.hasValue() && stored.hasValue() && storedFolders.hasValue()) {
+    @if (reachedAt(); as time) {
+      <tutti-banner tone="warning">
+        {{ botName() }} reached today’s call limit at {{ time }}. Held wake-ups run after local
+        midnight. “How’s it going?” still answers.
+      </tutti-banner>
+    }
     <form tutti-form (submit)="save()">
-      @if (failed()) {
+      @if (failed() === 'some') {
+        <tutti-inline-message tone="danger" lead="Not all was saved.">
+          What you changed is still here. Try again.
+        </tutti-inline-message>
+      } @else if (failed()) {
         <tutti-inline-message tone="danger" lead="Not saved.">
           The old limits still apply. Try again.
         </tutti-inline-message>
+      } @else if (refused()) {
+        <tutti-inline-message
+          tone="danger"
+          [lead]="refused() === 1 ? 'Fix 1 field.' : 'Fix ' + refused() + ' fields.'"
+        >
+          Nothing was saved.
+        </tutti-inline-message>
       }
+      <app-limits-form
+        [form]="form"
+        [used]="limits.value().used"
+        [most]="limits.value().dailyCalls"
+      />
       <app-research-times [botName]="botName()" [(times)]="times" [readonly]="saving()" />
       <app-watched-folders [botName]="botName()" [(folders)]="folders" [readonly]="saving()" />
       <tutti-form-actions>
@@ -29,7 +51,7 @@
         </button>
       </tutti-form-actions>
     </form>
-  } @else if (stored.error() || storedFolders.error()) {
+  } @else if (limits.error() || stored.error() || storedFolders.error()) {
     <tutti-inline-message tone="danger" lead="Limits didn’t load.">
       The host returned an error. Nothing was changed.
     </tutti-inline-message>

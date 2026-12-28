@@ -8,7 +8,7 @@ import { type FieldErrors } from './field-errors';
  */
 export function refusedFields(
   error: HttpErrorResponse,
-  fields: Readonly<Record<string, FieldTree<string>>>,
+  fields: Readonly<Record<string, FieldTree<string> | FieldTree<number | null>>>,
 ): ValidationError.WithFieldTree[] | undefined {
   const said: FieldErrors | undefined = error.status === 400 ? error.error?.errors : undefined;
   if (!said) return undefined;
