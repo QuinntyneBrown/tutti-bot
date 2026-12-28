@@ -1,6 +1,6 @@
 # 006 Install on Windows
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ Preview and install; Tutti Bot then starts at sign-in.
 
 ## Acceptance criteria
 
-- [ ] [087 Install on Windows](087-install-on-windows.md)
+- [x] [087 Install on Windows](087-install-on-windows.md)
 
 ## Notes
 

@@ -32,11 +32,12 @@ complete. `--dry-run` lists the parts and writes nothing.
 | --- | --- |
 | `-DryRun` | List files, the task and settings; change nothing |
 | `-InstallDir`, `-DataDir` | Default `%LOCALAPPDATA%\Programs\TuttiBot` and `%LOCALAPPDATA%\TuttiBot` |
+| `-TuttiPath <file or folder>` | Where Tutti is, if its task has another name |
 | `-Scheduler <command>` | Stand-in for `schtasks.exe`, used by tests |
 | `-Uninstall`, `-RemoveData` | Remove task and program; also remove data and stored secrets |
 
 The task `Tutti Bot` triggers at the user's logon with `InteractiveToken` and `LeastPrivilege` and starts
-`TuttiBot.Host.exe`. It restarts the host after a failure. No step asks for elevation.
+`TuttiBot.Host.exe run --hidden`, which hides its console window. It restarts the host after a failure. No step asks for elevation.
 
 **macOS** — `installer/macos/install.sh` with `--dry-run`, `--install-dir`, `--data-dir`, `--launch-agents`,
 `--launchctl <command>`, `--tutti <file or folder>`, `--uninstall` and `--remove-data`. It writes

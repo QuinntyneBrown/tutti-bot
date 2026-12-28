@@ -1,30 +1,22 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { chmod, cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { chmod, mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { everything, releasePackage, seal, write } from './lib/release-package.mjs';
 
 const installer = fileURLToPath(new URL('../installer/macos', import.meta.url));
 const uid = process.getuid?.();
 const skip = process.platform === 'win32' && 'bash is not part of Windows';
-
-async function write(path, text) {
-  await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, text);
-}
 
 /** An unpacked package of synthetic files, a home folder with Tutti's agent and a launchctl that only records. */
 async function setUp(t) {
   const folder = await mkdtemp(join(tmpdir(), 'tutti-bot-macos-'));
   t.after(() => rm(folder, { recursive: true, force: true }));
   const [unpacked, home] = [join(folder, 'package'), join(folder, 'home & co')];
-  await cp(installer, join(unpacked, 'installer'), { recursive: true });
-  await write(join(unpacked, 'TuttiBot.Host'), 'host');
-  await write(join(unpacked, 'sidecar/sidecar.js'), 'sidecar');
-  await seal(unpacked);
+  await releasePackage(unpacked, 'osx-arm64', installer, 'TuttiBot.Host');
   const agents = join(home, 'Library/LaunchAgents');
   await write(join(agents, 'to.tutti.node.plist'), 'Tutti');
   const launchctl = join(folder, 'launchctl');
@@ -45,19 +37,6 @@ async function setUp(t) {
     },
   };
 }
-
-/** Writes the manifest as scripts/package.mjs does. */
-async function seal(folder) {
-  const files = [];
-  for (const entry of await readdir(folder, { recursive: true, withFileTypes: true })) {
-    const path = join(entry.parentPath, entry.name);
-    if (entry.isDirectory() || entry.name === 'manifest.json') continue;
-    files.push({ path: path.slice(folder.length + 1), sha256: createHash('sha256').update(await readFile(path)).digest('hex') });
-  }
-  await writeFile(join(folder, 'manifest.json'), JSON.stringify({ platform: 'osx-arm64', files }));
-}
-
-const everything = async (folder) => (await readdir(folder, { recursive: true })).sort();
 
 // Traces to: L2-056
 test('a dry run lists every file and changes nothing', { skip }, async (t) => {
@@ -86,7 +65,7 @@ test('the agent starts the host at sign-in as this user, and a second run leaves
   await write(join(mac.data, 'tutti-bot.db'), 'data');
   await write(join(mac.unpacked, 'TuttiBot.Host'), 'newer host');
   await rm(join(mac.unpacked, 'sidecar'), { recursive: true });
-  await seal(mac.unpacked);
+  await seal(mac.unpacked, 'osx-arm64');
   assert.equal(mac.run().status, 0);
 
   const agent = await readFile(plist, 'utf8');

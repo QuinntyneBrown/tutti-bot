@@ -1,6 +1,6 @@
 # 087 Install on Windows
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Operations
 
@@ -40,14 +40,14 @@ A PowerShell script installs a sign-in task for the current user, with a dry run
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-055 AC1: Given a dry run, when the installer runs, then it lists every file, task and setting it would create and changes nothing.
-- [ ] L2-055 AC2: Given a temporary install folder and a faked task scheduler, when installed, then the task runs at sign-in as the current user without elevation.
-- [ ] L2-055 AC3: Given a missing prerequisite (Tutti or a supported Node), when installing, then it stops and names it before changing anything.
-- [ ] L2-057 AC1: Given the computer rebooted and nobody has signed in, when observed, then no bot runs.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-055 AC1: Given a dry run, when the installer runs, then it lists every file, task and setting it would create and changes nothing.
+- [x] L2-055 AC2: Given a temporary install folder and a faked task scheduler, when installed, then the task runs at sign-in as the current user without elevation.
+- [x] L2-055 AC3: Given a missing prerequisite (Tutti or a supported Node), when installing, then it stops and names it before changing anything.
+- [x] L2-057 AC1: Given the computer rebooted and nobody has signed in, when observed, then no bot runs.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 27 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

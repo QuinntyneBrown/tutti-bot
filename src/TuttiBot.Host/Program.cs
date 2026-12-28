@@ -35,6 +35,11 @@ if (command != "run")
     return 1;
 }
 
+if (OperatingSystem.IsWindows() && args.Contains("--hidden"))
+{
+    ConsoleWindow.Hide();
+}
+
 try
 {
     var app = await TuttiBotHost.StartAsync(options);
