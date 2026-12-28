@@ -1,6 +1,6 @@
 # 015 Decline an action
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ Refuse a request so that nothing runs.
 
 ## Acceptance criteria
 
-- [ ] [114 Decline a request](114-decline-a-request.md)
+- [x] [114 Decline a request](114-decline-a-request.md)
 
 ## Notes
 

@@ -14,7 +14,7 @@
 | Get research at set times | At chosen times, the bot reads the web and reports. | 1 d | 100% |
 | Be remembered by a bot | The bot keeps facts and preferences, then recalls them. | 5 d | 100% |
 | Withstand hostile content | A page's hidden instructions cannot act without your approval. | 4 d | 100% |
-| Decline an action | Refuse a request so that nothing runs. | 0.5 d | 0% |
+| Decline an action | Refuse a request so that nothing runs. | 0.5 d | 100% |
 | Approve changed content again | Changed content voids the old approval and asks again. | 1 d | 0% |
 | Find a request expired | An unanswered request expires and can no longer run. | 1 d | 0% |
 | Send an email | Approve a drafted email; exactly that content is sent. | 2 d | 0% |

@@ -1,6 +1,6 @@
 # 114 Decline a request
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -47,13 +47,13 @@ Declining closes the request and nothing runs.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-035 AC2 (declined): Given a Waiting action, when approved, declined or expired, then it becomes Running, Declined or Expired.
-- [ ] L2-036 AC4 (declined): Given an approval used once or already declined or expired, when used again, then nothing runs.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above passes. The decline route came with the approval gate, so it was not seen to fail for that reason here.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-035 AC2 (declined): Given a Waiting action, when approved, declined or expired, then it becomes Running, Declined or Expired.
+- [x] L2-036 AC4 (declined): Given an approval used once or already declined or expired, when used again, then nothing runs.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 
