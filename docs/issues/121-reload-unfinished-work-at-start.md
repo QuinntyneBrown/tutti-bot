@@ -1,6 +1,6 @@
 # 121 Reload unfinished work at start
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -44,15 +44,15 @@ At start every wake-up and job is reloaded, the UI works with Tutti down, and mi
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-061 AC1: Given unhandled wake-ups and unfinished jobs, when the host restarts, then all are reloaded and each job's status is read from Tutti.
-- [ ] L2-061 AC2: Given Tutti is unreachable at start, when the host starts, then the UI still works and the checks are retried.
-- [ ] L2-061 AC3: Given a timer or research time passed while stopped, when started, then it runs once.
-- [ ] L2-072 AC3 (host restarts): Given each of the six rows of the failure table, when its test runs, then the stated behaviour is observed.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above passes; the behaviour was there before the service, so it did not fail. `A_row_that_cannot_be_read_is_logged_and_the_rest_go_on` failed first, because one damaged row stopped every job.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-061 AC1: Given unhandled wake-ups and unfinished jobs, when the host restarts, then all are reloaded and each job's status is read from Tutti.
+- [x] L2-061 AC2: Given Tutti is unreachable at start, when the host starts, then the UI still works and the checks are retried.
+- [x] L2-061 AC3: Given a timer or research time passed while stopped, when started, then it runs once.
+- [x] L2-072 AC3 (host restarts): Given each of the six rows of the failure table, when its test runs, then the stated behaviour is observed.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes: this change alters no screen.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 24 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

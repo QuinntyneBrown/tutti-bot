@@ -3,9 +3,7 @@ using System.Reflection;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Connections;
 using TuttiBot.Application;
-using TuttiBot.Application.Actions;
 using TuttiBot.Application.Secrets;
-using TuttiBot.Application.Wake;
 using TuttiBot.Host.Security;
 using TuttiBot.Host.Ui;
 using TuttiBot.Infrastructure.Data;
@@ -35,9 +33,6 @@ public static class TuttiBotHost
 
             app = Build(options, folder, replace);
             app.Services.GetRequiredService<MigrationRunner>().Run();
-            app.Services.GetRequiredService<WakeQueue>().Reload(app.Services.GetRequiredService<IWakeStore>());
-            app.Services.GetRequiredService<ApprovalExpiry>().Run();
-            app.Services.GetRequiredService<ApprovalService>().Resume();
             app.Lifetime.ApplicationStopped.Register(held.Dispose);
             await app.StartAsync();
             StartupError.Clear(folder.Path);

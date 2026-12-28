@@ -17,7 +17,7 @@ public sealed class SqliteApprovalStore(Database database, TimeProvider clock) :
         Columns + " WHERE p.action_id = $action AND p.state = 'Pending'", Read, ("$action", actionId)).SingleOrDefault();
 
     public IReadOnlyList<ApprovalRequest> Pending() =>
-        database.Query(Columns + " WHERE p.state = 'Pending' ORDER BY p.rowid DESC", Read);
+        database.QueryReadable("approvals", Columns + " WHERE p.state = 'Pending' ORDER BY p.rowid DESC", Read);
 
     public IReadOnlyList<ApprovalRequest> Expired(DateTimeOffset since) => database.Query(
         Columns + " WHERE p.state = 'Expired' AND p.expires_at >= $since ORDER BY p.expires_at DESC", Read, ("$since", since));
@@ -25,7 +25,8 @@ public sealed class SqliteApprovalStore(Database database, TimeProvider clock) :
     public ActionContent? Approved(Guid actionId) => database.Query(
         Columns + " WHERE p.action_id = $action AND p.state = 'Approved'", Read, ("$action", actionId)).SingleOrDefault()?.Content;
 
-    public IReadOnlyList<BotAction> ApprovedAndRunning() => database.Query(
+    public IReadOnlyList<BotAction> ApprovedAndRunning() => database.QueryReadable(
+        "actions",
         SqliteActionStore.Columns + " WHERE state = 'Running' AND id IN (SELECT action_id FROM approvals WHERE state = 'Approved') "
         + "ORDER BY rowid", SqliteActionStore.Read);
 

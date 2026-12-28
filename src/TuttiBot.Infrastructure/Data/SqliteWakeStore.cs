@@ -14,17 +14,19 @@ public sealed class SqliteWakeStore(Database database) : IWakeStore
     public WakeUp? Find(Guid id) => database.Query(Columns + " WHERE id = $id", Read, ("$id", id)).SingleOrDefault();
 
     public IReadOnlyList<WakeUp> Open() =>
-        database.Query(Columns + " WHERE state IN ('Pending', 'Handling') ORDER BY rowid", Read);
+        database.QueryReadable("wake_ups", Columns + " WHERE state IN ('Pending', 'Handling') ORDER BY rowid", Read);
 
-    public WakeUp? LastFromOwner(Guid botId) => database.Query(
+    public WakeUp? LastFromOwner(Guid botId) => database.QueryReadable(
+        "wake_ups",
         Columns + " WHERE bot_id = $bot AND origin = 'Message' ORDER BY rowid DESC LIMIT 1", Read, ("$bot", botId)).SingleOrDefault();
 
-    public WakeUp? OfReply(Guid messageId) => database.Query(
+    public WakeUp? OfReply(Guid messageId) => database.QueryReadable(
+        "wake_ups",
         Columns + " WHERE id = (SELECT a.wake_up_id FROM messages m JOIN actions a ON a.id = m.action_id WHERE m.id = $message)",
         Read, ("$message", messageId)).SingleOrDefault();
 
     public IReadOnlyList<WakeUp> Held(HeldReason reason) =>
-        database.Query(Columns + " WHERE state = 'Held' AND held_reason = $reason ORDER BY rowid", Read, ("$reason", reason));
+        database.QueryReadable("wake_ups", Columns + " WHERE state = 'Held' AND held_reason = $reason ORDER BY rowid", Read, ("$reason", reason));
 
     public void SetState(Guid id, WakeState state, HeldReason? reason = null, DateOnly? heldOn = null) => database.Execute(
         "UPDATE wake_ups SET state = $state, held_reason = $reason, held_on = $on WHERE id = $id",

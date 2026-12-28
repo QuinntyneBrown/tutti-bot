@@ -35,14 +35,16 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
     public EngineRequest? FindForAction(Guid actionId) => database.Query(
         Columns + " WHERE action_id = $action ORDER BY attempt DESC LIMIT 1", Read, ("$action", actionId)).SingleOrDefault();
 
-    public IReadOnlyList<EngineRequest> DueToSend(DateTimeOffset now) => database.Query(
+    public IReadOnlyList<EngineRequest> DueToSend(DateTimeOffset now) => database.QueryReadable(
+        "engine_requests",
         Columns + " WHERE state IN ('Saved', 'Sending', 'Unknown') AND withdrawn = 0 AND (next_try_at IS NULL OR next_try_at <= $now) ORDER BY rowid",
         Read, ("$now", now));
 
-    public IReadOnlyList<EngineRequest> Withdrawn() => database.Query(
+    public IReadOnlyList<EngineRequest> Withdrawn() => database.QueryReadable(
+        "engine_requests",
         Columns + " WHERE withdrawn = 1 AND state IN ('Saved', 'Sending', 'Unknown', 'Accepted') ORDER BY rowid", Read);
 
-    public IReadOnlyList<EngineRequest> Accepted() => database.Query(Columns + " WHERE state = 'Accepted' ORDER BY rowid", Read);
+    public IReadOnlyList<EngineRequest> Accepted() => database.QueryReadable("engine_requests", Columns + " WHERE state = 'Accepted' ORDER BY rowid", Read);
 
     public void Save(EngineRequest request) => database.Execute(
         "UPDATE engine_requests SET state = $state, body = CASE WHEN withdrawn THEN '' ELSE $body END, job_id = $job, first_sent_at = $first, next_try_at = $next, "
@@ -56,7 +58,8 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
         ("$started", request.StartedAt), ("$problem", request.Problem),
         ("$event", request.LastEventId), ("$output", request.LastOutputAt), ("$reason", request.WaitingReason));
 
-    public IReadOnlyList<EngineRequest> Unhandled() => database.Query(
+    public IReadOnlyList<EngineRequest> Unhandled() => database.QueryReadable(
+        "engine_requests",
         Columns + " WHERE state IN ('Succeeded', 'Failed', 'Cancelled', 'Refused') AND handled_at IS NULL ORDER BY rowid", Read);
 
     public void MarkHandled(Guid id, DateTimeOffset at) => database.Execute(
