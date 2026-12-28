@@ -24,7 +24,12 @@ public sealed class ApprovalEndpoints : IEndpointModule
         null => Results.NotFound(),
         { Accepted: true } => Results.Ok(View(answer.Request, bots)),
         _ => Results.Problem(
-            answer.Request.State == ApprovalState.Pending ? "The content changed after it was shown." : "This request is closed.",
+            answer.Request.State switch
+            {
+                ApprovalState.Pending => "The content changed after it was shown.",
+                ApprovalState.Expired => "This request expired, so nothing was done.",
+                _ => "This request is closed.",
+            },
             statusCode: StatusCodes.Status409Conflict,
             extensions: new Dictionary<string, object?> { ["request"] = View(answer.Request, bots) }),
     };

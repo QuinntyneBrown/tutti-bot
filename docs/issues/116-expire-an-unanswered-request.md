@@ -1,6 +1,6 @@
 # 116 Expire an unanswered request
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -45,14 +45,14 @@ A request older than its lifetime expires and can no longer run.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-037 AC1: Given a request made 24 hours ago, when the check runs, then it becomes Expired and the owner sees it as expired.
-- [ ] L2-037 AC2: Given an expired request, when an approval arrives, then nothing runs and the reply says it expired.
-- [ ] L2-037 AC3: Given expiry passed while the host was stopped, when the host starts, then the request is Expired before any approval is accepted.
-- [ ] L2-036 AC4 (expired): Given an approval used once or already declined or expired, when used again, then nothing runs.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-037 AC1: Given a request made 24 hours ago, when the check runs, then it becomes Expired and the owner sees it as expired.
+- [x] L2-037 AC2: Given an expired request, when an approval arrives, then nothing runs and the reply says it expired.
+- [x] L2-037 AC3: Given expiry passed while the host was stopped, when the host starts, then the request is Expired before any approval is accepted.
+- [x] L2-036 AC4 (expired): Given an approval used once or already declined or expired, when used again, then nothing runs.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

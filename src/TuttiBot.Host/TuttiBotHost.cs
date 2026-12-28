@@ -36,6 +36,7 @@ public static class TuttiBotHost
             app = Build(options, folder, replace);
             app.Services.GetRequiredService<MigrationRunner>().Run();
             app.Services.GetRequiredService<WakeQueue>().Reload(app.Services.GetRequiredService<IWakeStore>());
+            app.Services.GetRequiredService<ApprovalExpiry>().Run();
             app.Services.GetRequiredService<ApprovalService>().Resume();
             app.Lifetime.ApplicationStopped.Register(held.Dispose);
             await app.StartAsync();

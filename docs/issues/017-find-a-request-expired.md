@@ -18,7 +18,7 @@ An unanswered request expires and can no longer run.
 
 ## Acceptance criteria
 
-- [ ] [116 Expire an unanswered request](116-expire-an-unanswered-request.md)
+- [x] [116 Expire an unanswered request](116-expire-an-unanswered-request.md)
 - [ ] [117 Show expired requests](117-show-expired-requests.md)
 
 ## Notes
