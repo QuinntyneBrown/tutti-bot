@@ -27,6 +27,9 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
         Columns + " WHERE wake_up_id = $wake AND step = $step ORDER BY attempt DESC LIMIT 1", Read,
         ("$wake", wakeUpId), ("$step", step)).SingleOrDefault();
 
+    public EngineRequest? FindForAction(Guid actionId) => database.Query(
+        Columns + " WHERE action_id = $action ORDER BY attempt DESC LIMIT 1", Read, ("$action", actionId)).SingleOrDefault();
+
     public IReadOnlyList<EngineRequest> DueToSend(DateTimeOffset now) => database.Query(
         Columns + " WHERE state IN ('Saved', 'Sending', 'Unknown') AND (next_try_at IS NULL OR next_try_at <= $now) ORDER BY rowid",
         Read, ("$now", now));

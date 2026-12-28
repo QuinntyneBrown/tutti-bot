@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using Microsoft.Extensions.DependencyInjection;
 using TuttiBot.Application;
 using TuttiBot.Application.Engine;
+using TuttiBot.Application.Research;
 using TuttiBot.Domain.Engine;
 using TuttiBot.Host;
 using TuttiBot.Infrastructure.Data;
@@ -122,7 +123,12 @@ public sealed class JobResultTests : HostTest
     {
         var settings = new HostSettings { DataFolder = Folder.Path, Port = 0, PollInterval = TimeSpan.FromMilliseconds(50) };
         var host = await TestHosting.StartAsync(
-            settings, Tutti.Url, Tutti.Token, crash, services => services.AddSingleton<IJobResultHandler>(handler));
+            settings, Tutti.Url, Tutti.Token, crash, services =>
+            {
+                // In place of the real handler of research.
+                services.Remove(services.Single(service => service.ImplementationType == typeof(ResearchResultHandler)));
+                services.AddSingleton<IJobResultHandler>(handler);
+            });
         await host.SignInAsync();
         return host;
     }

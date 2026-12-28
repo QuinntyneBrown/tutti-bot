@@ -3,4 +3,7 @@ namespace TuttiBot.Application.Settings;
 public static class SettingKeys
 {
     public const string EngineAddress = "engine.address";
+
+    /// <summary>The CLI and date of the owner's containment check; research waits for it (L2-051).</summary>
+    public const string ContainmentCheck = "research.containment";
 }

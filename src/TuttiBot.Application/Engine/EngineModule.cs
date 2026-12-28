@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using TuttiBot.Application.Bots;
 
 namespace TuttiBot.Application.Engine;
 
@@ -7,6 +8,7 @@ public sealed class EngineModule : IServiceModule
     public void AddServices(IServiceCollection services)
     {
         services.AddSingleton<EngineStatus>();
+        services.AddSingleton<CallBudget>();
         services.AddSingleton<JobFactory>();
         services.AddSingleton<RequestPlanner>();
         services.AddSingleton<RequestSignals>();

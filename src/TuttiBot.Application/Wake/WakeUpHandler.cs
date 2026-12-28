@@ -8,7 +8,6 @@ using TuttiBot.Application.Think;
 using TuttiBot.Domain;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Domain.Bots;
-using TuttiBot.Domain.Chat;
 using TuttiBot.Domain.Engine;
 using TuttiBot.Domain.Wake;
 
@@ -18,14 +17,14 @@ namespace TuttiBot.Application.Wake;
 public sealed partial class WakeUpHandler(
     IWakeStore wakes,
     IBotStore bots,
-    IChatStore chats,
     IEngineRequestStore requests,
     RequestSignals signals,
     Thinker thinker,
     ActionGate gate,
     ChangeFeed changes,
     ICrashPoint crash,
-    TimeProvider clock,
+    CallBudget budget,
+    HostVoice voice,
     ILogger<WakeUpHandler> logger)
 {
     public async Task HandleAsync(Guid wakeUpId, CancellationToken stopping)
@@ -120,8 +119,8 @@ public sealed partial class WakeUpHandler(
             return null;
         }
 
-        var today = DateOnly.FromDateTime(clock.GetLocalNow().DateTime);
-        if (!wakes.TryReserveCall(bot.Id, today, bot.Limits.DailyCalls))
+        var today = budget.Today;
+        if (!budget.TryReserve(bot.Id))
         {
             wakes.SetState(wakeUp.Id, WakeState.Held, HeldReason.DailyLimit, today);
             Say(bot, "I’ve reached today’s limit, so I’ll answer after midnight.");
@@ -134,11 +133,7 @@ public sealed partial class WakeUpHandler(
         return request;
     }
 
-    private void Say(Bot bot, string text)
-    {
-        chats.Add(new Message(Guid.NewGuid(), bot.Id, Sender.Host, MessageChannel.Ui, text, clock.GetUtcNow()));
-        changes.Publish("messages", bot.Id);
-    }
+    private void Say(Bot bot, string text) => voice.Say(bot.Id, text);
 
     [LoggerMessage(1, LogLevel.Warning, "Asking again after request {RequestId} gave no usable answer")]
     private static partial void LogRetry(ILogger logger, Guid requestId);

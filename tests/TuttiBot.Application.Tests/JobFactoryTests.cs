@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.Extensions.Logging.Abstractions;
 using TuttiBot.Application.Changes;
+using TuttiBot.Application.Chat;
 using TuttiBot.Application.Engine;
 using TuttiBot.Application.Think;
 using TuttiBot.Domain.Chat;
@@ -21,7 +22,7 @@ public sealed class JobFactoryTests
     public JobFactoryTests()
     {
         signals = new RequestSignals(requests);
-        planner = new RequestPlanner(new JobFactory(), requests, chats, signals, changes, TimeProvider.System);
+        planner = new RequestPlanner(new JobFactory(), requests, new HostVoice(chats, changes, TimeProvider.System), signals, changes);
     }
 
     // Traces to: L2-028

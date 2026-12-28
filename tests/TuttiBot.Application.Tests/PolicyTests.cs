@@ -11,6 +11,7 @@ public sealed class PolicyTests : IActionStore, IActionLog, IPolicyStore, IActio
     private int runs;
 
     public string Kind => action.Kind;
+    public string Use => "";
     public bool SafeToRepeat => false;
 
     // Traces to: L2-034

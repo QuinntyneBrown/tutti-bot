@@ -1,6 +1,5 @@
 using TuttiBot.Application.Changes;
 using TuttiBot.Application.Chat;
-using TuttiBot.Domain.Chat;
 using TuttiBot.Domain.Engine;
 
 namespace TuttiBot.Application.Engine;
@@ -9,10 +8,9 @@ namespace TuttiBot.Application.Engine;
 public sealed class RequestPlanner(
     JobFactory jobs,
     IEngineRequestStore requests,
-    IChatStore chats,
+    HostVoice voice,
     RequestSignals signals,
-    ChangeFeed changes,
-    TimeProvider clock)
+    ChangeFeed changes)
 {
     /// <summary>
     /// The saved request, or null while an earlier one has no job yet or, when the prompt reads their results,
@@ -29,10 +27,7 @@ public sealed class RequestPlanner(
         requests.Add(request);
         if (request.State == RequestState.Refused)
         {
-            chats.Add(new Message(
-                Guid.NewGuid(), spec.BotId, Sender.Host, MessageChannel.Ui,
-                "I didn’t start that job, because it holds more text than one job can take.", clock.GetUtcNow()));
-            changes.Publish("messages", spec.BotId);
+            voice.Say(spec.BotId, "I didn’t start that job, because it holds more text than one job can take.");
         }
         else
         {

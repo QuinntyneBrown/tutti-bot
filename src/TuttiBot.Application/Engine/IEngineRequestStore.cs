@@ -11,6 +11,9 @@ public interface IEngineRequestStore
     /// <summary>The latest attempt of a wake-up's thinking step.</summary>
     EngineRequest? FindStep(Guid wakeUpId, int step);
 
+    /// <summary>The latest attempt of the job an action started.</summary>
+    EngineRequest? FindForAction(Guid actionId);
+
     /// <summary>Requests that have no job ID yet and are due to be sent, oldest first.</summary>
     IReadOnlyList<EngineRequest> DueToSend(DateTimeOffset now);
 

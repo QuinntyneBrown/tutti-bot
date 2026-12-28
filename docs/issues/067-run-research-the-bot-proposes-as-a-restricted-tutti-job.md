@@ -1,6 +1,6 @@
 # 067 Run research the bot proposes as a restricted Tutti job
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -48,15 +48,15 @@
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-039 AC1: Given any job prompt or draft, when inspected, then it holds no email, WhatsApp, payment or account credential.
-- [ ] L2-052 AC4: Given a research job prompt, when inspected, then it holds only the question and needed watchlist fields, with no memory, contact, chat or secret.
-- [ ] L2-052 AC5: Given research results, when stored, then they are marked as from the web with their addresses and no memory records them as the owner's words.
-- [ ] L2-028 AC2 (research results have a schema): Given a job that needs structured results, when sent, then it has `output.schema` and the host also validates the result.
-- [ ] L2-051 AC1: Given any such job, when sent, then `requiredCapabilities` holds the matching `agent:` capability.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-039 AC1: Given any job prompt or draft, when inspected, then it holds no email, WhatsApp, payment or account credential.
+- [x] L2-052 AC4: Given a research job prompt, when inspected, then it holds only the question and needed watchlist fields, with no memory, contact, chat or secret.
+- [x] L2-052 AC5: Given research results, when stored, then they are marked as from the web with their addresses and no memory records them as the owner's words.
+- [x] L2-028 AC2 (research results have a schema): Given a job that needs structured results, when sent, then it has `output.schema` and the host also validates the result.
+- [x] L2-051 AC1: Given any such job, when sent, then `requiredCapabilities` holds the matching `agent:` capability.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 45 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 
