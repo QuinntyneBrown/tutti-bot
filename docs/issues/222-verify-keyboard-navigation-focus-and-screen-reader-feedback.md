@@ -1,6 +1,6 @@
 # 222 Verify keyboard navigation, focus and screen reader feedback
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -20,26 +20,26 @@ Verify keyboard navigation, focus and screen reader feedback.
 
 ## Acceptance criteria
 
-- [ ] L2-065 AC1 — Given any screen, when used with only the keyboard, then every action including chat, approve, decline, correct and delete can be completed.
-- [ ] L2-065 AC2 — Given a dialog opens, when it is shown, then focus moves into it, stays there, Escape closes it and focus returns to the trigger.
-- [ ] L2-065 AC3 — Given any focused control, when shown, then the design system's focus ring is visible and not hidden behind other content.
-- [ ] L2-065 AC4 — Given a pointer target, when measured, then it is at least 24 by 24 CSS pixels.
-- [ ] L2-065 AC5 — Given viewport widths of 360 (XS), 576 (SM), 768 (MD), 992 (LG) and 1200 px (XL), when the owner uses the screens for this behaviour, then the page does not scroll sideways and every control is visible, unclipped and operable.
-- [ ] L2-067 AC1 — Given each screen, when an automated WCAG 2.2 AA checker runs in every state, then it reports no violation.
-- [ ] L2-067 AC2 — Given an invalid field, when submitted, then the error is in text, linked to the field and announced.
-- [ ] L2-067 AC3 — Given a new reply, approval request or failure, when it appears, then it is announced politely without moving focus.
-- [ ] L2-067 AC4 — Given viewport widths of 360 (XS), 576 (SM), 768 (MD), 992 (LG) and 1200 px (XL), when the owner uses the screens for this behaviour, then the page does not scroll sideways and every control is visible, unclipped and operable.
+- [x] L2-065 AC1 — Given any screen, when used with only the keyboard, then every action including chat, approve, decline, correct and delete can be completed.
+- [x] L2-065 AC2 — Given a dialog opens, when it is shown, then focus moves into it, stays there, Escape closes it and focus returns to the trigger.
+- [x] L2-065 AC3 — Given any focused control, when shown, then the design system's focus ring is visible and not hidden behind other content.
+- [x] L2-065 AC4 — Given a pointer target, when measured, then it is at least 24 by 24 CSS pixels.
+- [x] L2-065 AC5 — Given viewport widths of 360 (XS), 576 (SM), 768 (MD), 992 (LG) and 1200 px (XL), when the owner uses the screens for this behaviour, then the page does not scroll sideways and every control is visible, unclipped and operable.
+- [x] L2-067 AC1 — Given each screen, when an automated WCAG 2.2 AA checker runs in every state, then it reports no violation.
+- [x] L2-067 AC2 — Given an invalid field, when submitted, then the error is in text, linked to the field and announced.
+- [x] L2-067 AC3 — Given a new reply, approval request or failure, when it appears, then it is announced politely without moving focus.
+- [x] L2-067 AC4 — Given viewport widths of 360 (XS), 576 (SM), 768 (MD), 992 (LG) and 1200 px (XL), when the owner uses the screens for this behaviour, then the page does not scroll sideways and every control is visible, unclipped and operable.
 
 ## Definition of done
 
-- [ ] Check requirements and trace coverage.
-- [ ] Verify journey mapping.
-- [ ] Check affected Magic Patterns states.
-- [ ] Check HTML mocks in both themes.
-- [ ] Verify component and token reuse.
-- [ ] Review detailed design.
-- [ ] Demonstrate a failing acceptance test, implement and run npm test.
-- [ ] Update requirements, issue and epic.
+- [x] Check requirements and trace coverage.
+- [x] Verify journey mapping.
+- [x] Check affected Magic Patterns states.
+- [x] Check HTML mocks in both themes.
+- [x] Verify component and token reuse.
+- [x] Review detailed design.
+- [x] Demonstrate a failing acceptance test, implement and run npm test.
+- [x] Update requirements, issue and epic.
 
 ## Notes
 

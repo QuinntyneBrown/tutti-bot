@@ -1,6 +1,6 @@
 # 221 Check executable boundaries and solution layout
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -19,19 +19,19 @@ Check executable boundaries and solution layout.
 
 ## Acceptance criteria
 
-- [ ] L2-073 AC1 — Given the solution, when an architecture test runs, then Domain depends on no other project and Application does not depend on Infrastructure or Host.
-- [ ] L2-073 AC4 — Given C# and TypeScript files, when checked, then each declares one type.
+- [x] L2-073 AC1 — Given the solution, when an architecture test runs, then Domain depends on no other project and Application does not depend on Infrastructure or Host.
+- [x] L2-073 AC4 — Given C# and TypeScript files, when checked, then each declares one type.
 
 ## Definition of done
 
-- [ ] Check requirements and trace coverage.
-- [ ] Verify journey mapping.
-- [ ] Check affected Magic Patterns states.
-- [ ] Check HTML mocks in both themes.
-- [ ] Verify component and token reuse.
-- [ ] Review detailed design.
-- [ ] Demonstrate a failing acceptance test, implement and run npm test.
-- [ ] Update requirements, issue and epic.
+- [x] Check requirements and trace coverage.
+- [x] Verify journey mapping.
+- [x] Check affected Magic Patterns states.
+- [x] Check HTML mocks in both themes.
+- [x] Verify component and token reuse.
+- [x] Review detailed design.
+- [x] Demonstrate a failing acceptance test, implement and run npm test.
+- [x] Update requirements, issue and epic.
 
 ## Notes
 

@@ -22,7 +22,12 @@ async function settled(page: Page): Promise<void> {
     const frame = () => new Promise((done) => requestAnimationFrame(done));
     await frame();
     await frame();
-    const finite = document.getAnimations().filter((animation) => animation.effect?.getTiming().iterations !== Infinity);
+    // Force a style recalc so theme-switch transitions register before we await them.
+    void getComputedStyle(document.documentElement).backgroundColor;
+    const finite = document.getAnimations({ subtree: true }).filter((animation) => animation.effect?.getTiming().iterations !== Infinity);
     await Promise.all(finite.map((animation) => animation.finished.catch(() => undefined)));
+    await document.fonts.ready;
+    await new Promise((done) => setTimeout(done, 150));
+    await frame();
   });
 }

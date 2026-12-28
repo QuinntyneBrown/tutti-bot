@@ -1,6 +1,6 @@
 # 218 Preview removal and preserve owner data by default
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -20,19 +20,19 @@ Preview removal and preserve owner data by default.
 
 ## Acceptance criteria
 
-- [ ] L2-055 AC5 — Given uninstall, when run without the remove-data option, then the task and program files are removed and data remains.
-- [ ] L2-056 AC4 — Given an upgrade or uninstall, when run, then data is kept unless the owner asks to remove it.
+- [x] L2-055 AC5 — Given uninstall, when run without the remove-data option, then the task and program files are removed and data remains.
+- [x] L2-056 AC4 — Given an upgrade or uninstall, when run, then data is kept unless the owner asks to remove it.
 
 ## Definition of done
 
-- [ ] Check requirements and trace coverage.
-- [ ] Verify journey mapping.
-- [ ] Check affected Magic Patterns states.
-- [ ] Check HTML mocks in both themes.
-- [ ] Verify component and token reuse.
-- [ ] Review detailed design.
-- [ ] Demonstrate a failing acceptance test, implement and run npm test.
-- [ ] Update requirements, issue and epic.
+- [x] Check requirements and trace coverage.
+- [x] Verify journey mapping.
+- [x] Check affected Magic Patterns states.
+- [x] Check HTML mocks in both themes.
+- [x] Verify component and token reuse.
+- [x] Review detailed design.
+- [x] Demonstrate a failing acceptance test, implement and run npm test.
+- [x] Update requirements, issue and epic.
 
 ## Notes
 

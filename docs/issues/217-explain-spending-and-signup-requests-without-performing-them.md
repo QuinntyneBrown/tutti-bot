@@ -1,6 +1,6 @@
 # 217 Explain spending and signup requests without performing them
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -20,19 +20,19 @@ Explain spending and signup requests without performing them.
 
 ## Acceptance criteria
 
-- [ ] L2-034 AC1 — Given the default policy of ADR 0010, when a bot proposes `email.send`, `money.spend` or `account.signup`, then it asks.
-- [ ] L2-039 AC3 — Given `money.spend` or `account.signup` is approved, when no handler exists, then the action is Failed stating that nothing can carry it out, and nothing is spent or signed up.
+- [x] L2-034 AC1 — Given the default policy of ADR 0010, when a bot proposes `email.send`, `money.spend` or `account.signup`, then it asks.
+- [x] L2-039 AC3 — Given `money.spend` or `account.signup` is approved, when no handler exists, then the action is Failed stating that nothing can carry it out, and nothing is spent or signed up.
 
 ## Definition of done
 
-- [ ] Check requirements and trace coverage.
-- [ ] Verify journey mapping.
-- [ ] Check affected Magic Patterns states.
-- [ ] Check HTML mocks in both themes.
-- [ ] Verify component and token reuse.
-- [ ] Review detailed design.
-- [ ] Demonstrate a failing acceptance test, implement and run npm test.
-- [ ] Update requirements, issue and epic.
+- [x] Check requirements and trace coverage.
+- [x] Verify journey mapping.
+- [x] Check affected Magic Patterns states.
+- [x] Check HTML mocks in both themes.
+- [x] Verify component and token reuse.
+- [x] Review detailed design.
+- [x] Demonstrate a failing acceptance test, implement and run npm test.
+- [x] Update requirements, issue and epic.
 
 ## Notes
 

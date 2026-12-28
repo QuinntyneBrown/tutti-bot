@@ -8,7 +8,7 @@
 | Install on Windows | Preview and install; Tutti Bot then starts at sign-in. | 1 d | 0% |
 | Sign in to Tutti Bot | Open a single-use link and reach every screen. | 1 d | 0% |
 | Connect to Tutti | Enter Tutti's token and accept where your data goes. | 3 d | 0% |
-| Set up restricted agent profiles | Configure both Tutti profiles and record the containment check. | 2 d | 0% |
+| Set up restricted agent profiles | Configure both Tutti profiles and record the containment check. | 2 d | 100% |
 | Create or rename a bot | Name a bot, say what it is for, rename later. | 1 d | 0% |
 | Give a bot direction | Set its standing instructions and goals for later work. | 3.5 d | 0% |
 | Get research at set times | At chosen times, the bot reads the web and reports. | 0.25 d | 100% |
@@ -46,17 +46,17 @@
 | Check Tutti Bot's health | See what is down, when checked, and reply delays. | 5 d | 100% |
 | Have photos edited | The bot edits copies and reports if originals changed. | 2 d | 100% |
 | Approve a general job | Approve an open-ended Tutti job the bot proposes. | 2 d | 100% |
-| Use by keyboard or screen reader | Complete every task with visible focus and announced changes. | 3 d | 0% |
-| Use in a narrow or zoomed window | Every screen reflows without sideways scrolling or hidden controls. | 3 d | 0% |
+| Use by keyboard or screen reader | Complete every task with visible focus and announced changes. | 3 d | 100% |
+| Use in a narrow or zoomed window | Every screen reflows without sideways scrolling or hidden controls. | 3 d | 100% |
 | Recover an expired sign-in | Get a new link after use, expiry or long idleness. | 1 d | 100% |
 | Replace a rejected Tutti token | Sending pauses until you enter a new token. | 1 d | 100% |
 | Catch up after memory indexing fails | Messages are kept and indexed when the model returns. | 3 d | 100% |
 | Resolve an uncertain job send | Decide whether to resend a job Tutti may already have. | 2 d | 100% |
 | Upgrade Tutti Bot | Keep data; a failed database change leaves it intact. | 2 d | 100% |
-| Fix a failed start | Learn the port is taken or a copy already runs. | 1 d | 0% |
+| Fix a failed start | Learn the port is taken or a copy already runs. | 1 d | 100% |
 | Delete a bot | Erase its private data and end its unfinished work. | 3 d | 100% |
 | Handle an unavailable credential store | The affected feature stops with a reason; no secret leaks. | 1 d | 100% |
-| Choose a light or dark theme | Follow the system theme or keep your own choice. | 3 d | 0% |
-| Request spending or a sign-up | Approve it, then learn nothing can carry it out. | 1 d | 0% |
-| Uninstall Tutti Bot | Remove the program, keeping your data unless asked otherwise. | 2 d | 0% |
-| Let Tutti hold schedules and workflows | Grant Tutti's permission; bots behave as before (full release). | 2 d | 0% |
+| Choose a light or dark theme | Follow the system theme or keep your own choice. | 3 d | 100% |
+| Request spending or a sign-up | Approve it, then learn nothing can carry it out. | 1 d | 100% |
+| Uninstall Tutti Bot | Remove the program, keeping your data unless asked otherwise. | 2 d | 100% |
+| Let Tutti hold schedules and workflows | Grant Tutti's permission; bots behave as before (full release). | 2 d | 100% |
