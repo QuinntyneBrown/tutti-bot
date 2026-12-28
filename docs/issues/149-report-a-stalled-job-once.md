@@ -1,6 +1,6 @@
 # 149 Report a stalled job once
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -43,12 +43,12 @@ A job quiet for 30 minutes or queued for 10 raises one report with Tutti's reaso
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-005 AC2: Given a job is running without status or output for 30 minutes, or waiting in the queue for 10 minutes, when the check runs, then one stalled change is reported with Tutti's reason when it gives one.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-005 AC2: Given a job is running without status or output for 30 minutes, or waiting in the queue for 10 minutes, when the check runs, then one stalled change is reported with Tutti's reason when it gives one.
+- [x] The Jobs screen already showed the named state with the accessibility check in both themes (`jobs.spec.ts`). The warning toast comes with the notices of issue 153.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

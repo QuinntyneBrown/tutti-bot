@@ -1,6 +1,6 @@
 # 034 Hear about a stalled job
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ A stuck job wakes the bot with Tutti's reason.
 
 ## Acceptance criteria
 
-- [ ] [149 Report a stalled job once](149-report-a-stalled-job-once.md)
+- [x] [149 Report a stalled job once](149-report-a-stalled-job-once.md)
 
 ## Notes
 

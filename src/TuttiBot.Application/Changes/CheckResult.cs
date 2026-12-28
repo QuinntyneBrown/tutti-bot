@@ -1,3 +1,4 @@
+using TuttiBot.Domain.Chat;
 using TuttiBot.Domain.Wake;
 
 namespace TuttiBot.Application.Changes;
@@ -7,6 +8,12 @@ public sealed record CheckResult(IReadOnlyList<DetectedChange> Changes, string M
 {
     /// <summary>When watched items are checked next, saved with the marker.</summary>
     public IReadOnlyDictionary<Guid, DateTimeOffset> NextChecks { get; init; } = new Dictionary<Guid, DateTimeOffset>();
+
+    /// <summary>The requests whose jobs are reported as stalled now.</summary>
+    public IReadOnlyList<Guid> StalledJobs { get; init; } = [];
+
+    /// <summary>What the host tells the owner itself, without a wake-up.</summary>
+    public IReadOnlyList<Message> Notices { get; init; } = [];
 
     /// <summary>The files that are new no more.</summary>
     public IReadOnlyList<FoundFile> SeenFiles { get; init; } = [];

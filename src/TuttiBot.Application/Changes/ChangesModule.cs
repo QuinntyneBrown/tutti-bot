@@ -12,5 +12,6 @@ public sealed class ChangesModule : IServiceModule
         services.AddSingleton<CheckRunner>();
         services.AddSingleton<CheckSignals>();
         services.AddSingleton<ICheck, JobEndedCheck>();
+        services.AddSingleton<ICheck, StalledJobCheck>();
     }
 }

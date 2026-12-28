@@ -11,6 +11,7 @@ public sealed partial class CheckRunner(
     IEnumerable<ICheck> checks,
     ICheckMarkerStore markers,
     WakeQueue queue,
+    ChangeFeed feed,
     ICrashPoint crash,
     TimeProvider clock,
     ILogger<CheckRunner> logger)
@@ -65,6 +66,11 @@ public sealed partial class CheckRunner(
         if (wakeUp is not null)
         {
             queue.Enqueue(wakeUp);
+        }
+
+        if (results.Values.Any(result => result.Notices.Count > 0))
+        {
+            feed.Publish("messages", bot.Id);
         }
     }
 

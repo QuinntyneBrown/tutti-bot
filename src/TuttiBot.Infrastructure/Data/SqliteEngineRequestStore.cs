@@ -47,7 +47,8 @@ public sealed class SqliteEngineRequestStore(Database database, TimeProvider clo
     public IReadOnlyList<EngineRequest> Accepted() => database.QueryReadable("engine_requests", Columns + " WHERE state = 'Accepted' ORDER BY rowid", Read);
 
     public void Save(EngineRequest request) => database.Execute(
-        "UPDATE engine_requests SET state = $state, body = CASE WHEN withdrawn THEN '' ELSE $body END, job_id = $job, first_sent_at = $first, next_try_at = $next, "
+        "UPDATE engine_requests SET status_at = CASE WHEN $job IS NOT NULL AND (job_id IS NULL OR job_status <> $status OR job_attempt <> $jobAttempt) "
+        + "THEN $now ELSE status_at END, state = $state, body = CASE WHEN withdrawn THEN '' ELSE $body END, job_id = $job, first_sent_at = $first, next_try_at = $next, "
         + "send_failures = $failures, job_status = $status, job_attempt = $jobAttempt, waiting_message = $waiting, "
         + "result = CASE WHEN withdrawn THEN NULL ELSE $result END, queued_ms = $queued, run_ms = $run, job_ms = $total, started_at = $started, problem = $problem, "
         + "last_event_id = $event, last_output_at = $output, waiting_reason = $reason, waiting_until = $until WHERE id = $id",
@@ -56,7 +57,8 @@ public sealed class SqliteEngineRequestStore(Database database, TimeProvider clo
         ("$jobAttempt", request.JobAttempt), ("$waiting", request.WaitingMessage), ("$result", request.Result),
         ("$queued", request.QueuedMs), ("$run", request.RunMs), ("$total", request.JobMs),
         ("$started", request.StartedAt), ("$problem", request.Problem),
-        ("$event", request.LastEventId), ("$output", request.LastOutputAt), ("$reason", request.WaitingReason), ("$until", request.WaitingUntil));
+        ("$event", request.LastEventId), ("$output", request.LastOutputAt), ("$reason", request.WaitingReason), ("$until", request.WaitingUntil),
+        ("$now", clock.GetUtcNow()));
 
     public IReadOnlyList<EngineRequest> Unhandled() => database.QueryReadable(
         "engine_requests",

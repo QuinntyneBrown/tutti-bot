@@ -32,7 +32,9 @@ logged and leaves that marker unchanged.
 
 **Model jobs.** Thinking, extraction, comparison and minutes jobs belong to work that is already waiting for
 them. Their end raises no wake-up, or a bot would wake itself without limit. A stalled one raises an owner
-notice instead of a wake-up. Each handled end gets the next `handled_number`, and the marker of `JobEndedCheck`
+notice instead of a wake-up. Its notice and `stall_reported_at` are saved in the same transaction as the markers. Queue
+time and silence count from `status_at`, when the host learned of the status, and silence never from before the host
+started. Nothing is called stalled while Tutti does not answer (proposed by an agent). Each handled end gets the next `handled_number`, and the marker of `JobEndedCheck`
 is the last number it reported. `CheckSignals` has the check run as soon as an end was handled; after a stop the
 heartbeat finds it.
 
