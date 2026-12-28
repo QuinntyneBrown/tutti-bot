@@ -22,7 +22,19 @@ export class ReplyStatus {
     this.reply().reason === 'Paused' || this.reply().reason === 'StepLimit' ? 'info' : 'warning',
   );
 
-  protected changeLimit(): void {
-    void this.router.navigate(['/bots', this.botId(), 'limits']);
+  protected readonly action = computed(() => {
+    switch (this.reply().reason) {
+      case 'DailyLimit':
+        return 'Change limit';
+      case 'Setup':
+        return 'Set up';
+      default:
+        return undefined;
+    }
+  });
+
+  protected act(): void {
+    const setUp = this.reply().reason === 'Setup';
+    void this.router.navigate(setUp ? ['/setup'] : ['/bots', this.botId(), 'limits']);
   }
 }

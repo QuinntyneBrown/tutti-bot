@@ -29,6 +29,9 @@ public sealed record EngineRequest(
     /// <summary>The request whose invalid answer this one asks for again.</summary>
     public Guid? RetryOf { get; init; }
 
+    /// <summary>Tutti's code for why no computer takes the job, such as <c>missing-capabilities</c>.</summary>
+    public string? WaitingReason { get; init; }
+
     /// <summary>What Tutti says of a job that did not succeed. An agent can have written it, so it is outside text.</summary>
     public string? Problem { get; init; }
 

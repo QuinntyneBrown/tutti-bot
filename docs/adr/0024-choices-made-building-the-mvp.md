@@ -1,0 +1,22 @@
+# ADR 0024: Choices made building the MVP
+
+**Status:** Proposed by an agent. The owner has not accepted it.
+**Date:** 2026-12-28
+
+## Context
+
+Building the issues from 089 on met points that the architecture, designs and mocks leave open. Each is settled
+here with its reason. None changes the architecture.
+
+## Decision
+
+| # | Choice | Reason |
+| --- | --- | --- |
+| 1 | An address and token are kept only after Tutti has accepted them. A blank token uses the stored one, and only for the address it was checked with. | A wrong value would replace a working one, and a token must not go to another server. |
+| 2 | A rejected token closes every call to Tutti, also after a restart, until the owner connects again. `Retry-After` closes every call for that long. | `L2-027` forbids a retry loop, and Tutti locks an address out after ten failed sign-ins. |
+| 3 | Setup says "Checked with the first job" for a profile that no job has needed yet. A profile is missing while a job waits with `missing-capabilities` and available once a job of its kind has run. | Tutti's client API does not list profiles, and a trial job before the data statement would break `L2-053`. |
+| 4 | The first sign-in, while no Tutti address is stored, opens setup. | Nothing else works before it. |
+
+## Consequences
+
+A profile removed from Tutti shows as available until the next job needs it.

@@ -18,7 +18,7 @@ import {
 import { firstValueFrom } from 'rxjs';
 import { HostConnection } from '../../../core/events/host-connection';
 import { BotsApi } from '../bots-api';
-import { type FieldErrors } from '../../../shared/field-errors';
+import { refusedFields } from '../../../shared/refused-fields';
 import { type NewBot } from '../new-bot';
 
 const EMPTY: NewBot = { name: '', purpose: '' };
@@ -64,17 +64,8 @@ export class BotCreateDialog {
 
   /** What the host says about a field stays on it until the field changes. */
   private refused(error: HttpErrorResponse): ValidationError.WithFieldTree[] | undefined {
-    const errors: FieldErrors | undefined = error.status === 400 ? error.error?.errors : undefined;
-    if (!errors) {
-      this.failed.set(true);
-      return undefined;
-    }
-    return (['name', 'purpose'] as const).flatMap((field) =>
-      (errors[field] ?? []).map((message) => ({
-        kind: 'refused',
-        message,
-        fieldTree: this.form[field],
-      })),
-    );
+    const errors = refusedFields(error, { name: this.form.name, purpose: this.form.purpose });
+    if (!errors) this.failed.set(true);
+    return errors;
   }
 }

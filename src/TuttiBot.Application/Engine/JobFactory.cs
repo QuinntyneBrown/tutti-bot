@@ -13,6 +13,10 @@ public sealed class JobFactory
 {
     public const string ThinkingCapability = "agent:tutti-bot-think";
     public const string ResearchCapability = "agent:tutti-bot-research";
+    /// <summary>What runs on the thinking profile.</summary>
+    public static readonly IReadOnlyList<RequestPurpose> ThinkingPurposes =
+        [RequestPurpose.Think, RequestPurpose.Extract, RequestPurpose.Compare, RequestPurpose.Minutes];
+
     public const int MaxBody = 128 * 1024;
 
     // Text in any script keeps its size: the default encoder makes six bytes of each character that is not ASCII.
@@ -35,7 +39,7 @@ public sealed class JobFactory
     public EngineRequest Draft(JobSpec spec)
     {
         var id = Guid.NewGuid();
-        var thinks = spec.Purpose is RequestPurpose.Think or RequestPurpose.Extract or RequestPurpose.Compare or RequestPurpose.Minutes;
+        var thinks = ThinkingPurposes.Contains(spec.Purpose);
         var research = spec.Purpose == RequestPurpose.Research;
         var draft = new JsonObject
         {

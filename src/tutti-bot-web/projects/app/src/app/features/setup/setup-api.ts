@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { type Observable } from 'rxjs';
 import { type EngineConnection } from './engine-connection';
 import { type EngineSettings } from './engine-settings';
+import { type Profile } from './profile';
 
 @Injectable({ providedIn: 'root' })
 export class SetupApi {
@@ -10,6 +11,15 @@ export class SetupApi {
 
   engine() {
     return httpResource<EngineSettings>(() => '/api/settings/engine');
+  }
+
+  profiles() {
+    return httpResource<Profile[]>(() => '/api/settings/profiles');
+  }
+
+  /** Records that the owner knows what leaves the computer. */
+  acknowledge(): Observable<unknown> {
+    return this.http.post('/api/settings/data/acknowledgement', null);
   }
 
   /** The host keeps the address and token only when Tutti knows them. */

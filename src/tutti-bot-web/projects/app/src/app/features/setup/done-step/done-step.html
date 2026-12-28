@@ -1,0 +1,12 @@
+<tutti-inline-message tone="success" [lead]="bot().name + ' is ready.'">
+  @if (isDefault()) {
+    It is your default bot.
+  }
+  Link WhatsApp or email whenever you like.
+</tutti-inline-message>
+<tutti-form-actions>
+  <a tutti-button routerLink="/channels">Set up channels</a>
+  <a tutti-button variant="primary" [routerLink]="['/bots', bot().id, 'chat']">
+    Say hello to {{ bot().name }}
+  </a>
+</tutti-form-actions>

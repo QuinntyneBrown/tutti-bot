@@ -21,7 +21,7 @@ public sealed class SignInTests : HostTest
         host.Clock.Advance(TimeSpan.FromSeconds(61));
         using var expired = await host.Client.GetAsync(late);
 
-        Assert.StartsWith("/sign-in#token=", first.Headers.Location!.OriginalString);
+        Assert.StartsWith("/sign-in?next=setup#token=", first.Headers.Location!.OriginalString);
         var cookie = first.Headers.GetValues("Set-Cookie").Single();
         Assert.Contains("httponly", cookie);
         Assert.Contains("samesite=strict", cookie);

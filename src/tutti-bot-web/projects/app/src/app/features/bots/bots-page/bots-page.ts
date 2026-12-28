@@ -1,6 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Alert, AlertActions, Badge, Button, Card, EmptyState, Skeleton } from '@tutti/components';
+import {
+  Alert,
+  AlertActions,
+  InlineStatus,
+  Button,
+  Card,
+  EmptyState,
+  Skeleton,
+} from '@tutti/components';
 import { HostConnection } from '../../../core/events/host-connection';
 import { loadState } from '../../../shared/load-state';
 import { reloadOnChange } from '../../../shared/reload-on-change';
@@ -14,7 +22,7 @@ import { BotsApi } from '../bots-api';
   imports: [
     Alert,
     AlertActions,
-    Badge,
+    InlineStatus,
     BotCreateDialog,
     Button,
     Card,

@@ -13,6 +13,9 @@ public static class SettingKeys
     /// <summary>When Tutti last answered, to the minute.</summary>
     public const string EngineReadAt = "engine.read-at";
 
+    /// <summary>When the owner acknowledged what leaves the computer (L2-053).</summary>
+    public const string DataAcknowledgedAt = "data.acknowledged-at";
+
     /// <summary>The CLI and date of the owner's containment check; research waits for it (L2-051).</summary>
     public const string ContainmentCheck = "research.containment";
 

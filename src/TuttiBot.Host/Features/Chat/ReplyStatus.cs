@@ -6,7 +6,7 @@ using TuttiBot.Domain.Wake;
 namespace TuttiBot.Host.Features.Chat;
 
 /// <summary>Reads from saved state what becomes of the owner's last message, so it is the same after a restart.</summary>
-public sealed class ReplyStatus(IWakeStore wakes, IEngineRequestStore requests, EngineStatus engine)
+public sealed class ReplyStatus(IWakeStore wakes, IEngineRequestStore requests, EngineStatus engine, DataConsent consent)
 {
     public ReplyState For(Bot bot)
     {
@@ -42,14 +42,23 @@ public sealed class ReplyStatus(IWakeStore wakes, IEngineRequestStore requests, 
     private ReplyState Waiting(WakeUp wake)
     {
         var job = requests.FindStep(wake.Id, wake.StepCount + 1);
-        var stopped = engine.State switch
+        var toDo = engine.State switch
         {
-            EngineState.Unreachable => "Tutti isn’t answering. The message is kept and will be tried again.",
+            _ when !consent.Given =>
+                "Your message is saved. No job is sent until you say in Set up that you know what leaves this computer.",
             EngineState.TokenRejected => 
                 "Tutti rejected this computer’s token. The message is kept. Create a new token in Tutti and enter it at Set up.",
             EngineState.NotConfigured => "Tutti isn’t set up yet. The message is kept.",
             _ => null,
         };
+        if (toDo is not null)
+        {
+            return new(true, ReplyReason.Setup, toDo);
+        }
+
+        var stopped = engine.State == EngineState.Unreachable
+            ? "Tutti isn’t answering. The message is kept and will be tried again."
+            : null;
         var detail = stopped ?? job?.WaitingMessage;
         return new(true, detail is null ? null : ReplyReason.Waiting, detail)
         {

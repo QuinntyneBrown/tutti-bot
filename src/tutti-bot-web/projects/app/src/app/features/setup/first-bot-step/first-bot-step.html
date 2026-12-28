@@ -1,0 +1,21 @@
+<form tutti-form (submit)="create()">
+  @if (failed()) {
+    <tutti-inline-message tone="danger" lead="The bot wasn’t created.">
+      Your text is still here. Try again.
+    </tutti-inline-message>
+  }
+  <tutti-form-field label="Name" [error]="form.name().errors()[0]?.message ?? ''">
+    <tutti-text-field [formField]="form.name" />
+  </tutti-form-field>
+  <tutti-form-field label="Purpose" [error]="form.purpose().errors()[0]?.message ?? ''">
+    <tutti-textarea [formField]="form.purpose" [rows]="4" [maxlength]="2000" counter />
+  </tutti-form-field>
+  <tutti-form-actions>
+    <button tutti-button variant="primary" type="submit" [attr.aria-busy]="creating() || null">
+      @if (creating()) {
+        <tutti-icon name="loader-circle" />
+      }
+      {{ creating() ? 'Creating…' : 'Create bot' }}
+    </button>
+  </tutti-form-actions>
+</form>

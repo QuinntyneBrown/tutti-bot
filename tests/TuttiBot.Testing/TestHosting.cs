@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using TuttiBot.Application;
+using TuttiBot.Application.Engine;
 using TuttiBot.Application.Memory;
 using TuttiBot.Application.Secrets;
 using TuttiBot.Application.Settings;
@@ -15,7 +16,8 @@ public static class TestHosting
         Uri? tutti = null,
         string? token = null,
         ICrashPoint? crash = null,
-        Action<IServiceCollection>? replace = null)
+        Action<IServiceCollection>? replace = null,
+        bool acknowledged = true)
     {
         var pump = new ClockPump();
         var secrets = new InMemorySecretStore();
@@ -43,6 +45,11 @@ public static class TestHosting
             if (tutti is not null)
             {
                 app.Services.GetRequiredService<ISettingStore>().Set(SettingKeys.EngineAddress, tutti.ToString());
+            }
+
+            if (acknowledged)
+            {
+                app.Services.GetRequiredService<DataConsent>().Give();
             }
 
             return RunningHost.Around(app, pump);

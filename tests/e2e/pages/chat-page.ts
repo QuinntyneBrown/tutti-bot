@@ -10,6 +10,8 @@ export class ChatPage {
   /** Why a reply waits or will not come. */
   readonly reason: Locator;
   readonly changeLimit: Locator;
+  /** Leads from the reason to setup. */
+  readonly finishSetup: Locator;
   readonly seeJob: Locator;
   readonly emptyState: Locator;
   readonly earlierButton: Locator;
@@ -39,6 +41,7 @@ export class ChatPage {
     this.replyStatus = this.messages.getByRole('status').filter({ hasNotText: 'Saving…' });
     this.reason = page.locator('app-reply-status').locator('p, .inline-message__body').first();
     this.changeLimit = page.getByRole('button', { name: 'Change limit' });
+    this.finishSetup = page.getByRole('button', { name: 'Set up' });
     this.seeJob = page.getByRole('link', { name: 'See the job' });
     this.earlierButton = page.getByRole('button', { name: 'Show 50 earlier messages' });
     this.earlierFailed = page.getByRole('alert').filter({ hasText: 'Earlier messages didn’t load.' });

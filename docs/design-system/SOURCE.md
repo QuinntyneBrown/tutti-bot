@@ -36,6 +36,11 @@ for each application's address.
 | --- | --- | --- |
 | `src/tutti-bot-web/projects/components/src/lib/icon/icons/registry.ts` | `83cac0351fb9` | It lists the icons of the Tutti Bot screens. |
 | `src/tutti-bot-web/projects/components/src/lib/icon/icons/tutti-bot.ts` | `d11b26d2b5f1` | Added: the Lucide icons that the mocks of Tutti Bot draw and Tutti lacks. |
+| `src/tutti-bot-web/projects/components/src/lib/inline-status/inline-status.html` | `77cd6175dd59` | Tutti’s design system defines `.inline-status` and its library had no component for it; Tutti Bot’s mocks use it on most screens |
+| `src/tutti-bot-web/projects/components/src/lib/inline-status/inline-status.scss` | `37610711aa5e` | Tutti’s design system defines `.inline-status` and its library had no component for it; Tutti Bot’s mocks use it on most screens |
+| `src/tutti-bot-web/projects/components/src/lib/inline-status/inline-status.spec.host.html` | `a8faada2b479` | Tutti’s design system defines `.inline-status` and its library had no component for it; Tutti Bot’s mocks use it on most screens |
+| `src/tutti-bot-web/projects/components/src/lib/inline-status/inline-status.spec.ts` | `d8c2c1c6cbb0` | Tutti’s design system defines `.inline-status` and its library had no component for it; Tutti Bot’s mocks use it on most screens |
+| `src/tutti-bot-web/projects/components/src/lib/inline-status/inline-status.ts` | `f06111fc35e8` | Tutti’s design system defines `.inline-status` and its library had no component for it; Tutti Bot’s mocks use it on most screens |
 | `src/tutti-bot-web/projects/components/src/lib/install-app/install-app.html` | `738802b56329` | Product name: offers to install Tutti Bot. |
 | `src/tutti-bot-web/projects/components/src/lib/list-item/list-item.ts` | `843a10a29191` | `wrap` puts the trail below the text where both do not fit, as in the mocks. |
 | `src/tutti-bot-web/projects/components/src/lib/list/list.scss` | `3e346d4cf084` | `wrap` puts the trail below the text where both do not fit, as in the mocks. |
@@ -43,7 +48,7 @@ for each application's address.
 | `src/tutti-bot-web/projects/components/src/lib/lockup/lockup.spec.ts` | `54d29aebbaf9` | Expects the accessible name "Tutti Bot". |
 | `src/tutti-bot-web/projects/components/src/lib/mark/mark.html` | `7fae78007f28` | Product name: the accessible name is "Tutti Bot". |
 | `src/tutti-bot-web/projects/components/src/lib/mark/mark.spec.ts` | `6769228768c4` | Expects the accessible name "Tutti Bot". |
-| `src/tutti-bot-web/projects/components/src/lib/public-feedback.ts` | `11b1221b70f1` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |
+| `src/tutti-bot-web/projects/components/src/lib/public-feedback.ts` | `ea236a2b6783` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps`. Tutti’s design system defines `.inline-status` and its library had no component for it; Tutti Bot’s mocks use it on most screens |
 | `src/tutti-bot-web/projects/components/src/lib/settings-layout/settings-layout.ts` | `a915bcedc2cc` | Product name: the default home link label is "Tutti Bot home". |
 | `src/tutti-bot-web/projects/components/src/lib/step-item/step-item.html` | `576705d98001` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |
 | `src/tutti-bot-web/projects/components/src/lib/step-item/step-item.scss` | `05483396878c` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |

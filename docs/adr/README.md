@@ -27,3 +27,4 @@ Each record was proposed by an agent to settle what [the architecture](../archit
 | [0021](0021-choices-the-detailed-designs-make.md) | Choices the detailed designs make |
 | [0022](0022-choices-made-building-the-skeleton.md) | Choices made building the skeleton |
 | [0023](0023-choices-the-delivery-plan-makes.md) | Choices the delivery plan makes |
+| [0024](0024-choices-made-building-the-mvp.md) | Choices made building the MVP |

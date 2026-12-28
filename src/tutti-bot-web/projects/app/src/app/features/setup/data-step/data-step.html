@@ -1,0 +1,20 @@
+<form tutti-form (submit)="acknowledge()">
+  <p>The app, database and vectors stay on this computer.</p>
+  <p><strong>Prompts, including recalled memories, go to your AI provider.</strong></p>
+  <tutti-checkbox [(checked)]="understood" [invalid]="refused() && !understood()">
+    I understand what leaves this computer
+  </tutti-checkbox>
+  @if (refused() && !understood()) {
+    <tutti-inline-message tone="danger" lead="Tick the box to continue.">
+      No job is sent before you do.
+    </tutti-inline-message>
+  }
+  @if (failed()) {
+    <tutti-inline-message tone="danger" lead="That wasn’t saved.">Try again.</tutti-inline-message>
+  }
+  <tutti-form-actions>
+    <button tutti-button variant="primary" type="submit" [attr.aria-busy]="saving() || null">
+      Continue
+    </button>
+  </tutti-form-actions>
+</form>

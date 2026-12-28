@@ -1,0 +1,52 @@
+<div class="profiles-step">
+  <p>
+    Create two restricted agent profiles in Tutti. Your bots can’t think until the first exists.
+    Tutti Bot never runs them on another profile.
+  </p>
+  @let shown = state();
+  @switch (shown.kind) {
+    @case ('content') {
+      <ul tutti-list aria-label="Profiles">
+        @for (profile of shown.value; track profile.name) {
+          <li tutti-list-item wrap [label]="profile.name" [meta]="profile.purpose">
+            <span tuttiListTrail>
+              @if (profiles.isLoading()) {
+                <tutti-spinner label="Checking" />
+              } @else {
+                <tutti-inline-status [tone]="states[profile.state].tone">
+                  {{ states[profile.state].text }}
+                </tutti-inline-status>
+              }
+            </span>
+          </li>
+        }
+      </ul>
+    }
+    @case ('failed') {
+      <tutti-alert tone="danger" heading="The profiles didn’t load">Check again.</tutti-alert>
+    }
+    @default {
+      <div role="status" aria-label="Loading profiles" aria-busy="true">
+        <tutti-skeleton width="fill" />
+      </div>
+    }
+  }
+  @if (missing()) {
+    <tutti-inline-message tone="warning" lead="Add them under Tutti:Agents.">
+      Give each the name above, restart Tutti, then check again. You can continue and do this later.
+    </tutti-inline-message>
+  }
+  <tutti-form-actions>
+    <button
+      tutti-button
+      [attr.aria-busy]="profiles.isLoading() || null"
+      (click)="profiles.reload()"
+    >
+      @if (profiles.isLoading()) {
+        <tutti-icon name="loader-circle" />
+      }
+      Check again
+    </button>
+    <button tutti-button variant="primary" (click)="finished.emit()">Continue</button>
+  </tutti-form-actions>
+</div>

@@ -5,7 +5,7 @@
   <main tutti-centered-screen>
     <div class="setup">
       <header class="setup__header">
-        <h1>Set up Tutti Bot</h1>
+        <h1 #heading tabindex="-1">Set up Tutti Bot</h1>
         <p class="page-subtitle" aria-live="polite">{{ place() }}</p>
         <tutti-progress label="Setup" [value]="done()" [max]="steps.length" />
       </header>
@@ -13,7 +13,24 @@
         @let shown = state();
         @switch (shown.kind) {
           @case ('content') {
-            <app-connect-step [settings]="shown.value" (finished)="next()" />
+            @if (bot(); as bot) {
+              <app-done-step [bot]="bot" />
+            } @else {
+              @switch (done()) {
+                @case (0) {
+                  <app-connect-step [settings]="shown.value" (finished)="next()" />
+                }
+                @case (1) {
+                  <app-profiles-step (finished)="next()" />
+                }
+                @case (2) {
+                  <app-data-step (finished)="next()" />
+                }
+                @default {
+                  <app-first-bot-step (created)="finish($event)" />
+                }
+              }
+            }
           }
           @case ('failed') {
             <tutti-alert tone="danger" heading="Setup didn’t load">

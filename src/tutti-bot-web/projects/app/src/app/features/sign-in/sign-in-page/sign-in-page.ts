@@ -25,7 +25,8 @@ import { SIGN_IN, SIGN_IN_MESSAGES } from '../sign-in-messages';
 export class SignInPage {
   private readonly session = inject(Session);
   private readonly router = inject(Router);
-  private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
+  private readonly route = inject(ActivatedRoute);
+  private readonly fragment = toSignal(this.route.fragment);
 
   protected readonly host = inject(HostWatch);
   protected readonly signingIn = computed(() => !!this.fragment()?.startsWith('token='));
@@ -37,7 +38,8 @@ export class SignInPage {
       if (!fragment?.startsWith('token=')) return;
       this.session.adopt(fragment.slice('token='.length));
       // Replacing the address takes the token out of it and out of the history.
-      void this.router.navigateByUrl('/bots', { replaceUrl: true });
+      const first = this.route.snapshot.queryParamMap.get('next') === 'setup';
+      void this.router.navigateByUrl(first ? '/setup' : '/bots', { replaceUrl: true });
     });
   }
 }

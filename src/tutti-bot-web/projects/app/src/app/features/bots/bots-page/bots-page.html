@@ -31,7 +31,12 @@
     <div class="bots__grid">
       @for (bot of shown.value; track bot.id) {
         <section tutti-card [heading]="bot.name" [headingLevel]="2">
-          <tutti-badge tuttiCardAside>{{ bot.status }}</tutti-badge>
+          <tutti-inline-status
+            tuttiCardAside
+            [tone]="bot.status === 'Active' ? 'success' : 'warning'"
+          >
+            {{ bot.status }}
+          </tutti-inline-status>
           <p class="bots__purpose">{{ bot.purpose }}</p>
           <ng-container tuttiCardFooter>
             <a tutti-button variant="ghost" size="sm" [routerLink]="['/bots', bot.id, 'profile']">

@@ -9,6 +9,7 @@ public sealed partial class EngineSender(
     IEngineRequestStore requests,
     IEngineClient engine,
     EngineGate gate,
+    DataConsent consent,
     EngineStatus status,
     RequestSignals signals,
     JobUpdates updates,
@@ -23,6 +24,11 @@ public sealed partial class EngineSender(
 
     public async Task SendDueAsync(CancellationToken cancellation)
     {
+        if (!consent.Given)
+        {
+            return;
+        }
+
         foreach (var due in requests.DueToSend(clock.GetUtcNow()))
         {
             // The host may not listen yet, or Tutti may not be called; the next round follows soon.
@@ -80,7 +86,7 @@ public sealed partial class EngineSender(
             requests.Save(request);
             var body = CallbackDraft.WithSecret(request.Body, () => secret.For(request.Id));
             var created = await engine.CreateJobAsync(body, request.Key, cancellation);
-            Accept(request, created.JobId, created.Waiting?.Message);
+            Accept(request, created.JobId, created.Waiting);
         }
         catch (EngineUnavailableException failure)
         {
@@ -107,13 +113,14 @@ public sealed partial class EngineSender(
         }
     }
 
-    private void Accept(EngineRequest request, Guid jobId, string? waiting)
+    private void Accept(EngineRequest request, Guid jobId, JobWaiting? waiting)
     {
         status.Report(EngineState.Connected);
         // A callback may already have reported the job, even its end.
         updates.Change(request.Id, saved => saved.JobId is not null ? saved : saved with
         {
-            State = RequestState.Accepted, JobId = jobId, NextTryAt = null, WaitingMessage = waiting,
+            State = RequestState.Accepted, JobId = jobId, NextTryAt = null, WaitingMessage = waiting?.Message,
+            WaitingReason = waiting?.Reason,
         });
         signals.FollowNow();
     }

@@ -4,11 +4,7 @@
     <a tutti-button size="sm" variant="ghost" routerLink="/jobs">See the job</a>
   </tutti-inline-message>
 } @else if (reply().detail) {
-  <tutti-banner
-    [tone]="tone()"
-    [action]="reply().reason === 'DailyLimit' ? 'Change limit' : undefined"
-    (acted)="changeLimit()"
-  >
+  <tutti-banner [tone]="tone()" [action]="action()" (acted)="act()">
     {{ reply().detail }}
   </tutti-banner>
 }

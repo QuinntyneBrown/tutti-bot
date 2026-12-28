@@ -2,15 +2,12 @@ import { HttpErrorResponse } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
-  Injector,
-  afterNextRender,
   computed,
   inject,
   input,
   linkedSignal,
   output,
   signal,
-  viewChild,
 } from '@angular/core';
 import {
   FormField as BoundField,
@@ -29,7 +26,7 @@ import {
   TextField,
 } from '@tutti/components';
 import { firstValueFrom } from 'rxjs';
-import { type FieldErrors } from '../../../shared/field-errors';
+import { refusedFields } from '../../../shared/refused-fields';
 import { type EngineConnection } from '../engine-connection';
 import { type EngineSettings } from '../engine-settings';
 import { SetupApi } from '../setup-api';
@@ -47,8 +44,6 @@ const UNANSWERED = { title: 'The host didn’t answer.', detail: 'Nothing was ch
 })
 export class ConnectStep {
   private readonly api = inject(SetupApi);
-  private readonly injector = inject(Injector);
-  private readonly formLayout = viewChild.required(Form);
 
   readonly settings = input.required<EngineSettings>();
   readonly finished = output<void>();
@@ -94,24 +89,11 @@ export class ConnectStep {
     });
   }
 
-  /** The answer came after the form moved focus, so it is moved here. */
-  private focusRefused(): void {
-    afterNextRender(() => this.formLayout().focusFirstInvalid(), { injector: this.injector });
-  }
-
+  /** What the host says about a field stays on it until the field changes. */
   private refused(error: HttpErrorResponse): ValidationError.WithFieldTree[] | undefined {
-    const errors: FieldErrors | undefined = error.status === 400 ? error.error?.errors : undefined;
-    if (errors) {
-      this.focusRefused();
-      return (['address', 'token'] as const).flatMap((field) =>
-        (errors[field] ?? []).map((message) => ({
-          kind: 'refused',
-          message,
-          fieldTree: this.form[field],
-        })),
-      );
-    }
-    this.failure.set(error.error?.title && error.error.detail ? error.error : UNANSWERED);
-    return undefined;
+    const errors = refusedFields(error, { address: this.form.address, token: this.form.token });
+    if (!errors)
+      this.failure.set(error.error?.title && error.error.detail ? error.error : UNANSWERED);
+    return errors;
   }
 }
