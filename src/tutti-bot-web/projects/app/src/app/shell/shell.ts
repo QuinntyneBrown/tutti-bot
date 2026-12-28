@@ -21,6 +21,7 @@ import { HostConnection } from '../core/events/host-connection';
 import { ApprovalBadge } from './approval-badge/approval-badge';
 import { NAVIGATION } from './navigation';
 import { NewReplies } from './new-replies';
+import { SystemBanners } from './system-banners/system-banners';
 import { WaitingApprovals } from './waiting-approvals';
 
 /** The frame around every signed-in screen: top bar, sidebar or drawer, and banners. */
@@ -39,6 +40,7 @@ import { WaitingApprovals } from './waiting-approvals';
     IconButton,
     RouterOutlet,
     SidebarNavigation,
+    SystemBanners,
     ThemeToggle,
     ToastRegion,
     TopBar,

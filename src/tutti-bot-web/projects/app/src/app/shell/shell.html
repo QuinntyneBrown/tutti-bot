@@ -16,6 +16,7 @@
   </tutti-top-bar>
   <tutti-app-shell>
     <tutti-sidebar-navigation [groups]="groups()" (navigate)="open($event)" />
+    <app-system-banners tuttiAppShellHeader />
     @if (!connection.reachable()) {
       <tutti-banner tuttiAppShellHeader tone="danger">
         Tutti Bot’s host isn’t answering.

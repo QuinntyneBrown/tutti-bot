@@ -1,0 +1,10 @@
+@for (condition of conditions(); track condition.text) {
+  <tutti-banner
+    [attr.data-kind]="condition.kind"
+    [tone]="tones[condition.tone]"
+    [action]="condition.action ?? undefined"
+    (acted)="open(condition.link)"
+  >
+    {{ condition.text }}
+  </tutti-banner>
+}

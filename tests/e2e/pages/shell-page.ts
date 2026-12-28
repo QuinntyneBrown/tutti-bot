@@ -34,6 +34,11 @@ export class ShellPage {
     await this.page.goto(new URL(address, this.page.url()).href);
   }
 
+  /** The banners of one kind of system condition. */
+  condition(kind: string): Locator {
+    return this.page.locator(`app-system-banners [data-kind="${kind}"]`);
+  }
+
   banner(text: string): Locator {
     return this.page.getByRole('alert').filter({ hasText: text });
   }
