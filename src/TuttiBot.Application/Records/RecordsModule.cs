@@ -13,6 +13,7 @@ public sealed class RecordsModule : IServiceModule
         services.AddSingleton<RecordSource>();
         services.AddSingleton<RecordQueryCatalog>();
         services.AddSingleton<ICheck, FollowUpCheck>();
+        services.AddSingleton<IPromptSection, RecordsSection>();
         services.AddSingleton<IPromptSection, QueryResultsSection>();
         services.AddSingleton<IActionKind, RecordsQueryKind>();
         services.AddSingleton<IActionHandler, RecordsQueryHandler>();

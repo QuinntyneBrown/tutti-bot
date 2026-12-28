@@ -9,4 +9,7 @@ public abstract record SharedRecord(
 {
     /// <summary>The last day up to <paramref name="today"/> on which its follow-up fell due, or null when none has.</summary>
     public virtual DateOnly? DueBy(DateOnly today) => FollowUp?.On <= today ? FollowUp.On : null;
+
+    /// <summary>The first day in the range on which it is followed up or happens, or null when none is.</summary>
+    public virtual DateOnly? DueIn(DateOnly from, DateOnly to) => DueBy(to) is { } due && due >= from ? due : null;
 }

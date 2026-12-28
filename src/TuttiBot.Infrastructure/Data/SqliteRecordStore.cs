@@ -45,21 +45,16 @@ public sealed class SqliteRecordStore(Database database) : IRecordStore
     public Found<LifeEvent> EventsBetween(DateOnly from, DateOnly to) =>
         Search("life_events", Events + "WHERE date BETWEEN $from AND $to ORDER BY date, id", Event, ("$from", from), ("$to", to));
 
-    public IReadOnlyList<SharedRecord> FollowedBy(Guid botId, DateOnly until)
-    {
-        const string due = "WHERE follow_up_on <= $until AND id IN (SELECT record_id FROM follow_up_bots WHERE bot_id = $bot) ORDER BY follow_up_on, id";
-        return
-        [
-            .. All("contacts", Contacts, Contact), .. All("entities", Entities, Entity), .. All("life_events", Events, Event),
-        ];
+    public IReadOnlyList<SharedRecord> FollowedBy(Guid botId, DateOnly until) => Every(
+        "WHERE follow_up_on <= $until AND id IN (SELECT record_id FROM follow_up_bots WHERE bot_id = $bot) ORDER BY follow_up_on, id",
+        "", ("$until", until), ("$bot", botId));
 
-        IEnumerable<SharedRecord> All<T>(string table, string sql, Func<SqliteDataReader, Row<T>> map) where T : SharedRecord =>
-            database.QueryReadable(table, sql + due, map, ("$until", until), ("$bot", botId)).Select(row => row.Record);
-    }
+    public IReadOnlyList<SharedRecord> Upcoming(DateOnly from, DateOnly to) => Every(
+        "WHERE follow_up_on BETWEEN $from AND $to", " OR date BETWEEN $from AND $to OR yearly = 1", ("$from", from), ("$to", to));
 
-    public IReadOnlyDictionary<Guid, string> ContactNames(IReadOnlyCollection<Guid> ids) => database.Query(
-        "SELECT id, name FROM contacts WHERE id IN (SELECT value FROM json_each($ids))", r => (Id: r.Id(0), Name: r.GetString(1)),
-        ("$ids", JsonSerializer.Serialize(ids))).ToDictionary(contact => contact.Id, contact => contact.Name);
+    public IReadOnlyDictionary<Guid, string> ContactNames(IReadOnlyCollection<Guid>? ids) => database.Query(
+        "SELECT id, name FROM contacts WHERE $ids IS NULL OR id IN (SELECT value FROM json_each($ids))", r => (Id: r.Id(0), Name: r.GetString(1)),
+        ("$ids", ids is null ? null : JsonSerializer.Serialize(ids))).ToDictionary(contact => contact.Id, contact => contact.Name);
 
     public bool TryDelete(RecordType type, Guid id, Guid? actionId, DateTimeOffset at) => database.InTransaction(connection =>
     {
@@ -162,6 +157,15 @@ public sealed class SqliteRecordStore(Database database) : IRecordStore
             r.GetString(at + 1) is var writer && writer == Owner ? null : Guid.Parse(writer),
             r.GetString(at + 2), Database.Time(r.GetString(at + 3)), r.GetBoolean(at + 4)),
         r.GetInt32(at + 6));
+
+    /// <summary>The records of every type that meet a condition, to which <paramref name="orEvent"/> adds for life events.</summary>
+    private IReadOnlyList<SharedRecord> Every(string condition, string orEvent, params (string, object?)[] parameters)
+    {
+        return [.. All("contacts", Contacts, Contact), .. All("entities", Entities, Entity), .. All("life_events", Events, Event, orEvent)];
+
+        IEnumerable<SharedRecord> All<T>(string table, string sql, Func<SqliteDataReader, Row<T>> map, string more = "") where T : SharedRecord =>
+            database.QueryReadable(table, sql + condition + more, map, parameters).Select(row => row.Record);
+    }
 
     private T? Find<T>(string sql, Func<SqliteDataReader, Row<T>> map, Guid id) where T : SharedRecord =>
         database.Query(sql + "WHERE id = $id", map, ("$id", id)).SingleOrDefault()?.Record;

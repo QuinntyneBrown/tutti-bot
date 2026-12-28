@@ -19,8 +19,11 @@ public interface IRecordStore
     /// <summary>The life events from one day to another, by date. A yearly one counts by its first date.</summary>
     Found<LifeEvent> EventsBetween(DateOnly from, DateOnly to);
 
-    /// <summary>The names of those of the contacts that exist.</summary>
-    IReadOnlyDictionary<Guid, string> ContactNames(IReadOnlyCollection<Guid> ids);
+    /// <summary>The records that can be followed up or happen in the range. A yearly event always can.</summary>
+    IReadOnlyList<SharedRecord> Upcoming(DateOnly from, DateOnly to);
+
+    /// <summary>The names of those of the contacts that exist, or of every contact for null.</summary>
+    IReadOnlyDictionary<Guid, string> ContactNames(IReadOnlyCollection<Guid>? ids = null);
 
     /// <summary>The records that the bot follows up and whose first follow-up day is not after <paramref name="until"/>.</summary>
     IReadOnlyList<SharedRecord> FollowedBy(Guid botId, DateOnly until);

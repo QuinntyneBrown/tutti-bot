@@ -9,6 +9,7 @@ public sealed class ThinkModule : IServiceModule
     {
         services.AddSingleton<IPromptSection, ActionsSection>();
         services.AddSingleton<IPromptSection, BotSection>();
+        services.AddSingleton<IPromptSection, TodaySection>();
         services.AddSingleton<IPromptSection, OwnerSection>();
         services.AddSingleton<IPromptSection, ChangesSection>();
         services.AddSingleton<IPromptSection, RecentMessagesSection>();

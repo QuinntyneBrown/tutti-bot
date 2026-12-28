@@ -41,6 +41,12 @@ public sealed record LifeEvent(
         return last > first ? last : first;
     }
 
+    public override DateOnly? DueIn(DateOnly from, DateOnly to)
+    {
+        var followUp = base.DueIn(from, to);
+        return NextFrom(from) is { } next && next <= to && (followUp is null || next < followUp) ? next : followUp;
+    }
+
     // AddYears turns 29 February into 28 February in a year without it.
     private DateOnly InYear(int year) => Date.AddYears(year - Date.Year);
 }
