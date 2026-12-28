@@ -1,6 +1,6 @@
 # 214 Erase a bot while retaining shared history
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -22,21 +22,21 @@ Erase a bot while retaining shared history.
 
 ## Acceptance criteria
 
-- [ ] L2-001 AC4 — Given a bot, when the owner confirms its deletion, then its private data is erased, its unfinished jobs are cancelled, its open approvals are declined, and shared records and redacted action log entries remain.
-- [ ] L2-025 AC3 — Given three participants, when processing completes, then each has its own memories extracted from the whole transcript, and deleting one bot's copy leaves the others.
-- [ ] L2-040 AC5 — Given a bot is deleted, when the log is read, then its entries keep kind, times, policy result and outcome, with content and reason redacted.
-- [ ] L2-074 AC4 — Given private data types, when the schema is checked, then each row carries its bot ID; shared types carry their writer.
+- [x] L2-001 AC4 — Given a bot, when the owner confirms its deletion, then its private data is erased, its unfinished jobs are cancelled, its open approvals are declined, and shared records and redacted action log entries remain.
+- [x] L2-025 AC3 — Given three participants, when processing completes, then each has its own memories extracted from the whole transcript, and deleting one bot's copy leaves the others.
+- [x] L2-040 AC5 — Given a bot is deleted, when the log is read, then its entries keep kind, times, policy result and outcome, with content and reason redacted.
+- [x] L2-074 AC4 — Given private data types, when the schema is checked, then each row carries its bot ID; shared types carry their writer.
 
 ## Definition of done
 
-- [ ] Check requirements and trace coverage.
-- [ ] Verify journey mapping.
-- [ ] Check affected Magic Patterns states.
-- [ ] Check HTML mocks in both themes.
-- [ ] Verify component and token reuse.
-- [ ] Review detailed design.
-- [ ] Demonstrate a failing acceptance test, implement and run npm test.
-- [ ] Update requirements, issue and epic.
+- [x] Check requirements and trace coverage.
+- [x] Verify journey mapping.
+- [x] Check affected Magic Patterns states.
+- [x] Check HTML mocks in both themes.
+- [x] Verify component and token reuse.
+- [x] Review detailed design.
+- [x] Demonstrate a failing acceptance test, implement and run npm test.
+- [x] Update requirements, issue and epic.
 
 ## Notes
 

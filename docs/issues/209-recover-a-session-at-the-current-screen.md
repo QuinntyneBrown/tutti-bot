@@ -1,6 +1,6 @@
 # 209 Recover a session at the current screen
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -19,18 +19,18 @@ Recover a session at the current screen.
 
 ## Acceptance criteria
 
-- [ ] L2-041 AC1 — Given a signed-in owner, when using the navigation, then each screen is reachable and has its own address.
+- [x] L2-041 AC1 — Given a signed-in owner, when using the navigation, then each screen is reachable and has its own address.
 
 ## Definition of done
 
-- [ ] Check requirements and trace coverage.
-- [ ] Verify journey mapping.
-- [ ] Check affected Magic Patterns states.
-- [ ] Check HTML mocks in both themes.
-- [ ] Verify component and token reuse.
-- [ ] Review detailed design.
-- [ ] Demonstrate a failing acceptance test, implement and run npm test.
-- [ ] Update requirements, issue and epic.
+- [x] Check requirements and trace coverage.
+- [x] Verify journey mapping.
+- [x] Check affected Magic Patterns states.
+- [x] Check HTML mocks in both themes.
+- [x] Verify component and token reuse.
+- [x] Review detailed design.
+- [x] Demonstrate a failing acceptance test, implement and run npm test.
+- [x] Update requirements, issue and epic.
 
 ## Notes
 

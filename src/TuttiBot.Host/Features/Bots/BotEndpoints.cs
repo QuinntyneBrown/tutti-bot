@@ -53,5 +53,7 @@ public sealed class BotEndpoints : IEndpointModule
 
             return Results.Ok(BotView.Of(bot));
         });
+        routes.MapDelete("/api/bots/{id:guid}", (Guid id, IBotEraser eraser) =>
+            eraser.Erase(id) ? Results.NoContent() : Results.NotFound());
     }
 }

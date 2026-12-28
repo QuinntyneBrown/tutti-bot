@@ -1,6 +1,6 @@
 # 215 Report credential failures and recover without plaintext storage
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -19,20 +19,20 @@ Report credential failures and recover without plaintext storage.
 
 ## Acceptance criteria
 
-- [ ] L2-050 AC1 — Given a configured product, when its files, database, logs, command lines and UI responses are searched for the synthetic secrets, then none is found.
-- [ ] L2-050 AC2 — Given the WhatsApp sign-in state on disk, when read without the key in the credential store, then it cannot be used.
-- [ ] L2-050 AC3 — Given the credential store is unavailable, when a secret is needed, then the feature stops with a clear reason and nothing is written in plain text.
+- [x] L2-050 AC1 — Given a configured product, when its files, database, logs, command lines and UI responses are searched for the synthetic secrets, then none is found.
+- [x] L2-050 AC2 — Given the WhatsApp sign-in state on disk, when read without the key in the credential store, then it cannot be used.
+- [x] L2-050 AC3 — Given the credential store is unavailable, when a secret is needed, then the feature stops with a clear reason and nothing is written in plain text.
 
 ## Definition of done
 
-- [ ] Check requirements and trace coverage.
-- [ ] Verify journey mapping.
-- [ ] Check affected Magic Patterns states.
-- [ ] Check HTML mocks in both themes.
-- [ ] Verify component and token reuse.
-- [ ] Review detailed design.
-- [ ] Demonstrate a failing acceptance test, implement and run npm test.
-- [ ] Update requirements, issue and epic.
+- [x] Check requirements and trace coverage.
+- [x] Verify journey mapping.
+- [x] Check affected Magic Patterns states.
+- [x] Check HTML mocks in both themes.
+- [x] Verify component and token reuse.
+- [x] Review detailed design.
+- [x] Demonstrate a failing acceptance test, implement and run npm test.
+- [x] Update requirements, issue and epic.
 
 ## Notes
 
