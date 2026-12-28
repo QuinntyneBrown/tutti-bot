@@ -38,6 +38,12 @@ runs nothing. Writes go only through `records.write` and, after approval, `recor
 **UI.** `RecordsPage` with tabs for contacts, entities and life events, a drawer that shows writer, source,
 follow-up and events, and dialogs for create, edit and delete.
 
+**Owner API.** GET /api/records/{kind} takes a literal search and a zero-based offset, returning 50
+rows plus the remaining count and choices of bots and contacts. POST to the same collection creates
+a record. PUT and DELETE on the item require the displayed writing time. Confirmation also checks that
+time in the write transaction. An edit retains the warning until the explicit confirmation. A stale
+view must reload. Bot queries retain their own limits and never reach these owner routes.
+
 ## Requirements
 
 | L2 ID | Refines (L1) | Requirement |

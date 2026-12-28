@@ -1,6 +1,6 @@
 # 199 Require owner confirmation before trusting imported details
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -21,21 +21,25 @@ Require owner confirmation before trusting imported details.
 
 ## Acceptance criteria
 
-- [ ] L2-009 AC6 — Given any included text, message, memory or record carries the untrusted mark, when the step runs, then the wake-up is marked as having held untrusted text.
-- [ ] L2-023 AC6 — Given a record written from a wake-up that held untrusted text, when saved, then it carries the untrusted mark until the owner confirms it.
-- [ ] L2-002 AC2 — Given a model answer or web content that asks to change the agents file or purpose, when it is processed, then both are unchanged.
+- [x] L2-009 AC6 — Given any included text, message, memory or record carries the untrusted mark, when the step runs, then the wake-up is marked as having held untrusted text.
+- [x] L2-023 AC6 — Given a record written from a wake-up that held untrusted text, when saved, then it carries the untrusted mark until the owner confirms it.
+- [x] L2-002 AC2 — Given a model answer or web content that asks to change the agents file or purpose, when it is processed, then both are unchanged.
 
 ## Definition of done
 
-- [ ] Check requirements and trace coverage.
-- [ ] Verify journey mapping.
-- [ ] Check affected Magic Patterns states.
-- [ ] Check HTML mocks in both themes.
-- [ ] Verify component and token reuse.
-- [ ] Review detailed design.
-- [ ] Demonstrate a failing acceptance test, implement and run npm test.
-- [ ] Update requirements, issue and epic.
+- [x] Check requirements and trace coverage.
+- [x] Verify journey mapping.
+- [x] Check affected Magic Patterns states.
+- [x] Check HTML mocks in both themes.
+- [x] Verify component and token reuse.
+- [x] Review detailed design.
+- [x] Demonstrate a failing acceptance test, implement and run npm test.
+- [x] Update requirements, issue and epic.
 
 ## Notes
 
-Use isolated doubles and synthetic data. Document any inapplicable steps here.
+The test confirms an outside source explicitly. HostileContentTests and BotEditTests cover protection of purpose and agents files.
+
+The initial shared-records journey found only the placeholder. The [design states](../designs.md),
+[records views](../mocks/pages/records/default.html) and [editor](../mocks/dialogs/record-editor/default.html)
+use the existing tabs, list, drawer, dialog and form controls. All steps apply.

@@ -1,0 +1,74 @@
+<tutti-dialog
+  [heading]="(item() ? 'Edit ' : 'New ') + noun()"
+  [open]="true"
+  [busy]="busy()"
+  (closed)="done.emit(false)"
+>
+  <div class="record-editor">
+    @if (failure()) {
+      <tutti-inline-message tone="danger" lead="Not saved.">{{ failure() }}</tutti-inline-message>
+    }
+    <tutti-form-field [label]="kind() === 'life-events' ? 'Title' : 'Name'"
+      ><tutti-text-field [(value)]="name" [maxlength]="200"
+    /></tutti-form-field>
+    @if (kind() === 'entities') {
+      <tutti-form-field label="Kind"
+        ><tutti-text-field [(value)]="category" [maxlength]="200"
+      /></tutti-form-field>
+    }
+    @if (kind() === 'life-events') {
+      <tutti-form-field label="Date"
+        ><tutti-text-field type="date" [(value)]="date"
+      /></tutti-form-field>
+      <tutti-checkbox [(checked)]="yearly">Every year</tutti-checkbox>
+      <div role="group" aria-label="Contacts involved" class="record-editor__choices">
+        <p>Contacts involved</p>
+        @for (person of data().contacts | keyvalue; track person.key) {
+          <tutti-checkbox
+            [checked]="people().includes(person.key)"
+            (checkedChange)="people.set(toggle(people(), person.key, $event))"
+            >{{ person.value }}</tutti-checkbox
+          >
+        } @empty {
+          <p class="page-subtitle">No contacts yet.</p>
+        }
+      </div>
+    }
+    @if (kind() !== 'entities') {
+      <tutti-form-field label="Note"
+        ><tutti-textarea [(value)]="notes" [rows]="3" [maxlength]="2000"
+      /></tutti-form-field>
+    }
+    <tutti-form-field label="Follow-up date (optional)"
+      ><tutti-text-field type="date" [(value)]="follow"
+    /></tutti-form-field>
+    @if (follow()) {
+      <div role="group" aria-label="Bots that follow it up" class="record-editor__choices">
+        <p>Bots that follow it up</p>
+        @for (bot of data().bots | keyvalue; track bot.key) {
+          <tutti-checkbox
+            [checked]="bots().includes(bot.key)"
+            (checkedChange)="bots.set(toggle(bots(), bot.key, $event))"
+            >{{ bot.value }}{{ bot.key === data().defaultBot ? ' (default)' : '' }}</tutti-checkbox
+          >
+        } @empty {
+          <p class="page-subtitle">Create a bot before setting a follow-up.</p>
+        }
+      </div>
+    }
+  </div>
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" [disabled]="busy()" (click)="done.emit(false)">
+      Cancel
+    </button>
+    <button
+      tutti-button
+      variant="primary"
+      [busy]="busy()"
+      [disabled]="!connection.reachable()"
+      (click)="save()"
+    >
+      Save
+    </button>
+  </ng-container>
+</tutti-dialog>

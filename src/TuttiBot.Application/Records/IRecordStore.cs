@@ -5,6 +5,10 @@ namespace TuttiBot.Application.Records;
 /// <summary>The records that every bot shares. No method takes SQL or a table's name (L2-024).</summary>
 public interface IRecordStore
 {
+    Found<SharedRecord> Browse(RecordType type, string text, int offset);
+
+    bool Confirm(RecordType type, Guid id, DateTimeOffset writtenAt);
+
     SharedRecord? Find(RecordType type, Guid id);
 
     /// <summary>The contacts whose name or notes hold the text, by name. An empty text matches all.</summary>
@@ -32,8 +36,8 @@ public interface IRecordStore
     /// Adds the record or replaces the one with its ID, and marks the action that wrote it, if one did, as done, in
     /// one transaction. False, saving nothing, when that action no longer runs.
     /// </summary>
-    bool TrySave(SharedRecord record, Guid? actionId, DateTimeOffset at);
+    bool TrySave(SharedRecord record, Guid? actionId, DateTimeOffset at, DateTimeOffset? expected = null);
 
     /// <summary>Deletes the record and ends the action, as for <see cref="TrySave"/>. False when the record is gone.</summary>
-    bool TryDelete(RecordType type, Guid id, Guid? actionId, DateTimeOffset at);
+    bool TryDelete(RecordType type, Guid id, Guid? actionId, DateTimeOffset at, DateTimeOffset? expected = null);
 }

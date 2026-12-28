@@ -23,6 +23,36 @@ public sealed class SqliteRecordStore(Database database) : IRecordStore
         "SELECT id, date, title, notes, yearly, (SELECT group_concat(contact_id) FROM life_event_contacts WHERE life_event_id = r.id), "
         + Common + " FROM life_events r ";
 
+    public Found<SharedRecord> Browse(RecordType type, string text, int offset)
+    {
+        return type switch
+        {
+            RecordType.Contact => Page("contacts", Contacts, "name", "notes", "name COLLATE NOCASE", Contact),
+            RecordType.Entity => Page("entities", Entities, "name", "kind", "name COLLATE NOCASE", Entity),
+            _ => Page("life_events", Events, "title", "notes", "date", Event),
+        };
+
+        Found<SharedRecord> Page<T>(string table, string sql, string label, string detail, string order, Func<SqliteDataReader, Row<T>> map)
+            where T : SharedRecord
+        {
+            var rows = database.QueryReadable(table, sql
+                + $"WHERE {label} LIKE $like ESCAPE '\\' OR {detail} LIKE $like ESCAPE '\\' ORDER BY {order}, id LIMIT 50 OFFSET $offset",
+                map, ("$like", Like(text)), ("$offset", offset));
+            return new([.. rows.Select(row => row.Record)], rows.Count == 0 ? 0 : rows[0].Matches - offset - rows.Count);
+        }
+    }
+
+    private static string Table(RecordType type) => type switch
+    {
+        RecordType.Contact => "contacts",
+        RecordType.Entity => "entities",
+        _ => "life_events",
+    };
+
+    public bool Confirm(RecordType type, Guid id, DateTimeOffset writtenAt) => database.Execute(
+        $"UPDATE {Table(type)} SET untrusted = 0 WHERE id = $id AND written_at = $at AND untrusted = 1",
+        ("$id", id), ("$at", writtenAt)) == 1;
+
     public SharedRecord? Find(RecordType type, Guid id) => type switch
     {
         RecordType.Contact => Find(Contacts, Contact, id),
@@ -56,10 +86,11 @@ public sealed class SqliteRecordStore(Database database) : IRecordStore
         "SELECT id, name FROM contacts WHERE $ids IS NULL OR id IN (SELECT value FROM json_each($ids))", r => (Id: r.Id(0), Name: r.GetString(1)),
         ("$ids", ids is null ? null : JsonSerializer.Serialize(ids))).ToDictionary(contact => contact.Id, contact => contact.Name);
 
-    public bool TryDelete(RecordType type, Guid id, Guid? actionId, DateTimeOffset at) => database.InTransaction(connection =>
+    public bool TryDelete(RecordType type, Guid id, Guid? actionId, DateTimeOffset at, DateTimeOffset? expected = null) => database.InTransaction(connection =>
     {
-        var table = type switch { RecordType.Contact => "contacts", RecordType.Entity => "entities", _ => "life_events" };
-        if (connection.Query($"SELECT 1 FROM {table} WHERE id = $id", r => r.GetInt32(0), ("$id", id)).Count == 0 || !End(connection, actionId, at))
+        var table = Table(type);
+        if (connection.Query($"SELECT 1 FROM {table} WHERE id = $id AND ($at IS NULL OR written_at = $at)", r => r.GetInt32(0),
+            ("$id", id), ("$at", expected)).Count == 0 || !End(connection, actionId, at))
         {
             return false;
         }
@@ -68,8 +99,18 @@ public sealed class SqliteRecordStore(Database database) : IRecordStore
         return connection.Execute($"DELETE FROM {table} WHERE id = $id", ("$id", id)) == 1;
     });
 
-    public bool TrySave(SharedRecord record, Guid? actionId, DateTimeOffset at) => database.InTransaction(connection =>
+    public bool TrySave(SharedRecord record, Guid? actionId, DateTimeOffset at, DateTimeOffset? expected = null) => database.InTransaction(connection =>
     {
+        if (expected.HasValue)
+        {
+            var type = record switch { Contact _ => RecordType.Contact, Entity _ => RecordType.Entity, _ => RecordType.Event };
+            if (connection.Query($"SELECT 1 FROM {Table(type)} WHERE id = $id AND written_at = $at",
+                r => r.GetInt32(0), ("$id", record.Id), ("$at", expected)).Count == 0)
+            {
+                return false;
+            }
+        }
+
         if (!End(connection, actionId, at))
         {
             return false;

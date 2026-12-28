@@ -1,2 +1,190 @@
-<h1>Shared records</h1>
-<tutti-empty-state heading="Not built yet" text="Records that every bot may read will be here." />
+<header class="records__row">
+  <div>
+    <h1>Shared records</h1>
+    <p class="page-subtitle">Contacts, entities and life events. Every bot reads the same ones.</p>
+  </div>
+  <button
+    tutti-button
+    variant="primary"
+    [disabled]="!connection.reachable() || !page.hasValue()"
+    (click)="show(null, 'edit')"
+  >
+    New {{ tab().noun }}
+  </button>
+</header>
+<tutti-tabs
+  label="Record type"
+  [tabs]="tabs"
+  [selected]="tab().id"
+  (selectedChange)="close(); query.set(''); router.navigate(['/records', $event])"
+/>
+<tutti-form-field [label]="'Search ' + tab().label.toLowerCase()"
+  ><tutti-text-field type="search" [(value)]="query" [maxlength]="200"
+/></tutti-form-field>
+@if (page.hasValue()) {
+  @let data = page.value();
+  @if (data.rows.length) {
+    <section tutti-card flush aria-label="Results">
+      <ul tutti-list aria-label="Shared records">
+        @for (row of data.rows; track row.id) {
+          <li>
+            <button
+              tutti-list-item
+              interactive
+              wrap
+              [label]="row.name"
+              [meta]="
+                (row.followUp ? 'Follow-up ' + row.followUp.on + ' · ' : '') +
+                (row.date || row.kind || row.notes.slice(0, 80)) +
+                ' · written by ' +
+                row.writer
+              "
+              (click)="show(row, 'detail')"
+            >
+              @if (row.untrusted) {
+                <tutti-inline-status tuttiListTrail tone="warning">Unconfirmed</tutti-inline-status>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  } @else {
+    <tutti-empty-state
+      [heading]="query() ? 'No matches' : 'No records yet'"
+      [text]="query() ? 'Try another search.' : 'Add a record to share it with every bot.'"
+    />
+  }
+  @if (offset() || data.remaining) {
+    <div class="records__row">
+      <span
+        >{{ offset() + 1 }}–{{ offset() + data.rows.length }} of
+        {{ offset() + data.rows.length + data.remaining }}</span
+      >
+      <button tutti-button [disabled]="offset() === 0" (click)="offset.set(offset() - 50)">
+        Previous
+      </button>
+      <button tutti-button [disabled]="!data.remaining" (click)="offset.set(offset() + 50)">
+        Next
+      </button>
+    </div>
+  }
+  @if (mode() === 'edit') {
+    <app-record-editor
+      [data]="data"
+      [kind]="tab().id"
+      [noun]="tab().noun"
+      [item]="selected()"
+      (done)="close($event)"
+    />
+  }
+  @if (selected(); as item) {
+    <tutti-drawer
+      [open]="mode() === 'detail'"
+      [heading]="item.name"
+      (closed)="mode() === 'detail' && close()"
+    >
+      @if (error()) {
+        <tutti-inline-message tone="danger" lead="Not saved.">{{ error() }}</tutti-inline-message>
+      }
+      @if (item.untrusted) {
+        <tutti-inline-message tone="warning" lead="Unconfirmed."
+          >Check the source before trusting these details.
+          <button
+            tutti-button
+            variant="link"
+            [disabled]="!connection.reachable() || busy()"
+            (click)="decide(item, false)"
+          >
+            Confirm details
+          </button>
+        </tutti-inline-message>
+      }
+      <dl tutti-description-list class="records__facts">
+        @if (item.kind) {
+          <div tutti-fact term="Kind">{{ item.kind }}</div>
+        }
+        @if (item.date) {
+          <div tutti-fact term="Date">{{ item.date }} {{ item.yearly ? '· Every year' : '' }}</div>
+        }
+        @if (item.contactIds.length) {
+          <div tutti-fact term="Contacts involved">
+            @for (id of item.contactIds; track id) {
+              <p>{{ data.contacts[id] }}</p>
+            }
+          </div>
+        }
+        @if (item.notes) {
+          <div tutti-fact term="Note">{{ item.notes }}</div>
+        }
+        @if (events.hasValue() && events.value().rows.length) {
+          <div tutti-fact term="Life events">
+            @for (event of events.value().rows; track event.id) {
+              <p>{{ event.title }} · {{ event.date }}</p>
+            }
+            @if (events.value().remaining) {
+              <p>{{ events.value().remaining }} more in Life events</p>
+            }
+          </div>
+        }
+        @if (item.followUp; as follow) {
+          <div tutti-fact term="Follow-up">
+            {{ follow.on }}
+            @for (id of follow.botIds; track id) {
+              <p>{{ data.bots[id] }}</p>
+            }
+          </div>
+        }
+        <div tutti-fact term="Written by">{{ item.writer }}, {{ whenDate(item.writtenAt) }}</div>
+        <div tutti-fact term="Source">{{ item.source }}</div>
+      </dl>
+      <ng-container tuttiDrawerFooter>
+        <button
+          tutti-button
+          [disabled]="!connection.reachable() || busy()"
+          (click)="show(item, 'edit')"
+        >
+          Edit
+        </button>
+        <button
+          tutti-button
+          variant="danger"
+          [disabled]="!connection.reachable() || busy()"
+          (click)="show(item, 'delete')"
+        >
+          Delete
+        </button>
+      </ng-container>
+    </tutti-drawer>
+    <tutti-dialog
+      [open]="mode() === 'delete'"
+      [heading]="'Delete ' + item.name + '?'"
+      [busy]="busy()"
+      (closed)="mode() === 'delete' && close()"
+    >
+      @if (error()) {
+        <tutti-inline-message tone="danger" lead="Not deleted.">{{ error() }}</tutti-inline-message>
+      }
+      <p>This removes the {{ tab().noun }} and its follow-up for every bot.</p>
+      <ng-container tuttiDialogFooter>
+        <button tutti-button variant="ghost" [disabled]="busy()" (click)="close()">Cancel</button>
+        <button
+          tutti-button
+          variant="danger"
+          [disabled]="!connection.reachable()"
+          [busy]="busy()"
+          (click)="decide(item, true)"
+        >
+          Delete {{ tab().noun }}
+        </button>
+      </ng-container>
+    </tutti-dialog>
+  }
+} @else if (page.error()) {
+  <tutti-inline-message tone="danger" lead="Records didn’t load."
+    >Nothing was changed.</tutti-inline-message
+  >
+  <div><button tutti-button (click)="page.reload()">Try again</button></div>
+} @else {
+  <p role="status">Loading records…</p>
+}

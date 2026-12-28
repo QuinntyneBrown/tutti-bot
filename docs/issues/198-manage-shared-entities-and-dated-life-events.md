@@ -1,6 +1,6 @@
 # 198 Manage shared entities and dated life events
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -19,21 +19,25 @@ Manage shared entities and dated life events.
 
 ## Acceptance criteria
 
-- [ ] L2-023 AC2 — Given a life event, when saved, then it has a date, a title and the contacts involved, and is listed on each contact.
-- [ ] L2-023 AC6 — Given a record written from a wake-up that held untrusted text, when saved, then it carries the untrusted mark until the owner confirms it.
-- [ ] L2-023 AC7 — Given viewport widths of 360 (XS), 576 (SM), 768 (MD), 992 (LG) and 1200 px (XL), when the owner uses the screens for this behaviour, then the page does not scroll sideways and every control is visible, unclipped and operable.
+- [x] L2-023 AC2 — Given a life event, when saved, then it has a date, a title and the contacts involved, and is listed on each contact.
+- [x] L2-023 AC6 — Given a record written from a wake-up that held untrusted text, when saved, then it carries the untrusted mark until the owner confirms it.
+- [x] L2-023 AC7 — Given viewport widths of 360 (XS), 576 (SM), 768 (MD), 992 (LG) and 1200 px (XL), when the owner uses the screens for this behaviour, then the page does not scroll sideways and every control is visible, unclipped and operable.
 
 ## Definition of done
 
-- [ ] Check requirements and trace coverage.
-- [ ] Verify journey mapping.
-- [ ] Check affected Magic Patterns states.
-- [ ] Check HTML mocks in both themes.
-- [ ] Verify component and token reuse.
-- [ ] Review detailed design.
-- [ ] Demonstrate a failing acceptance test, implement and run npm test.
-- [ ] Update requirements, issue and epic.
+- [x] Check requirements and trace coverage.
+- [x] Verify journey mapping.
+- [x] Check affected Magic Patterns states.
+- [x] Check HTML mocks in both themes.
+- [x] Verify component and token reuse.
+- [x] Review detailed design.
+- [x] Demonstrate a failing acceptance test, implement and run npm test.
+- [x] Update requirements, issue and epic.
 
 ## Notes
 
-Use isolated doubles and synthetic data. Document any inapplicable steps here.
+The journey creates an entity, links a yearly event to a contact, reloads and opens the event from the contact.
+
+The initial shared-records journey found only the placeholder. The [design states](../designs.md),
+[records views](../mocks/pages/records/default.html) and [editor](../mocks/dialogs/record-editor/default.html)
+use the existing tabs, list, drawer, dialog and form controls. All steps apply.

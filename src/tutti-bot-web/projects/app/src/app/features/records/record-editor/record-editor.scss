@@ -1,0 +1,10 @@
+.record-editor,
+.record-editor__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow-wrap: anywhere;
+}
+.record-editor__choices {
+  gap: var(--space-2);
+}

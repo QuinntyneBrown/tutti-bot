@@ -1,6 +1,6 @@
 # 197 Search contacts and edit or remove a selected contact
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -19,22 +19,26 @@ Search contacts and edit or remove a selected contact.
 
 ## Acceptance criteria
 
-- [ ] L2-023 AC3 — Given a record written by a bot, when viewed, then it shows which bot wrote it, when and from which source.
-- [ ] L2-023 AC5 — Given a follow-up date on a record, when saved, then it names at least one bot to follow it up, the default bot unless the owner chooses.
-- [ ] L2-023 AC6 — Given a record written from a wake-up that held untrusted text, when saved, then it carries the untrusted mark until the owner confirms it.
-- [ ] L2-023 AC7 — Given viewport widths of 360 (XS), 576 (SM), 768 (MD), 992 (LG) and 1200 px (XL), when the owner uses the screens for this behaviour, then the page does not scroll sideways and every control is visible, unclipped and operable.
+- [x] L2-023 AC3 — Given a record written by a bot, when viewed, then it shows which bot wrote it, when and from which source.
+- [x] L2-023 AC5 — Given a follow-up date on a record, when saved, then it names at least one bot to follow it up, the default bot unless the owner chooses.
+- [x] L2-023 AC6 — Given a record written from a wake-up that held untrusted text, when saved, then it carries the untrusted mark until the owner confirms it.
+- [x] L2-023 AC7 — Given viewport widths of 360 (XS), 576 (SM), 768 (MD), 992 (LG) and 1200 px (XL), when the owner uses the screens for this behaviour, then the page does not scroll sideways and every control is visible, unclipped and operable.
 
 ## Definition of done
 
-- [ ] Check requirements and trace coverage.
-- [ ] Verify journey mapping.
-- [ ] Check affected Magic Patterns states.
-- [ ] Check HTML mocks in both themes.
-- [ ] Verify component and token reuse.
-- [ ] Review detailed design.
-- [ ] Demonstrate a failing acceptance test, implement and run npm test.
-- [ ] Update requirements, issue and epic.
+- [x] Check requirements and trace coverage.
+- [x] Verify journey mapping.
+- [x] Check affected Magic Patterns states.
+- [x] Check HTML mocks in both themes.
+- [x] Verify component and token reuse.
+- [x] Review detailed design.
+- [x] Demonstrate a failing acceptance test, implement and run npm test.
+- [x] Update requirements, issue and epic.
 
 ## Notes
 
-Use isolated doubles and synthetic data. Document any inapplicable steps here.
+Contacts support literal search, follow-up bots and guarded edits and deletes. OwnerRecordsTests checks rejected updates.
+
+The initial shared-records journey found only the placeholder. The [design states](../designs.md),
+[records views](../mocks/pages/records/default.html) and [editor](../mocks/dialogs/record-editor/default.html)
+use the existing tabs, list, drawer, dialog and form controls. All steps apply.
