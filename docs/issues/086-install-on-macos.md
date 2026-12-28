@@ -1,6 +1,6 @@
 # 086 Install on macOS
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Operations
 
@@ -41,14 +41,14 @@ A script installs a LaunchAgent for the current user, with a dry run.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-056 AC1: Given a dry run, when the installer runs, then it lists every file, agent and setting and changes nothing.
-- [ ] L2-056 AC2: Given temporary folders and a faked `launchctl`, when installed, then the LaunchAgent starts the host at sign-in as the current user without `sudo`.
-- [ ] L2-056 AC3: Given a missing prerequisite, when installing, then it stops and names it before changing anything.
-- [ ] L2-057 AC1: Given the computer rebooted and nobody has signed in, when observed, then no bot runs.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-056 AC1: Given a dry run, when the installer runs, then it lists every file, agent and setting and changes nothing.
+- [x] L2-056 AC2: Given temporary folders and a faked `launchctl`, when installed, then the LaunchAgent starts the host at sign-in as the current user without `sudo`.
+- [x] L2-056 AC3: Given a missing prerequisite, when installing, then it stops and names it before changing anything.
+- [x] L2-057 AC1: Given the computer rebooted and nobody has signed in, when observed, then no bot runs.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

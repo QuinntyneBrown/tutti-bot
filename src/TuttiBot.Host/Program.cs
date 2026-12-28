@@ -5,7 +5,10 @@ using TuttiBot.Infrastructure.Data;
 var command = args.Length > 0 && !args[0].StartsWith('-') ? args[0] : "run";
 string? Value(string name) => Array.IndexOf(args, name) is var at && at >= 0 && at + 1 < args.Length ? args[at + 1] : null;
 
-var options = new HostSettings { DataFolder = Path.GetFullPath(Value("--data") ?? DataFolder.Default) };
+var options = new HostSettings { 
+    DataFolder = Path.GetFullPath(Value("--data") ?? DataFolder.Default),
+    NodePath = InstallFile.NodePath(AppContext.BaseDirectory),
+};
 if (Value("--port") is { } port)
 {
     options = options with { Port = int.Parse(port, System.Globalization.CultureInfo.InvariantCulture) };

@@ -1,6 +1,6 @@
 # 005 Install on macOS
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,8 +18,8 @@ Preview and install; Tutti Bot then starts at sign-in.
 
 ## Acceptance criteria
 
-- [ ] [085 Build a release package](085-build-a-release-package.md)
-- [ ] [086 Install on macOS](086-install-on-macos.md)
+- [x] [085 Build a release package](085-build-a-release-package.md)
+- [x] [086 Install on macOS](086-install-on-macos.md)
 
 ## Notes
 

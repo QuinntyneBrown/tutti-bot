@@ -30,7 +30,8 @@ up yet": there is no way yet to give the host Tutti's address and token. Replies
 | WhatsApp (the sidecar exists, but no message reaches a bot) | Planned |
 | Email | Planned |
 | Meetings and shared records | Planned |
-| Installers that start Tutti Bot when you sign in | Planned |
+| Installer for macOS that starts Tutti Bot when you sign in, not yet run on a Mac | Works |
+| Installer for Windows | Planned |
 
 Screens for planned features say "Not built yet". [The journeys table](docs/journeys.md) lists what you will be
 able to do; its percentages are worked out from [issues](docs/issues/README.md), and none are filed yet, so
@@ -91,8 +92,9 @@ npm run package -- osx-arm64
 ```
 
 This builds a self-contained folder and archive, with digests, in `dist/packages`. Name no platform to build
-`win-x64`, `win-arm64`, `osx-arm64` and `osx-x64`; add `--dry-run` to list the parts without building. There is
-no installer yet.
+`win-x64`, `win-arm64`, `osx-arm64` and `osx-x64`; add `--dry-run` to list the parts without building. On
+a Mac, unpack the archive and run `installer/install.sh --dry-run`, then without `--dry-run`. There is no installer
+for Windows yet.
 
 ## Testing
 
