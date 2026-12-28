@@ -34,3 +34,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 ## Index
 
 - [191 Concurrent retry](191-concurrent-retry.md)
+- [192 Comparison fixture](192-comparison-fixture.md)

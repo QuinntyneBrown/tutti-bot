@@ -48,6 +48,7 @@ public sealed class DeletedMemoryTests : HostTest
     {
         await using var host = await SignedInAsync();
         var bot = await host.CreateBotAsync();
+        await Tutti.HoldAsync("tutti-bot compare");
         var old = host.Remember(bot, "Rui drinks synthetic coffee");
         var said = Say(host, bot, Said);
         await Tutti.ScriptAsync(new
@@ -64,8 +65,7 @@ public sealed class DeletedMemoryTests : HostTest
         Database(host).Execute("UPDATE conversations SET quiet_since = $long", ("$long", DateTimeOffset.UnixEpoch));
         host.Clock.Advance(TimeSpan.FromSeconds(31));
         await Poll.UntilAsync(() => Rows(host, "SELECT id FROM memories").Count == 2);
-        await Tutti.HoldAsync();
-        await Poll.UntilAsync(() => Rows(host, "SELECT id FROM engine_requests WHERE purpose = 'Compare'").Count == 1);
+        await Poll.UntilAsync(() => Rows(host, "SELECT state FROM engine_requests WHERE purpose = 'Compare'") is ["Accepted"]);
 
         var added = Guid.Parse(Rows(host, $"SELECT id FROM memories WHERE id <> '{old}'")[0]);
         Assert.Equal(HttpStatusCode.NoContent, await DeleteAsync(host, bot, added));
