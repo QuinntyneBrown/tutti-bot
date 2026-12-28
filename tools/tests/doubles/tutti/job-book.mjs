@@ -71,6 +71,11 @@ export function jobBook({ agent, waiting, client, times }) {
     return job;
   }
 
+  /** Tutti works on by itself; the double does so for each job that someone follows. */
+  function progressAll() {
+    for (const job of jobs.values()) if (job.draft.callback || job.listeners.size) progress(job);
+  }
+
   return {
     jobs,
     progress,
@@ -78,9 +83,14 @@ export function jobBook({ agent, waiting, client, times }) {
     hold: () => { held = true; },
     release() {
       held = false;
-      for (const job of jobs.values()) if (job.draft.callback || job.listeners.size) progress(job);
+      progressAll();
     },
-    wait: (reason) => { waits = reason; },
+    /** A stream tells each new reason, and that a computer took the job when there is none. */
+    wait(reason) {
+      waits = reason;
+      for (const job of jobs.values()) if (reason && job.status === 'Queued' && job.listeners.size) record(job);
+      progressAll();
+    },
     waiting: () => waits,
     advance: (seconds) => { offset += seconds * 1000; },
     /** Prints a line of a running job. */

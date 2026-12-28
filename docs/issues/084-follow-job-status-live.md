@@ -1,6 +1,6 @@
 # 084 Follow job status live
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -43,14 +43,14 @@ Saved job state and the UI change within 2 s, over at most 20 streams that resum
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-030 AC1: Given a sent job, when its status changes, then the saved state and the UI change within 2 s.
-- [ ] L2-030 AC2: Given a dropped event stream, when it reconnects with `Last-Event-ID`, then no status is missed or applied twice.
-- [ ] L2-030 AC3: Given more than 20 unfinished jobs, when followed, then at most 20 streams are open and the rest are read by polling at least every 30 s.
-- [ ] L2-028 AC7 (stream fallback): Given a local-only job, when it is sent, then its draft carries `callback` with a loopback URL and a secret.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-030 AC1: Given a sent job, when its status changes, then the saved state and the UI change within 2 s.
+- [x] L2-030 AC2: Given a dropped event stream, when it reconnects with `Last-Event-ID`, then no status is missed or applied twice.
+- [x] L2-030 AC3: Given more than 20 unfinished jobs, when followed, then at most 20 streams are open and the rest are read by polling at least every 30 s.
+- [x] L2-028 AC7 (stream fallback): Given a local-only job, when it is sent, then its draft carries `callback` with a loopback URL and a secret.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 40 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

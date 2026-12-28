@@ -101,6 +101,7 @@ public sealed partial class EngineSender(
         {
             State = RequestState.Accepted, JobId = jobId, NextTryAt = null, WaitingMessage = waiting,
         });
+        signals.FollowNow();
     }
 
     [LoggerMessage(1, LogLevel.Error, "Tutti refused request {RequestId} with status {Status}")]

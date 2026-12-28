@@ -8,20 +8,16 @@ public sealed class RequestSignals(IEngineRequestStore requests)
 {
     private readonly ConcurrentDictionary<Guid, TaskCompletionSource> ended = new();
     private readonly SemaphoreSlim send = new(0, 1);
+    private readonly SemaphoreSlim follow = new(0, 1);
 
-    public void SendNow()
-    {
-        try
-        {
-            send.Release();
-        }
-        catch (SemaphoreFullException)
-        {
-            // Already signalled.
-        }
-    }
+    public void SendNow() => Signal(send);
 
     public Task WaitForSendAsync(TimeSpan atMost, CancellationToken cancellation) => send.WaitAsync(atMost, cancellation);
+
+    /// <summary>A job was created, so it needs a stream.</summary>
+    public void FollowNow() => Signal(follow);
+
+    public Task WaitForFollowAsync(TimeSpan atMost, CancellationToken cancellation) => follow.WaitAsync(atMost, cancellation);
 
     public void Ended(Guid requestId)
     {
@@ -44,6 +40,18 @@ public sealed class RequestSignals(IEngineRequestStore requests)
             }
 
             await waiter.Task.WaitAsync(cancellation);
+        }
+    }
+
+    private static void Signal(SemaphoreSlim signal)
+    {
+        try
+        {
+            signal.Release();
+        }
+        catch (SemaphoreFullException)
+        {
+            // Already signalled.
         }
     }
 }

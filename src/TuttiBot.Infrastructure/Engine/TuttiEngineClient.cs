@@ -77,9 +77,13 @@ public sealed class TuttiEngineClient(HttpClient http, ISettingStore settings, I
         string? id = null;
         string? type = null;
         var data = new StringBuilder();
-        while (await reader.ReadLineAsync(cancellation) is { } line)
+        while (await LineAsync(reader, cancellation) is { } line)
         {
-            if (line.Length == 0)
+            if (line.StartsWith(':'))
+            {
+                yield return new JobEvent(null, "keepalive", "");
+            }
+            else if (line.Length == 0)
             {
                 if (type is not null)
                 {
@@ -104,6 +108,22 @@ public sealed class TuttiEngineClient(HttpClient http, ISettingStore settings, I
         }
     }
 
+    /// <summary>The next line. Tutti sends a comment every 20 s, so after a minute without a line the stream is dead.</summary>
+    private static async Task<string?> LineAsync(StreamReader reader, CancellationToken cancellation)
+    {
+        using var patience = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
+        patience.CancelAfter(TimeSpan.FromMinutes(1));
+        try
+        {
+            return await reader.ReadLineAsync(patience.Token);
+        }
+        catch (Exception dropped) when (dropped is IOException
+            || (dropped is OperationCanceledException && !cancellation.IsCancellationRequested))
+        {
+            throw new EngineUnavailableException("The stream dropped.");
+        }
+    }
+
     private async Task<IReadOnlyList<JobSummary>> ListAsync(string path, CancellationToken cancellation)
     {
         using var json = await ReadAsync(HttpMethod.Get, path, null, null, cancellation);
@@ -118,10 +138,7 @@ public sealed class TuttiEngineClient(HttpClient http, ISettingStore settings, I
         job.TryGetProperty(name, out var at) ? at.GetDateTimeOffset() : null;
 
     private static JobWaiting? Waiting(JsonElement job) => job.TryGetProperty("waiting", out var waiting)
-        ? new JobWaiting(
-            waiting.GetProperty("reason").GetString()!,
-            waiting.GetProperty("message").GetString()!,
-            waiting.TryGetProperty("until", out var until) ? until.GetDateTimeOffset() : null)
+        ? JobWaiting.Read(waiting)
         : null;
 
     private HttpRequestMessage Request(HttpMethod method, string path)

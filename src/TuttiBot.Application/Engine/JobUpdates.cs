@@ -22,12 +22,15 @@ public sealed class JobUpdates(IEngineRequestStore requests, JobResultDispatcher
         }
     }
 
-    /// <summary>Saves what Tutti reports of the job, unless it is older than what is saved.</summary>
-    public void Apply(Guid requestId, JobDetail job) => Change(requestId, request =>
+    /// <summary>
+    /// Saves what Tutti reports of the job, unless it is older than what is saved. <paramref name="eventId"/> is the
+    /// event of the job's stream that reported it, saved with it.
+    /// </summary>
+    public void Apply(Guid requestId, JobDetail job, string? eventId = null) => Change(requestId, request =>
     {
         if (!JobProgress.Accepts(request.JobStatus, request.JobAttempt, job.Status, job.Attempt))
         {
-            return request;
+            return request with { LastEventId = eventId ?? request.LastEventId };
         }
 
         var state = job.Status switch
@@ -52,11 +55,12 @@ public sealed class JobUpdates(IEngineRequestStore requests, JobResultDispatcher
             Result = result,
             Problem = state is RequestState.Failed or RequestState.Cancelled ? job.Summary : null,
             StartedAt = job.StartedAt,
+            LastEventId = eventId ?? request.LastEventId,
             QueuedMs = Length(job.CreatedAt, job.StartedAt),
             RunMs = Length(job.StartedAt, job.CompletedAt),
             JobMs = Length(job.CreatedAt, job.CompletedAt),
         };
-        if (next != request)
+        if (next with { LastEventId = request.LastEventId } != request)
         {
             changes.Publish("work", request.BotId);
         }

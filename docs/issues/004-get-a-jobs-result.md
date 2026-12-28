@@ -1,6 +1,6 @@
 # 004 Get a job's result
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -21,7 +21,7 @@ A finished job wakes the bot, which reports back.
 - [x] [081 Run heartbeat checks, silent when nothing changed](081-run-heartbeat-checks-silent-when-nothing-changed.md)
 - [x] [082 Wake the bot when its job ends and post the result in the chat](082-wake-the-bot-when-its-job-ends-and-post-the-result-in-the-chat.md)
 - [x] [083 Accept Tutti's signed callbacks](083-accept-tuttis-signed-callbacks.md)
-- [ ] [084 Follow job status live](084-follow-job-status-live.md)
+- [x] [084 Follow job status live](084-follow-job-status-live.md)
 
 ## Notes
 

@@ -43,6 +43,12 @@ public sealed record EngineRequest(
     /// <summary>When a computer took the job, as Tutti reports it.</summary>
     public DateTimeOffset? StartedAt { get; init; }
 
+    /// <summary>The last event taken from the job's stream, after which a new stream goes on.</summary>
+    public string? LastEventId { get; init; }
+
+    /// <summary>When the agent last printed a line, to the minute.</summary>
+    public DateTimeOffset? LastOutputAt { get; init; }
+
     public DateTimeOffset? HandledAt { get; init; }
 
     public bool Ended => State is RequestState.Succeeded or RequestState.Failed or RequestState.Cancelled or RequestState.Refused;

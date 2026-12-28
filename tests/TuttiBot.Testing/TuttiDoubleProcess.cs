@@ -61,6 +61,9 @@ public sealed class TuttiDoubleProcess : IAsyncDisposable
 
     public Task<JsonElement> JobsAsync() => SendAsync("jobs", new { });
 
+    /// <summary>Every call so far, with its headers.</summary>
+    public Task<JsonElement> RequestsAsync() => SendAsync("requests", new { });
+
     /// <summary>Prints a line of a running job.</summary>
     public Task SayAsync(Guid jobId, string line) => SendAsync("say", new { id = jobId, line });
 

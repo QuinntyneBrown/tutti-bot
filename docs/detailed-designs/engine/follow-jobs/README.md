@@ -17,8 +17,9 @@ The test scenarios for every acceptance criterion are in [tests.md](tests.md).
 **Following.** `EngineFollower` keeps at most 20 event streams, the client API's limit, giving them to running
 jobs first, then by priority and age. When more jobs are unfinished, one `ListActiveAsync` call every 2 s reads
 the status of all the others; one that has left the list is read with `GetJobAsync`. Output lines are not
-stored; the follower saves only `last_output_at`. Each stream saves `last_event_id`
-with the state it applied, and reconnects with `Last-Event-ID`, also after 60 s of silence.
+stored; the follower saves only `last_output_at`, to the minute. Each stream saves `last_event_id`
+with the state it applied. One that drops, or is silent for 60 s, is opened again within 2 s with
+`Last-Event-ID`. The list has no waiting reasons, so each job without a stream is also read every 20 s.
 
 **Applying a status.** `JobStateMachine.Apply` accepts a status only if `(attempt, rank)` is not lower than
 the saved one, where rank orders Blocked and Queued, then Running, then the ended states. An ended state

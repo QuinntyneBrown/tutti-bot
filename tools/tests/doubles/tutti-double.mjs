@@ -133,8 +133,11 @@ export async function startTuttiDouble({ token = 'tutti_test_token', waiting, co
     wait: book.wait,
     advance: book.advance,
     say: book.say,
-    /** Until `start`, no call is answered, as when Tutti's service is stopped. */
-    stop: () => { stopped = true; },
+    /** Until `start`, no call is answered and the open streams drop, as when Tutti's service is stopped. */
+    stop() {
+      stopped = true;
+      server.closeAllConnections();
+    },
     start: () => { stopped = false; },
     /** The calls that are not in the client API, which Tutti answers with 403. */
     undocumented: () => undocumented,
