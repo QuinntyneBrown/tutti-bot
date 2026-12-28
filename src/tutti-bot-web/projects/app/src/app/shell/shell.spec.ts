@@ -1,4 +1,6 @@
 // Traces to: L2-041, L2-065
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { EventStream } from '../core/events/event-stream';
@@ -8,13 +10,17 @@ import { Shell } from './shell';
 describe('Shell', () => {
   let fixture: ComponentFixture<Shell>;
   let page: HTMLElement;
+  let stream: FakeEventStream;
 
   beforeEach(async () => {
     vi.useFakeTimers();
+    stream = new FakeEventStream();
     TestBed.configureTestingModule({
       providers: [
         provideRouter([{ path: '**', children: [] }]),
-        { provide: EventStream, useValue: new FakeEventStream() },
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: EventStream, useValue: stream },
       ],
     });
     fixture = TestBed.createComponent(Shell);
@@ -53,6 +59,38 @@ describe('Shell', () => {
     ]);
     expect(link('Chat').getAttribute('aria-current')).toBe('page');
     expect(link('Bots').getAttribute('aria-current')).toBeNull();
+  });
+
+  it('keeps the last count of waiting requests while the host does not answer', async () => {
+    const server = TestBed.inject(HttpTestingController);
+    const newest = {
+      id: 'r',
+      bot: 'Pippa',
+      kind: 'job.run',
+      values: {},
+      expiresAt: '2026-12-28T10:00:00Z',
+    };
+    server.expectOne('/api/approvals/count').flush({ waiting: 2, newest });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(page.querySelector('a[aria-label="2 approvals waiting"]')?.getAttribute('href')).toBe(
+      '/approvals',
+    );
+    expect(page.querySelector('nav [aria-label="2 waiting"]')?.textContent).toBe('2');
+    expect(page.querySelector('tutti-toast')).toBeNull();
+
+    stream.emit('heartbeat');
+    await vi.advanceTimersByTimeAsync(0);
+    server.expectOne('/api/approvals/count').error(new ProgressEvent('error'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(page.querySelector('a[aria-label="2 approvals waiting"]')).not.toBeNull();
+
+    stream.emit('changed', { area: 'approvals' });
+    await vi.advanceTimersByTimeAsync(0);
+    server
+      .expectOne('/api/approvals/count')
+      .flush({ waiting: 3, newest: { ...newest, expiresAt: '2026-12-28T11:00:00Z' } });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(page.querySelector('tutti-toast')?.textContent).toContain('Pippa needs your approval');
   });
 
   it('opens a screen without reloading the page', async () => {

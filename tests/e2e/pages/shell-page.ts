@@ -5,9 +5,15 @@ export class ShellPage {
   readonly menuButton: Locator;
   readonly drawer: Locator;
 
+  /** The number of waiting requests, in the top bar. */
+  readonly approvalCount: Locator;
+  readonly toasts: Locator;
+
   constructor(private readonly page: Page) {
     this.themeToggle = page.getByRole('button', { name: /Switch to (light|dark) theme/ });
     this.menuButton = page.getByRole('button', { name: 'Open navigation' });
+    this.approvalCount = page.getByRole('banner').getByRole('link', { name: /approvals? waiting$/ });
+    this.toasts = page.locator('tutti-toast');
     this.drawer = page.getByRole('dialog', { name: 'Navigation' });
   }
 

@@ -1,6 +1,6 @@
 # 078 Show the number of waiting requests on every screen
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -46,13 +46,13 @@ The waiting count is visible everywhere and links to Approvals.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-041 AC3: Given pending approvals, when on any screen, then their number is visible and links to them.
-- [ ] L2-067 AC3 (approval requests): Given a new reply, approval request or failure, when it appears, then it is announced politely without moving focus.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-041 AC3: Given pending approvals, when on any screen, then their number is visible and links to them.
+- [x] L2-067 AC3 (approval requests): Given a new reply, approval request or failure, when it appears, then it is announced politely without moving focus.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

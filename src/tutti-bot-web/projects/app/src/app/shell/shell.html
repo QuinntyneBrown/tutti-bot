@@ -7,8 +7,11 @@
       [attr.aria-expanded]="menuOpen()"
       (click)="menuOpen.set(true)"
     >
-      <tutti-icon name="ellipsis" />
+      <tutti-icon name="menu" />
     </button>
+    @if (waiting() > 0) {
+      <app-approval-badge [waiting]="waiting()" />
+    }
     <tutti-theme-toggle />
   </tutti-top-bar>
   <tutti-app-shell>

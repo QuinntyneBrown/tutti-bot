@@ -17,7 +17,9 @@ import {
 } from '@tutti/components';
 import { filter, map } from 'rxjs';
 import { HostConnection } from '../core/events/host-connection';
+import { ApprovalBadge } from './approval-badge/approval-badge';
 import { NAVIGATION } from './navigation';
+import { WaitingApprovals } from './waiting-approvals';
 
 /** The frame around every signed-in screen: top bar, sidebar or drawer, and banners. */
 @Component({
@@ -27,6 +29,7 @@ import { NAVIGATION } from './navigation';
   imports: [
     AppFrame,
     AppShell,
+    ApprovalBadge,
     Banner,
     Drawer,
     Icon,
@@ -37,11 +40,14 @@ import { NAVIGATION } from './navigation';
     ToastRegion,
     TopBar,
   ],
+  providers: [WaitingApprovals],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Shell {
   private readonly router = inject(Router);
   protected readonly connection = inject(HostConnection);
+
+  protected readonly waiting = inject(WaitingApprovals).waiting;
 
   protected readonly menuOpen = signal(false);
   private readonly url = toSignal(
@@ -52,13 +58,18 @@ export class Shell {
     { initialValue: this.router.url },
   );
   protected readonly groups = computed<SidebarGroup[]>(() => {
+    const waiting = this.waiting();
     const path = this.url().split(/[?#]/)[0];
     return NAVIGATION.map((group) => ({
       label: group.label,
-      links: group.links.map(({ label, href, matches }) => ({
+      links: group.links.map(({ label, icon, href, matches }) => ({
         label,
+        icon,
         href,
         current: matches.test(path),
+        ...(href === '/approvals' && waiting > 0
+          ? { count: waiting, countLabel: `${waiting} waiting` }
+          : {}),
       })),
     }));
   });
