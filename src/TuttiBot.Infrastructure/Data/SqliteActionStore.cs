@@ -25,7 +25,7 @@ public sealed class SqliteActionStore(Database database, TimeProvider clock) : I
 
     // Compare and set.
     public bool TryTransition(Guid actionId, ActionState from, ActionState to) => BotAction.Allows(from, to) && database.Execute(
-        "UPDATE actions SET state = $to, ended_at = $ended WHERE id = $id AND state = $from", ("$id", actionId), ("$from", from), ("$to", to),
+        "UPDATE actions SET state = $to, ended_at = $ended, policy_result = coalesce(policy_result, 'Run') WHERE id = $id AND state = $from", ("$id", actionId), ("$from", from), ("$to", to),
         ("$ended", to is ActionState.Done or ActionState.Failed ? clock.GetUtcNow() : null)) == 1;
 
     public void CompleteWithMessage(Guid actionId, Message message, ReplyTiming? timing = null) => database.InTransaction(connection =>
@@ -49,10 +49,10 @@ public sealed class SqliteActionStore(Database database, TimeProvider clock) : I
         EndedAt = r.TextOrNull(10) is { } ended ? Database.Time(ended) : null,
     };
 
-    internal static void Insert(SqliteConnection connection, BotAction action) => connection.Execute(
-        "INSERT INTO actions (id, bot_id, wake_up_id, step, ordinal, kind, \"values\", reason, state, tainted) "
-        + "VALUES ($id, $bot, $wake, $step, $ordinal, $kind, $values, $reason, $state, $tainted)",
+    internal static void Insert(SqliteConnection connection, BotAction action, DateTimeOffset proposedAt) => connection.Execute(
+        "INSERT INTO actions (id, bot_id, wake_up_id, step, ordinal, kind, \"values\", reason, state, tainted, proposed_at) "
+        + "VALUES ($id, $bot, $wake, $step, $ordinal, $kind, $values, $reason, $state, $tainted, $proposed)",
         ("$id", action.Id), ("$bot", action.BotId), ("$wake", action.WakeUpId), ("$step", action.Step),
         ("$ordinal", action.Ordinal), ("$kind", action.Kind), ("$values", action.Values), ("$reason", action.Reason),
-        ("$state", action.State), ("$tainted", action.Tainted));
+        ("$state", action.State), ("$tainted", action.Tainted), ("$proposed", proposedAt));
 }

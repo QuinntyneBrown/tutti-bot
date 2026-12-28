@@ -1,5 +1,6 @@
 using TuttiBot.Application.Actions;
 using TuttiBot.Domain.Actions;
+using TuttiBot.Domain.Chat;
 
 namespace TuttiBot.Application.Tests;
 
@@ -26,9 +27,9 @@ internal sealed class ListedApprovals(IActionStore actions) : IApprovalStore, IA
         actions.TryTransition(request.ActionId, ActionState.Proposed, ActionState.Waiting);
     }
 
-    public bool Approve(ApprovalRequest request) => throw new NotSupportedException();
+    public bool Approve(ApprovalRequest request, MessageChannel channel) => throw new NotSupportedException();
 
-    public bool Close(ApprovalRequest request, ApprovalState state, ActionState action) => throw new NotSupportedException();
+    public bool Close(ApprovalRequest request, ApprovalState state, ActionState action, MessageChannel? channel = null) => throw new NotSupportedException();
 
     public void Supersede(ApprovalRequest old, ApprovalRequest fresh) => throw new NotSupportedException();
 

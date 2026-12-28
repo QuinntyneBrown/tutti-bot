@@ -84,7 +84,7 @@ public sealed class EmailSendTests : HostTest
         await ScriptAsync(new { to, subject, body = "Hello", attachments = attached is null ? [] : new[] { path } });
         await host.SendAsync(bot, "Write to them");
 
-        await Poll.UntilAsync(() => Rows(host, "SELECT kind FROM action_log").Count == 1);
+        await Poll.UntilAsync(() => Rows(host, "SELECT kind FROM action_log WHERE outcome = 'Rejected'").Count == 1);
         Assert.Empty(Rows(host, "SELECT id FROM approvals"));
     }
 

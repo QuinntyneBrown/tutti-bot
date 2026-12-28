@@ -1,4 +1,5 @@
 using TuttiBot.Domain.Actions;
+using TuttiBot.Domain.Chat;
 
 namespace TuttiBot.Application.Actions;
 
@@ -22,10 +23,11 @@ public interface IApprovalStore
     void Ask(ApprovalRequest request);
 
     /// <summary>Moves a pending request to Approved and its action to Running. False, changing nothing, if either has moved.</summary>
-    bool Approve(ApprovalRequest request);
+    bool Approve(ApprovalRequest request, MessageChannel channel);
 
     /// <summary>Closes a pending request and its waiting action.</summary>
-    bool Close(ApprovalRequest request, ApprovalState state, ActionState action);
+    /// <param name="channel">Where the owner answered; null when nobody did.</param>
+    bool Close(ApprovalRequest request, ApprovalState state, ActionState action, MessageChannel? channel = null);
 
     /// <summary>Replaces a pending request; the action keeps waiting.</summary>
     void Supersede(ApprovalRequest old, ApprovalRequest fresh);

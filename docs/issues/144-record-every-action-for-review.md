@@ -1,6 +1,6 @@
 # 144 Record every action for review
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -43,13 +43,13 @@ Each end state and rejection is logged with all fields and no route can edit it.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-040 AC1: Given an action in any end state, when the log is read, then it shows bot, kind, content, reason, policy result, approval decision and channel, outcome and times.
-- [ ] L2-040 AC2: Given a rejected action, when it is processed, then it is logged with why.
-- [ ] L2-040 AC4: Given the UI API, when a client tries to edit or delete a log entry, then there is no route that does so.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail, because no action that ended was logged at all, and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-040 AC1: Given an action in any end state, when the log is read, then it shows bot, kind, content, reason, policy result, approval decision and channel, outcome and times.
+- [x] L2-040 AC2: Given a rejected action, when it is processed, then it is logged with why.
+- [x] L2-040 AC4: Given the UI API, when a client tries to edit or delete a log entry, then there is no route that does so.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 41 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

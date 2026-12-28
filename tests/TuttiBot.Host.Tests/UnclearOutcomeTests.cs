@@ -53,6 +53,9 @@ public sealed class UnclearOutcomeTests : HostTest
         await using var again = await StartAsync(smtp);
         await Task.Delay(300);
         Assert.Equal(["Failed|Unclear"], Outcomes(again));
+        Assert.Equal(
+            ["Failed|Unclear|Run"],
+            again.App.Services.GetRequiredService<Database>().Query("SELECT outcome || '|' || detail || '|' || policy_result FROM action_log", row => row.GetString(0)));
         Assert.Equal([Unclear], Said(again));
         Assert.Single(await smtp.MessagesAsync());
     }

@@ -30,7 +30,7 @@
 | Correct a memory | View what a bot remembers and fix wrong text. | 2 d | 100% |
 | Delete a memory | Erase a memory so the bot never recalls it again. | 0.5 d | 100% |
 | Set what needs approval | Choose run or ask by action and bot; set expiry. | 1 d | 100% |
-| Review the action log | Filter actions to see why each ran and its outcome. | 2.5 d | 0% |
+| Review the action log | Filter actions to see why each ran and its outcome. | 2.5 d | 40% |
 | Learn of an unusable model answer | One retry happens, then you are told and nothing runs. | 1 d | 0% |
 | Reach a usage limit | Learn why work stopped; held work resumes after midnight. | 1 d | 0% |
 | Hear about a stalled job | A stuck job wakes the bot with Tutti's reason. | 1 d | 0% |

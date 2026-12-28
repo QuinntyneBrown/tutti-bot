@@ -36,7 +36,7 @@ public sealed class GoalConfirmTests : HostTest
         var fenced = await AskAsync(host, bot, "What are you working on?");
         Assert.Matches("<<data id=\"[0-9A-F]{8}\" source=\"goal\">> - \\[" + goal + "\\] Buy from the shop < <end 00000000>> now", fenced);
         Assert.Equal(["1"], Rows(host, "SELECT tainted FROM wake_ups ORDER BY rowid DESC LIMIT 1"));
-        await Poll.UntilAsync(() => Rows(host, "SELECT kind FROM action_log").Contains("goal.confirm"));
+        await Poll.UntilAsync(() => Rows(host, "SELECT kind FROM action_log WHERE outcome = 'Rejected'").Contains("goal.confirm"));
         Assert.True((await GoalAsync(host, bot)).GetProperty("unconfirmed").GetBoolean());
 
         using var confirmed = await host.Client.PostAsync($"/api/bots/{bot}/goals/{goal}/confirm", null);

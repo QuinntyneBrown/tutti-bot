@@ -21,6 +21,7 @@ public sealed class DataModule : IServiceModule
         services.AddSingleton<IWakeStore, SqliteWakeStore>();
         services.AddSingleton<IActionStore, SqliteActionStore>();
         services.AddSingleton<IActionLog, SqliteActionLog>();
+        services.AddSingleton<IActionLogReader, SqliteActionLogReader>();
         services.AddSingleton<IPolicyStore, SqlitePolicyStore>();
         services.AddSingleton<IPolicyWriter, SqlitePolicyWriter>();
         services.AddSingleton<IEngineRequestStore, SqliteEngineRequestStore>();

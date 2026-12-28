@@ -76,8 +76,9 @@ The screen lists the registered kinds only, so `photos.edit`, `job.run`, `accoun
 they are built (proposed by an agent). An expired request says that it was not answered in time, not after how many
 hours, because the lifetime may have changed since.
 
-**Log.** `ActionLog` appends an entry at each step: bot, kind, content, reason, policy result, approval
-decision and channel, outcome, times. The API offers `GET /api/log` with `bot`, `kind`, `outcome` and `page`
+**Log.** `action_log` gets one entry when an action ends or is rejected: bot, kind, content, reason, policy result,
+approval decision and channel, outcome, times. A database trigger writes it in the transaction that ends the action, so
+no handler can forget it and a restart adds none (proposed by an agent). The API offers `GET /api/log` with `bot`, `kind`, `outcome` and `page`
 of 50, and no route that changes an entry.
 
 **UI.** `ApprovalsPage` lists requests beside the chosen one

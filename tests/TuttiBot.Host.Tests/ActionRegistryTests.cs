@@ -105,7 +105,7 @@ public sealed class ActionRegistryTests : HostTest
     }
 
     private static List<string> Log(RunningHost host) =>
-        Rows(host, "kind, content, reason, policy_result, outcome) FROM action_log ORDER BY id");
+        Rows(host, "kind, content, reason, detail, outcome) FROM action_log WHERE outcome = 'Rejected' ORDER BY id");
 
     private static List<string> Actions(RunningHost host) => Rows(host, "kind, reason, state) FROM actions ORDER BY ordinal");
 

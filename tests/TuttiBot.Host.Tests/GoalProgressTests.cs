@@ -44,9 +44,9 @@ public sealed class GoalProgressTests : HostTest
         await Tutti.ScriptAsync(Progress(goal, "Not mine"));
 
         await host.SendAsync(bot, "Any news?");
-        await Poll.UntilAsync(() => Rows(host, "SELECT kind FROM action_log").Count == 1);
+        await Poll.UntilAsync(() => Rows(host, "SELECT kind FROM action_log WHERE outcome = 'Rejected'").Count == 1);
 
-        Assert.Equal(["goal.progress"], Rows(host, "SELECT kind FROM action_log"));
+        Assert.Equal(["goal.progress"], Rows(host, "SELECT kind FROM action_log WHERE outcome = 'Rejected'"));
         Assert.Empty(Rows(host, "SELECT text FROM goal_notes"));
     }
 

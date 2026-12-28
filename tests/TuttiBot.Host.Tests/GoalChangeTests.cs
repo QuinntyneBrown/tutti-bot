@@ -101,7 +101,7 @@ public sealed class GoalChangeTests : HostTest
 
         await ProposeAsync(host, bot, JsonSerializer.Deserialize<JsonElement>(values.Replace("$goal", $"{goal}", StringComparison.Ordinal)));
 
-        await Poll.UntilAsync(() => Rows(host, "SELECT kind FROM action_log") is ["goal.change"]);
+        await Poll.UntilAsync(() => Rows(host, "SELECT kind FROM action_log WHERE outcome = 'Rejected'") is ["goal.change"]);
         Assert.Empty(Rows(host, "SELECT id FROM approvals"));
     }
 

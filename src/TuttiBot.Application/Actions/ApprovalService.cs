@@ -1,6 +1,7 @@
 using TuttiBot.Application.Changes;
 using TuttiBot.Application.Recovery;
 using TuttiBot.Domain.Actions;
+using TuttiBot.Domain.Chat;
 
 namespace TuttiBot.Application.Actions;
 
@@ -10,7 +11,8 @@ public sealed class ApprovalService(
     TimeProvider clock)
 {
     /// <summary>Runs the action once if its content is still what <paramref name="digest"/> stands for.</summary>
-    public ApprovalAnswer? Approve(Guid id, string digest)
+    /// <param name="channel">Where the owner answers, for the log.</param>
+    public ApprovalAnswer? Approve(Guid id, string digest, MessageChannel channel = MessageChannel.Ui)
     {
         crash.Reach(CrashPoints.BeforeApproval);
         if (approvals.Find(id) is not { } request)
@@ -42,7 +44,7 @@ public sealed class ApprovalService(
         {
             return new(false, request);
         }
-        else if (approvals.Approve(request))
+        else if (approvals.Approve(request, channel))
         {
             crash.Reach(CrashPoints.AfterApproval);
             Changed(request);
@@ -51,19 +53,20 @@ public sealed class ApprovalService(
         }
 
         Changed(request);
-        return Approve(id, digest);
+        return Approve(id, digest, channel);
     }
 
     /// <summary>Closes the request and its action. Nothing runs, whatever the content has become.</summary>
-    public ApprovalAnswer? Decline(Guid id)
+    public ApprovalAnswer? Decline(Guid id, MessageChannel channel = MessageChannel.Ui)
     {
         if (approvals.Find(id) is not { } request)
         {
             return null;
         }
 
-        var closed = request.ExpiresAt <= clock.GetUtcNow() ? ApprovalState.Expired : ApprovalState.Declined;
-        if (approvals.Close(request, closed, closed == ApprovalState.Expired ? ActionState.Expired : ActionState.Declined))
+        if (request.ExpiresAt <= clock.GetUtcNow()
+            ? approvals.Close(request, ApprovalState.Expired, ActionState.Expired)
+            : approvals.Close(request, ApprovalState.Declined, ActionState.Declined, channel))
         {
             Changed(request);
         }

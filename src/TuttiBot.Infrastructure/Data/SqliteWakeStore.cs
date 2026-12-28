@@ -7,7 +7,7 @@ using TuttiBot.Domain.Wake;
 
 namespace TuttiBot.Infrastructure.Data;
 
-public sealed class SqliteWakeStore(Database database) : IWakeStore
+public sealed class SqliteWakeStore(Database database, TimeProvider clock) : IWakeStore
 {
     private const string Columns =
         "SELECT id, bot_id, origin, state, dedupe_key, created_at, message_id, step_count, more, tainted, held_reason, held_on, changes FROM wake_ups";
@@ -51,7 +51,7 @@ public sealed class SqliteWakeStore(Database database) : IWakeStore
                 ("$wake", wakeUp.Id), ("$number", step), ("$more", more));
             foreach (var action in actions)
             {
-                SqliteActionStore.Insert(connection, action);
+                SqliteActionStore.Insert(connection, action, clock.GetUtcNow());
             }
 
             // The body and result can hold memories, so only the IDs and states are kept (L2-022).
