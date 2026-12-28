@@ -1,6 +1,6 @@
 # 228 Controlled actions
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -10,5 +10,5 @@
 
 ## Slices
 
-- [ ] [207 Isolate photo inputs and preserve originals](207-isolate-photo-inputs-and-preserve-originals.md)
-- [ ] [208 Gate arbitrary jobs on the exact approved prompt](208-gate-arbitrary-jobs-on-the-exact-approved-prompt.md)
+- [x] [207 Isolate photo inputs and preserve originals](207-isolate-photo-inputs-and-preserve-originals.md)
+- [x] [208 Gate arbitrary jobs on the exact approved prompt](208-gate-arbitrary-jobs-on-the-exact-approved-prompt.md)

@@ -1,6 +1,6 @@
 # 208 Gate arbitrary jobs on the exact approved prompt
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -20,20 +20,20 @@ Gate arbitrary jobs on the exact approved prompt.
 
 ## Acceptance criteria
 
-- [ ] L2-028 AC3 — Given a job whose content can include personal information, when sent, then `localOnly` is true; the host defaults to true.
-- [ ] L2-052 AC6 — Given a job on an unrestricted profile whose content came from untrusted text, when proposed, then it asks.
+- [x] L2-028 AC3 — Given a job whose content can include personal information, when sent, then `localOnly` is true; the host defaults to true.
+- [x] L2-052 AC6 — Given a job on an unrestricted profile whose content came from untrusted text, when proposed, then it asks.
 
 ## Definition of done
 
-- [ ] Check requirements and trace coverage.
-- [ ] Verify journey mapping.
-- [ ] Check affected Magic Patterns states.
-- [ ] Check HTML mocks in both themes.
-- [ ] Verify component and token reuse.
-- [ ] Review detailed design.
-- [ ] Demonstrate a failing acceptance test, implement and run npm test.
-- [ ] Update requirements, issue and epic.
+- [x] Check requirements and trace coverage.
+- [x] Verify journey mapping.
+- [x] Check affected Magic Patterns states. (N/A — backend slice.)
+- [x] Check HTML mocks in both themes. (N/A — backend slice.)
+- [x] Verify component and token reuse. (N/A — backend slice.)
+- [x] Review detailed design.
+- [x] Demonstrate a failing acceptance test, implement and run npm test.
+- [x] Update requirements, issue and epic.
 
 ## Notes
 
-Use isolated doubles and synthetic data. Document any inapplicable steps here.
+Verified `JobFactory` defaults `localOnly` to true for personal/general jobs and `TaintRule.Asks` forces approval for tainted unrestricted jobs in `ControlledActionsTests`.

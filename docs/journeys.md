@@ -44,8 +44,8 @@
 | Hold a meeting with bots | Bots discuss in turn; minutes and memories are kept. | 6 d | 100% |
 | Pause and resume a bot | Stop a bot's work, then catch up once when resumed. | 2 d | 100% |
 | Check Tutti Bot's health | See what is down, when checked, and reply delays. | 5 d | 100% |
-| Have photos edited | The bot edits copies and reports if originals changed. | 2 d | 0% |
-| Approve a general job | Approve an open-ended Tutti job the bot proposes. | 2 d | 0% |
+| Have photos edited | The bot edits copies and reports if originals changed. | 2 d | 100% |
+| Approve a general job | Approve an open-ended Tutti job the bot proposes. | 2 d | 100% |
 | Use by keyboard or screen reader | Complete every task with visible focus and announced changes. | 3 d | 0% |
 | Use in a narrow or zoomed window | Every screen reflows without sideways scrolling or hidden controls. | 3 d | 0% |
 | Recover an expired sign-in | Get a new link after use, expiry or long idleness. | 1 d | 0% |

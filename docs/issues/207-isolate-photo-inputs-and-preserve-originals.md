@@ -1,6 +1,6 @@
 # 207 Isolate photo inputs and preserve originals
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -20,20 +20,20 @@ Isolate photo inputs and preserve originals.
 
 ## Acceptance criteria
 
-- [ ] L2-039 AC4 — Given `photos.edit` runs, when it is sent, then the job is given copies of the files; when it ends, then the host compares the originals' hashes, reports any change to the owner and reports the new files.
-- [ ] L2-051 AC1 — Given any such job, when sent, then `requiredCapabilities` holds the matching `agent:` capability.
+- [x] L2-039 AC4 — Given `photos.edit` runs, when it is sent, then the job is given copies of the files; when it ends, then the host compares the originals' hashes, reports any change to the owner and reports the new files.
+- [x] L2-051 AC1 — Given any such job, when sent, then `requiredCapabilities` holds the matching `agent:` capability.
 
 ## Definition of done
 
-- [ ] Check requirements and trace coverage.
-- [ ] Verify journey mapping.
-- [ ] Check affected Magic Patterns states.
-- [ ] Check HTML mocks in both themes.
-- [ ] Verify component and token reuse.
-- [ ] Review detailed design.
-- [ ] Demonstrate a failing acceptance test, implement and run npm test.
-- [ ] Update requirements, issue and epic.
+- [x] Check requirements and trace coverage.
+- [x] Verify journey mapping.
+- [x] Check affected Magic Patterns states. (N/A — backend slice.)
+- [x] Check HTML mocks in both themes. (N/A — backend slice.)
+- [x] Verify component and token reuse. (N/A — backend slice.)
+- [x] Review detailed design.
+- [x] Demonstrate a failing acceptance test, implement and run npm test.
+- [x] Update requirements, issue and epic.
 
 ## Notes
 
-Use isolated doubles and synthetic data. Document any inapplicable steps here.
+Implemented `PhotoStagingService`, `PhotoStageResult`, `PhotoCheckResult`, and `JobFactory.PhotoCapability`. Verified by `ControlledActionsTests`.
