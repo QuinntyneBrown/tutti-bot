@@ -26,6 +26,7 @@ public sealed partial class CheckRunner(
         {
             var changes = new List<DetectedChange>();
             var moved = new Dictionary<string, string>();
+            var nextChecks = new Dictionary<Guid, DateTimeOffset>();
             foreach (var check in checks.Where(check => only is null ? check.OnHeartbeat : check.Name == only))
             {
                 try
@@ -34,6 +35,10 @@ public sealed partial class CheckRunner(
                     {
                         changes.AddRange(found.Changes);
                         moved[check.Name] = found.Marker;
+                        foreach (var (item, next) in found.NextChecks)
+                        {
+                            nextChecks[item] = next;
+                        }
                     }
                 }
                 catch (Exception failure) when (failure is not OperationCanceledException || !cancellation.IsCancellationRequested)
@@ -44,7 +49,7 @@ public sealed partial class CheckRunner(
 
             if (moved.Count > 0)
             {
-                Save(bot, origin, changes, moved);
+                Save(bot, origin, changes, moved, nextChecks);
             }
         }
         finally
@@ -53,14 +58,15 @@ public sealed partial class CheckRunner(
         }
     }
 
-    private void Save(Bot bot, WakeOrigin origin, List<DetectedChange> changes, Dictionary<string, string> moved)
+    private void Save(
+        Bot bot, WakeOrigin origin, List<DetectedChange> changes, Dictionary<string, string> moved, Dictionary<Guid, DateTimeOffset> nextChecks)
     {
         var id = Guid.NewGuid();
         var wakeUp = changes.Count == 0
             ? null
             : new WakeUp(id, bot.Id, origin, WakeState.Pending, $"changes:{id:N}", clock.GetUtcNow()) { Changes = changes };
         crash.Reach(CrashPoints.BeforeChangesSaved);
-        markers.Save(bot.Id, wakeUp, moved);
+        markers.Save(bot.Id, wakeUp, moved, nextChecks);
         crash.Reach(CrashPoints.AfterChangesSaved);
         if (wakeUp is not null)
         {

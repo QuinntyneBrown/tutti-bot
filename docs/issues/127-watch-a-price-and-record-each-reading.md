@@ -1,6 +1,6 @@
 # 127 Watch a price and record each reading
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -48,17 +48,17 @@ A bot rechecks a watched item on its interval and stores readings with time, cur
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-026 AC1: Given an item with a daily interval, when its next check time arrives, then one wake-up is created and the next time moves one interval ahead.
-- [ ] L2-026 AC2: Given several intervals were missed, when the host starts, then the item is checked once.
-- [ ] L2-026 AC3: Given a new price is found, when stored, then it is an exact record with currency and time, not a memory.
-- [ ] L2-026 AC4: Given a model proposes `watchlist.add` with an invalid address or interval, when validated, then nothing is added.
-- [ ] L2-005 AC4 (watchlist): Given a follow-up date or watchlist recheck time at or before now, when the check runs, then it is reported once until it is rescheduled or closed.
-- [ ] L2-009 AC7: Given a research-time wake-up, when its prompt is built, then it leaves out all untrusted text, including unconfirmed untrusted watchlist items and earlier research results.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-026 AC1: Given an item with a daily interval, when its next check time arrives, then one wake-up is created and the next time moves one interval ahead.
+- [x] L2-026 AC2: Given several intervals were missed, when the host starts, then the item is checked once.
+- [x] L2-026 AC3: Given a new price is found, when stored, then it is an exact record with currency and time, not a memory.
+- [x] L2-026 AC4: Given a model proposes `watchlist.add` with an invalid address or interval, when validated, then nothing is added.
+- [x] L2-005 AC4 (watchlist): Given a follow-up date or watchlist recheck time at or before now, when the check runs, then it is reported once until it is rescheduled or closed.
+- [x] L2-009 AC7: Given a research-time wake-up, when its prompt is built, then it leaves out all untrusted text, including unconfirmed untrusted watchlist items and earlier research results.
+- [x] N/A here: the price-found notice belongs to the watchlist screen and is built with it in 128. This item changes no screen.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 51 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

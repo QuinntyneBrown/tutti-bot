@@ -15,11 +15,16 @@ public sealed class SqliteResearchStore(Database database) : IResearchStore
 
     public void Save(ResearchResult result, Guid? actionId) => database.InTransaction(connection =>
     {
-        connection.Execute(
+        var added = connection.Execute(
             "INSERT INTO research_results (id, bot_id, request, summary, findings, at) "
             + "VALUES ($id, $bot, $request, $summary, $findings, $at) ON CONFLICT DO NOTHING",
             ("$id", result.Id), ("$bot", result.BotId), ("$request", result.Request), ("$summary", result.Summary),
-            ("$findings", result.Findings), ("$at", result.At));
+            ("$findings", result.Findings), ("$at", result.At)) == 1;
+        foreach (var price in added ? result.Prices : [])
+        {
+            SqliteWatchStore.Insert(connection, result.BotId, price);
+        }
+
         connection.Execute(
             "UPDATE actions SET state = 'Done', ended_at = $at WHERE id = $id AND state = 'Running'", ("$id", actionId), ("$at", result.At));
     });

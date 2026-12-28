@@ -6,7 +6,7 @@ public interface IResearchStore
     /// <summary>The bot's own items among <paramref name="ids"/>.</summary>
     IReadOnlyList<WatchFields> Watched(Guid botId, IReadOnlyCollection<Guid> ids);
 
-    /// <summary>Saves the result and marks its action Done, in one transaction and only once.</summary>
+    /// <summary>Saves the result and its prices and marks its action Done, in one transaction and only once.</summary>
     void Save(ResearchResult result, Guid? actionId);
 
     /// <summary>The result of the request with this ID.</summary>

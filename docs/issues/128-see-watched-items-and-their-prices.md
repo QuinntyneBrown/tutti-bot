@@ -19,6 +19,7 @@ The owner sees watched items with each price's source and time.
 - Requirements: [L2](../specs/L2.md) L2-026 AC5, AC6.
 - Design: [design: records/watchlists](../detailed-designs/records/watchlists/README.md), [design system: table](../design-system/components/table.html), [design system: drawer](../design-system/components/drawer.html).
 - Mocks: [watchlist/default](../mocks/pages/watchlist/default.html), [watchlist/loading](../mocks/pages/watchlist/loading.html), [watchlist/empty](../mocks/pages/watchlist/empty.html), [watchlist/error](../mocks/pages/watchlist/error.html), [watchlist/offline](../mocks/pages/watchlist/offline.html), [watchlist/focus](../mocks/pages/watchlist/focus.html), [dialog watch-item/default](../mocks/dialogs/watch-item/default.html), [dialog watch-item/untrusted](../mocks/dialogs/watch-item/untrusted.html).
+- Mock moved here from 127: [notice watchlist-toast/price-found](../mocks/notifications/watchlist-toast/price-found.html).
 
 ## Files likely to change
 
