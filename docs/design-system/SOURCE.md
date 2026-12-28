@@ -34,6 +34,11 @@ for each application's address.
 
 | File | Recorded as | Why |
 | --- | --- | --- |
+| `src/tutti-bot-web/projects/components/src/lib/disclosure/disclosure.html` | `5cb6d066c406` | Tutti’s design system defines `.disclosure` and its library had no component for it; Tutti Bot’s mocks use it |
+| `src/tutti-bot-web/projects/components/src/lib/disclosure/disclosure.scss` | `25333a0f5958` | Tutti’s design system defines `.disclosure` and its library had no component for it; Tutti Bot’s mocks use it |
+| `src/tutti-bot-web/projects/components/src/lib/disclosure/disclosure.spec.host.html` | `2173d9539a2e` | Tutti’s design system defines `.disclosure` and its library had no component for it; Tutti Bot’s mocks use it |
+| `src/tutti-bot-web/projects/components/src/lib/disclosure/disclosure.spec.ts` | `29b16c7a8110` | Tutti’s design system defines `.disclosure` and its library had no component for it; Tutti Bot’s mocks use it |
+| `src/tutti-bot-web/projects/components/src/lib/disclosure/disclosure.ts` | `f37420edfb96` | Tutti’s design system defines `.disclosure` and its library had no component for it; Tutti Bot’s mocks use it |
 | `src/tutti-bot-web/projects/components/src/lib/icon/icons/registry.ts` | `83cac0351fb9` | It lists the icons of the Tutti Bot screens. |
 | `src/tutti-bot-web/projects/components/src/lib/icon/icons/tutti-bot.ts` | `d11b26d2b5f1` | Added: the Lucide icons that the mocks of Tutti Bot draw and Tutti lacks. |
 | `src/tutti-bot-web/projects/components/src/lib/inline-status/inline-status.html` | `77cd6175dd59` | Tutti’s design system defines `.inline-status` and its library had no component for it; Tutti Bot’s mocks use it on most screens |
@@ -48,7 +53,7 @@ for each application's address.
 | `src/tutti-bot-web/projects/components/src/lib/lockup/lockup.spec.ts` | `54d29aebbaf9` | Expects the accessible name "Tutti Bot". |
 | `src/tutti-bot-web/projects/components/src/lib/mark/mark.html` | `7fae78007f28` | Product name: the accessible name is "Tutti Bot". |
 | `src/tutti-bot-web/projects/components/src/lib/mark/mark.spec.ts` | `6769228768c4` | Expects the accessible name "Tutti Bot". |
-| `src/tutti-bot-web/projects/components/src/lib/public-feedback.ts` | `ea236a2b6783` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps`. Tutti’s design system defines `.inline-status` and its library had no component for it; Tutti Bot’s mocks use it on most screens |
+| `src/tutti-bot-web/projects/components/src/lib/public-feedback.ts` | `5fa07b8f98ba` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps`. Tutti’s design system defines `.inline-status` and its library had no component for it; Tutti Bot’s mocks use it on most screens. Tutti’s design system defines `.disclosure` and its library had no component for it; Tutti Bot’s mocks use it |
 | `src/tutti-bot-web/projects/components/src/lib/settings-layout/settings-layout.ts` | `a915bcedc2cc` | Product name: the default home link label is "Tutti Bot home". |
 | `src/tutti-bot-web/projects/components/src/lib/step-item/step-item.html` | `576705d98001` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |
 | `src/tutti-bot-web/projects/components/src/lib/step-item/step-item.scss` | `05483396878c` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |

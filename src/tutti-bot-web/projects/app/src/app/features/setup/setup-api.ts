@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { type Observable } from 'rxjs';
 import { type EngineConnection } from './engine-connection';
 import { type EngineSettings } from './engine-settings';
-import { type Profile } from './profile';
+import { type Profile } from '../../shared/profiles/profile';
 
 @Injectable({ providedIn: 'root' })
 export class SetupApi {

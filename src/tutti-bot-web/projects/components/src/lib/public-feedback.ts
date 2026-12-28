@@ -9,6 +9,7 @@ export * from './toast-region/toast-region';
 export * from './banner/banner';
 export * from './alert/alert';
 export * from './inline-message/inline-message';
+export * from './disclosure/disclosure';
 export * from './inline-status/inline-status';
 export * from './menu/menu';
 export * from './empty-state/empty-state';

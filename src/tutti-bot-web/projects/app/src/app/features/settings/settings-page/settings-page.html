@@ -1,2 +1,45 @@
-<h1>Settings</h1>
-<tutti-empty-state heading="Not built yet" text="Settings of this computer will be here." />
+<header class="settings__header">
+  <h1>Settings</h1>
+  <p class="page-subtitle">This computer</p>
+</header>
+
+@let shown = state();
+@switch (shown.kind) {
+  @case ('content') {
+    @let engine = shown.value.engine;
+    <section tutti-card heading="Tutti" [headingLevel]="2">
+      <tutti-inline-status tuttiCardAside [tone]="engineStates[engine.state].tone">
+        {{ engineStates[engine.state].text }}
+      </tutti-inline-status>
+      <dl tutti-description-list>
+        <div tutti-fact term="Client name">{{ engine.clientName ?? 'Not known yet' }}</div>
+        <div tutti-fact term="Address" mono>{{ engine.address ?? 'None' }}</div>
+        <div tutti-fact term="Token">Stored in {{ engine.tokenStore }}</div>
+      </dl>
+    </section>
+    <app-profile-panel [instructions]="shown.value.instructions" />
+    <section tutti-card heading="Your data" [headingLevel]="2">
+      <p>
+        The app, database and vectors stay on this computer. Prompts, including recalled memories,
+        go to your AI provider.
+      </p>
+      @if (shown.value.dataAcknowledgedAt; as at) {
+        <p class="page-subtitle">Acknowledged {{ at | date: 'd MMMM y' }}</p>
+      }
+    </section>
+  }
+  @case ('failed') {
+    <tutti-alert tone="danger" heading="Settings didn’t load">
+      Nothing was changed.
+      <ng-container tuttiAlertActions>
+        <button tutti-button size="sm" (click)="settings.reload()">Try again</button>
+      </ng-container>
+    </tutti-alert>
+  }
+  @default {
+    <section tutti-card role="status" aria-label="Loading settings" aria-busy="true">
+      <tutti-skeleton shape="title" width="w-2-3" />
+      <tutti-skeleton width="fill" />
+    </section>
+  }
+}

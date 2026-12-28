@@ -1,0 +1,7 @@
+.profile-panel,
+.profile-panel__instructions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}

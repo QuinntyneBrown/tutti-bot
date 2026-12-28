@@ -7,7 +7,11 @@ namespace TuttiBot.Application.Engine;
 /// <summary>The owner has read what leaves the computer. No job is sent before (L2-053).</summary>
 public sealed class DataConsent(ISettingStore settings, RequestSignals signals, ChangeFeed changes, TimeProvider clock)
 {
-    public bool Given => settings.Get(SettingKeys.DataAcknowledgedAt) is not null;
+    public DateTimeOffset? GivenAt => settings.Get(SettingKeys.DataAcknowledgedAt) is { } at
+        ? DateTimeOffset.Parse(at, CultureInfo.InvariantCulture)
+        : null;
+
+    public bool Given => GivenAt is not null;
 
     public void Give()
     {

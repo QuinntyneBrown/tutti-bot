@@ -1,0 +1,37 @@
+<section tutti-card heading="Agent profiles" [headingLevel]="2">
+  <div class="profile-panel">
+    <p>
+      Models that read outside text run only under these two Tutti profiles. You configure them in
+      Tutti.
+    </p>
+    <ul tutti-list aria-label="Profiles">
+      @for (profile of shown(); track profile.name) {
+        <li tutti-list-item wrap [label]="profile.name" [meta]="profile.purpose">
+          <tutti-inline-status tuttiListTrail [tone]="states[profile.state].tone">
+            {{ states[profile.state].text }}
+          </tutti-inline-status>
+        </li>
+      }
+    </ul>
+    <details tutti-disclosure summary="How to configure a profile" [open]="missing()">
+      <div class="profile-panel__instructions">
+        <p>
+          In Tutti’s settings file, add the profile under Tutti:Agents with the name above and the
+          path of your CLI. The think profile gets no tools but writing its output file; the
+          research profile gets web reading and that file only. No shell, other files, connectors or
+          tool servers. Then restart Tutti.
+        </p>
+        @for (one of instructions(); track one.profile + one.cli) {
+          <div>
+            <p>{{ one.profile }} on {{ one.cli }}</p>
+            <tutti-code-block
+              [code]="one.setting"
+              [label]="one.profile + ' on ' + one.cli"
+              [copy]="'Copy ' + one.profile + ' for ' + one.cli"
+            />
+          </div>
+        }
+      </div>
+    </details>
+  </div>
+</section>
