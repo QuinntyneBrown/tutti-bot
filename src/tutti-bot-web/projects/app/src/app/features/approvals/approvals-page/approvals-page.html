@@ -3,27 +3,31 @@
   <p class="page-subtitle">{{ summary() }}</p>
 </header>
 
-@if (approvals.hasValue()) {
-  @if (chosen(); as approval) {
-    <tutti-split-view>
-      <app-approval-list
-        tuttiSplitList
-        [approvals]="approvals.value()"
-        [chosen]="approval.id"
-        (choose)="choose($event)"
-      />
-      <div #region role="region" aria-label="Chosen request" tabindex="-1">
-        <app-approval-detail
-          [approval]="approval"
-          [notice]="notice()?.approvalId === approval.id ? notice() : null"
-          [answering]="answering()"
-          [reachable]="connection.reachable()"
-          (approve)="answer(approval, 'approve')"
-          (decline)="answer(approval, 'decline')"
+@let shown = state();
+@switch (shown.kind) {
+  @case ('content') {
+    @if (chosen(); as approval) {
+      <tutti-split-view>
+        <app-approval-list
+          tuttiSplitList
+          [approvals]="shown.value"
+          [chosen]="approval.id"
+          (choose)="choose($event)"
         />
-      </div>
-    </tutti-split-view>
-  } @else {
+        <div #region role="region" aria-label="Chosen request" tabindex="-1">
+          <app-approval-detail
+            [approval]="approval"
+            [notice]="notice()?.approvalId === approval.id ? notice() : null"
+            [answering]="answering()"
+            [reachable]="connection.reachable()"
+            (approve)="answer(approval, 'approve')"
+            (decline)="answer(approval, 'decline')"
+          />
+        </div>
+      </tutti-split-view>
+    }
+  }
+  @case ('empty') {
     <tutti-empty-state
       heading="Nothing needs you"
       text="When a bot wants to send, sign up, spend, delete or change a goal, the exact content appears here first."
@@ -31,23 +35,25 @@
       <a tutti-button routerLink="/policy">Review the policy</a>
     </tutti-empty-state>
   }
-} @else if (approvals.error()) {
-  <tutti-inline-message tone="danger" lead="Approval requests didn’t load.">
-    The host returned an error. Nothing was changed.
-  </tutti-inline-message>
-  <div>
-    <button tutti-button variant="primary" (click)="approvals.reload()">Try again</button>
-  </div>
-} @else {
-  <div
-    tutti-card
-    class="approvals__loading"
-    role="status"
-    aria-label="Loading approval requests"
-    aria-busy="true"
-  >
-    @for (row of [1, 2, 3, 4]; track row) {
-      <tutti-skeleton width="fill" />
-    }
-  </div>
+  @case ('failed') {
+    <tutti-inline-message tone="danger" lead="Approval requests didn’t load.">
+      The host returned an error. Nothing was changed.
+    </tutti-inline-message>
+    <div>
+      <button tutti-button variant="primary" (click)="approvals.reload()">Try again</button>
+    </div>
+  }
+  @case ('loading') {
+    <div
+      tutti-card
+      class="approvals__loading"
+      role="status"
+      aria-label="Loading approval requests"
+      aria-busy="true"
+    >
+      @for (row of [1, 2, 3, 4]; track row) {
+        <tutti-skeleton width="fill" />
+      }
+    </div>
+  }
 }

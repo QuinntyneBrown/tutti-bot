@@ -3,11 +3,15 @@ import { type Locator, type Page } from '@playwright/test';
 export class BotsPage {
   readonly heading: Locator;
   readonly newBot: Locator;
+  readonly loading: Locator;
+  readonly failure: Locator;
   private readonly dialog: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { level: 1, name: 'Bots' });
     this.newBot = page.getByRole('button', { name: 'New bot' });
+    this.loading = page.getByRole('status', { name: 'Loading bots' });
+    this.failure = page.getByRole('main').getByRole('alert');
     this.dialog = page.getByRole('dialog', { name: 'New bot' });
   }
 

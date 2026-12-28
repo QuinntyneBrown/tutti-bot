@@ -43,7 +43,14 @@ for each application's address.
 | `src/tutti-bot-web/projects/components/src/lib/lockup/lockup.spec.ts` | `54d29aebbaf9` | Expects the accessible name "Tutti Bot". |
 | `src/tutti-bot-web/projects/components/src/lib/mark/mark.html` | `7fae78007f28` | Product name: the accessible name is "Tutti Bot". |
 | `src/tutti-bot-web/projects/components/src/lib/mark/mark.spec.ts` | `6769228768c4` | Expects the accessible name "Tutti Bot". |
+| `src/tutti-bot-web/projects/components/src/lib/public-feedback.ts` | `11b1221b70f1` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |
 | `src/tutti-bot-web/projects/components/src/lib/settings-layout/settings-layout.ts` | `a915bcedc2cc` | Product name: the default home link label is "Tutti Bot home". |
+| `src/tutti-bot-web/projects/components/src/lib/step-item/step-item.html` | `576705d98001` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |
+| `src/tutti-bot-web/projects/components/src/lib/step-item/step-item.scss` | `05483396878c` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |
+| `src/tutti-bot-web/projects/components/src/lib/step-item/step-item.ts` | `82539a6acb67` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |
+| `src/tutti-bot-web/projects/components/src/lib/steps/step-item.html` | `removed` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |
+| `src/tutti-bot-web/projects/components/src/lib/steps/steps.spec.ts` | `d8015897bc45` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |
+| `src/tutti-bot-web/projects/components/src/lib/steps/steps.ts` | `5fdd1a3169f1` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |
 | `src/tutti-bot-web/projects/components/src/lib/top-bar/top-bar.spec.ts` | `f4179fea82c9` | Expects the label "Tutti Bot home". |
 | `src/tutti-bot-web/projects/components/src/lib/top-bar/top-bar.ts` | `e1fa700ad272` | Product name: the default home link label is "Tutti Bot home". |
 | `docs/design-system/README.md` | `2159d4a99a4c` | Catalogues the additions. |

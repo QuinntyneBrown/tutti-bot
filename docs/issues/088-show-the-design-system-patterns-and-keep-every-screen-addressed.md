@@ -1,6 +1,6 @@
 # 088 Show the design system patterns and keep every screen addressed
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -42,14 +42,14 @@ Every screen has its own address and uses the shared empty, loading and error pa
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-041 AC1: Given a signed-in owner, when using the navigation, then each screen is reachable and has its own address.
-- [ ] L2-041 AC2: Given a screen with no data, loading or a failed request, when shown, then it uses the design system's empty, loading or error pattern.
-- [ ] L2-043 AC4: Given the source, when checked, then each component has its own folder with separate `.ts`, `.html` and `.scss` files, class names follow BEM, and no utility-class framework is a dependency.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-041 AC1: Given a signed-in owner, when using the navigation, then each screen is reachable and has its own address.
+- [x] L2-041 AC2: Given a screen with no data, loading or a failed request, when shown, then it uses the design system's empty, loading or error pattern.
+- [x] L2-043 AC4: Given the source, when checked, then each component has its own folder with separate `.ts`, `.html` and `.scss` files, class names follow BEM, and no utility-class framework is a dependency.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 32 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

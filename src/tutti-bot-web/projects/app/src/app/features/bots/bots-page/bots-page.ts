@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { Alert, AlertActions, Badge, Button, Card, EmptyState, Skeleton } from '@tutti/components';
 import { HostConnection } from '../../../core/events/host-connection';
+import { loadState } from '../../../shared/load-state';
 import { reloadOnChange } from '../../../shared/reload-on-change';
 import { BotCreateDialog } from '../bot-create-dialog/bot-create-dialog';
 import { BotsApi } from '../bots-api';
@@ -26,6 +27,7 @@ import { BotsApi } from '../bots-api';
 export class BotsPage {
   protected readonly connection = inject(HostConnection);
   protected readonly bots = inject(BotsApi).list();
+  protected readonly state = loadState(this.bots);
   protected readonly creating = signal(false);
   protected readonly summary = computed(() => {
     if (!this.bots.hasValue()) return '';

@@ -1,7 +1,8 @@
 // Traces to: design system "Steps" (MP TrustGuide Steps: numbered steps and a note), L2-077 AC4 (numbered device steps)
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { StepItem, Steps } from './steps';
+import { StepItem } from '../step-item/step-item';
+import { Steps } from './steps';
 
 @Component({
   imports: [Steps, StepItem],
@@ -39,7 +40,9 @@ describe('Steps', () => {
   it('shows the note under the list, and none when there is no note', async () => {
     const { fixture, el } = await render();
     const note = el.querySelector('tutti-steps > .steps__note');
-    expect(note?.textContent?.trim()).toBe("Step 3 is easy to miss. Without it, the web app won't connect.");
+    expect(note?.textContent?.trim()).toBe(
+      "Step 3 is easy to miss. Without it, the web app won't connect.",
+    );
     fixture.componentInstance.note.set('');
     await fixture.whenStable();
     expect(el.querySelector('.steps__note')).toBeNull();

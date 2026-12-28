@@ -17,12 +17,3 @@ export class Steps {
   /** A note under the steps, such as which step people miss. */
   readonly note = input('');
 }
-
-/** One step of `<tutti-steps>`: its text is kept in one span, so it wraps as prose beside the number. */
-@Component({
-  selector: 'li[tuttiStep]',
-  templateUrl: './step-item.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'steps__item' },
-})
-export class StepItem {}

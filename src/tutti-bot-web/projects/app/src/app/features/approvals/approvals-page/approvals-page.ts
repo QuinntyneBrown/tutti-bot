@@ -21,6 +21,7 @@ import {
   type ApprovalAnswer,
 } from '@tutti/components';
 import { HostConnection } from '../../../core/events/host-connection';
+import { loadState } from '../../../shared/load-state';
 import { reloadOnChange } from '../../../shared/reload-on-change';
 import { type Approval } from '../approval';
 import { ApprovalDetail } from '../approval-detail/approval-detail';
@@ -57,6 +58,7 @@ export class ApprovalsPage {
   readonly id = input<string>();
 
   protected readonly approvals = this.api.pending();
+  protected readonly state = loadState(this.approvals);
   protected readonly answering = signal<ApprovalAnswer | null>(null);
   protected readonly notice = signal<ApprovalNotice | null>(null);
   private readonly region = viewChild<ElementRef<HTMLElement>>('region');

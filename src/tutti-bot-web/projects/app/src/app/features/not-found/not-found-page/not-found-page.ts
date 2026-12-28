@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { EmptyState } from '@tutti/components';
+import { RouterLink } from '@angular/router';
+import { Button, ErrorPage } from '@tutti/components';
 
 @Component({
   selector: 'app-not-found-page',
   templateUrl: './not-found-page.html',
   styleUrl: './not-found-page.scss',
-  imports: [EmptyState],
+  imports: [Button, ErrorPage, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotFoundPage {}

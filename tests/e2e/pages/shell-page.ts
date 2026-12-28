@@ -1,6 +1,8 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class ShellPage {
+  /** The one title of the open screen. */
+  readonly heading: Locator;
   readonly themeToggle: Locator;
   readonly menuButton: Locator;
   readonly drawer: Locator;
@@ -10,6 +12,7 @@ export class ShellPage {
   readonly toasts: Locator;
 
   constructor(private readonly page: Page) {
+    this.heading = page.getByRole('heading', { level: 1 });
     this.themeToggle = page.getByRole('button', { name: /Switch to (light|dark) theme/ });
     this.menuButton = page.getByRole('button', { name: 'Open navigation' });
     this.approvalCount = page.getByRole('banner').getByRole('link', { name: /approvals? waiting$/ });
@@ -23,6 +26,10 @@ export class ShellPage {
 
   async navigate(name: string): Promise<void> {
     await this.link(name).click();
+  }
+
+  async open(address: string): Promise<void> {
+    await this.page.goto(new URL(address, this.page.url()).href);
   }
 
   banner(text: string): Locator {

@@ -18,7 +18,7 @@ Open a single-use link and reach every screen.
 
 ## Acceptance criteria
 
-- [ ] [088 Show the design system patterns and keep every screen addressed](088-show-the-design-system-patterns-and-keep-every-screen-addressed.md)
+- [x] [088 Show the design system patterns and keep every screen addressed](088-show-the-design-system-patterns-and-keep-every-screen-addressed.md)
 - [ ] [089 Say within ten seconds that the host stopped](089-say-within-ten-seconds-that-the-host-stopped.md)
 
 ## Notes

@@ -15,8 +15,9 @@
   </button>
 </header>
 
-@if (bots.hasValue()) {
-  @if (bots.value().length === 0) {
+@let shown = state();
+@switch (shown.kind) {
+  @case ('empty') {
     <tutti-empty-state
       heading="No bots yet"
       text="A bot has a purpose, goals and its own memory. It watches for changes and asks before anything it can’t undo."
@@ -25,9 +26,10 @@
         Create your first bot
       </button>
     </tutti-empty-state>
-  } @else {
+  }
+  @case ('content') {
     <div class="bots__grid">
-      @for (bot of bots.value(); track bot.id) {
+      @for (bot of shown.value; track bot.id) {
         <section tutti-card [heading]="bot.name" [headingLevel]="2">
           <tutti-badge tuttiCardAside>{{ bot.status }}</tutti-badge>
           <p class="bots__purpose">{{ bot.purpose }}</p>
@@ -43,16 +45,20 @@
       }
     </div>
   }
-} @else if (bots.error()) {
-  <tutti-alert tone="danger" heading="Your bots didn’t load">
-    Nothing was changed.
-    <ng-container tuttiAlertActions>
-      <button tutti-button size="sm" (click)="bots.reload()">Try again</button>
-    </ng-container>
-  </tutti-alert>
-} @else {
-  <tutti-skeleton shape="title" width="w-2-3" />
-  <tutti-skeleton width="fill" />
+  @case ('failed') {
+    <tutti-alert tone="danger" heading="Your bots didn’t load">
+      Nothing was changed.
+      <ng-container tuttiAlertActions>
+        <button tutti-button size="sm" (click)="bots.reload()">Try again</button>
+      </ng-container>
+    </tutti-alert>
+  }
+  @case ('loading') {
+    <div role="status" aria-label="Loading bots" aria-busy="true">
+      <tutti-skeleton shape="title" width="w-2-3" />
+      <tutti-skeleton width="fill" />
+    </div>
+  }
 }
 
 <app-bot-create-dialog [(open)]="creating" (created)="bots.reload()" />
