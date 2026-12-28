@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../src/TuttiBot.Host/TuttiBot.Host.csproj" />
+    <ProjectReference Include="../TuttiBot.Testing/TuttiBot.Testing.csproj" />
   </ItemGroup>
 
 </Project>

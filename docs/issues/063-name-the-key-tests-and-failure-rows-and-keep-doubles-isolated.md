@@ -1,6 +1,6 @@
 # 063 Name the key tests and failure rows and keep doubles isolated
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Operations
 
@@ -41,15 +41,15 @@
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-072 AC1: Given the repository, when `npm ci` and `npm test` run, then host, UI and sidecar tests run beside the repository's existing checks and any failure fails the command.
-- [ ] L2-072 AC4: Given each acceptance test, when inspected, then it names the L2 requirements it covers.
-- [ ] L2-071 AC2: Given the test suite, when run, then it uses only temporary databases and folders and free loopback ports, and two runs can run at once.
-- [ ] L2-071 AC3: Given the test suite, when run with outside network blocked, then it passes, and nothing is sent to a live Tutti, WhatsApp or mail server.
-- [ ] L2-071 AC4: Given any test, when it runs, then it installs no service and uses no real credential.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-072 AC1: Given the repository, when `npm ci` and `npm test` run, then host, UI and sidecar tests run beside the repository's existing checks and any failure fails the command.
+- [x] L2-072 AC4: Given each acceptance test, when inspected, then it names the L2 requirements it covers.
+- [x] L2-071 AC2: Given the test suite, when run, then it uses only temporary databases and folders and free loopback ports, and two runs can run at once.
+- [x] L2-071 AC3: Given the test suite, when run with outside network blocked, then it passes, and nothing is sent to a live Tutti, WhatsApp or mail server.
+- [x] L2-071 AC4: Given any test, when it runs, then it installs no service and uses no real credential.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

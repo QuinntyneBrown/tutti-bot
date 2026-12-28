@@ -32,6 +32,7 @@ public sealed class ThreadTests : HostTest
 
     // Traces to: L2-061
     [Fact]
+    [FailureRow("Host restarts")]
     public async Task A_restart_while_the_job_runs_loses_and_repeats_nothing()
     {
         await Tutti.HoldAsync();
@@ -56,6 +57,7 @@ public sealed class ThreadTests : HostTest
     [InlineData("after-think-request")]
     [InlineData("after-step-saved")]
     [InlineData("after-reply")]
+    [KeyTest]
     public async Task A_stop_at_each_boundary_gives_one_job_and_one_reply(string boundary)
     {
         var crash = new ThrowingCrashPoint(boundary);
@@ -78,6 +80,7 @@ public sealed class ThreadTests : HostTest
 
     // Traces to: L2-058
     [Fact]
+    [FailureRow("Tutti is stopped")]
     public async Task While_Tutti_does_not_answer_the_message_is_kept_and_sent_later_once()
     {
         await using var host = await SignedInAsync();
@@ -94,6 +97,7 @@ public sealed class ThreadTests : HostTest
 
     // Traces to: L2-060
     [Fact]
+    [FailureRow("Model returns invalid JSON")]
     public async Task An_unusable_answer_is_asked_for_once_more_and_then_reported()
     {
         var failed = new { status = "Failed", summary = "The output does not match the schema" };
