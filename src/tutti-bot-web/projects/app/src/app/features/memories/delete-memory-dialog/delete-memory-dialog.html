@@ -1,0 +1,34 @@
+<tutti-dialog
+  heading="Delete this memory?"
+  [open]="memory() !== null"
+  [busy]="busy()"
+  (closed)="closed.emit()"
+>
+  <div class="delete-memory">
+    @if (failed()) {
+      <tutti-inline-message tone="danger" lead="Not deleted.">
+        The memory is still there. Try again.
+      </tutti-inline-message>
+    }
+    <p class="delete-memory__text">“{{ memory()?.text }}”</p>
+    <p>Its text and vector are erased and {{ botName() }} won’t recall it again.</p>
+    <p>
+      The chat message it came from stays in the chat. Prompts already sent stay in Tutti’s history
+      and with your AI provider.
+    </p>
+  </div>
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" [disabled]="busy()" (click)="closed.emit()">
+      Keep it
+    </button>
+    <button
+      tutti-button
+      variant="danger"
+      [attr.aria-busy]="busy() || null"
+      [disabled]="!connection.reachable()"
+      (click)="delete()"
+    >
+      {{ busy() ? 'Deleting…' : 'Delete memory' }}
+    </button>
+  </ng-container>
+</tutti-dialog>

@@ -14,6 +14,9 @@ export class MemoriesPage {
   readonly dialog: Locator;
   readonly text: Locator;
   readonly save: Locator;
+  readonly question: Locator;
+  readonly keep: Locator;
+  readonly confirmDelete: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { level: 1, name: 'Memories' });
@@ -29,6 +32,9 @@ export class MemoriesPage {
     this.dialog = page.getByRole('dialog', { name: 'Correct this memory' });
     this.text = this.dialog.getByRole('textbox', { name: 'Memory' });
     this.save = this.dialog.getByRole('button', { name: 'Save correction' });
+    this.question = page.getByRole('dialog', { name: 'Delete this memory?' });
+    this.keep = this.question.getByRole('button', { name: 'Keep it' });
+    this.confirmDelete = this.question.getByRole('button', { name: 'Delete memory' });
   }
 
   correctButton(text: string): Locator {
@@ -39,6 +45,15 @@ export class MemoriesPage {
     await this.correctButton(from).click();
     await this.text.fill(to);
     await this.save.click();
+  }
+
+  deleteButton(text: string): Locator {
+    return this.page.getByRole('button', { name: `Delete: ${text}` });
+  }
+
+  async delete(text: string): Promise<void> {
+    await this.deleteButton(text).click();
+    await this.confirmDelete.click();
   }
 
   item(text: string): Locator {

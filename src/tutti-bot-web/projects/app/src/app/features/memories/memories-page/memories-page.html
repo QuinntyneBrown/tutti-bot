@@ -1,6 +1,6 @@
 <header class="memories__header">
   <div>
-    <h1 #heading>Memories</h1>
+    <h1 #heading tabindex="-1">Memories</h1>
     <p class="page-subtitle">What {{ botName() }} has kept. No other bot can read these.</p>
   </div>
   <app-bot-picker section="memories" [botId]="botId()" />
@@ -32,6 +32,15 @@
                 (click)="correcting.set(memory)"
               >
                 <tutti-icon name="pencil" />
+              </button>
+              <button
+                tutti-icon-button
+                [label]="'Delete: ' + memory.text"
+                tooltip="Delete"
+                [disabled]="!connection.reachable()"
+                (click)="deleting.set(memory)"
+              >
+                <tutti-icon name="trash-2" />
               </button>
             </span>
           </li>
@@ -82,4 +91,11 @@
   [memory]="correcting()"
   (closed)="correcting.set(null)"
   (saved)="corrected()"
+/>
+<app-delete-memory-dialog
+  [botId]="botId()"
+  [botName]="botName()"
+  [memory]="deleting()"
+  (closed)="deleting.set(null)"
+  (deleted)="deleted($event)"
 />

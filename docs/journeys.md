@@ -28,7 +28,7 @@
 | Set research times, folders and limits | Choose when a bot looks and how much it may use. | 1 d | 100% |
 | Follow and cancel jobs | Watch job states and cancel an unwanted job. | 2 d | 100% |
 | Correct a memory | View what a bot remembers and fix wrong text. | 2 d | 100% |
-| Delete a memory | Erase a memory so the bot never recalls it again. | 0.5 d | 0% |
+| Delete a memory | Erase a memory so the bot never recalls it again. | 0.5 d | 100% |
 | Set what needs approval | Choose run or ask by action and bot; set expiry. | 1 d | 0% |
 | Review the action log | Filter actions to see why each ran and its outcome. | 2.5 d | 0% |
 | Learn of an unusable model answer | One retry happens, then you are told and nothing runs. | 1 d | 0% |

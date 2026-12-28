@@ -30,6 +30,7 @@ import { reloadOnChange } from '../../../shared/reload-on-change';
 import { shortDay } from '../../../shared/short-day';
 import { BotsApi } from '../../bots/bots-api';
 import { CorrectMemoryDialog } from '../correct-memory-dialog/correct-memory-dialog';
+import { DeleteMemoryDialog } from '../delete-memory-dialog/delete-memory-dialog';
 import { MemoriesApi } from '../memories-api';
 import { type Memory } from '../memory';
 import { type MemoryListing } from '../memory-listing';
@@ -47,6 +48,7 @@ const PAGE_SIZE = 50;
     Button,
     Card,
     CorrectMemoryDialog,
+    DeleteMemoryDialog,
     EmptyState,
     Icon,
     IconButton,
@@ -97,6 +99,11 @@ export class MemoriesPage {
     source: this.botId,
     computation: () => null,
   });
+  /** The memory the owner is asked about before it is erased. */
+  protected readonly deleting = linkedSignal<string, Memory | null>({
+    source: this.botId,
+    computation: () => null,
+  });
   private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
 
   constructor() {
@@ -126,6 +133,25 @@ export class MemoriesPage {
       tone: 'success',
       title: 'Memory corrected',
       text: 'Marked as corrected by you.',
+    });
+  }
+
+  protected deleted(memory: Memory): void {
+    this.deleting.set(null);
+    this.memories.update(
+      (listing) =>
+        listing && {
+          ...listing,
+          items: listing.items.filter(({ id }) => id !== memory.id),
+          total: listing.total - 1,
+        },
+    );
+    this.memories.reload();
+    // The row that opened the dialog is gone.
+    this.heading().nativeElement.focus();
+    this.toasts.show({
+      title: 'Memory deleted',
+      text: 'It won’t be recalled or extracted again.',
     });
   }
 

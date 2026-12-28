@@ -1,6 +1,6 @@
 # 029 Delete a memory
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ Erase a memory so the bot never recalls it again.
 
 ## Acceptance criteria
 
-- [ ] [142 Delete a memory from the screen](142-delete-a-memory-from-the-screen.md)
+- [x] [142 Delete a memory from the screen](142-delete-a-memory-from-the-screen.md)
 
 ## Notes
 

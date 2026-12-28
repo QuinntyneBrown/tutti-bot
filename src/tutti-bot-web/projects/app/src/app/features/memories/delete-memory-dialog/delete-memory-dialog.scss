@@ -1,0 +1,10 @@
+.delete-memory {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  // A memory may hold an address, which has no spaces to break at.
+  &__text {
+    overflow-wrap: anywhere;
+  }
+}

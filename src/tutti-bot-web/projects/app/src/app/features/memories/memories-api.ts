@@ -17,4 +17,9 @@ export class MemoriesApi {
   correct(botId: string, memoryId: string, text: string) {
     return this.http.put<Memory>(`${address(botId)}/${memoryId}`, { text });
   }
+
+  /** Erases it for good. */
+  delete(botId: string, memoryId: string) {
+    return this.http.delete<void>(`${address(botId)}/${memoryId}`);
+  }
 }
