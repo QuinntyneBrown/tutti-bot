@@ -46,6 +46,18 @@ public sealed class GoalService(IGoalStore goals, IBotStore bots, ChangeFeed cha
         return edited;
     }
 
+    /// <summary>The owner has read the goal and its notes and takes them as their own.</summary>
+    public bool Confirm(Guid botId, Guid goalId)
+    {
+        var confirmed = goals.Confirm(botId, goalId);
+        if (confirmed)
+        {
+            changes.Publish("bots", botId);
+        }
+
+        return confirmed;
+    }
+
     public bool Delete(Guid botId, Guid goalId)
     {
         var deleted = goals.Delete(botId, goalId);

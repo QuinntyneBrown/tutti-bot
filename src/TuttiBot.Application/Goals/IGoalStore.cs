@@ -13,6 +13,9 @@ public interface IGoalStore
     /// <summary>Saves the owner's fields and, when given, its place from 1. False as for <see cref="TryAdd"/>.</summary>
     bool TryUpdate(Goal goal, int? place);
 
+    /// <summary>Takes the outside mark off the goal and its notes. False when the bot has no such goal.</summary>
+    bool Confirm(Guid botId, Guid goalId);
+
     /// <summary>Deletes the goal and its notes. False when the bot has no such goal.</summary>
     bool Delete(Guid botId, Guid goalId);
 

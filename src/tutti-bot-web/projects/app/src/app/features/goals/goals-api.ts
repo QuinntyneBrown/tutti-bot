@@ -22,6 +22,10 @@ export class GoalsApi {
     return this.http.put<Goal>(`${address(botId)}/${goalId}`, { ...goal, place });
   }
 
+  confirm(botId: string, goalId: string) {
+    return this.http.post<void>(`${address(botId)}/${goalId}/confirm`, null);
+  }
+
   delete(botId: string, goalId: string) {
     return this.http.delete<void>(`${address(botId)}/${goalId}`);
   }

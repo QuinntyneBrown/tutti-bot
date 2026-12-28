@@ -21,7 +21,7 @@ public sealed class GoalChangeHandler(
         var change = new GoalChange(values.RootElement);
         if (goals.Find(action.BotId, change.GoalId) is { } goal
             && goals.TryChange(
-                change.Of(goal) with { Untrusted = goal.Untrusted || (action.Tainted && !action.Approved) }, action.Id, clock.GetUtcNow()))
+                change.Of(goal) with { Untrusted = goal.Untrusted || action.Tainted }, action.Id, clock.GetUtcNow()))
         {
             changes.Publish("bots", action.BotId);
         }

@@ -2,11 +2,13 @@ import { formatDate } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   LOCALE_ID,
   computed,
   inject,
   input,
   signal,
+  viewChild,
 } from '@angular/core';
 import {
   Banner,
@@ -22,6 +24,7 @@ import {
   type InlineStatusTone,
 } from '@tutti/components';
 import { Router } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 import { HostConnection } from '../../../core/events/host-connection';
 import { BotSetup } from '../../../shared/bot-setup/bot-setup';
 import { loadState } from '../../../shared/load-state';
@@ -61,6 +64,8 @@ const TONES: Readonly<Record<GoalStatus, InlineStatusTone>> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GoalsPage {
+  private readonly api = inject(GoalsApi);
+  private readonly list = viewChild<unknown, ElementRef<HTMLElement>>('list', { read: ElementRef });
   private readonly router = inject(Router);
   private readonly toasts = inject(ToastService);
   private readonly locale = inject(LOCALE_ID);
@@ -69,11 +74,14 @@ export class GoalsPage {
   readonly botId = input.required<string>();
 
   protected readonly bot = inject(BotsApi).one(() => this.botId());
-  protected readonly goals = inject(GoalsApi).list(() => this.botId());
+  protected readonly goals = this.api.list(() => this.botId());
   protected readonly state = loadState(this.goals);
   protected readonly editing = signal(false);
   protected readonly chosen = signal<Goal | null>(null);
   protected readonly deleting = signal<Goal | null>(null);
+  /** The goal whose confirmation is on its way. */
+  protected readonly confirming = signal<string | null>(null);
+  protected readonly refused = signal(false);
   protected readonly tones = TONES;
   protected readonly summary = computed(() => {
     const goals = this.goals.hasValue() ? this.goals.value() : [];
@@ -90,7 +98,8 @@ export class GoalsPage {
   }
 
   /** The bot's newest note stands for the description, which the dialog still shows. */
-  protected meta({ description, followUpOn, lastNote }: Goal): string {
+  protected meta({ description, followUpOn, lastNote, unconfirmed }: Goal): string {
+    if (unconfirmed) return 'From outside · unconfirmed';
     if (lastNote) return `Note added ${when(new Date(lastNote.at))}: ${lastNote.text}`;
     const followUp = followUpOn
       ? `follow up ${formatDate(followUpOn, 'd MMM y', this.locale)}`
@@ -100,6 +109,22 @@ export class GoalsPage {
 
   protected review(request: string): void {
     void this.router.navigate(['/approvals', request]);
+  }
+
+  protected async confirm(goal: Goal): Promise<void> {
+    if (this.confirming()) return;
+    this.confirming.set(goal.id);
+    this.refused.set(false);
+    try {
+      await firstValueFrom(this.api.confirm(this.botId(), goal.id));
+      // The button goes away with the warning.
+      this.list()?.nativeElement.focus();
+      this.changed('Goal confirmed');
+    } catch {
+      this.refused.set(true);
+    } finally {
+      this.confirming.set(null);
+    }
   }
 
   protected edit(goal: Goal | null): void {

@@ -44,6 +44,15 @@ export class GoalsPage {
     this.refusal = this.dialog.getByRole('alert');
   }
 
+  /** The warning that a goal came from outside text. */
+  unconfirmed(title: string): Locator {
+    return this.page.locator('tutti-inline-message').filter({ hasText: `“${title}”` });
+  }
+
+  async confirm(title: string): Promise<void> {
+    await this.unconfirmed(title).getByRole('button', { name: 'Confirm goal' }).click();
+  }
+
   async open(botName: string): Promise<void> {
     await this.page.getByRole('region', { name: botName }).getByRole('link', { name: 'Set up' }).click();
     await this.page.getByRole('tab', { name: 'Goals' }).click();

@@ -9,7 +9,7 @@ namespace TuttiBot.Application.Goals;
 /// <summary>Every active goal of the bot, never left out for length, with its last notes, which can be.</summary>
 public sealed class GoalsSection(IGoalStore goals) : IPromptSection
 {
-    private const int NotesPerGoal = 3;
+    public const int NotesPerGoal = 3;
     private const int NoteLength = 200;
 
     public IEnumerable<PromptPart> Parts(Bot bot, WakeUp wakeUp)

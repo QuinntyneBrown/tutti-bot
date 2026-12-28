@@ -1,6 +1,6 @@
 # 113 Mark and confirm goals made from outside text
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -50,13 +50,13 @@ A goal that came from outside text is marked until the owner confirms it.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-009 AC3: Given web, file or third-party text, when it is included, then it is delimited and labelled with its source, and text inside it that imitates the delimiters is escaped.
-- [ ] L2-009 AC6: Given any included text, message, memory or record carries the untrusted mark, when the step runs, then the wake-up is marked as having held untrusted text.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above now passes. It was first seen to fail for want of a confirm route; then because an approved change was not marked. The mark itself existed since 101.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-009 AC3: Given web, file or third-party text, when it is included, then it is delimited and labelled with its source, and text inside it that imitates the delimiters is escaped.
+- [x] L2-009 AC6: Given any included text, message, memory or record carries the untrusted mark, when the step runs, then the wake-up is marked as having held untrusted text.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 25 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

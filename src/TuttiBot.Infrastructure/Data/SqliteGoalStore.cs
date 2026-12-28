@@ -54,6 +54,13 @@ public sealed class SqliteGoalStore(Database database) : IGoalStore
         return saved;
     });
 
+    public bool Confirm(Guid botId, Guid goalId) => database.InTransaction(connection =>
+    {
+        (string, object?)[] named = [("$id", goalId), ("$bot", botId)];
+        connection.Execute("UPDATE goal_notes SET untrusted = 0 WHERE goal_id = $id AND bot_id = $bot", named);
+        return connection.Execute("UPDATE goals SET untrusted = 0 WHERE id = $id AND bot_id = $bot", named) == 1;
+    });
+
     public bool Delete(Guid botId, Guid goalId) =>
         database.Execute("DELETE FROM goals WHERE id = $id AND bot_id = $bot", ("$id", goalId), ("$bot", botId)) == 1;
 

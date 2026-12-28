@@ -18,8 +18,30 @@
             The goal stays as it is until you approve.
           </tutti-banner>
         }
+        @if (goal.unconfirmed || goal.unconfirmedNotes) {
+          <tutti-inline-message tone="warning" lead="Unconfirmed.">
+            {{ goal.unconfirmed ? '' : 'A note on ' }}“{{ goal.title }}” was written after reading
+            outside text. It is treated as outside text and left out of research until you confirm
+            it.
+            <button
+              tutti-button
+              variant="link"
+              size="sm"
+              [disabled]="!connection.reachable()"
+              [attr.aria-busy]="confirming() === goal.id || null"
+              (click)="confirm(goal)"
+            >
+              Confirm goal
+            </button>
+          </tutti-inline-message>
+        }
       }
-      <section tutti-card flush>
+      @if (refused()) {
+        <tutti-inline-message tone="danger" lead="Not confirmed.">
+          The host did not take it. Try again.
+        </tutti-inline-message>
+      }
+      <section tutti-card flush #list tabindex="-1" aria-label="All goals">
         <ul tutti-list aria-label="Goals">
           @for (goal of shown.value; track goal.id) {
             <li>
