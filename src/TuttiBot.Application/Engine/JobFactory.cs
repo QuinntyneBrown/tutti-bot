@@ -17,6 +17,8 @@ public sealed class JobFactory
     public static readonly IReadOnlyList<RequestPurpose> ThinkingPurposes =
         [RequestPurpose.Think, RequestPurpose.Extract, RequestPurpose.Compare, RequestPurpose.Minutes];
 
+    public const int ThinkingSeconds = 300;
+
     public const int MaxBody = 128 * 1024;
 
     // Text in any script keeps its size: the default encoder makes six bytes of each character that is not ASCII.
@@ -47,7 +49,7 @@ public sealed class JobFactory
             ["kind"] = "custom",
             ["title"] = $"tutti-bot {spec.Purpose.ToString().ToLowerInvariant()} {id:N}",
             ["prompt"] = Prompt(spec),
-            ["timeLimitSeconds"] = Math.Clamp(spec.TimeLimitSeconds ?? (thinks ? 300 : 1800), 60, 14_400),
+            ["timeLimitSeconds"] = Math.Clamp(spec.TimeLimitSeconds ?? (thinks ? ThinkingSeconds : 1800), 60, 14_400),
             ["priority"] = spec.Urgent ? "high" : "normal",
             ["localOnly"] = spec.LocalOnly || !research || spec.After.Any(IsLocal),
             // A rerun would repeat a model call past the daily limit, or an unrestricted agent's work (ADR 0021).

@@ -1,0 +1,45 @@
+<tutti-drawer [heading]="heading()" [open]="!!id()" (closed)="closed.emit()">
+  @if (detail(); as detail) {
+    <ng-container tuttiDrawerEyebrow>
+      <tutti-kind-tag [kind]="detail.job.kind" />
+      <tutti-status-label [status]="detail.job.status" />
+    </ng-container>
+  }
+  @if (detail(); as detail) {
+    <tutti-status-track [status]="detail.job.status" />
+    @if (failure(); as failure) {
+      <tutti-inline-message tone="danger" lead="Failed.">
+        {{ failure }}
+      </tutti-inline-message>
+    }
+    <dl tutti-description-list>
+      @for (fact of facts(); track fact.term) {
+        <div tutti-fact class="job-drawer__fact" [term]="fact.term" [mono]="fact.mono ?? false">
+          {{ fact.text }}
+        </div>
+      }
+    </dl>
+    @if (detail.output; as text) {
+      <tutti-drawer-section heading="Result">
+        <tutti-code-block label="Result" [code]="text" />
+      </tutti-drawer-section>
+    } @else if (detail.job.status === 'Succeeded') {
+      <tutti-drawer-section heading="Result">
+        <p>The host has used the answer and erased it from here.</p>
+      </tutti-drawer-section>
+    }
+  } @else if (missing()) {
+    <p>It may have been deleted with what it was about.</p>
+  } @else if (resource.error()) {
+    <tutti-inline-message tone="danger" lead="This job didn’t load.">
+      The host returned an error. Nothing was changed.
+    </tutti-inline-message>
+    <div>
+      <button tutti-button variant="primary" (click)="resource.reload()">Try again</button>
+    </div>
+  } @else {
+    <div role="status" aria-label="Loading this job" aria-busy="true">
+      <tutti-skeleton width="fill" />
+    </div>
+  }
+</tutti-drawer>

@@ -20,7 +20,7 @@
     }
     <tutti-status-tabs [tabs]="tabs()" [(selected)]="filter" />
     @if (shown().length > 0) {
-      <app-job-list [jobs]="shown()" [now]="now()" />
+      <app-job-list [jobs]="shown()" [now]="now()" (choose)="open($event)" />
     } @else {
       <p class="page-subtitle">
         {{ filter() === 'done' ? 'No job has ended yet.' : 'No job is waiting or running.' }}
@@ -52,3 +52,5 @@
     </div>
   }
 }
+
+<app-job-drawer [id]="id()" [now]="now()" (closed)="open()" />

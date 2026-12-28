@@ -4,13 +4,16 @@ import {
   DestroyRef,
   computed,
   inject,
+  input,
   signal,
 } from '@angular/core';
+import { Router } from '@angular/router';
 import { Button, Card, EmptyState, InlineMessage, Skeleton, StatusTabs } from '@tutti/components';
 import { HostConnection } from '../../../core/events/host-connection';
 import { loadState } from '../../../shared/load-state';
 import { reloadOnChange } from '../../../shared/reload-on-change';
 import { type Job } from '../job';
+import { JobDrawer } from '../job-drawer/job-drawer';
 import { JobList } from '../job-list/job-list';
 import { JobsApi } from '../jobs-api';
 
@@ -21,11 +24,16 @@ const HALF_MINUTE = 30_000;
   selector: 'app-jobs-page',
   templateUrl: './jobs-page.html',
   styleUrl: './jobs-page.scss',
-  imports: [Button, Card, EmptyState, InlineMessage, JobList, Skeleton, StatusTabs],
+  imports: [Button, Card, EmptyState, InlineMessage, JobDrawer, JobList, Skeleton, StatusTabs],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class JobsPage {
   private readonly api = inject(JobsApi);
+
+  private readonly router = inject(Router);
+
+  /** The opened job, from the address. */
+  readonly id = input<string>();
 
   protected readonly listing = this.api.list();
   protected readonly state = loadState(this.listing, ({ jobs }) => jobs.length === 0);
@@ -52,6 +60,10 @@ export class JobsPage {
     reloadOnChange(this.listing, () => connection.revision('work') + connection.revision('health'));
     const clock = setInterval(() => this.now.set(new Date()), HALF_MINUTE);
     inject(DestroyRef).onDestroy(() => clearInterval(clock));
+  }
+
+  protected open(id?: string): void {
+    void this.router.navigate(id ? ['/jobs', id] : ['/jobs']);
   }
 }
 
