@@ -21,13 +21,15 @@ index. A new message is *unprocessed* until an extraction that covers it succeed
 
 **Extraction.** `ExtractionScheduler` ticks every 30 s and picks conversations quiet for 10 minutes with
 unprocessed messages, skipping meeting conversations. It saves an `extraction_batches` row for the message
-range and the engine requests of all its parts in one transaction, each with `batch_id`. A conversation has at
+range and its engine request with `batch_id` in one transaction. A conversation has at
 most one open batch, so a queued or running job is not sent again, and no crash leaves a batch with no job. A
-failed batch waits 10 minutes, doubling to 6 hours. It leaves out untrusted messages and suppressed ones, splits the rest into ordered parts
-that fit the prompt budget, and sends one `custom` job for each part to `tutti-bot-think`. The output schema
+failed batch waits 10 minutes, doubling to 6 hours. It leaves out untrusted messages, suppressed ones, the host's
+own words, messages too long to answer and any that hold a stored secret. One `custom` job for `tutti-bot-think`
+takes as many of the rest as fit the prompt budget; the next batch follows once it ended, in order (as built).
+Each job is one of the bot's daily calls, so a conversation where an answer to the owner is due waits. The output schema
 is a list of `{ type: fact|preference|decision, text (≤ 500), sourceMessageIds }`. The prompt tells the model
 not to restate contacts, goals, prices or job states; `ExtractionFilter` also drops an item equal to a value
-of those records. Messages are marked processed when every part succeeds. A failure leaves them unprocessed.
+of those records. Messages are marked processed when their job succeeds. A failure leaves them unprocessed.
 
 **Comparison.** For each item the host embeds the text and takes the 5 nearest memories of the same bot. With
 none above the floor, the item is added without a model call. The others go to one comparison job, which

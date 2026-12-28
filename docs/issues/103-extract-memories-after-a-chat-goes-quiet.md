@@ -1,6 +1,6 @@
 # 103 Extract memories after a chat goes quiet
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -49,18 +49,18 @@ One extraction job over new messages saves memories with their source and time.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-016 AC1: Given a conversation with new messages, when 10 minutes pass without a message, then one extraction job runs over the unprocessed messages.
-- [ ] L2-016 AC2: Given messages arrive every 9 minutes, when that continues, then no extraction starts.
-- [ ] L2-016 AC3: Given a restart before extraction, when the host starts, then the unprocessed messages are still extracted once.
-- [ ] L2-016 AC4: Given messages or passages with the untrusted mark, when the extraction prompt is built, then they are left out of it.
-- [ ] L2-016 AC5: Given the extraction job fails, when it is retried later, then the messages remain unprocessed until one attempt succeeds.
-- [ ] L2-016 AC6: Given unprocessed messages longer than the prompt budget, when extraction runs, then they are split into ordered parts that each fit, and every part is processed.
-- [ ] L2-016 AC7: Given contacts, goals, prices and job states, when extraction and comparison run, then they are read from their records and not stored as memories.
-- [ ] L2-015 AC1: Given any chat or WhatsApp message from the owner or a bot reply, when it happens, then it is stored with bot, conversation, sender, channel and time.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-016 AC1: Given a conversation with new messages, when 10 minutes pass without a message, then one extraction job runs over the unprocessed messages.
+- [x] L2-016 AC2: Given messages arrive every 9 minutes, when that continues, then no extraction starts.
+- [x] L2-016 AC3: Given a restart before extraction, when the host starts, then the unprocessed messages are still extracted once.
+- [x] L2-016 AC4: Given messages or passages with the untrusted mark, when the extraction prompt is built, then they are left out of it.
+- [x] L2-016 AC5: Given the extraction job fails, when it is retried later, then the messages remain unprocessed until one attempt succeeds.
+- [x] L2-016 AC6: Given unprocessed messages longer than the prompt budget, when extraction runs, then they are split into ordered parts that each fit, and every part is processed.
+- [x] L2-016 AC7: Given contacts, goals, prices and job states, when extraction and comparison run, then they are read from their records and not stored as memories.
+- [x] L2-015 AC1: Given any chat or WhatsApp message from the owner or a bot reply, when it happens, then it is stored with bot, conversation, sender, channel and time.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 43 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

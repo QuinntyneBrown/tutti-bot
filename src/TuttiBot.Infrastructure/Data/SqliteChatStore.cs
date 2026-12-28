@@ -9,7 +9,7 @@ namespace TuttiBot.Infrastructure.Data;
 
 public sealed class SqliteChatStore(Database database) : IChatStore
 {
-    private const string Columns = "SELECT id, bot_id, sender, channel, text, at, untrusted, too_long, progress FROM messages";
+    internal const string Columns = "SELECT id, bot_id, sender, channel, text, at, untrusted, too_long, progress FROM messages";
 
     public void Add(Message message, WakeUp? wakeUp = null) => database.InTransaction(connection =>
     {
@@ -54,7 +54,7 @@ public sealed class SqliteChatStore(Database database) : IChatStore
             ("$action", actionId), ("$progress", message.Progress is { } progress ? JsonSerializer.Serialize(progress) : null));
     }
 
-    private static Message Read(SqliteDataReader r) => new(
+    internal static Message Read(SqliteDataReader r) => new(
         r.Id(0), r.Id(1), Enum.Parse<Sender>(r.GetString(2)), Enum.Parse<MessageChannel>(r.GetString(3)), r.GetString(4),
         Database.Time(r.GetString(5)), r.GetBoolean(6), r.GetBoolean(7))
     {

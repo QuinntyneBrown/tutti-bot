@@ -11,7 +11,9 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
         + "send_failures, job_status, job_attempt, waiting_message, result, action_id, conversation_id, batch_id, "
         + "retry_of, queued_ms, run_ms, job_ms, started_at, handled_at, problem, last_event_id, last_output_at, waiting_reason FROM engine_requests";
 
-    public void Add(EngineRequest request) => database.Execute(
+    public void Add(EngineRequest request) => database.InTransaction(connection => Insert(connection, request));
+
+    internal static void Insert(SqliteConnection connection, EngineRequest request) => connection.Execute(
         "INSERT INTO engine_requests (id, bot_id, purpose, body, key, state, wake_up_id, step, attempt, job_status, "
         + "action_id, conversation_id, batch_id, retry_of) "
         + "VALUES ($id, $bot, $purpose, $body, $key, $state, $wake, $step, $attempt, $status, $action, $conversation, $batch, $retryOf)",

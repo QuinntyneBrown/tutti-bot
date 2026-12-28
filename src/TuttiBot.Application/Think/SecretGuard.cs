@@ -14,10 +14,13 @@ public sealed class SecretGuard(ISecretStore secrets)
             : found[false].ToList();
     }
 
+    /// <exception cref="DomainException">The stored secrets cannot be read now.</exception>
+    public bool Holds(string text) => Held().Any(text.Contains);
+
     /// <summary>Refuses a job prompt that holds a stored secret (L2-039).</summary>
     public void Check(string prompt)
     {
-        if (Held().Any(prompt.Contains))
+        if (Holds(prompt))
         {
             throw new DomainException("prompt", "I didn’t start that job: a stored secret would reach the model.");
         }
