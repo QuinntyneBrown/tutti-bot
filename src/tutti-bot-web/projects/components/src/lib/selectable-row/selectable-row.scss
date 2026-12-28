@@ -32,6 +32,13 @@
   white-space: normal;
 }
 
+// The design system's text-sm, text-subtle and mono.
+.list__time {
+  color: var(--color-fg-subtle);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+}
+
 @media (max-width: 36rem) {
   :host:not(.list__item--stack) > .list__body {
     flex-basis: 12rem;

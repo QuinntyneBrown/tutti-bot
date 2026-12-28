@@ -18,7 +18,7 @@ Watch job states and cancel an unwanted job.
 
 ## Acceptance criteria
 
-- [ ] [137 List jobs with their state](137-list-jobs-with-their-state.md)
+- [x] [137 List jobs with their state](137-list-jobs-with-their-state.md)
 - [ ] [138 Open a job's detail](138-open-a-jobs-detail.md)
 - [ ] [139 Cancel a job](139-cancel-a-job.md)
 

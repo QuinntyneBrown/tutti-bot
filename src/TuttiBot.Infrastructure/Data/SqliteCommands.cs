@@ -31,6 +31,9 @@ public static class SqliteCommands
     public static long? LongOrNull(this SqliteDataReader reader, int column) =>
         reader.IsDBNull(column) ? null : reader.GetInt64(column);
 
+    public static DateTimeOffset? TimeOrNull(this SqliteDataReader reader, int column) =>
+        reader.IsDBNull(column) ? null : Database.Time(reader.GetString(column));
+
     public static Guid Id(this SqliteDataReader reader, int column) => Guid.Parse(reader.GetString(column));
 
     public static Guid? IdOrNull(this SqliteDataReader reader, int column) => reader.IsDBNull(column) ? null : reader.Id(column);

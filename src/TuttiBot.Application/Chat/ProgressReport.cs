@@ -23,7 +23,7 @@ public sealed class ProgressReport(
         var readAt = stopped ? engine.ReadAt : null;
         var actions = work.Actions(botId, now - Recent, Limit);
         var items = actions.Select(action => Item(action, readAt ?? now))
-            .Concat(work.Jobs(botId, now - Recent, Limit).Select(job => new ProgressItem(TitleOf(job.Purpose), StateOf(job), Detail(job, readAt ?? now))))
+            .Concat(work.Jobs(botId, now - Recent, Limit).Select(job => new ProgressItem(JobTitle.Of(job.Purpose), StateOf(job), Detail(job, readAt ?? now))))
             .OrderBy(item => item.State)
             .Take(Limit)
             .ToList();
@@ -37,17 +37,6 @@ public sealed class ProgressReport(
         changes.Publish("messages", botId);
         return message;
     }
-
-    private static string TitleOf(RequestPurpose purpose) => purpose switch
-    {
-        RequestPurpose.Think => "Think about what to do next",
-        RequestPurpose.Extract => "Find what to remember in the chat",
-        RequestPurpose.Compare => "Compare new memories with earlier ones",
-        RequestPurpose.Minutes => "Write the minutes of a meeting",
-        RequestPurpose.Research => "Research",
-        RequestPurpose.Photo => "Edit photos",
-        _ => "Run a general job",
-    };
 
     private static ProgressState StateOf(EngineRequest job) => job switch
     {

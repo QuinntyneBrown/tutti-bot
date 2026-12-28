@@ -20,6 +20,8 @@ import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@an
 export class SelectableRow {
   readonly label = input.required<string>();
   readonly meta = input<string>();
+  /** A clock time or a duration at the end of the row. */
+  readonly time = input<string>();
   readonly selected = input(false, { transform: booleanAttribute });
   /** On a phone, puts the text on its own line below the lead. */
   readonly stack = input(false, { transform: booleanAttribute });

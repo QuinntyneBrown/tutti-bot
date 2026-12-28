@@ -111,11 +111,11 @@ for each application's address.
 | `src/tutti-bot-web/projects/components/src/lib/qr-code/qr-code.spec.host.html` | `65f898452419` | Added: the qr code component. |
 | `src/tutti-bot-web/projects/components/src/lib/qr-code/qr-code.spec.ts` | `1c30136d403e` | Added: the qr code component. |
 | `src/tutti-bot-web/projects/components/src/lib/qr-code/qr-code.ts` | `e1263b8d97b4` | Added: the qr code component. |
-| `src/tutti-bot-web/projects/components/src/lib/selectable-row/selectable-row.html` | `b5858eb0b0ef` | Added: the selectable row component. |
-| `src/tutti-bot-web/projects/components/src/lib/selectable-row/selectable-row.scss` | `45afda738fe4` | Added: the selectable row component. |
+| `src/tutti-bot-web/projects/components/src/lib/selectable-row/selectable-row.html` | `428cad1938ff` | Added: the selectable row component. A row can end with a clock time or a duration, as the jobs mocks show. |
+| `src/tutti-bot-web/projects/components/src/lib/selectable-row/selectable-row.scss` | `6df368a74c9d` | Added: the selectable row component. The time's type and colour. |
 | `src/tutti-bot-web/projects/components/src/lib/selectable-row/selectable-row.spec.host.html` | `e5221e84e5c2` | Added: the selectable row component. |
 | `src/tutti-bot-web/projects/components/src/lib/selectable-row/selectable-row.spec.ts` | `9ccc66903ece` | Added: the selectable row component. |
-| `src/tutti-bot-web/projects/components/src/lib/selectable-row/selectable-row.ts` | `66d2219559d9` | Added: the selectable row component. |
+| `src/tutti-bot-web/projects/components/src/lib/selectable-row/selectable-row.ts` | `823bd9b488c2` | Added: the selectable row component. A row can end with a clock time or a duration, as the jobs mocks show. |
 | `src/tutti-bot-web/projects/components/src/lib/split-view/split-view.html` | `083875191287` | Added: the split view component. |
 | `src/tutti-bot-web/projects/components/src/lib/split-view/split-view.scss` | `3c5761ffd31b` | Added: the split view component. |
 | `src/tutti-bot-web/projects/components/src/lib/split-view/split-view.spec.host.html` | `dfac94edd482` | Added: the split view component. |

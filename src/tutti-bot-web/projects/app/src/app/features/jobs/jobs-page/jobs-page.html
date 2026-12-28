@@ -1,2 +1,54 @@
-<h1>Jobs</h1>
-<tutti-empty-state heading="Not built yet" text="The bots' jobs on Tutti will be here." />
+<header>
+  <h1>Jobs</h1>
+  <p class="page-subtitle">Work sent to Tutti by your bots</p>
+</header>
+
+@let loaded = state();
+@switch (loaded.kind) {
+  @case ('content') {
+    @if (loaded.value.waitForList; as waiting) {
+      <tutti-inline-message tone="warning" lead="Nothing is being resent.">
+        Tutti’s job list can’t be read, so
+        {{ waiting === 1 ? '1 unsent job waits' : waiting + ' unsent jobs wait' }} until it can.
+      </tutti-inline-message>
+    }
+    @if (loaded.value.tooLarge; as title) {
+      <tutti-inline-message tone="danger" lead="Not sent: the job is too large.">
+        “{{ title }}” is over the 128 KiB limit even after shortening. Split the request and ask
+        again.
+      </tutti-inline-message>
+    }
+    <tutti-status-tabs [tabs]="tabs()" [(selected)]="filter" />
+    @if (shown().length > 0) {
+      <app-job-list [jobs]="shown()" [now]="now()" />
+    } @else {
+      <p class="page-subtitle">
+        {{ filter() === 'done' ? 'No job has ended yet.' : 'No job is waiting or running.' }}
+      </p>
+    }
+    @if (loaded.value.more && filter() !== 'unfinished') {
+      <p class="page-subtitle">Only the last 100 jobs that ended are listed.</p>
+    }
+  }
+  @case ('empty') {
+    <tutti-empty-state
+      heading="No jobs yet"
+      text="Jobs appear when a bot thinks, researches or does work through Tutti."
+    />
+  }
+  @case ('failed') {
+    <tutti-inline-message tone="danger" lead="Jobs didn’t load.">
+      The host returned an error. Nothing was changed.
+    </tutti-inline-message>
+    <div>
+      <button tutti-button variant="primary" (click)="listing.reload()">Try again</button>
+    </div>
+  }
+  @case ('loading') {
+    <div tutti-card class="jobs__loading" role="status" aria-label="Loading jobs" aria-busy="true">
+      @for (row of [1, 2, 3, 4]; track row) {
+        <tutti-skeleton width="fill" />
+      }
+    </div>
+  }
+}

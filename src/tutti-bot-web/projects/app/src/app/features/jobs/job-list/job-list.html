@@ -1,0 +1,19 @@
+<div tutti-card flush>
+  <ul tutti-list aria-label="Jobs">
+    @for (job of rows(); track job.id) {
+      <li>
+        <button
+          tutti-selectable-row
+          stack
+          [label]="job.title"
+          [meta]="job.meta"
+          [time]="job.time"
+          (click)="choose.emit(job.id)"
+        >
+          <tutti-kind-tag tuttiRowLead [kind]="job.kind" />
+          <tutti-status-label [status]="job.status" />
+        </button>
+      </li>
+    }
+  </ul>
+</div>

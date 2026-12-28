@@ -21,7 +21,7 @@ public sealed partial class EngineSender(
     ILogger<EngineSender> logger)
 {
     // One hour inside Tutti's 24-hour key period, to cover clock differences (ADR 0006).
-    private static readonly TimeSpan KeyPeriod = TimeSpan.FromHours(23);
+    public static readonly TimeSpan KeyPeriod = TimeSpan.FromHours(23);
     private static readonly TimeSpan ArrivesWithin = TimeSpan.FromMinutes(2);
     private static readonly TimeSpan AskAfter = TimeSpan.FromDays(7);
 
