@@ -24,7 +24,7 @@ public sealed class ResearchRunHandler(
     SecretGuard guard,
     HostVoice voice) : IActionHandler
 {
-    public string Kind => "research.run";
+    public string Kind => ResearchRunKind.Name;
 
     // The request is found by its action, so a second run sends nothing more.
     public bool SafeToRepeat => true;
@@ -68,9 +68,7 @@ public sealed class ResearchRunHandler(
         }
 
         using var values = JsonDocument.Parse(action.Values);
-        Guid[] ids = values.RootElement.TryGetProperty("watchItemIds", out var given)
-            ? [.. given.EnumerateArray().Select(id => id.GetGuid()).Distinct()]
-            : [];
+        var ids = ResearchRunKind.WatchItemIds(values.RootElement);
         var items = research.Watched(action.BotId, ids);
         return items.Count == ids.Length
             ? ResearchPrompt.Write(values.RootElement.GetProperty("question").GetString()!, items)

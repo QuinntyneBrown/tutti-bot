@@ -9,6 +9,14 @@ export function contentFacts(approval: Approval): ContentFact[] {
       term: termOf(name),
       text: textOf(value),
     })),
+    ...(approval.kind === 'research.run'
+      ? [
+          {
+            term: 'Sent to',
+            text: 'A restricted research job. No memories, contacts or chats are included.',
+          },
+        ]
+      : []),
   ];
   return approval.files.length === 0
     ? facts

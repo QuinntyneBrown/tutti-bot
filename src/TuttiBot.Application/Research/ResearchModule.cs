@@ -12,6 +12,7 @@ public sealed class ResearchModule : IServiceModule
         services.AddSingleton<ContainmentRecord>();
         services.AddSingleton<ICheck, ResearchTimeCheck>();
         services.AddSingleton<IActionKind, ResearchRunKind>();
+        services.AddSingleton<IActionTarget, ResearchTarget>();
         services.AddSingleton<IActionHandler, ResearchRunHandler>();
         services.AddSingleton<IJobResultHandler, ResearchResultHandler>();
     }
