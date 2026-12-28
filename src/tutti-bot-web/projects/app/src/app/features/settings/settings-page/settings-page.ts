@@ -13,6 +13,7 @@ import {
 import { HostConnection } from '../../../core/events/host-connection';
 import { loadState } from '../../../shared/load-state';
 import { reloadOnChange } from '../../../shared/reload-on-change';
+import { DefaultBot } from '../default-bot/default-bot';
 import { ProfilePanel } from '../profile-panel/profile-panel';
 import { type Settings } from '../settings';
 import { SettingsApi } from '../settings-api';
@@ -37,6 +38,7 @@ const ENGINE_STATES: Readonly<
     Button,
     Card,
     DatePipe,
+    DefaultBot,
     DescriptionList,
     Fact,
     InlineStatus,

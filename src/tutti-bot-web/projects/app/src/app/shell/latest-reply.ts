@@ -5,7 +5,7 @@ export interface LatestReply {
   readonly bot: string;
   readonly text: string;
   /** What a notice of the host is about; null for a bot's own words. */
-  readonly notice: 'Plain' | 'DailyLimit' | 'StalledJob' | 'UnclearOutcome' | null;
+  readonly notice: 'DailyLimit' | 'StalledJob' | 'UnclearOutcome' | null;
   /** The ended job it reports, if it does. */
   readonly job: {
     readonly title: string;

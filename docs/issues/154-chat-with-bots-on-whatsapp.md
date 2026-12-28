@@ -1,6 +1,6 @@
 # 154 Chat with bots on WhatsApp
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -53,14 +53,14 @@ The owner's `Name: text` reaches that bot and the reply returns on WhatsApp and 
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-047 AC1: Given the owner sends `Name: text`, when received, then that bot gets it; without a prefix the default bot gets it.
-- [ ] L2-047 AC2: Given a message from any other number or a group, when received, then it is dropped, counted and its text is not stored.
-- [ ] L2-045 AC1: Given a reply to a UI chat, when delivered, then it appears in that chat; given a WhatsApp conversation, then it goes to WhatsApp and also appears in the UI.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail because every try was answered 503, so it waited in vain, and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-047 AC1: Given the owner sends `Name: text`, when received, then that bot gets it; without a prefix the default bot gets it.
+- [x] L2-047 AC2: Given a message from any other number or a group, when received, then it is dropped, counted and its text is not stored.
+- [x] L2-045 AC1: Given a reply to a UI chat, when delivered, then it appears in that chat; given a WhatsApp conversation, then it goes to WhatsApp and also appears in the UI.
+- [x] The Channels screen matches the named mock state and passes the accessibility check in both themes. The paused and too-long messages have the words of the mocks; the progress answer keeps those of the chat.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 62 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

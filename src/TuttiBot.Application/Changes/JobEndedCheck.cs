@@ -42,7 +42,7 @@ public sealed class JobEndedCheck(IEndedJobStore jobs, IResearchStore research) 
         };
         var change = new DetectedChange($"A job you started ended. Its status is {status}. Tell the owner what came of it.")
         {
-            Job = new(title, status),
+            Job = new(title, status, ended.Action.WakeUpId),
         };
         // The title quotes what the bot asked for, which can itself hold outside text.
         var found = status == JobStatus.Succeeded && research.Find(ended.Job.Id) is { } result

@@ -11,7 +11,7 @@ export class WhatsAppApi {
   }
 
   saveNumber(ownerNumber: string) {
-    return this.http.put<WhatsApp>('/api/settings/whatsapp', { ownerNumber });
+    return this.http.put<void>('/api/settings/whatsapp', { ownerNumber });
   }
 
   /** Unlinks what is linked, and asks for a code. */

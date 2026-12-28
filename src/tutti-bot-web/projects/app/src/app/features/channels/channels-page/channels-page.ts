@@ -18,6 +18,12 @@ export class ChannelsPage {
 
   constructor() {
     const connection = inject(HostConnection);
-    reloadOnChange(this.link, () => connection.revision('health'));
+    reloadOnChange(
+      this.link,
+      () =>
+        connection.revision('health') +
+        connection.revision('messages') +
+        connection.revision('bots'),
+    );
   }
 }

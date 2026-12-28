@@ -19,14 +19,20 @@ internal sealed class ListedMessages : IChatStore, ISecretStore
 
     public List<Message> Messages { get; } = [];
 
-    public void Add(Message message, WakeUp? wakeUp = null) => Messages.Add(message);
+    public bool Add(Message message, WakeUp? wakeUp = null, string? receivedAs = null)
+    {
+        Messages.Add(message);
+        return true;
+    }
+
+    public MessageChannel? ChannelOf(Guid id) => Messages.SingleOrDefault(message => message.Id == id)?.Channel;
 
     public IReadOnlyList<Message> Page(BotScope scope, Guid? before, int limit) =>
         Messages.Where(message => message.BotId == scope.BotId).TakeLast(limit).ToList();
 
     public IReadOnlyList<Message> ForPrompt(BotScope scope, int count) => Page(scope, null, count);
 
-    public Message? LatestNews() => Messages.LastOrDefault(message => message.Sender == Sender.Bot || message.Notice is not null);
+    public Message? LatestNews() => Messages.LastOrDefault(message => message.Sender == Sender.Bot || message.Notice is not (null or NoticeKind.Plain));
 
     public Message? Find(BotScope scope, Guid id) => Messages.SingleOrDefault(m => m.Id == id && m.BotId == scope.BotId);
 }

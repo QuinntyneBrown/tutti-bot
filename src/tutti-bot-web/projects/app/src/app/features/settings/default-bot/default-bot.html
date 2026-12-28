@@ -1,0 +1,39 @@
+<section tutti-card heading="Preferences" [headingLevel]="2">
+  @if (state().kind === 'failed' || bots.error()) {
+    <div class="default-bot">
+      <tutti-inline-message tone="danger" lead="Your bots didn’t load.">
+        Nothing was changed.
+      </tutti-inline-message>
+      <div>
+        <button tutti-button size="sm" (click)="reload()">Try again</button>
+      </div>
+    </div>
+  } @else if (state().kind === 'loading' || !bots.hasValue()) {
+    <div role="status" aria-label="Loading preferences" aria-busy="true">
+      <tutti-skeleton width="fill" />
+    </div>
+  } @else if (options().length === 0) {
+    <p class="page-subtitle">Add a bot first. The first one answers messages that name no bot.</p>
+  } @else {
+    <form class="default-bot" (submit)="save($event)">
+      @if (failed()) {
+        <tutti-inline-message tone="danger" lead="Not saved.">
+          Your choice is still here. Try again.
+        </tutti-inline-message>
+      }
+      <tutti-form-field label="Default bot" help="Answers messages that name no bot.">
+        <tutti-select [options]="options()" [(value)]="chosen" />
+      </tutti-form-field>
+      <div>
+        <button
+          tutti-button
+          variant="primary"
+          type="submit"
+          [disabled]="saving() || !connection.reachable()"
+        >
+          Save preferences
+        </button>
+      </div>
+    </form>
+  }
+</section>

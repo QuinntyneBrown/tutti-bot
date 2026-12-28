@@ -17,6 +17,12 @@ public static class SettingKeys
     /// <summary>"1" while a WhatsApp account is linked.</summary>
     public const string WhatsAppLinked = "channels.whatsapp-linked";
 
+    /// <summary>How many messages of others were dropped (L2-047).</summary>
+    public const string WhatsAppDropped = "channels.whatsapp-dropped";
+
+    /// <summary>When the owner last wrote on WhatsApp.</summary>
+    public const string WhatsAppLastMessage = "channels.whatsapp-last-message";
+
     public const string EngineAddress = "engine.address";
 
     /// <summary>What Tutti calls this client.</summary>

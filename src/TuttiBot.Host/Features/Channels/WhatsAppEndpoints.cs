@@ -1,3 +1,4 @@
+using TuttiBot.Application.Bots;
 using TuttiBot.Application.Channels;
 
 namespace TuttiBot.Host.Features.Channels;
@@ -8,10 +9,10 @@ public sealed class WhatsAppEndpoints : IEndpointModule
     public void MapEndpoints(IEndpointRouteBuilder routes)
     {
         routes.MapGet("/api/whatsapp", View);
-        routes.MapPut("/api/settings/whatsapp", (OwnerNumberRequest wanted, OwnerNumber owner, WhatsAppState state, TimeProvider clock) =>
+        routes.MapPut("/api/settings/whatsapp", (OwnerNumberRequest wanted, OwnerNumber owner) =>
         {
             owner.Save(wanted.OwnerNumber);
-            return View(owner, state, clock);
+            return Results.NoContent();
         });
         routes.MapPost("/api/whatsapp/pair", (WhatsAppPairing pairing, CancellationToken cancellation) =>
             DoneAsync(pairing.StartAsync(cancellation)));
@@ -19,7 +20,8 @@ public sealed class WhatsAppEndpoints : IEndpointModule
             DoneAsync(pairing.CancelAsync(cancellation)));
     }
 
-    private static object View(OwnerNumber owner, WhatsAppState state, TimeProvider clock) => new
+    private static object View(
+        OwnerNumber owner, WhatsAppState state, IWhatsAppInboxStore inbox, DefaultBot defaultBot, IBotStore bots, TimeProvider clock) => new
     {
         ownerNumber = owner.Value,
         state = state.State,
@@ -27,6 +29,10 @@ public sealed class WhatsAppEndpoints : IEndpointModule
         code = state.PairingCode?.Code,
         ended = state.Ended,
         restartsInSeconds = state.RestartsAt is { } at ? Math.Max(1, (int)Math.Ceiling((at - clock.GetUtcNow()).TotalSeconds)) : (int?)null,
+        lastMessageAt = inbox.LastAt,
+        dropped = inbox.Dropped,
+        defaultBot = defaultBot.Find()?.Name,
+        otherBot = bots.List().FirstOrDefault(bot => bot.Id != defaultBot.Find()?.Id)?.Name,
     };
 
     private static async Task<IResult> DoneAsync(Task asked)

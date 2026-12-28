@@ -9,4 +9,12 @@ export interface WhatsApp {
   readonly ended: 'expired' | 'unreachable' | null;
   /** Until the stopped helper is started again. */
   readonly restartsInSeconds: number | null;
+  /** When the owner last wrote. */
+  readonly lastMessageAt: string | null;
+  /** How many messages of others were dropped. */
+  readonly dropped: number;
+  /** The bot that answers what names none; null while there is no bot. */
+  readonly defaultBot: string | null;
+  /** Another one, to show how it is addressed. */
+  readonly otherBot: string | null;
 }

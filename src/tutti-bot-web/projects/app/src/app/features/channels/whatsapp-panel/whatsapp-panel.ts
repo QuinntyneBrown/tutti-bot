@@ -33,6 +33,7 @@ import {
 import { firstValueFrom } from 'rxjs';
 import { HostConnection } from '../../../core/events/host-connection';
 import { refusedFields } from '../../../shared/refused-fields';
+import { when } from '../../../shared/when';
 import { qrModules } from '../qr-modules';
 import { type WhatsApp } from '../whatsapp';
 import { WhatsAppApi } from '../whatsapp-api';
@@ -71,7 +72,18 @@ export class WhatsAppPanel {
   /** The link changed, so what the page shows is out of date. */
   readonly changed = output<void>();
 
-  protected readonly form = form(linkedSignal(() => ({ number: this.link().ownerNumber ?? '' })));
+  private readonly number = computed(() => this.link().ownerNumber ?? '');
+  protected readonly form = form(linkedSignal(() => ({ number: this.number() })));
+  protected readonly lastMessage = computed(() => {
+    const at = this.link().lastMessageAt;
+    const said = at ? when(new Date(at)) : 'None yet';
+    return said[0].toUpperCase() + said.slice(1);
+  });
+  protected readonly dropped = computed(() => {
+    const { dropped } = this.link();
+    if (dropped === 0) return 'None';
+    return `${dropped} ${dropped === 1 ? 'message' : 'messages'}, text not stored`;
+  });
   protected readonly modules = computed(() => {
     const code = this.link().code;
     return code ? qrModules(code) : [];

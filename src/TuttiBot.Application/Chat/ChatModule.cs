@@ -8,6 +8,7 @@ public sealed class ChatModule : IServiceModule
     {
         services.AddSingleton<ReceiveMessage>();
         services.AddSingleton<HostVoice>();
+        services.AddSingleton<ConversationChannel>();
         services.AddSingleton<ProgressReport>();
     }
 }

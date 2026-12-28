@@ -12,6 +12,9 @@ export class SettingsPage {
   readonly recordCheck: Locator;
   readonly containment: Locator;
   readonly recordAsPassed: Locator;
+  readonly defaultBot: Locator;
+  readonly savePreferences: Locator;
+  readonly preferences: Locator;
   readonly failure: Locator;
   readonly tryAgain: Locator;
 
@@ -25,6 +28,9 @@ export class SettingsPage {
     this.recordCheck = page.getByRole('button', { name: 'Record check…' });
     this.containment = page.getByRole('dialog', { name: 'Record the containment check' });
     this.recordAsPassed = this.containment.getByRole('button', { name: 'Record as passed' });
+    this.preferences = page.getByRole('region', { name: 'Preferences' });
+    this.defaultBot = this.preferences.getByLabel('Default bot');
+    this.savePreferences = this.preferences.getByRole('button', { name: 'Save preferences' });
     this.failure = page.getByRole('alert').filter({ hasText: 'Settings didn’t load' });
     this.tryAgain = page.getByRole('button', { name: 'Try again' });
   }

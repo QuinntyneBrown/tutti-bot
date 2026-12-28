@@ -12,7 +12,7 @@ namespace TuttiBot.Application.Actions;
 
 /// <summary>Saves the bot's reply to the owner.</summary>
 public sealed class MessageOwnerHandler(
-    IActionStore actions, IWakeStore wakes, IEngineRequestStore requests, ChangeFeed changes, ICrashPoint crash, TimeProvider clock)
+    IActionStore actions, IWakeStore wakes, IEngineRequestStore requests, ConversationChannel conversation, ChangeFeed changes, ICrashPoint crash, TimeProvider clock)
     : IActionHandler
 {
     public string Kind => "message.owner";
@@ -32,7 +32,7 @@ public sealed class MessageOwnerHandler(
 
         var wake = wakes.Find(action.WakeUpId);
         var reply = new Message(
-            Guid.NewGuid(), action.BotId, Sender.Bot, MessageChannel.Ui, text.GetString()!, clock.GetUtcNow(), action.Tainted)
+            Guid.NewGuid(), action.BotId, Sender.Bot, conversation.Of(wake), text.GetString()!, clock.GetUtcNow(), action.Tainted)
         {
             Notice = wake?.Origin == WakeOrigin.Message ? null : NoticeKind.Plain,
         };

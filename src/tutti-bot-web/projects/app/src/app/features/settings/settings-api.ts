@@ -11,6 +11,14 @@ export class SettingsApi {
     return httpResource<Settings>(() => '/api/settings');
   }
 
+  defaultBot() {
+    return httpResource<{ readonly botId: string | null }>(() => '/api/settings/default-bot');
+  }
+
+  saveDefaultBot(botId: string) {
+    return this.http.put<void>('/api/settings/default-bot', { botId });
+  }
+
   profiles() {
     return httpResource<Profile[]>(() => '/api/settings/profiles');
   }

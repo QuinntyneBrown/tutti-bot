@@ -9,7 +9,7 @@ import { type LatestReply } from './latest-reply';
 const TONES = { Succeeded: 'success', Failed: 'danger', Cancelled: 'info' } as const;
 
 /** What a notice of the host is announced as. Without an address it opens the chat, like a reply. */
-type Notice = Partial<Pick<ToastOptions, 'title' | 'tone' | 'action'>> & { address?: string };
+type Notice = Pick<ToastOptions, 'title' | 'tone' | 'action'> & { address?: string };
 
 const NOTICES: Record<NonNullable<LatestReply['notice']>, Notice> = {
   StalledJob: {
@@ -25,7 +25,6 @@ const NOTICES: Record<NonNullable<LatestReply['notice']>, Notice> = {
     address: '/approvals',
   },
   DailyLimit: { tone: 'warning', title: 'Daily limit reached' },
-  Plain: { tone: 'warning' },
 };
 
 /** Announces a bot's new reply on every screen but its own chat, without moving the focus. */
@@ -53,7 +52,7 @@ export class NewReplies {
     if (before === undefined || !reply || reply.id === before) return;
     const chat = `/bots/${reply.botId}/chat`;
     if (this.router.url.split(/[?#]/)[0] === chat) return;
-    const about: Notice = NOTICES[reply.notice ?? 'Plain'];
+    const about: Partial<Notice> = reply.notice ? NOTICES[reply.notice] : {};
     this.toasts.show({
       ...words(reply),
       action: about.action ?? 'Open chat',
@@ -69,7 +68,7 @@ function words({
   job,
 }: LatestReply): Pick<ToastOptions, 'title' | 'text' | 'tone'> {
   if (notice) {
-    const { title = `A notice from ${bot}`, tone } = NOTICES[notice];
+    const { title, tone } = NOTICES[notice];
     return { title, tone, text };
   }
   return job

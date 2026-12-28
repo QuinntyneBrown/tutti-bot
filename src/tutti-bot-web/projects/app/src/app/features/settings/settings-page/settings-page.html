@@ -27,6 +27,7 @@
         <p class="page-subtitle">Acknowledged {{ at | date: 'd MMMM y' }}</p>
       }
     </section>
+    <app-default-bot />
   }
   @case ('failed') {
     <tutti-alert tone="danger" heading="Settings didn’t load">

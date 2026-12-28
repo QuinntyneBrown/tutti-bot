@@ -11,13 +11,20 @@ public sealed class SqliteChatStore(Database database) : IChatStore
 {
     internal const string Columns = "SELECT id, bot_id, sender, channel, text, at, untrusted, too_long, progress, notice FROM messages";
 
-    public void Add(Message message, WakeUp? wakeUp = null) => database.InTransaction(connection =>
+    public bool Add(Message message, WakeUp? wakeUp = null, string? receivedAs = null) => database.InTransaction(connection =>
     {
+        if (receivedAs is not null && !SqliteWhatsAppInboxStore.TakeOwners(connection, receivedAs, message.At))
+        {
+            return false;
+        }
+
         Insert(connection, message, actionId: null);
         if (wakeUp is not null)
         {
             SqliteWakeStore.Insert(connection, wakeUp);
         }
+
+        return true;
     });
 
     public IReadOnlyList<Message> Page(BotScope scope, Guid? before, int limit)
@@ -42,7 +49,10 @@ public sealed class SqliteChatStore(Database database) : IChatStore
     }
 
     public Message? LatestNews() => database.Query(
-        Columns + " WHERE (sender = 'Bot' OR notice IS NOT NULL) AND meeting_id IS NULL ORDER BY rowid DESC LIMIT 1", Read).SingleOrDefault();
+        Columns + " WHERE (sender = 'Bot' OR notice <> 'Plain') AND meeting_id IS NULL ORDER BY rowid DESC LIMIT 1", Read).SingleOrDefault();
+
+    public MessageChannel? ChannelOf(Guid id) => database.Query(
+        "SELECT channel FROM messages WHERE id = $id", row => (MessageChannel?)Enum.Parse<MessageChannel>(row.GetString(0)), ("$id", id)).SingleOrDefault();
 
     public Message? Find(BotScope scope, Guid id) => database.Query(
         Columns + " WHERE id = $id AND bot_id = $bot", Read, ("$id", id), ("$bot", scope.BotId)).SingleOrDefault();

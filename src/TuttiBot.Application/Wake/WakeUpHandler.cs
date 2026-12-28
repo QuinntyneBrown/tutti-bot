@@ -29,6 +29,7 @@ public sealed partial class WakeUpHandler(
     CallBudget budget,
     AgentStateMonitor agent,
     HostVoice voice,
+    ConversationChannel conversation,
     ILogger<WakeUpHandler> logger)
 {
     public async Task HandleAsync(Guid wakeUpId, CancellationToken stopping)
@@ -62,7 +63,7 @@ public sealed partial class WakeUpHandler(
             if (wakeUp.StepCount >= bot.Limits.StepsPerWakeUp)
             {
                 LogStepLimit(logger, wakeUp.Id, bot.Limits.StepsPerWakeUp);
-                Say(bot, "I stopped here: the step limit was reached.");
+                Say(wakeUp, "I stopped here: the step limit was reached.");
                 break;
             }
 
@@ -119,7 +120,7 @@ public sealed partial class WakeUpHandler(
 
         if (request.State == RequestState.Cancelled)
         {
-            Say(bot, "The job was cancelled, so I stopped here.");
+            Say(wakeUp, "The job was cancelled, so I stopped here.");
             wakes.SetState(wakeUp.Id, WakeState.Done);
             return false;
         }
@@ -131,7 +132,7 @@ public sealed partial class WakeUpHandler(
         }
 
         LogGaveUp(logger, request.Id);
-        Say(bot, "I couldn’t get a usable answer for that. The job in Tutti shows why.");
+        Say(wakeUp, "I couldn’t get a usable answer for that. The job in Tutti shows why.");
         wakes.SetState(wakeUp.Id, WakeState.Done);
         return false;
     }
@@ -145,7 +146,7 @@ public sealed partial class WakeUpHandler(
         }
         catch (DomainException e)
         {
-            Say(bot, e.Message);
+            Say(wakeUp, e.Message);
             wakes.SetState(wakeUp.Id, WakeState.Done);
             return null;
         }
@@ -156,7 +157,7 @@ public sealed partial class WakeUpHandler(
             wakes.SetState(wakeUp.Id, WakeState.Held, HeldReason.DailyLimit, today);
             if (wakes.TryTellLimit(bot.Id, today))
             {
-                voice.Say(bot.Id, "I’ve reached today’s limit, so I’ll answer after midnight.", NoticeKind.DailyLimit);
+                voice.Say(bot.Id, "I’ve reached today’s limit, so I’ll answer after midnight.", NoticeKind.DailyLimit, conversation.Of(wakeUp));
             }
 
             return null;
@@ -168,7 +169,7 @@ public sealed partial class WakeUpHandler(
         return request;
     }
 
-    private void Say(Bot bot, string text) => voice.Say(bot.Id, text);
+    private void Say(WakeUp wakeUp, string text) => voice.Say(wakeUp.BotId, text, channel: conversation.Of(wakeUp));
 
     [LoggerMessage(1, LogLevel.Warning, "Asking again after request {RequestId} gave no usable answer")]
     private static partial void LogRetry(ILogger logger, Guid requestId);

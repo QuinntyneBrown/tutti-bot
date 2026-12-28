@@ -36,6 +36,14 @@
       @case ('linked') {
         <dl tutti-description-list>
           <div tutti-fact term="Your number">{{ link().ownerNumber }}</div>
+          <div tutti-fact term="Last message">{{ lastMessage() }}</div>
+          <div tutti-fact term="Dropped from others">{{ dropped() }}</div>
+          @if (link().defaultBot; as name) {
+            <div tutti-fact term="Address a bot">
+              Start with its name, like “{{ link().otherBot ?? name }}: any news?” Otherwise
+              {{ name }} answers.
+            </div>
+          }
         </dl>
         <div>
           <button tutti-button [disabled]="!connection.reachable()" (click)="pair()">
