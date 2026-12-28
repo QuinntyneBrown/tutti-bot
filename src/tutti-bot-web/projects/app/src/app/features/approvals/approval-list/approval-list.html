@@ -1,0 +1,17 @@
+<div tutti-card flush>
+  <ul tutti-list aria-label="Requests">
+    @for (row of rows(); track row.id) {
+      <li>
+        <button
+          tutti-selectable-row
+          [label]="row.title"
+          [meta]="row.meta"
+          [selected]="row.id === chosen()"
+          (click)="choose.emit(row.id)"
+        >
+          <tutti-kind-tag [kind]="row.kind" />
+        </button>
+      </li>
+    }
+  </ul>
+</div>

@@ -59,7 +59,10 @@ describe('routes', () => {
     const harness = await RouterTestingHarness.create();
 
     await harness.navigateByUrl(url);
-    await harness.fixture.whenStable();
+    // Not `whenStable`: a screen may still wait for the host, and has its heading by then.
+    TestBed.tick();
+    await new Promise((resolve) => setTimeout(resolve));
+    TestBed.tick();
 
     expect(harness.fixture.nativeElement.querySelector('h1')?.textContent).toContain(heading);
   });

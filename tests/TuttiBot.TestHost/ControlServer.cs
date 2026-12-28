@@ -1,6 +1,7 @@
 using System.Net;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
+using TuttiBot.Domain.Actions;
 using TuttiBot.Infrastructure.Data;
 using TuttiBot.Testing;
 
@@ -15,7 +16,7 @@ public sealed class ControlServer : IAsyncDisposable
 
     public string Url => app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.First();
 
-    public static async Task<ControlServer> StartAsync(RunningHost host)
+    public static async Task<ControlServer> StartAsync(RunningHost host, List<BotAction> executed)
     {
         var builder = WebApplication.CreateSlimBuilder();
         builder.Logging.ClearProviders();
@@ -34,6 +35,7 @@ public sealed class ControlServer : IAsyncDisposable
             return Results.Ok();
         });
         app.MapPost("/test/sql", (SqlCommand command) => Results.Ok(database.Execute(command.Sql)));
+        app.MapPost("/test/executed", () => Results.Ok(executed.Select(action => new { action.Kind, action.Values })));
         await app.StartAsync();
         return new ControlServer(app);
     }

@@ -8,7 +8,7 @@ namespace TuttiBot.Infrastructure.Data;
 public sealed class SqliteApprovalStore(Database database) : IApprovalStore
 {
     private const string Columns =
-        "SELECT p.id, p.bot_id, p.action_id, a.reason, p.content, p.state, p.expires_at "
+        "SELECT p.id, p.bot_id, p.action_id, a.reason, p.content, p.state, p.expires_at, a.tainted "
         + "FROM approvals p JOIN actions a ON a.id = p.action_id";
 
     public ApprovalRequest? Find(Guid id) => database.Query(Columns + " WHERE p.id = $id", Read, ("$id", id)).SingleOrDefault();
@@ -64,5 +64,5 @@ public sealed class SqliteApprovalStore(Database database) : IApprovalStore
 
     private static ApprovalRequest Read(SqliteDataReader r) => new(
         r.Id(0), r.Id(1), r.Id(2), r.GetString(3), JsonSerializer.Deserialize<ActionContent>(r.GetString(4))!,
-        Enum.Parse<ApprovalState>(r.GetString(5)), Database.Time(r.GetString(6)));
+        Enum.Parse<ApprovalState>(r.GetString(5)), Database.Time(r.GetString(6)), r.GetBoolean(7));
 }

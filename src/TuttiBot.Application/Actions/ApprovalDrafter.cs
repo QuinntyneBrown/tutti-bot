@@ -7,7 +7,7 @@ public sealed class ApprovalDrafter(IActionFiles files, TimeProvider clock)
 {
     public ApprovalRequest Draft(BotAction action) => new(
         Guid.NewGuid(), action.BotId, action.Id, action.Reason, Content(action), ApprovalState.Pending,
-        clock.GetUtcNow() + ApprovalRequest.DefaultLifetime);
+        clock.GetUtcNow() + ApprovalRequest.DefaultLifetime, action.Tainted);
 
     public ActionContent Content(BotAction action) => new(action.Kind, action.BotId, action.Values, files.Of(action.Id));
 }

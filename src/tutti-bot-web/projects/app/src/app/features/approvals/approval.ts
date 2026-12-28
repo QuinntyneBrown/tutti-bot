@@ -1,0 +1,17 @@
+import { type ApprovalFile } from './approval-file';
+
+/** A request as the host shows it. `digest` stands for exactly this content. */
+export interface Approval {
+  readonly id: string;
+  readonly botId: string;
+  readonly bot: string;
+  readonly kind: string;
+  readonly reason: string;
+  readonly values: Readonly<Record<string, unknown>>;
+  readonly files: readonly ApprovalFile[];
+  readonly digest: string;
+  readonly state: 'Pending' | 'Approved' | 'Declined' | 'Expired' | 'Superseded';
+  readonly expiresAt: string;
+  /** The action was proposed after reading outside text. */
+  readonly untrusted: boolean;
+}

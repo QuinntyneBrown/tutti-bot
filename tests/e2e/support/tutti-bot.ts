@@ -70,6 +70,16 @@ export class TuttiBot {
     await this.control('sql', { sql });
   }
 
+  /** What the recording handlers were given: the actions that ran. */
+  async executed(): Promise<{ kind: string; values: string }[]> {
+    return (await this.control('executed')) as { kind: string; values: string }[];
+  }
+
+  /** Has the next answer of the model propose these actions. */
+  async propose(...actions: { kind: string; values: object; reason: string }[]): Promise<void> {
+    await this.tutti('script', [{ output: { actions, more: false } }]);
+  }
+
   /** Moves the host's clock. */
   async passTime(seconds: number): Promise<void> {
     await this.control('clock', { seconds });

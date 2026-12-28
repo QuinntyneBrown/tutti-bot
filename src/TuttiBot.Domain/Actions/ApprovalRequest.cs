@@ -8,7 +8,8 @@ public sealed record ApprovalRequest(
     string Reason,
     ActionContent Content,
     ApprovalState State,
-    DateTimeOffset ExpiresAt)
+    DateTimeOffset ExpiresAt,
+    bool Untrusted = false)
 {
     public static readonly TimeSpan DefaultLifetime = TimeSpan.FromHours(24);
 

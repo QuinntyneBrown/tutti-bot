@@ -1,0 +1,9 @@
+:host {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+// The exact text, with its line breaks.
+.approval-detail__content {
+  white-space: pre-wrap;
+}

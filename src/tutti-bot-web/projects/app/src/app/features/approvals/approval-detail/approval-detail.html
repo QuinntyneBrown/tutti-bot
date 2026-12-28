@@ -1,0 +1,18 @@
+<section tutti-approval-card actions="none" [heading]="title()" [kind]="approval().kind">
+  @if (approval().untrusted) {
+    <tutti-inline-message tone="warning" lead="Asked because of outside text.">
+      This was proposed after reading a web page or a file, so it asks you even if the policy says
+      run.
+    </tutti-inline-message>
+  }
+  <dl tutti-description-list>
+    <div tutti-fact term="Bot">{{ approval().bot }}</div>
+    <div tutti-fact term="Why">{{ approval().reason }}</div>
+    <div tutti-fact term="Expires">Expires {{ expires() }}</div>
+    @for (fact of content(); track $index) {
+      <div tutti-fact [term]="fact.term">
+        <span class="approval-detail__content">{{ fact.text }}</span>
+      </div>
+    }
+  </dl>
+</section>

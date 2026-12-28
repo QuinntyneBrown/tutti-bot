@@ -25,6 +25,7 @@ export class HostConnection {
     messages: 0,
     bots: 0,
     work: 0,
+    approvals: 0,
     health: 0,
   });
   private run: AbortController | null = null;
