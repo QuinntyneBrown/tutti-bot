@@ -9,6 +9,8 @@ namespace TuttiBot.Application.Channels;
 public sealed record Delivery(
     Guid Id, NoticeChannel Channel, string BotName, string? Text, ActionContent? Request, DateTimeOffset? ExpiresAt, NoticeKind? Notice = null)
 {
+    public Guid? ApprovalId { get; init; }
+
     /// <summary>The ID that the message has at WhatsApp, chosen here so that its echo is known (L2-047).</summary>
     public string OutgoingId => $"3EB0{Id.ToString("N")[..18].ToUpperInvariant()}";
 }

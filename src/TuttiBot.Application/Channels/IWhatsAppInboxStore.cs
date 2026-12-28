@@ -14,4 +14,10 @@ public interface IWhatsAppInboxStore
 
     /// <summary>Counts a message once. Nothing of it is kept but its ID.</summary>
     void Drop(string id);
+
+    bool Reserve(Guid requestId, string digest);
+
+    Guid? Request(string digest);
+
+    void Reply(string id, string text);
 }

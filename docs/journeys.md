@@ -36,7 +36,7 @@
 | Hear about a stalled job | A stuck job wakes the bot with Tutti's reason. | 1 d | 0% |
 | Set up WhatsApp | Scan a code; choose your number and default bot. | 1.5 d | 0% |
 | Chat on WhatsApp | Message any bot from your phone and get replies. | 3 d | 0% |
-| Decide a request on WhatsApp | Reply YES or NO with its code; wrong codes pause. | 2 d | 0% |
+| Decide a request on WhatsApp | Reply YES or NO with its code; wrong codes pause. | 2 d | 100% |
 | Set up email notices | Save secure mail settings and receive notices by email. | 1 d | 0% |
 | Get notices when WhatsApp disconnects | See the disconnection; notices arrive by email or wait onscreen. | 2 d | 0% |
 | Keep shared records | Maintain contacts, organisations and life events all bots read. | 4 d | 0% |

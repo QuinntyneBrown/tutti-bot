@@ -14,6 +14,98 @@ public sealed class DeliveryTests : HostTest
 {
     private const string Waiting = "Pippa: An approval is waiting: “Send an email: Hello”. Decide in the Tutti Bot app on your computer.";
 
+    // Traces to: L2-047
+    [Theory]
+    [InlineData("YES", "Approved")]
+    [InlineData("NO", "Declined")]
+    public async Task Only_the_owner_can_answer_a_code_once(string answer, string expected)
+    {
+        await using var host = await WhatsAppAsync();
+        await FakeSidecarControl.CallAsync(Folder.Path, "/connect");
+        Choose(host, "whatsapp");
+        await AskAsync(host);
+        var code = await CodeAsync(host);
+        await ReceiveAsync("stranger", "NO " + code, "+15550100002");
+        await ReceiveAsync("first", answer + " " + code);
+        await ReceiveAsync("first", answer + " " + code);
+        await ReceiveAsync("second", answer + " " + code);
+        await Poll.UntilAsync(() => States(host).Count(state => state == "Sent") >= 3);
+        Assert.Equal([expected], Rows(host, "SELECT state FROM approvals"));
+        Assert.Equal(["Write to the shop"], Rows(host, "SELECT text FROM messages WHERE sender = 'Owner'"));
+        var sent = (await FakeSidecarControl.CallAsync(Folder.Path, "/")).GetProperty("sent");
+        Assert.Single(sent.EnumerateArray(), item => item.GetProperty("text").GetString()!.Contains("Nothing ran", StringComparison.Ordinal));
+    }
+
+    // Traces to: L2-047
+    [Fact]
+    public async Task A_pause_blocks_even_a_valid_code_then_ends()
+    {
+        await using var host = await WhatsAppAsync();
+        await FakeSidecarControl.CallAsync(Folder.Path, "/connect");
+        Choose(host, "whatsapp");
+        await AskAsync(host);
+        var code = await CodeAsync(host);
+        for (var i = 0; i < 5; i++)
+        {
+            await ReceiveAsync($"bad{i}", "YES 000000");
+        }
+
+        await ReceiveAsync("early", "NO " + code);
+        await Poll.UntilAsync(() => States(host).Count(state => state == "Sent") == 7);
+        Assert.Contains("WhatsApp approvals", await host.Client.GetStringAsync("/api/status"));
+        Assert.Equal(["Pending"], Rows(host, "SELECT state FROM approvals"));
+        host.Clock.Advance(TimeSpan.FromMinutes(10));
+        await ReceiveAsync("later", "NO " + code);
+        await Poll.UntilAsync(() => Rows(host, "SELECT state FROM approvals") is ["Declined"]);
+        Assert.DoesNotContain("WhatsApp approvals", await host.Client.GetStringAsync("/api/status"));
+    }
+
+    // Traces to: L2-047
+    [Fact]
+    public async Task An_expired_code_never_runs()
+    {
+        await using var host = await WhatsAppAsync();
+        await FakeSidecarControl.CallAsync(Folder.Path, "/connect");
+        Choose(host, "whatsapp");
+        await AskAsync(host);
+        var code = await CodeAsync(host);
+        host.Clock.Advance(TimeSpan.FromDays(8));
+        await ReceiveAsync("late", "YES " + code);
+        await Poll.UntilAsync(async () => (await FakeSidecarControl.CallAsync(Folder.Path, "/")).GetProperty("sent")
+            .EnumerateArray().Any(item => item.GetProperty("text").GetString()!.Contains("Nothing ran", StringComparison.Ordinal)));
+        Assert.Equal(["Expired"], Rows(host, "SELECT state FROM approvals"));
+    }
+
+    // Traces to: L2-047
+    [Fact]
+    public async Task A_long_request_offers_only_a_decision_in_the_app()
+    {
+        await using var host = await WhatsAppAsync();
+        await FakeSidecarControl.CallAsync(Folder.Path, "/connect");
+        Choose(host, "whatsapp");
+        await AskAsync(host, body: new string('x', 5000));
+        await Poll.UntilAsync(() => States(host) is ["Sent"]);
+        var sent = Assert.Single((await FakeSidecarControl.CallAsync(Folder.Path, "/")).GetProperty("sent").EnumerateArray());
+        Assert.Equal(Waiting, sent.GetProperty("text").GetString());
+        Assert.Empty(Rows(host, "SELECT code FROM approvals WHERE code IS NOT NULL"));
+    }
+
+    private async Task<string> CodeAsync(RunningHost host)
+    {
+        await Poll.UntilAsync(() => States(host) is ["Sent"]);
+        var sent = Assert.Single((await FakeSidecarControl.CallAsync(Folder.Path, "/")).GetProperty("sent").EnumerateArray());
+        var text = sent.GetProperty("text").GetString()!;
+        Assert.Contains("YES ", text);
+        return text.Split("YES ")[1][..6];
+    }
+
+    private Task ReceiveAsync(string id, string text, string from = "+15550100001") =>
+        FakeSidecarControl.CallAsync(Folder.Path, "/receive", new
+        {
+            type = "message", id, from, chat = from, fromMe = false, group = false, text, at = "2026-05-01T09:00:00Z",
+        });
+
+
     // Traces to: L2-045, L2-062
     [Fact]
     public async Task An_undelivered_notice_is_sent_after_restart_and_a_sent_one_is_not()
@@ -62,7 +154,13 @@ public sealed class DeliveryTests : HostTest
         await Poll.UntilAsync(() => States(host) is ["Sent"]);
 
         var sent = Assert.Single((await FakeSidecarControl.CallAsync(Folder.Path, "/")).GetProperty("sent").EnumerateArray());
-        Assert.Equal(("+15550100001", Waiting), (sent.GetProperty("to").GetString(), sent.GetProperty("text").GetString()));
+        Assert.Equal("+15550100001", sent.GetProperty("to").GetString());
+        var text = sent.GetProperty("text").GetString()!;
+        Assert.StartsWith("Pippa: Approve? email.send", text);
+        foreach (var field in new[] { "Test", "a@shop.example", "Hello", "Hi", "Expires", "YES ", "NO " })
+        {
+            Assert.Contains(field, text);
+        }
         Assert.Equal([sent.GetProperty("messageId").GetString()!], Rows(host, "SELECT id FROM sent_message_ids"));
         Assert.Equal(2, (await host.Client.GetFromJsonAsync<JsonElement>("/api/approvals")).GetArrayLength());
     }
@@ -171,14 +269,14 @@ public sealed class DeliveryTests : HostTest
     }
 
     /// <summary>Has a bot, a new one unless given, propose an email, which waits for the owner.</summary>
-    private async Task<Guid> AskAsync(RunningHost host, Guid? known = null)
+    private async Task<Guid> AskAsync(RunningHost host, Guid? known = null, string body = "Hi")
     {
         var before = Rows(host, "SELECT id FROM approvals").Count;
         await Tutti.ScriptAsync(new
         {
             output = new
             {
-                actions = new[] { new { kind = "email.send", values = new { to = "a@shop.example", subject = "Hello", body = "Hi" }, reason = "Test" } },
+                actions = new[] { new { kind = "email.send", values = new { to = "a@shop.example", subject = "Hello", body }, reason = "Test" } },
                 more = false,
             },
         });

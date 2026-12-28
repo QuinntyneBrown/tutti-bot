@@ -2,7 +2,7 @@ using TuttiBot.Application.Actions;
 
 namespace TuttiBot.Application.Channels;
 
-public sealed class WhatsAppChannel(IWhatsAppSidecar sidecar, OwnerNumber owner) : IDeliveryChannel
+public sealed class WhatsAppChannel(IWhatsAppSidecar sidecar, OwnerNumber owner, WhatsAppDecisions decisions) : IDeliveryChannel
 {
     public NoticeChannel Channel => NoticeChannel.WhatsApp;
 
@@ -24,6 +24,7 @@ public sealed class WhatsAppChannel(IWhatsAppSidecar sidecar, OwnerNumber owner)
         }
     }
 
-    private static string Words(Delivery delivery) => delivery.Text
+    private string Words(Delivery delivery) => delivery.Text
+        ?? decisions.Offer(delivery)
         ?? $"An approval is waiting: “{ActionTitle.Of(delivery.Request!.Kind, delivery.Request.Values)}”. Decide in the Tutti Bot app on your computer.";
 }

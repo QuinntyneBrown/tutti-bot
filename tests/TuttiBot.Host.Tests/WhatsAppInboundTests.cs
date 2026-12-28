@@ -30,8 +30,7 @@ public sealed class WhatsAppInboundTests : HostTest
         Assert.Equal(2, (await ViewAsync(host)).GetProperty("dropped").GetInt32());
         foreach (var file in Directory.GetFiles(Folder.Path, "*", SearchOption.AllDirectories).Where(file => Path.GetFileName(file) != "host.lock"))
         {
-            using var held = new StreamReader(new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
-            var text = await held.ReadToEndAsync();
+            var text = await ReadDuringWritesAsync(file);
             Assert.DoesNotContain("Synthetic stranger", text);
             Assert.DoesNotContain("Synthetic group", text);
             Assert.DoesNotContain("Synthetic friend", text);
@@ -139,6 +138,23 @@ public sealed class WhatsAppInboundTests : HostTest
             ],
             (await OutgoingAsync()).Select(sent => sent.GetProperty("text").GetString()));
         Assert.Equal([$"{bot} {new string('a', 4001)}", $"{bot} Hello"], Sent(host));
+    }
+
+    private static async Task<string> ReadDuringWritesAsync(string file)
+    {
+        // SQLite may briefly lock the shared-memory file. Inspect every file and propagate a persistent error.
+        for (var attempt = 0; ; attempt++)
+        {
+            try
+            {
+                using var held = new StreamReader(new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
+                return await held.ReadToEndAsync();
+            }
+            catch (IOException) when (attempt < 10)
+            {
+                await Task.Delay(25);
+            }
+        }
     }
 
     private static object Reply(string text) =>

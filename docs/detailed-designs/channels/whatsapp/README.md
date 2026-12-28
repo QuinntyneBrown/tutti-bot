@@ -70,6 +70,13 @@ equal to the owner number). Which to use is the owner's choice.
 **Request message.** When the whole request fits one message of 4,000 characters, it holds bot, kind, reason,
 full content, expiry and code. Otherwise it asks for a decision in the UI and holds no code.
 
+**Owner decisions.** The host reserves a random six-character code for a pending request only if its complete
+message fits. It keeps the code digest in the approval row and checks that the delivery went to WhatsApp.
+The owner check precedes command parsing. The existing approval service checks expiry, content and state,
+and records the channel. The inbox saves the incoming ID and a reply delivery together. A repeated ID gets
+no second reply. Only timestamps of wrong guesses survive a restart. Five within ten minutes raise the
+existing status banner until ten minutes after the fifth guess.
+
 ## Requirements
 
 | L2 ID | Refines (L1) | Requirement |

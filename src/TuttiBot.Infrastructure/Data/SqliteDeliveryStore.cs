@@ -10,13 +10,13 @@ namespace TuttiBot.Infrastructure.Data;
 public sealed class SqliteDeliveryStore(Database database, TimeProvider clock) : IDeliveryStore
 {
     public IReadOnlyList<Delivery> Pending() => database.Query(
-        "SELECT d.id, d.channel, coalesce(b.name, 'Tutti Bot'), coalesce(m.text, n.text), p.content, p.expires_at, m.notice FROM deliveries d "
+        "SELECT d.id, d.channel, coalesce(b.name, 'Tutti Bot'), coalesce(m.text, n.text), p.content, p.expires_at, m.notice, p.id FROM deliveries d "
         + "LEFT JOIN messages m ON m.id = d.message_id LEFT JOIN approvals p ON p.id = d.approval_id "
         + "LEFT JOIN notices n ON n.id = d.notice_id LEFT JOIN bots b ON b.id = coalesce(m.bot_id, p.bot_id) WHERE d.state = 'Pending' ORDER BY d.rowid",
         row => new Delivery(
             row.Id(0), Enum.Parse<NoticeChannel>(row.GetString(1)), row.GetString(2), row.TextOrNull(3),
             row.TextOrNull(4) is { } content ? JsonSerializer.Deserialize<ActionContent>(content) : null, row.TimeOrNull(5),
-            row.TextOrNull(6) is { } kind ? Enum.Parse<NoticeKind>(kind) : null));
+            row.TextOrNull(6) is { } kind ? Enum.Parse<NoticeKind>(kind) : null) { ApprovalId = row.IsDBNull(7) ? null : row.Id(7) });
 
     public bool Claim(Delivery delivery) => database.InTransaction(connection =>
     {
@@ -79,7 +79,7 @@ public sealed class SqliteDeliveryStore(Database database, TimeProvider clock) :
         }
     }
 
-    private static void Insert(SqliteConnection connection, NoticeChannel channel, string what, Guid id) => connection.Execute(
+    internal static void Insert(SqliteConnection connection, NoticeChannel channel, string what, Guid id) => connection.Execute(
         $"INSERT INTO deliveries (id, {what}_id, channel, state, dedupe_key) VALUES ($id, $what, $channel, 'Pending', $key)",
         ("$id", Guid.NewGuid()), ("$what", id), ("$channel", channel), ("$key", $"{what}:{id:N}"));
 

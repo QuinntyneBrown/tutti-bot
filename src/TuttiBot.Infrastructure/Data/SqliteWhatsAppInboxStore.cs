@@ -16,6 +16,31 @@ public sealed class SqliteWhatsAppInboxStore(Database database, ISettingStore se
     public bool Knows(string id) => database.Query(
         "SELECT 1 FROM sent_message_ids WHERE id = $id UNION SELECT 1 FROM received_message_ids WHERE id = $id", row => true, ("$id", id)).Count > 0;
 
+    public bool Reserve(Guid requestId, string digest) => database.Execute(
+        "UPDATE approvals SET code = $code WHERE id = $id AND state = 'Pending' AND code IS NULL "
+        + "AND NOT EXISTS (SELECT 1 FROM approvals WHERE code = $code)",
+        ("$id", requestId), ("$code", digest)) == 1;
+
+    public Guid? Request(string digest) => database.Query(
+        "SELECT p.id FROM approvals p JOIN deliveries d ON d.approval_id = p.id "
+        + "WHERE p.code = $code AND d.channel = 'WhatsApp' AND d.state IN ('Sending', 'Sent', 'Unclear')",
+        row => (Guid?)row.Id(0), ("$code", digest)).SingleOrDefault();
+
+    public void Reply(string id, string text) => database.InTransaction(connection =>
+    {
+        var now = clock.GetUtcNow();
+        if (!TakeOwners(connection, id, now))
+        {
+            return;
+        }
+
+        var notice = Guid.NewGuid();
+        connection.Execute(
+            "INSERT INTO notices (id, kind, dedupe_key, text, at, ended_at) VALUES ($id, 'decision', $key, $text, $now, $now)",
+            ("$id", notice), ("$key", $"decision:{notice:N}"), ("$text", text), ("$now", now));
+        SqliteDeliveryStore.Insert(connection, NoticeChannel.WhatsApp, "notice", notice);
+    });
+
     public void Drop(string id) => database.InTransaction(connection =>
     {
         if (Take(connection, id, clock.GetUtcNow()))

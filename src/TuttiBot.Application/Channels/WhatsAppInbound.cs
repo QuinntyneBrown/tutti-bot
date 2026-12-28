@@ -9,7 +9,8 @@ namespace TuttiBot.Application.Channels;
 /// Gives the owner's message to the bot it names (L2-047). What anyone else writes is counted and dropped, and never logged.
 /// </summary>
 public sealed class WhatsAppInbound(
-    OwnerNumber owner, IWhatsAppInboxStore inbox, IBotStore bots, DefaultBot defaultBot, ReceiveMessage receive) : IInboundWhatsApp
+    OwnerNumber owner, IWhatsAppInboxStore inbox, IBotStore bots, DefaultBot defaultBot, ReceiveMessage receive,
+    WhatsAppDecisions decisions) : IInboundWhatsApp
 {
     public bool TryAccept(SidecarEvent message)
     {
@@ -31,6 +32,11 @@ public sealed class WhatsAppInbound(
         }
 
         if (string.IsNullOrWhiteSpace(message.Text))
+        {
+            return true;
+        }
+
+        if (decisions.Handle(message.Id!, message.Text))
         {
             return true;
         }
