@@ -7,16 +7,17 @@ import { generate } from 'selfsigned';
 /**
  * @param {object} [options]
  * @param {'tls'|'starttls'|'none'} [options.security] how TLS is offered
+ * @param {string} [options.name] the name its certificate is made for
  * @param {boolean} [options.stall] accept the connection and never answer
  */
-export async function startFakeSmtp({ security = 'tls', stall = false } = {}) {
-  const pem = await generate([{ name: 'commonName', value: 'localhost' }], {
+export async function startFakeSmtp({ security = 'tls', stall = false, name = 'localhost' } = {}) {
+  const pem = await generate([{ name: 'commonName', value: name }], {
     keySize: 2048,
     algorithm: 'sha256',
     extensions: [
       {
         name: 'subjectAltName',
-        altNames: [{ type: 2, value: 'localhost' }, { type: 7, ip: '127.0.0.1' }],
+        altNames: [{ type: 2, value: name }, ...(name === 'localhost' ? [{ type: 7, ip: '127.0.0.1' }] : [])],
       },
     ],
   });

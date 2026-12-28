@@ -10,6 +10,8 @@ public static class SecretNames
     /// <summary>The secret of each Tutti callback is derived from it.</summary>
     public const string CallbackMaster = "TuttiBot/callback-master";
 
+    public const string MailPassword = "TuttiBot/mail-password";
+
     /// <summary>None of these may reach a prompt.</summary>
-    public static readonly IReadOnlyList<string> All = [TuttiToken, WhatsAppStateKey, CallbackMaster];
+    public static readonly IReadOnlyList<string> All = [TuttiToken, WhatsAppStateKey, CallbackMaster, MailPassword];
 }

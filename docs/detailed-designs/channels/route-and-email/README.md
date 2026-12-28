@@ -27,7 +27,9 @@ the state; a key already delivered by email is not sent again.
 
 **Email.** `SmtpMailSender` uses MailKit 5.2.0. It requires TLS, either implicit or `STARTTLS` that shall
 succeed, with certificate validation that has no override. Settings hold server, port, user, sender and owner
-address; the password goes only to the credential store. `MailValidator` rejects a line break in a recipient
+address; the password goes only to the credential store. Port 465 starts with TLS and every other port shall
+switch with `STARTTLS`. Mail comes from the user name if that is an address, else from the owner's address. A blank
+password keeps the stored one, but only for the server and user it was given for (proposed by an agent). `MailValidator` rejects a line break in a recipient
 or subject, more than one recipient in a field, and attachments outside the watched folders or over 16 MiB in
 all. An `email.send` message is built from the approved content only. The product opens no mailbox: no IMAP or
 POP client is referenced.

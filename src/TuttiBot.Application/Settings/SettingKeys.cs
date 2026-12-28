@@ -5,6 +5,9 @@ public static class SettingKeys
     /// <summary>The least similarity, 0 to 1, for a memory to be recalled.</summary>
     public const string SimilarityFloor = "memory.similarity-floor";
 
+    /// <summary>The mail server, account and owner's address as JSON; the password is not in it (L2-048).</summary>
+    public const string Email = "channels.email";
+
     public const string EngineAddress = "engine.address";
 
     /// <summary>What Tutti calls this client.</summary>
