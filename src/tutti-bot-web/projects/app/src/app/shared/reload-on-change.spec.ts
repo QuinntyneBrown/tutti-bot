@@ -6,8 +6,10 @@ import { TestBed } from '@angular/core/testing';
 import { reloadOnChange } from './reload-on-change';
 
 describe('reloadOnChange', () => {
-  it('reads again after the first read when the change came during it', async () => {
-    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+  it('reads again after the first read, and after a later one, when a change came during it', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
     const server = TestBed.inject(HttpTestingController);
     const revision = signal(0);
     const resource = TestBed.runInInjectionContext(() => {
@@ -27,10 +29,16 @@ describe('reloadOnChange', () => {
     await settle();
     first.flush('old');
     await settle();
-    server.expectOne('/api/thing').flush('new');
+    const second = server.expectOne('/api/thing');
+
+    revision.set(2);
+    await settle();
+    second.flush('new');
+    await settle();
+    server.expectOne('/api/thing').flush('newest');
     await settle();
 
-    expect(resource.value()).toBe('new');
+    expect(resource.value()).toBe('newest');
     server.verify();
   });
 });

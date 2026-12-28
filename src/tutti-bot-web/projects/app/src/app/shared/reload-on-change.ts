@@ -8,8 +8,8 @@ export function reloadOnChange(
   let seen = untracked(revision);
   effect(() => {
     const next = revision();
-    // A resource refuses to reload during its first read, whose answer may be older than the change.
-    if (next === seen || resource.status() === 'loading') return;
+    // A resource refuses to reload during a read, whose answer may be older than the change.
+    if (next === seen || resource.isLoading()) return;
     seen = next;
     untracked(() => resource.reload());
   });
