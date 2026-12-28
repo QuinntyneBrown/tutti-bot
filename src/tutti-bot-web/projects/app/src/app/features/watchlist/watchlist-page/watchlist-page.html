@@ -1,2 +1,76 @@
-<h1>Watchlist</h1>
-<tutti-empty-state heading="Not built yet" text="What a bot watches for you will be here." />
+<header class="watchlist__header">
+  <div>
+    <h1>Watchlist</h1>
+    <p class="page-subtitle">
+      Things {{ botName() }} checks again on a schedule. Prices are exact records, not memories.
+    </p>
+  </div>
+</header>
+
+@let shown = state();
+@switch (shown.kind) {
+  @case ('content') {
+    <section tutti-card flush aria-label="All watched items">
+      <ul tutti-list aria-label="Watched items">
+        @for (item of shown.value; track item.id) {
+          <li>
+            <button
+              type="button"
+              tutti-list-item
+              interactive
+              wrap
+              class="watchlist__item"
+              [label]="item.description"
+              [meta]="meta(item)"
+              (click)="chosenId.set(item.id)"
+            >
+              @if (item.unconfirmed) {
+                <tutti-inline-status tuttiListTrail tone="warning">Unconfirmed</tutti-inline-status>
+              } @else if (item.atTarget) {
+                <tutti-inline-status tuttiListTrail tone="success">At target</tutti-inline-status>
+              } @else {
+                <tutti-badge tuttiListTrail>{{ item.interval }}</tutti-badge>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+  @case ('empty') {
+    <tutti-empty-state
+      heading="Nothing on the watchlist"
+      [text]="
+        'Add a price, a page or a date you want checked, or ask ' + botName() + ' to in chat.'
+      "
+    />
+  }
+  @case ('failed') {
+    <tutti-inline-message tone="danger" lead="The watchlist didn’t load.">
+      The host returned an error. Nothing was changed.
+    </tutti-inline-message>
+    <div>
+      <button tutti-button variant="primary" (click)="items.reload()">Try again</button>
+    </div>
+  }
+  @default {
+    <div
+      tutti-card
+      class="watchlist__loading"
+      role="status"
+      aria-label="Loading the watchlist"
+      aria-busy="true"
+    >
+      @for (row of [1, 2, 3, 4]; track row) {
+        <tutti-skeleton width="fill" />
+      }
+    </div>
+  }
+}
+<app-watch-item-drawer
+  [botId]="botId()"
+  [botName]="botName()"
+  [item]="chosen()"
+  (closed)="chosenId.set(null)"
+  (confirmed)="confirmed()"
+/>

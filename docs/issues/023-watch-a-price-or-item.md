@@ -19,7 +19,7 @@ Add an item and see dated prices with sources.
 ## Acceptance criteria
 
 - [x] [127 Watch a price and record each reading](127-watch-a-price-and-record-each-reading.md)
-- [ ] [128 See watched items and their prices](128-see-watched-items-and-their-prices.md)
+- [x] [128 See watched items and their prices](128-see-watched-items-and-their-prices.md)
 - [ ] [129 Add and stop watched items](129-add-and-stop-watched-items.md)
 
 ## Notes

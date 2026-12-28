@@ -17,7 +17,7 @@ public sealed class WatchSection(IWatchStore items) : IPromptSection
     public IEnumerable<PromptPart> Parts(Bot bot, WakeUp wakeUp)
     {
         // A research time leaves out earlier results, so it leaves out the prices too (L2-009).
-        var prices = wakeUp.Origin == WakeOrigin.Research ? [] : items.LastReadings(bot.Id).ToDictionary(reading => reading.WatchItemId);
+        var prices = wakeUp.Origin == WakeOrigin.Research ? [] : items.Readings(bot.Id, 1).ToDictionary(reading => reading.WatchItemId);
         return items.List(bot.Id).Select(item => new PromptPart(
             Heading, Line(item, prices.GetValueOrDefault(item.Id)), 2, item.Untrusted ? "watched item" : null));
     }

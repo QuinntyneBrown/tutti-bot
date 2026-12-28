@@ -9,6 +9,7 @@ public sealed class WatchModule : IServiceModule
 {
     public void AddServices(IServiceCollection services)
     {
+        services.AddSingleton<WatchService>();
         services.AddSingleton<ICheck, WatchItemCheck>();
         services.AddSingleton<IPromptSection, WatchSection>();
         services.AddSingleton<IActionKind, WatchAddKind>();

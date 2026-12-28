@@ -76,9 +76,9 @@ public sealed class WatchTests : HostTest
             new { output = new { summary = "Found", findings = new[] { Finding(649.50m, asked.Id), Finding(1m, other.Id) } } });
 
         await host.SendAsync(bot, "How much is the camera?");
-        await Poll.UntilAsync(() => Store(host).LastReadings(bot).Count > 0);
+        await Poll.UntilAsync(() => Store(host).Readings(bot, 9).Count > 0);
 
-        var reading = Assert.Single(Store(host).LastReadings(bot));
+        var reading = Assert.Single(Store(host).Readings(bot, 9));
         Assert.Equal((asked.Id, new Price(649.50m, "GBP"), Page), (reading.WatchItemId, reading.Price, reading.Source));
         Assert.InRange(host.Clock.GetUtcNow() - reading.ReadAt, TimeSpan.Zero, TimeSpan.FromMinutes(1));
         Assert.Equal([0], Database(host).Query("SELECT COUNT(*) FROM memories", row => row.GetInt32(0)));

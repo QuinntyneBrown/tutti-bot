@@ -1,0 +1,62 @@
+<tutti-drawer
+  [heading]="item()?.description ?? ''"
+  [eyebrow]="eyebrow()"
+  [open]="item() !== null"
+  (closed)="closed.emit()"
+>
+  @if (item(); as item) {
+    @if (item.unconfirmed) {
+      <tutti-inline-message tone="warning" lead="Unconfirmed.">
+        This item was added after reading outside text. It is left out of research until you confirm
+        it.
+        <button
+          tutti-button
+          variant="link"
+          size="sm"
+          [disabled]="!connection.reachable()"
+          [attr.aria-busy]="confirming() || null"
+          (click)="confirm(item)"
+        >
+          Confirm item
+        </button>
+      </tutti-inline-message>
+    }
+    @if (refused()) {
+      <tutti-inline-message tone="danger" lead="Not confirmed.">
+        The host did not take it. Try again.
+      </tutti-inline-message>
+    }
+    <dl tutti-description-list #facts tabindex="-1" aria-label="About this item">
+      @if (item.url) {
+        <div tutti-fact term="Address" mono>
+          <span class="watch-item__text">{{ item.url }}</span>
+        </div>
+      }
+      <div tutti-fact term="Next check">{{ time(item.nextCheckAt) }}</div>
+      @if (item.target; as target) {
+        <div tutti-fact term="Target">{{ money(target) }}</div>
+      }
+    </dl>
+    <tutti-drawer-section heading="Prices found">
+      @if (item.prices.length > 0) {
+        <div tutti-card flush>
+          <ul tutti-list aria-label="Prices found">
+            @for (price of item.prices; track price.id) {
+              <li
+                tutti-list-item
+                wrap
+                class="watch-item__text"
+                [label]="money(price)"
+                [meta]="time(price.readAt) + ' · from ' + page(price.source)"
+              >
+                <tutti-badge tuttiListTrail>From the web</tutti-badge>
+              </li>
+            }
+          </ul>
+        </div>
+      } @else {
+        <p>No price yet.</p>
+      }
+    </tutti-drawer-section>
+  }
+</tutti-drawer>

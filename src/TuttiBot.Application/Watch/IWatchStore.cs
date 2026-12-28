@@ -19,6 +19,9 @@ public interface IWatchStore
     /// <summary>Saves the changed item and ends the action, as for <see cref="TryAdd"/>. False when the item is gone.</summary>
     bool TryUpdate(WatchItem item, Guid? actionId, DateTimeOffset at);
 
-    /// <summary>The last reading of each of the bot's items that has one.</summary>
-    IReadOnlyList<PriceReading> LastReadings(Guid botId);
+    /// <summary>The last readings of each of the bot's items, the newest first.</summary>
+    IReadOnlyList<PriceReading> Readings(Guid botId, int perItem);
+
+    /// <summary>Takes the outside mark off an item. False when the bot has no such item.</summary>
+    bool Confirm(Guid botId, Guid itemId);
 }

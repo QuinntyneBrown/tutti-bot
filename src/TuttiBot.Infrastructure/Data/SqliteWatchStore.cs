@@ -27,13 +27,17 @@ public sealed class SqliteWatchStore(Database database) : IWatchStore
         + "target_amount = $amount, target_currency = $currency, untrusted = $untrusted WHERE id = $id AND bot_id = $bot",
         item, actionId, at);
 
-    public IReadOnlyList<PriceReading> LastReadings(Guid botId) => database.QueryReadable(
+    public IReadOnlyList<PriceReading> Readings(Guid botId, int perItem) => database.QueryReadable(
         "price_readings",
-        "SELECT id, watch_item_id, amount, currency, read_at, source FROM price_readings WHERE rowid IN "
-        + "(SELECT MAX(rowid) FROM price_readings WHERE bot_id = $bot GROUP BY watch_item_id)",
+        "SELECT id, watch_item_id, amount, currency, read_at, source FROM ("
+        + "SELECT *, rowid AS made, ROW_NUMBER() OVER (PARTITION BY watch_item_id ORDER BY rowid DESC) AS age "
+        + "FROM price_readings WHERE bot_id = $bot) WHERE age <= $most ORDER BY made DESC",
         r => new PriceReading(
             r.Id(0), r.Id(1), new(Amount(r.GetString(2)), r.GetString(3)), Database.Time(r.GetString(4)), r.GetString(5)),
-        ("$bot", botId));
+        ("$bot", botId), ("$most", perItem));
+
+    public bool Confirm(Guid botId, Guid itemId) => database.Execute(
+        "UPDATE watch_items SET untrusted = 0 WHERE id = $id AND bot_id = $bot", ("$id", itemId), ("$bot", botId)) == 1;
 
     /// <summary>Moves items to their next check, in the transaction of the wake-up that reports them.</summary>
     internal static void Move(SqliteConnection connection, IReadOnlyDictionary<Guid, DateTimeOffset> nextChecks)
