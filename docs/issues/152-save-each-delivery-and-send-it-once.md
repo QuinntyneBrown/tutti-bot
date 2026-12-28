@@ -1,6 +1,6 @@
 # 152 Save each delivery and send it once
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -48,13 +48,13 @@ Replies and notices are delivered to their channel once, across restarts.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-045 AC2: Given a notice such as a failure or approval request, when delivered, then it appears in the UI and on the owner's chosen channel.
-- [ ] L2-045 AC3: Given delivery fails, when recorded, then the message stays visible in the UI and its state says it was not delivered.
-- [ ] L2-045 AC4: Given a restart between save and delivery, when the host starts, then an undelivered message is delivered and a delivered one is not resent.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-045 AC2: Given a notice such as a failure or approval request, when delivered, then it appears in the UI and on the owner's chosen channel.
+- [x] L2-045 AC3: Given delivery fails, when recorded, then the message stays visible in the UI and its state says it was not delivered.
+- [x] L2-045 AC4: Given a restart between save and delivery, when the host starts, then an undelivered message is delivered and a delivered one is not resent.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 45 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

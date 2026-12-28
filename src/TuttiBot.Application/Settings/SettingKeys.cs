@@ -8,6 +8,9 @@ public static class SettingKeys
     /// <summary>The mail server, account and owner's address as JSON; the password is not in it (L2-048).</summary>
     public const string Email = "channels.email";
 
+    /// <summary>Where notices go besides this app: ui, whatsapp or email (L2-045).</summary>
+    public const string Notices = "channels.notices";
+
     /// <summary>The owner's WhatsApp number, "+" and digits (L2-046).</summary>
     public const string OwnerNumber = "channels.owner-number";
 

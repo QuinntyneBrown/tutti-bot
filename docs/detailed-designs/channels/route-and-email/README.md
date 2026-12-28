@@ -18,7 +18,9 @@ The test scenarios for every acceptance criterion are in [tests.md](tests.md).
 needs none. A reply goes to the channel of the message it answers. A notice goes to the UI and to the owner's
 chosen channel: `ui`, `whatsapp` or `email`. Deliveries are `Pending`, `Sending`, `Sent`, `Failed` or
 `Unclear`. `DeliveryService` sends `Pending` ones. A `Sending` row found at start becomes `Unclear` and is not
-resent. A failed delivery leaves the message in the UI marked "not delivered".
+resent. A failed delivery leaves the message in the UI marked "not delivered". What a bot writes without being asked is a
+notice too. Until the owner chooses, notices stay in the UI. Each message and each request has at most one delivery
+(these three choices are proposed by an agent).
 
 **WhatsApp down.** The sidecar status, 60 s without an answer to `GET /status`, or a send that the sidecar
 refuses as not connected sets `Disconnected` with the time. While so, a due WhatsApp notice is sent by email once, without an approval code, and recorded as a

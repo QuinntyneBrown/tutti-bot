@@ -8,7 +8,7 @@ public sealed class HostVoice(IChatStore chats, ChangeFeed changes, TimeProvider
 {
     public void Say(Guid botId, string text)
     {
-        chats.Add(new Message(Guid.NewGuid(), botId, Sender.Host, MessageChannel.Ui, text, clock.GetUtcNow()));
+        chats.Add(new Message(Guid.NewGuid(), botId, Sender.Host, MessageChannel.Ui, text, clock.GetUtcNow()) { Notice = true });
         changes.Publish("messages", botId);
     }
 }

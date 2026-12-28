@@ -18,7 +18,7 @@ Message any bot from your phone and get replies.
 
 ## Acceptance criteria
 
-- [ ] [152 Save each delivery and send it once](152-save-each-delivery-and-send-it-once.md)
+- [x] [152 Save each delivery and send it once](152-save-each-delivery-and-send-it-once.md)
 - [ ] [153 Show what was not delivered](153-show-what-was-not-delivered.md)
 - [ ] [154 Chat with bots on WhatsApp](154-chat-with-bots-on-whatsapp.md)
 

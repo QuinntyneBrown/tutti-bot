@@ -54,7 +54,7 @@ public sealed class SqliteChatStore(Database database) : IChatStore
             "INSERT INTO conversations (id, bot_id, quiet_since) VALUES ($id, $bot, $at) "
             + "ON CONFLICT (bot_id) WHERE meeting_id IS NULL DO UPDATE SET quiet_since = $at",
             ("$id", Guid.NewGuid()), ("$bot", message.BotId), ("$at", message.At));
-        connection.Execute(
+        var added = connection.Execute(
             "INSERT INTO messages (id, conversation_id, bot_id, sender, channel, text, at, untrusted, too_long, action_id, progress) "
             + "SELECT $id, id, $bot, $sender, $channel, $text, $at, $untrusted, $long, $action, $progress "
             + "FROM conversations WHERE bot_id = $bot AND meeting_id IS NULL "
@@ -62,6 +62,10 @@ public sealed class SqliteChatStore(Database database) : IChatStore
             ("$id", message.Id), ("$bot", message.BotId), ("$sender", message.Sender), ("$channel", message.Channel),
             ("$text", message.Text), ("$at", message.At), ("$untrusted", message.Untrusted), ("$long", message.TooLong),
             ("$action", actionId), ("$progress", message.Progress is { } progress ? JsonSerializer.Serialize(progress) : null));
+        if (added == 1)
+        {
+            SqliteDeliveryStore.Route(connection, message);
+        }
     }
 
     internal static Message Read(SqliteDataReader r) => new(

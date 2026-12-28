@@ -22,6 +22,9 @@ public static class CrashPoints
     public const string DuringOutsideAction = "during-outside-action";
     public const string AfterOutsideAction = "after-outside-action";
     public const string AfterOutsideEnd = "after-outside-end";
+    public const string BeforeNotice = "before-notice";
+    public const string DuringNotice = "during-notice";
+    public const string AfterNotice = "after-notice";
     public const string BeforeChangesSaved = "before-changes-saved";
     public const string AfterChangesSaved = "after-changes-saved";
 }

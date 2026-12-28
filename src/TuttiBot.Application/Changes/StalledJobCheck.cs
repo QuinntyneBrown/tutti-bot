@@ -43,7 +43,7 @@ public sealed class StalledJobCheck(IStalledJobStore jobs, EngineStatus engine, 
     private static Message Notice(StalledJob job, Bot bot, DateTimeOffset now) => new(
         Guid.NewGuid(), bot.Id, Sender.Host, MessageChannel.Ui,
         $"“{job.Title}” looks stalled: {State(job, bot.Limits)}. {(job.Reason is null ? "" : $"Tutti says: “{job.Reason.TrimEnd('.')}.” ")}"
-        + "You can cancel it on the Jobs screen.", now);
+        + "You can cancel it on the Jobs screen.", now) { Notice = true };
 
     private static string State(StalledJob job, BotLimits limits) => job.Status == JobStatus.Running
         ? $"it has printed nothing for {Minutes(limits.RunningStallMinutes)}"

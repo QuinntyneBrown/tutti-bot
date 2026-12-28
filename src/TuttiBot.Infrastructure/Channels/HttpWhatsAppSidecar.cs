@@ -42,12 +42,13 @@ public sealed class HttpWhatsAppSidecar(HttpClient http, SidecarSession session)
             using var response = await http.SendAsync(request, stopping);
             if (!response.IsSuccessStatusCode)
             {
-                throw new SidecarUnavailableException($"The WhatsApp sidecar answered {(int)response.StatusCode}.");
+                throw new SidecarUnavailableException($"The WhatsApp sidecar answered {(int)response.StatusCode}.", unclear: (int)response.StatusCode >= 500);
             }
         }
-        catch (HttpRequestException failure)
+        catch (Exception failure) when (failure is HttpRequestException || (failure is TaskCanceledException && !stopping.IsCancellationRequested))
         {
-            throw new SidecarUnavailableException("The WhatsApp sidecar did not answer.", failure);
+            var refused = (failure as HttpRequestException)?.HttpRequestError == HttpRequestError.ConnectionError;
+            throw new SidecarUnavailableException("The WhatsApp sidecar did not answer.", failure, unclear: !refused);
         }
     }
 }

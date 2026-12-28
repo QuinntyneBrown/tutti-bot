@@ -30,16 +30,20 @@ public sealed class MessageOwnerHandler(
             return;
         }
 
+        var wake = wakes.Find(action.WakeUpId);
         var reply = new Message(
-            Guid.NewGuid(), action.BotId, Sender.Bot, MessageChannel.Ui, text.GetString()!, clock.GetUtcNow(), action.Tainted);
-        actions.CompleteWithMessage(action.Id, reply, Timing(action, reply));
+            Guid.NewGuid(), action.BotId, Sender.Bot, MessageChannel.Ui, text.GetString()!, clock.GetUtcNow(), action.Tainted)
+        {
+            Notice = wake?.Origin != WakeOrigin.Message,
+        };
+        actions.CompleteWithMessage(action.Id, reply, Timing(action, wake, reply));
         crash.Reach(CrashPoints.AfterReply);
         changes.Publish("messages", action.BotId);
     }
 
     /// <summary>Only an answer to the owner has a delay to measure, and not one that waited for an approval.</summary>
-    private ReplyTiming? Timing(BotAction action, Message reply) =>
-        !action.Approved && wakes.Find(action.WakeUpId) is { Origin: WakeOrigin.Message } wake
+    private ReplyTiming? Timing(BotAction action, WakeUp? wake, Message reply) =>
+        !action.Approved && wake is { Origin: WakeOrigin.Message }
             ? ReplyTiming.Of(reply.Id, reply.BotId, reply.At - wake.CreatedAt, requests.Thinking(wake.Id))
             : null;
 }

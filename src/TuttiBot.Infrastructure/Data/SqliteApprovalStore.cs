@@ -100,6 +100,7 @@ public sealed class SqliteApprovalStore(Database database, TimeProvider clock) :
             + "VALUES ($id, $bot, $action, $digest, $content, $state, $expires)",
             ("$id", request.Id), ("$bot", request.BotId), ("$action", request.ActionId), ("$digest", request.Digest),
             ("$content", JsonSerializer.Serialize(request.Content)), ("$state", request.State), ("$expires", request.ExpiresAt));
+        SqliteDeliveryStore.Route(connection, request);
     }
 
     private static ApprovalRequest Read(SqliteDataReader r) => new(
