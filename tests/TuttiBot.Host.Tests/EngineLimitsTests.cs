@@ -58,7 +58,8 @@ public sealed class EngineLimitsTests : HostTest
         var refused = host.Clock.GetUtcNow();
 
         await host.SendAsync(second, "Hello too");
-        while (host.Clock.GetUtcNow() < refused.AddSeconds(27))
+        // Real time passes too, so the last step ends well before the 30 s.
+        while (host.Clock.GetUtcNow() < refused.AddSeconds(23))
         {
             await PassAsync(host, TimeSpan.FromSeconds(3));
             Assert.Equal(1, await CallsAsync());
