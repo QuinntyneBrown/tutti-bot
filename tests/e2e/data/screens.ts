@@ -2,7 +2,7 @@
 export const screens: readonly (readonly [address: string, heading: string])[] = [
   ['/bots', 'Bots'],
   ['/bots/:botId/profile', 'Scout'],
-  ['/bots/:botId/goals', 'Goals'],
+  ['/bots/:botId/goals', 'Scout'],
   ['/bots/:botId/limits', 'Limits'],
   ['/bots/:botId/chat', 'Chat with Scout'],
   ['/bots/:botId/memories', 'Memories'],

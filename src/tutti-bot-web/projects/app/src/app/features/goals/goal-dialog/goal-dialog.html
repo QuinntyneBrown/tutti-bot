@@ -1,0 +1,44 @@
+@let saving = form().submitting();
+<tutti-dialog heading="Add a goal" [open]="open()" [busy]="saving" (closed)="close()">
+  <div class="goal-form">
+    @if (failed()) {
+      <tutti-inline-message tone="danger" lead="Not saved.">
+        Your text is still here. Try again.
+      </tutti-inline-message>
+    } @else if (limit(); as said) {
+      <tutti-inline-message tone="danger" [lead]="said.lead">
+        {{ said.text }}
+      </tutti-inline-message>
+    }
+    <tutti-form-field
+      label="Title"
+      help="Up to 100 characters."
+      [error]="form.title().errors()[0]?.message ?? ''"
+    >
+      <tutti-text-field [formField]="form.title" />
+    </tutti-form-field>
+    <tutti-form-field label="Description" [error]="form.description().errors()[0]?.message ?? ''">
+      <tutti-textarea [formField]="form.description" [rows]="4" [limit]="500" counter />
+    </tutti-form-field>
+    <tutti-form-row>
+      <tutti-form-field label="Status">
+        <tutti-select [formField]="form.status" [options]="statuses" />
+      </tutti-form-field>
+      <tutti-form-field label="Follow-up date (optional)">
+        <tutti-text-field type="date" [formField]="form.followUpOn" />
+      </tutti-form-field>
+    </tutti-form-row>
+  </div>
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" (click)="close()">Cancel</button>
+    <button
+      tutti-button
+      variant="primary"
+      [attr.aria-busy]="saving || null"
+      [disabled]="!connection.reachable()"
+      (click)="save()"
+    >
+      {{ saving ? 'Saving…' : 'Save goal' }}
+    </button>
+  </ng-container>
+</tutti-dialog>

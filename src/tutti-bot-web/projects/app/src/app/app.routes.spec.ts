@@ -38,7 +38,7 @@ describe('routes', () => {
   it.each([
     ['/setup', 'Set up Tutti Bot'],
     ['/bots/b1/profile', 'Bot'],
-    ['/bots/b1/goals', 'Goals'],
+    ['/bots/b1/goals', 'Bot'],
     ['/bots/b1/limits', 'Limits'],
     ['/meetings', 'Meetings'],
     ['/meetings/m1', 'Meeting'],

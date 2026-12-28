@@ -18,7 +18,7 @@ Set its standing instructions and goals for later work.
 
 ## Acceptance criteria
 
-- [ ] [098 Add goals to a bot](098-add-goals-to-a-bot.md)
+- [x] [098 Add goals to a bot](098-add-goals-to-a-bot.md)
 - [ ] [099 Edit, order and remove goals](099-edit-order-and-remove-goals.md)
 - [ ] [100 Record goal progress from the bot](100-record-goal-progress-from-the-bot.md)
 - [ ] [101 Ask before a bot changes a goal](101-ask-before-a-bot-changes-a-goal.md)

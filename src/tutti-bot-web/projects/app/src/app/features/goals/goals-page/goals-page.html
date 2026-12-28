@@ -1,2 +1,54 @@
-<h1>Goals</h1>
-<tutti-empty-state heading="Not built yet" text="The bot's goals will be here." />
+<app-bot-setup current="goals" [botId]="botId()" [bot]="bot" [subtitle]="summary()">
+  <button
+    botSetupActions
+    tutti-button
+    variant="primary"
+    [disabled]="!connection.reachable()"
+    (click)="editing.set(true)"
+  >
+    Add goal
+  </button>
+  @let shown = state();
+  @switch (shown.kind) {
+    @case ('content') {
+      <section tutti-card flush>
+        <ul tutti-list aria-label="Goals">
+          @for (goal of shown.value; track goal.id) {
+            <li tutti-list-item wrap [label]="goal.title" [meta]="meta(goal)">
+              <tutti-inline-status tuttiListTrail [tone]="tones[goal.status]">
+                {{ goal.status }}
+              </tutti-inline-status>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+    @case ('empty') {
+      <tutti-empty-state
+        heading="No goals yet"
+        [text]="
+          'A goal tells ' +
+          (bot.hasValue() ? bot.value().name : 'the bot') +
+          ' what to work towards. Every active goal goes into each prompt.'
+        "
+      >
+        <button tutti-button variant="primary" (click)="editing.set(true)">Add a goal</button>
+      </tutti-empty-state>
+    }
+    @case ('failed') {
+      <tutti-inline-message tone="danger" lead="Goals didn’t load.">
+        The host returned an error. Nothing was changed.
+      </tutti-inline-message>
+      <div>
+        <button tutti-button variant="primary" (click)="goals.reload()">Try again</button>
+      </div>
+    }
+    @default {
+      <section tutti-card role="status" aria-label="Loading goals" aria-busy="true">
+        <tutti-skeleton width="fill" />
+        <tutti-skeleton width="fill" />
+      </section>
+    }
+  }
+</app-bot-setup>
+<app-goal-dialog [botId]="botId()" [(open)]="editing" (saved)="saved()" />

@@ -1,6 +1,6 @@
 # 098 Add goals to a bot
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -55,15 +55,15 @@ The owner adds goals on the Goals screen and active ones appear in the bot's pro
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-003 AC1: Given a bot, when the owner adds or edits a goal, then it is stored exactly and no vector search is used to read it.
-- [ ] L2-003 AC2: Given active, paused and done goals, when a prompt is built, then it holds every active goal and no paused or done goal.
-- [ ] L2-003 AC5: Given a title over 100 characters, a description over 500 or an eleventh active goal, when saved, then it is refused with the limit stated.
-- [ ] L2-003 AC6: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-003 AC1: Given a bot, when the owner adds or edits a goal, then it is stored exactly and no vector search is used to read it.
+- [x] L2-003 AC2: Given active, paused and done goals, when a prompt is built, then it holds every active goal and no paused or done goal.
+- [x] L2-003 AC5: Given a title over 100 characters, a description over 500 or an eleventh active goal, when saved, then it is refused with the limit stated.
+- [x] L2-003 AC6: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 39 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

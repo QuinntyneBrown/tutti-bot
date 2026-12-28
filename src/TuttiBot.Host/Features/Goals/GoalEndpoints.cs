@@ -1,0 +1,15 @@
+using TuttiBot.Application.Goals;
+
+namespace TuttiBot.Host.Features.Goals;
+
+public sealed class GoalEndpoints : IEndpointModule
+{
+    public void MapEndpoints(IEndpointRouteBuilder routes)
+    {
+        routes.MapGet("/api/bots/{botId:guid}/goals", (Guid botId, IGoalStore goals) => goals.List(botId).Select(GoalView.Of));
+        routes.MapPost("/api/bots/{botId:guid}/goals", (Guid botId, GoalFields fields, GoalService goals) =>
+            goals.Add(botId, fields.Title, fields.Description, fields.Status, fields.FollowUpOn) is { } goal
+                ? Results.Created($"/api/bots/{botId}/goals/{goal.Id}", GoalView.Of(goal))
+                : Results.NotFound());
+    }
+}
