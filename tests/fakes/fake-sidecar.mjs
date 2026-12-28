@@ -7,12 +7,17 @@ import { FakeTransport } from '../../src/whatsapp-sidecar/dist/fake-transport.js
 import { runSidecar } from '../../src/whatsapp-sidecar/dist/run-sidecar.js';
 
 const transport = new FakeTransport();
+const current = transport.status.bind(transport);
+let silent = false;
+transport.status = () => silent ? {} : current();
 let control;
 
 await runSidecar(process.stdin, process.stdout, (start) => {
   control = createServer(async (request, response) => {
     let body = '';
     for await (const chunk of request) body += chunk;
+    if (request.url === '/silence') silent = true;
+    if (request.url === '/resume') silent = false;
     if (request.url === '/connect') transport.connect();
     if (request.url === '/disconnect') transport.disconnect();
     if (request.url === '/receive') transport.receive(JSON.parse(body));

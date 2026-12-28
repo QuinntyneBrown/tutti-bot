@@ -98,3 +98,20 @@ test('a failed load can be tried again', async ({ page }) => {
   await channels.tryAgain.click();
   await expect(channels.showCode).toBeVisible();
 });
+
+// Traces to: L2-063
+test('a disconnected link shows when it stopped and clears on reconnect', async ({ page, tuttiBot }) => {
+  const channels = new ChannelsPage(page);
+  await channels.open();
+  await channels.startPairing(NUMBER);
+  await expect(channels.code).toBeVisible();
+  await tuttiBot.whatsApp('connect');
+  await expect(channels.whatsApp).toContainText('Connected');
+  await tuttiBot.whatsApp('disconnect');
+  await expect(channels.whatsApp).toContainText(/Disconnected since .*\d\d:\d\d/);
+  await expectUsableAtEveryWidth(page, [channels.linkAgain]);
+  await expectAccessible(page);
+  await tuttiBot.whatsApp('connect');
+  await expect(channels.whatsApp).toContainText('Connected');
+  await expect(channels.whatsApp).not.toContainText('Disconnected since');
+});

@@ -21,10 +21,13 @@ public sealed class WhatsAppEndpoints : IEndpointModule
     }
 
     private static object View(
-        OwnerNumber owner, WhatsAppState state, IWhatsAppInboxStore inbox, DefaultBot defaultBot, IBotStore bots, TimeProvider clock) => new
+        OwnerNumber owner, WhatsAppState state, IWhatsAppInboxStore inbox, DefaultBot defaultBot, IBotStore bots, TimeProvider clock,
+        IDeliveryStore deliveries) => new
     {
         ownerNumber = owner.Value,
         state = state.State,
+        disconnectedAt = state.DisconnectedAt,
+        failedNotices = deliveries.FailedNotices,
         linked = state.Linked,
         code = state.PairingCode?.Code,
         ended = state.Ended,

@@ -1,6 +1,11 @@
 <h1>Channels</h1>
 
 @if (link.hasValue()) {
+  @if (link.value().failedNotices > 0) {
+    <tutti-inline-message tone="warning" lead="Not delivered.">
+      Check the notices and approval requests in this app.
+    </tutti-inline-message>
+  }
   <app-whatsapp-panel [link]="link.value()" (changed)="link.reload()" />
   <app-email-form />
 } @else if (link.error()) {

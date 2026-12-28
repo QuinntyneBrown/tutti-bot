@@ -9,6 +9,9 @@ namespace TuttiBot.Application.Channels;
 public sealed record Delivery(
     Guid Id, NoticeChannel Channel, string BotName, string? Text, ActionContent? Request, DateTimeOffset? ExpiresAt, NoticeKind? Notice = null)
 {
+    /// <summary>Only notices may leave the app on a different channel. Chat and command replies remain private.</summary>
+    public bool CanFallBack { get; init; }
+
     public Guid? ApprovalId { get; init; }
 
     /// <summary>The ID that the message has at WhatsApp, chosen here so that its echo is known (L2-047).</summary>

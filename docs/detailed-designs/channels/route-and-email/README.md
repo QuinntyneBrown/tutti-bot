@@ -27,7 +27,10 @@ outside this app is it sent as a notice (these choices are proposed by an agent)
 **WhatsApp down.** The sidecar status, 60 s without an answer to `GET /status`, or a send that the sidecar
 refuses as not connected sets `Disconnected` with the time. While so, a due WhatsApp notice is sent by email once, without an approval code, and recorded as a
 delivery on `email` under the notice key. With neither channel it stays `Failed` in the UI. Reconnection clears
-the state; a key already delivered by email is not sent again.
+the state. A key already delivered by email is not sent again. The host checks a linked sidecar every
+ten seconds and limits probes to the time remaining before the minute expires. Only a definite failure
+permits switching the claimed delivery to email. Neither an uncertain send nor a direct chat or decision
+reply can be redirected. The Channels screen shows the disconnect time and any undelivered open requests.
 
 **Email.** `SmtpMailSender` uses MailKit 5.2.0. It requires TLS, either implicit or `STARTTLS` that shall
 succeed, with certificate validation that has no override. Settings hold server, port, user, sender and owner

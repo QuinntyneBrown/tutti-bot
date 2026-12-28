@@ -24,6 +24,7 @@ export class ChannelsPage {
       () =>
         connection.revision('health') +
         connection.revision('messages') +
+        connection.revision('approvals') +
         connection.revision('bots'),
     );
   }

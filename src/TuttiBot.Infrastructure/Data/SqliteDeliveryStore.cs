@@ -10,13 +10,19 @@ namespace TuttiBot.Infrastructure.Data;
 public sealed class SqliteDeliveryStore(Database database, TimeProvider clock) : IDeliveryStore
 {
     public IReadOnlyList<Delivery> Pending() => database.Query(
-        "SELECT d.id, d.channel, coalesce(b.name, 'Tutti Bot'), coalesce(m.text, n.text), p.content, p.expires_at, m.notice, p.id FROM deliveries d "
+        "SELECT d.id, d.channel, coalesce(b.name, 'Tutti Bot'), coalesce(m.text, n.text), p.content, p.expires_at, m.notice, p.id, "
+        + "(p.id IS NOT NULL OR (n.id IS NOT NULL AND n.kind <> 'decision') OR (m.notice IS NOT NULL AND m.channel <> 'WhatsApp')) "
+        + "FROM deliveries d "
         + "LEFT JOIN messages m ON m.id = d.message_id LEFT JOIN approvals p ON p.id = d.approval_id "
         + "LEFT JOIN notices n ON n.id = d.notice_id LEFT JOIN bots b ON b.id = coalesce(m.bot_id, p.bot_id) WHERE d.state = 'Pending' ORDER BY d.rowid",
         row => new Delivery(
             row.Id(0), Enum.Parse<NoticeChannel>(row.GetString(1)), row.GetString(2), row.TextOrNull(3),
             row.TextOrNull(4) is { } content ? JsonSerializer.Deserialize<ActionContent>(content) : null, row.TimeOrNull(5),
-            row.TextOrNull(6) is { } kind ? Enum.Parse<NoticeKind>(kind) : null) { ApprovalId = row.IsDBNull(7) ? null : row.Id(7) });
+            row.TextOrNull(6) is { } kind ? Enum.Parse<NoticeKind>(kind) : null)
+        {
+            ApprovalId = row.IsDBNull(7) ? null : row.Id(7),
+            CanFallBack = row.GetBoolean(8),
+        });
 
     public bool Claim(Delivery delivery) => database.InTransaction(connection =>
     {
@@ -35,6 +41,14 @@ public sealed class SqliteDeliveryStore(Database database, TimeProvider clock) :
 
         return true;
     });
+
+    public bool UseEmail(Guid id) => database.Execute(
+        "UPDATE deliveries SET channel = 'Email' WHERE id = $id AND state = 'Sending' AND channel = 'WhatsApp'", ("$id", id)) == 1;
+
+    public int FailedNotices => database.Query(
+        "SELECT count(*) FROM deliveries d LEFT JOIN approvals p ON p.id = d.approval_id "
+        + "LEFT JOIN notices n ON n.id = d.notice_id WHERE d.state = 'Failed' "
+        + "AND (p.state = 'Pending' OR (n.id IS NOT NULL AND n.ended_at IS NULL))", row => row.GetInt32(0)).Single();
 
     public void End(Guid id, DeliveryState state) => database.Execute(
         "UPDATE deliveries SET state = $state, sent_at = $sent WHERE id = $id AND state = 'Sending'",

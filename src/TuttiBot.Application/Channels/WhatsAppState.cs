@@ -4,7 +4,7 @@ using TuttiBot.Application.Settings;
 namespace TuttiBot.Application.Channels;
 
 /// <summary>What the sidecar last said of the WhatsApp connection, and whether an account is linked.</summary>
-public sealed class WhatsAppState(ChangeFeed changes, ISettingStore settings)
+public sealed class WhatsAppState(ChangeFeed changes, ISettingStore settings, TimeProvider clock)
 {
     private readonly Lock turn = new();
     private volatile string state = "notRunning";
@@ -12,6 +12,19 @@ public sealed class WhatsAppState(ChangeFeed changes, ISettingStore settings)
     private SidecarEvent? code;
 
     public string State => state;
+
+    private DateTimeOffset? disconnectedAt;
+
+    public DateTimeOffset? DisconnectedAt
+    {
+        get
+        {
+            lock (turn)
+            {
+                return disconnectedAt;
+            }
+        }
+    }
 
     /// <summary>The pairing code to show, while one is offered.</summary>
     public SidecarEvent? PairingCode => Volatile.Read(ref code);
@@ -43,6 +56,15 @@ public sealed class WhatsAppState(ChangeFeed changes, ISettingStore settings)
             if (next is "connected" or "loggedOut")
             {
                 Link(next == "connected");
+            }
+
+            if (next is "disconnected" or "notRunning" && Linked)
+            {
+                disconnectedAt ??= clock.GetUtcNow();
+            }
+            else
+            {
+                disconnectedAt = null;
             }
 
             state = next;
@@ -77,6 +99,7 @@ public sealed class WhatsAppState(ChangeFeed changes, ISettingStore settings)
         lock (turn)
         {
             Link(false);
+            disconnectedAt = null;
             (state, ended) = ("pairing", null);
             Volatile.Write(ref code, null);
         }

@@ -6,7 +6,8 @@ namespace TuttiBot.Application.Channels;
 
 /// <summary>Sends each saved delivery on its channel, once (L2-045). This app shows everything without it.</summary>
 public sealed partial class ChannelRouter(
-    IDeliveryStore deliveries, IEnumerable<IDeliveryChannel> channels, ChangeFeed changes, ICrashPoint crash, ILogger<ChannelRouter> logger)
+    IDeliveryStore deliveries, IEnumerable<IDeliveryChannel> channels, ChangeFeed changes, ICrashPoint crash,
+    WhatsAppState link, Email.EmailAccount email, ILogger<ChannelRouter> logger)
 {
     public async Task DeliverAsync(CancellationToken cancellation)
     {
@@ -19,7 +20,14 @@ public sealed partial class ChannelRouter(
             }
 
             crash.Reach(CrashPoints.DuringNotice);
-            var state = await SendAsync(delivery, cancellation);
+            var canRedirect = delivery.Channel == NoticeChannel.WhatsApp && delivery.CanFallBack && email.Settings is not null;
+            var state = canRedirect && link.State != "connected" ? DeliveryState.Failed : await SendAsync(delivery, cancellation);
+            // A timeout may mean WhatsApp already delivered it. Only a definite failure permits fallback.
+            if (canRedirect && state == DeliveryState.Failed && deliveries.UseEmail(delivery.Id))
+            {
+                state = await SendAsync(delivery with { Channel = NoticeChannel.Email }, cancellation);
+            }
+
             crash.Reach(CrashPoints.AfterNotice);
             deliveries.End(delivery.Id, state);
             changes.Publish("messages");

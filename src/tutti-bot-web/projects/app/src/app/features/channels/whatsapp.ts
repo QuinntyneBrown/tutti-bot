@@ -2,6 +2,8 @@
 export interface WhatsApp {
   readonly ownerNumber: string | null;
   readonly state: 'notRunning' | 'disconnected' | 'pairing' | 'connected' | 'loggedOut';
+  readonly failedNotices: number;
+  readonly disconnectedAt: string | null;
   readonly linked: boolean;
   /** The text of the code to scan, while one is offered. */
   readonly code: string | null;

@@ -34,6 +34,11 @@
         </div>
       }
       @case ('linked') {
+        @if (disconnected(); as since) {
+          <tutti-inline-message tone="warning" [lead]="'Disconnected since ' + since + '.'">
+            Notices go to email if configured. You can still decide requests in this app.
+          </tutti-inline-message>
+        }
         <dl tutti-description-list>
           <div tutti-fact term="Your number">{{ link().ownerNumber }}</div>
           <div tutti-fact term="Last message">{{ lastMessage() }}</div>

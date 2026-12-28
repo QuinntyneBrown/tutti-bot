@@ -7,6 +7,9 @@ public interface IWhatsAppSidecar
     /// <exception cref="SidecarUnavailableException">None is running soon.</exception>
     Task ReadyAsync(CancellationToken stopping);
 
+    /// <summary>The reported link state or null when the helper cannot answer.</summary>
+    Task<string?> StatusAsync(CancellationToken stopping);
+
     /// <exception cref="SidecarUnavailableException">No sidecar is running, or it did not do it.</exception>
     Task PairAsync(CancellationToken stopping);
 

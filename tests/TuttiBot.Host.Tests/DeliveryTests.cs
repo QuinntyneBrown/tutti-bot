@@ -6,6 +6,7 @@ using TuttiBot.Application.Chat;
 using TuttiBot.Application.Engine;
 using TuttiBot.Application.Settings;
 using TuttiBot.Infrastructure.Data;
+using TuttiBot.Infrastructure.Email;
 using TuttiBot.Testing;
 
 namespace TuttiBot.Host.Tests;
@@ -13,6 +14,58 @@ namespace TuttiBot.Host.Tests;
 public sealed class DeliveryTests : HostTest
 {
     private const string Waiting = "Pippa: An approval is waiting: “Send an email: Hello”. Decide in the Tutti Bot app on your computer.";
+
+    // Traces to: L2-063
+    [Fact]
+    public async Task An_unreachable_approval_is_marked_until_answered_in_the_app()
+    {
+        await using var host = await WhatsAppAsync();
+        Choose(host, "whatsapp");
+        await AskAsync(host);
+        await Poll.UntilAsync(() => States(host) is ["Failed"]);
+        Assert.Equal(1, await FailedAsync());
+        var id = Rows(host, "SELECT id FROM approvals").Single();
+        (await host.Client.PostAsync($"/api/approvals/{id}/decline", null)).EnsureSuccessStatusCode();
+        Assert.Equal(0, await FailedAsync());
+
+        async Task<int> FailedAsync() => (await host.Client.GetFromJsonAsync<JsonElement>("/api/whatsapp")).GetProperty("failedNotices").GetInt32();
+    }
+
+    // Traces to: L2-063, L2-072
+    [Fact]
+    public async Task An_approval_during_disconnection_goes_to_email_once_without_a_code()
+    {
+        await using var smtp = await FakeSmtpProcess.StartAsync();
+        var roots = new MailRoots();
+        roots.Extra.Add(smtp.Certificate);
+        await using var host = await TestHosting.StartAsync(new()
+        {
+            DataFolder = Folder.Path, Port = 0, PollInterval = TimeSpan.FromMilliseconds(50), SidecarScript = FakeSidecarControl.Script,
+        }, Tutti.Url, Tutti.Token, replace: services => services.AddSingleton(roots));
+        await host.SignInAsync();
+        await MailHost.SaveAsync(host, smtp.Port);
+        Choose(host, "whatsapp");
+        (await host.Client.PutAsJsonAsync("/api/settings/whatsapp", new { ownerNumber = "+15550100001" })).EnsureSuccessStatusCode();
+        await FakeSidecarControl.CallAsync(Folder.Path, "/connect");
+        await Poll.UntilAsync(async () => await StateAsync() == "connected");
+        await FakeSidecarControl.CallAsync(Folder.Path, "/disconnect");
+        await Poll.UntilAsync(async () => await StateAsync() == "disconnected");
+        await AskAsync(host);
+        await Poll.UntilAsync(() => States(host).Count > 0 && States(host)[0] != "Pending" && States(host)[0] != "Sending");
+        Assert.Equal(["Sent"], States(host));
+        Assert.Equal(["Email"], Rows(host, "SELECT channel FROM deliveries"));
+        var mail = Assert.Single(await smtp.MessagesAsync()).GetProperty("data").GetString();
+        Assert.Contains("Pippa needs your approval", mail);
+        Assert.DoesNotContain("YES ", mail);
+        Assert.Empty(Rows(host, "SELECT code FROM approvals WHERE code IS NOT NULL"));
+        await FakeSidecarControl.CallAsync(Folder.Path, "/connect");
+        await Poll.UntilAsync(async () => await StateAsync() == "connected");
+        await Task.Delay(300);
+        Assert.Empty((await FakeSidecarControl.CallAsync(Folder.Path, "/")).GetProperty("sent").EnumerateArray());
+        Assert.Single(await smtp.MessagesAsync());
+
+        async Task<string?> StateAsync() => (await host.Client.GetFromJsonAsync<JsonElement>("/api/whatsapp")).GetProperty("state").GetString();
+    }
 
     // Traces to: L2-047
     [Theory]
@@ -29,7 +82,9 @@ public sealed class DeliveryTests : HostTest
         await ReceiveAsync("first", answer + " " + code);
         await ReceiveAsync("first", answer + " " + code);
         await ReceiveAsync("second", answer + " " + code);
-        await Poll.UntilAsync(() => States(host).Count(state => state == "Sent") >= 3);
+        // An approved action may also produce a delivery of its own. Wait for both command responses.
+        await Poll.UntilAsync(() => Rows(host,
+            "SELECT d.id FROM deliveries d JOIN notices n ON n.id = d.notice_id WHERE n.kind = 'decision' AND d.state = 'Sent'").Count == 2);
         Assert.Equal([expected], Rows(host, "SELECT state FROM approvals"));
         Assert.Equal(["Write to the shop"], Rows(host, "SELECT text FROM messages WHERE sender = 'Owner'"));
         var sent = (await FakeSidecarControl.CallAsync(Folder.Path, "/")).GetProperty("sent");

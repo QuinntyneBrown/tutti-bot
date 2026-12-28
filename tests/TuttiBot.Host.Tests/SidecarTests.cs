@@ -38,6 +38,25 @@ public sealed class SidecarTests : IDisposable
         }
     }
 
+    // Traces to: L2-063
+    [Fact]
+    public async Task A_sidecar_without_a_status_is_disconnected_after_a_minute_and_recovers()
+    {
+        await using var host = await TestHosting.StartAsync(Settings);
+        await host.SignInAsync();
+        await FakeSidecarControl.CallAsync(data.Path, "/connect");
+        await WhatsAppStateAsync(host, "connected");
+        await FakeSidecarControl.CallAsync(data.Path, "/silence");
+        host.Clock.Advance(TimeSpan.FromSeconds(60));
+        await WhatsAppStateAsync(host, "disconnected");
+        var link = host.App.Services.GetRequiredService<WhatsAppState>();
+        Assert.NotNull(link.DisconnectedAt);
+        await FakeSidecarControl.CallAsync(data.Path, "/resume");
+        host.Clock.Advance(TimeSpan.FromSeconds(11));
+        await WhatsAppStateAsync(host, "connected");
+        Assert.Null(link.DisconnectedAt);
+    }
+
     // Traces to: L2-046
     [Fact]
     public async Task The_host_and_sidecar_reach_each_other_with_the_secret_of_the_run()

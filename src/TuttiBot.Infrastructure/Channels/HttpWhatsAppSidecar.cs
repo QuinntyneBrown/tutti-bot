@@ -20,6 +20,29 @@ public sealed class HttpWhatsAppSidecar(HttpClient http, SidecarSession session)
         }
     }
 
+    public async Task<string?> StatusAsync(CancellationToken stopping)
+    {
+        var (port, secret) = (session.Port, session.Secret);
+        if (port == 0 || secret is null)
+        {
+            return null;
+        }
+
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"http://127.0.0.1:{port}/status");
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", secret);
+        try
+        {
+            using var response = await http.SendAsync(request, stopping);
+            response.EnsureSuccessStatusCode();
+            var body = await response.Content.ReadFromJsonAsync<Dictionary<string, string>>(stopping);
+            return body?.GetValueOrDefault("state");
+        }
+        catch (Exception failure) when (failure is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
+        {
+            return null;
+        }
+    }
+
     public Task PairAsync(CancellationToken stopping) => PostAsync("pair", null, stopping);
 
     public Task UnpairAsync(CancellationToken stopping) => PostAsync("unpair", null, stopping);

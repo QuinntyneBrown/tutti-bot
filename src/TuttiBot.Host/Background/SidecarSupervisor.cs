@@ -15,6 +15,7 @@ public sealed partial class SidecarSupervisor(
     ISecretStore secrets,
     SidecarSession session,
     WhatsAppState whatsApp,
+    IWhatsAppSidecar client,
     TimeProvider time,
     IHostApplicationLifetime lifetime,
     ILogger<SidecarSupervisor> logger) : BackgroundService
@@ -88,13 +89,70 @@ public sealed partial class SidecarSupervisor(
                 whatsApp.Is("disconnected");
             }
 
-            await sidecar.WaitForExitAsync(stopping);
+            using var monitor = CancellationTokenSource.CreateLinkedTokenSource(stopping);
+            var exited = sidecar.WaitForExitAsync(stopping);
+            try
+            {
+                await MonitorAsync(exited, monitor.Token);
+            }
+            finally
+            {
+                await monitor.CancelAsync();
+            }
         }
         finally
         {
             session.End();
             whatsApp.Is("notRunning");
         }
+    }
+
+    private async Task MonitorAsync(Task exited, CancellationToken stopping)
+    {
+        var answered = time.GetUtcNow();
+        while (!exited.IsCompleted)
+        {
+            var remaining = TimeSpan.FromMinutes(1) - (time.GetUtcNow() - answered);
+            var delay = remaining > TimeSpan.Zero && remaining < TimeSpan.FromSeconds(10) ? remaining : TimeSpan.FromSeconds(10);
+            var due = Task.Delay(delay, time, stopping);
+            if (await Task.WhenAny(exited, due) == exited)
+            {
+                break;
+            }
+
+            stopping.ThrowIfCancellationRequested();
+            if (!whatsApp.Linked)
+            {
+                answered = time.GetUtcNow();
+                continue;
+            }
+
+            remaining = TimeSpan.FromMinutes(1) - (time.GetUtcNow() - answered);
+            if (remaining <= TimeSpan.Zero && whatsApp.State == "connected")
+            {
+                whatsApp.Is("disconnected");
+            }
+
+            using var timeout = new CancellationTokenSource(
+                remaining > TimeSpan.Zero && remaining < TimeSpan.FromSeconds(5) ? remaining : TimeSpan.FromSeconds(5), time);
+            using var probe = CancellationTokenSource.CreateLinkedTokenSource(stopping, timeout.Token);
+            var before = whatsApp.State;
+            var state = await client.StatusAsync(probe.Token);
+            if (state is "connected" or "disconnected")
+            {
+                answered = time.GetUtcNow();
+                if (before != state && before == whatsApp.State && whatsApp.Linked)
+                {
+                    whatsApp.Is(state);
+                }
+            }
+            else if (time.GetUtcNow() - answered >= TimeSpan.FromMinutes(1) && whatsApp.State == "connected")
+            {
+                whatsApp.Is("disconnected");
+            }
+        }
+
+        await exited;
     }
 
     [LoggerMessage(1, LogLevel.Warning, "The credential store cannot be used, so WhatsApp is off: {Reason}")]

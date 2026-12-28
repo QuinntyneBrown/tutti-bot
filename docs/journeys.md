@@ -38,7 +38,7 @@
 | Chat on WhatsApp | Message any bot from your phone and get replies. | 3 d | 0% |
 | Decide a request on WhatsApp | Reply YES or NO with its code; wrong codes pause. | 2 d | 100% |
 | Set up email notices | Save secure mail settings and receive notices by email. | 1 d | 100% |
-| Get notices when WhatsApp disconnects | See the disconnection; notices arrive by email or wait onscreen. | 2 d | 0% |
+| Get notices when WhatsApp disconnects | See the disconnection; notices arrive by email or wait onscreen. | 2 d | 100% |
 | Keep shared records | Maintain contacts, organisations and life events all bots read. | 4 d | 0% |
 | Confirm details from untrusted sources | Check goals and records drawn from web or file text. | 1 d | 0% |
 | Hold a meeting with bots | Bots discuss in turn; minutes and memories are kept. | 6 d | 0% |

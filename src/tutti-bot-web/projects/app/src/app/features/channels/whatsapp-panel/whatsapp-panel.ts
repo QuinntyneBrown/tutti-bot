@@ -74,6 +74,10 @@ export class WhatsAppPanel {
 
   private readonly number = computed(() => this.link().ownerNumber ?? '');
   protected readonly form = form(linkedSignal(() => ({ number: this.number() })));
+  protected readonly disconnected = computed(() => {
+    const at = this.link().disconnectedAt;
+    return at ? when(new Date(at)) : null;
+  });
   protected readonly lastMessage = computed(() => {
     const at = this.link().lastMessageAt;
     const said = at ? when(new Date(at)) : 'None yet';

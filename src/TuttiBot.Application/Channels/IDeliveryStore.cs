@@ -9,6 +9,12 @@ public interface IDeliveryStore
     /// <summary>Moves it from Pending to Sending. False if another took it.</summary>
     bool Claim(Delivery delivery);
 
+    /// <summary>Move a claimed notice to email under the same delivery key, never replaying it on reconnection.</summary>
+    bool UseEmail(Guid id);
+
+    /// <summary>Requests and system notices that still matter and could not be delivered.</summary>
+    int FailedNotices { get; }
+
     void End(Guid id, DeliveryState state);
 
     /// <summary>Moves a message that failed or is unclear back to Pending. False if it is neither.</summary>
