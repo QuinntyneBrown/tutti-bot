@@ -61,6 +61,8 @@ for each application's address.
 | `src/tutti-bot-web/projects/components/src/lib/steps/step-item.html` | `removed` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |
 | `src/tutti-bot-web/projects/components/src/lib/steps/steps.spec.ts` | `d8015897bc45` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |
 | `src/tutti-bot-web/projects/components/src/lib/steps/steps.ts` | `5fdd1a3169f1` | Each component has its own folder with three files (AGENTS.md), so `StepItem` moved out of `steps` |
+| `src/tutti-bot-web/projects/components/src/lib/textarea/textarea.spec.ts` | `52e76cad4989` | The profile's mock shows an over-long text with its count (8,024 / 8,000), and the native `maxlength` cuts it off, so `limit` is shown by the counter only |
+| `src/tutti-bot-web/projects/components/src/lib/textarea/textarea.ts` | `08233d365507` | The profile's mock shows an over-long text with its count (8,024 / 8,000), and the native `maxlength` cuts it off, so `limit` is shown by the counter only |
 | `src/tutti-bot-web/projects/components/src/lib/top-bar/top-bar.spec.ts` | `f4179fea82c9` | Expects the label "Tutti Bot home". |
 | `src/tutti-bot-web/projects/components/src/lib/top-bar/top-bar.ts` | `e1fa700ad272` | Product name: the default home link label is "Tutti Bot home". |
 | `docs/design-system/README.md` | `2159d4a99a4c` | Catalogues the additions. |

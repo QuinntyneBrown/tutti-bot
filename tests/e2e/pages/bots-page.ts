@@ -27,6 +27,10 @@ export class BotsPage {
     return this.page.getByRole('region', { name });
   }
 
+  setUpLink(name: string): Locator {
+    return this.row(name).getByRole('link', { name: 'Set up' });
+  }
+
   chatLink(name: string): Locator {
     return this.page.getByRole('link', { name: `Chat with ${name}` });
   }

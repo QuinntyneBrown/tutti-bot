@@ -61,4 +61,15 @@ describe('Textarea', () => {
     expect(textarea.classList).toContain('textarea--mono');
     expect(textarea.disabled).toBe(true);
   });
+
+  it('counts against a limit without cutting the text off', async () => {
+    const fixture = TestBed.createComponent(Textarea);
+    fixture.componentRef.setInput('counter', true);
+    fixture.componentRef.setInput('limit', 5);
+    fixture.componentRef.setInput('value', '123456');
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.field__counter')?.textContent?.trim()).toBe('6 / 5');
+    expect(root.querySelector('textarea')?.hasAttribute('maxlength')).toBe(false);
+  });
 });

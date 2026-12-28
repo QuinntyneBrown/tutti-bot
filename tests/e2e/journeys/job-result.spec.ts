@@ -37,13 +37,13 @@ test('the result of a job lands in the chat that asked and is announced elsewher
 
   await tuttiBot.tutti('release');
 
-  await expect(shell.toasts).toContainText('Job succeeded');
-  await expect(shell.toasts).toContainText(
+  await expect(shell.toast('Job succeeded')).toContainText('Job succeeded');
+  await expect(shell.toast('Job succeeded')).toContainText(
     'Research: What does it cost? · posted to your chat with Scout',
   );
   await expect(bots.newBot).toBeFocused();
   await expectAccessible(page);
-  await shell.toasts.getByRole('button', { name: 'Open chat' }).click();
+  await shell.toast('Job succeeded').getByRole('button', { name: 'Open chat' }).click();
   await expect(chat.message('It costs 99 EUR today.')).toBeVisible();
 
   // In the chat itself a reply needs no notice.

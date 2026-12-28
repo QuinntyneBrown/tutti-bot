@@ -35,6 +35,8 @@ export class Textarea {
   readonly mono = input(false, { transform: booleanAttribute });
   readonly counter = input(false, { transform: booleanAttribute });
   readonly maxlength = input<number | undefined>(undefined);
+  /** The most that may be saved. Only the counter shows it, so nothing the user pastes is cut off unseen. */
+  readonly limit = input<number | undefined>(undefined);
   readonly placeholder = input('');
   readonly name = input('');
   readonly inputId = input<string | undefined>(undefined);
@@ -48,7 +50,7 @@ export class Textarea {
   protected readonly id = computed(() => this.inputId() ?? this.ownId);
   protected readonly counterId = `${this.ownId}-counter`;
   protected readonly count = computed(() => {
-    const max = this.maxlength();
+    const max = this.maxlength() ?? this.limit();
     const used = COUNT.format(this.value().length);
     return max === undefined ? used : `${used} / ${COUNT.format(max)}`;
   });

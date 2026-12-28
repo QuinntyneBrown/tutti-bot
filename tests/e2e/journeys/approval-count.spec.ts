@@ -26,8 +26,8 @@ test('a new request raises the count on the bots screen and announces it', async
   await tuttiBot.tutti('release');
 
   await expect(shell.approvalCount).toHaveAccessibleName('1 approval waiting');
-  await expect(shell.toasts).toContainText('Scout needs your approval');
-  await expect(shell.toasts).toContainText('Send an email: Renewal');
+  await expect(shell.toast('needs your approval')).toContainText('Scout needs your approval');
+  await expect(shell.toast('needs your approval')).toContainText('Send an email: Renewal');
   await expect(bots.newBot).toBeFocused();
   await expect(shell.link('Approvals 1 waiting')).toBeVisible();
   await expectAccessible(page);

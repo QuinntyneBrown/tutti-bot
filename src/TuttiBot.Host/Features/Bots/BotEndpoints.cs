@@ -1,6 +1,4 @@
 using TuttiBot.Application.Bots;
-using TuttiBot.Application.Changes;
-using TuttiBot.Domain.Bots;
 
 namespace TuttiBot.Host.Features.Bots;
 
@@ -11,12 +9,14 @@ public sealed class BotEndpoints : IEndpointModule
         routes.MapGet("/api/bots", (IBotStore bots) => bots.List().Select(BotView.Of));
         routes.MapGet("/api/bots/{id:guid}", (Guid id, IBotStore bots) =>
             bots.Find(id) is { } bot ? Results.Ok(BotView.Of(bot)) : Results.NotFound());
-        routes.MapPost("/api/bots", (NewBot request, IBotStore bots, ChangeFeed changes) =>
+        routes.MapPost("/api/bots", (NewBot request, BotService bots) =>
         {
-            var bot = Bot.Create(request.Name!, request.Purpose!);
-            bots.Add(bot);
-            changes.Publish("bots", bot.Id);
+            var bot = bots.Create(request.Name, request.Purpose);
             return Results.Created($"/api/bots/{bot.Id}", BotView.Of(bot));
         });
+        routes.MapPut("/api/bots/{id:guid}", (Guid id, BotEdit edit, BotService bots) =>
+            bots.Edit(id, edit.Name, edit.Purpose, edit.AgentsFile) is { } bot
+                ? Results.Ok(BotView.Of(bot))
+                : Results.NotFound());
     }
 }

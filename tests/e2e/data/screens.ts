@@ -1,7 +1,7 @@
 /** Every address of the application and the heading it opens with; `:botId` stands for a bot's ID. */
 export const screens: readonly (readonly [address: string, heading: string])[] = [
   ['/bots', 'Bots'],
-  ['/bots/:botId/profile', 'Bot profile'],
+  ['/bots/:botId/profile', 'Scout'],
   ['/bots/:botId/goals', 'Goals'],
   ['/bots/:botId/limits', 'Limits'],
   ['/bots/:botId/chat', 'Chat with Scout'],

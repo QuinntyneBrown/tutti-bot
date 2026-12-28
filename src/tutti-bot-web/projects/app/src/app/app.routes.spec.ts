@@ -2,7 +2,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 import { EventStream } from './core/events/event-stream';
@@ -14,7 +14,7 @@ describe('routes', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideRouter(routes),
+        provideRouter(routes, withComponentInputBinding()),
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: EventStream, useValue: new FakeEventStream() },
@@ -37,7 +37,7 @@ describe('routes', () => {
 
   it.each([
     ['/setup', 'Set up Tutti Bot'],
-    ['/bots/b1/profile', 'Bot profile'],
+    ['/bots/b1/profile', 'Bot'],
     ['/bots/b1/goals', 'Goals'],
     ['/bots/b1/limits', 'Limits'],
     ['/meetings', 'Meetings'],

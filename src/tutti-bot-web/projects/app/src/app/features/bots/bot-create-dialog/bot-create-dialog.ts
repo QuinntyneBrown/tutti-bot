@@ -1,5 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject, model, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  model,
+  output,
+  signal,
+} from '@angular/core';
 import {
   FormField as BoundField,
   form,
@@ -7,16 +15,17 @@ import {
   type ValidationError,
 } from '@angular/forms/signals';
 import {
-  Alert,
   Button,
   Dialog,
   DialogFooter,
   FormField,
+  InlineMessage,
   TextField,
   Textarea,
 } from '@tutti/components';
 import { firstValueFrom } from 'rxjs';
 import { HostConnection } from '../../../core/events/host-connection';
+import { type Bot } from '../bot';
 import { BotsApi } from '../bots-api';
 import { refusedFields } from '../../../shared/refused-fields';
 import { type NewBot } from '../new-bot';
@@ -27,7 +36,16 @@ const EMPTY: NewBot = { name: '', purpose: '' };
   selector: 'app-bot-create-dialog',
   templateUrl: './bot-create-dialog.html',
   styleUrl: './bot-create-dialog.scss',
-  imports: [Alert, BoundField, Button, Dialog, DialogFooter, FormField, TextField, Textarea],
+  imports: [
+    BoundField,
+    Button,
+    Dialog,
+    DialogFooter,
+    FormField,
+    InlineMessage,
+    TextField,
+    Textarea,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BotCreateDialog {
@@ -35,11 +53,14 @@ export class BotCreateDialog {
   protected readonly connection = inject(HostConnection);
 
   readonly open = model(false);
-  readonly created = output<void>();
+  readonly created = output<Bot>();
 
   private readonly bot = signal<NewBot>(EMPTY);
   protected readonly form = form(this.bot);
   protected readonly failed = signal(false);
+  protected readonly wrong = computed(
+    () => [this.form.name, this.form.purpose].filter((field) => field().errors().length > 0).length,
+  );
 
   /** The next opening starts empty. */
   protected close(): void {
@@ -51,13 +72,14 @@ export class BotCreateDialog {
   protected create(): void {
     this.failed.set(false);
     void submit(this.form, async () => {
+      let bot: Bot;
       try {
-        await firstValueFrom(this.api.create(this.bot()));
+        bot = await firstValueFrom(this.api.create(this.bot()));
       } catch (error) {
         return this.refused(error as HttpErrorResponse);
       }
       this.close();
-      this.created.emit();
+      this.created.emit(bot);
       return undefined;
     });
   }

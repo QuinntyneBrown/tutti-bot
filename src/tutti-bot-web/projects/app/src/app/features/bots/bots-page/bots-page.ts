@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {
   Alert,
   AlertActions,
@@ -8,11 +8,13 @@ import {
   Card,
   EmptyState,
   Skeleton,
+  ToastService,
 } from '@tutti/components';
 import { HostConnection } from '../../../core/events/host-connection';
 import { loadState } from '../../../shared/load-state';
 import { reloadOnChange } from '../../../shared/reload-on-change';
 import { BotCreateDialog } from '../bot-create-dialog/bot-create-dialog';
+import { type Bot } from '../bot';
 import { BotsApi } from '../bots-api';
 
 @Component({
@@ -33,6 +35,8 @@ import { BotsApi } from '../bots-api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BotsPage {
+  private readonly router = inject(Router);
+  private readonly toasts = inject(ToastService);
   protected readonly connection = inject(HostConnection);
   protected readonly bots = inject(BotsApi).list();
   protected readonly state = loadState(this.bots);
@@ -46,5 +50,16 @@ export class BotsPage {
 
   constructor() {
     reloadOnChange(this.bots, () => this.connection.revision('bots'));
+  }
+
+  protected created(bot: Bot): void {
+    this.bots.reload();
+    this.toasts.show({
+      tone: 'success',
+      title: `${bot.name} is ready`,
+      text: 'Default policy and limits applied.',
+      action: 'Add goals',
+      onAction: () => void this.router.navigate(['/bots', bot.id, 'goals']),
+    });
   }
 }

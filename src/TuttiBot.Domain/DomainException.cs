@@ -1,7 +1,11 @@
 namespace TuttiBot.Domain;
 
-/// <summary>A value or a state change that the rules of the product refuse.</summary>
-public sealed class DomainException(string field, string message) : Exception(message)
+/// <summary>Values or a state change that the rules of the product refuse, with the fix for each field.</summary>
+public sealed class DomainException(IReadOnlyDictionary<string, string> errors) : Exception(errors.Values.First())
 {
-    public string Field { get; } = field;
+    public DomainException(string field, string message) : this(new Dictionary<string, string> { [field] = message })
+    {
+    }
+
+    public IReadOnlyDictionary<string, string> Errors { get; } = errors;
 }

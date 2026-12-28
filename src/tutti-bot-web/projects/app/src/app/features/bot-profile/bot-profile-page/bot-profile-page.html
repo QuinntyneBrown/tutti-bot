@@ -1,5 +1,10 @@
-<h1>Bot profile</h1>
-<tutti-empty-state
-  heading="Not built yet"
-  text="The bot's name, purpose and standing instructions will be here."
-/>
+<app-bot-setup
+  current="profile"
+  [botId]="botId()"
+  [bot]="bot"
+  [subtitle]="bot.hasValue() ? bot.value().status : ''"
+>
+  @if (bot.hasValue()) {
+    <app-bot-form [bot]="bot.value()" (saved)="bot.reload()" />
+  }
+</app-bot-setup>

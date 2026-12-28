@@ -39,6 +39,10 @@ export class ShellPage {
     return this.page.locator(`app-system-banners [data-kind="${kind}"]`);
   }
 
+  toast(title: string): Locator {
+    return this.toasts.filter({ hasText: title });
+  }
+
   banner(text: string): Locator {
     return this.page.getByRole('alert').filter({ hasText: text });
   }

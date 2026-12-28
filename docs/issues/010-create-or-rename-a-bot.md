@@ -1,6 +1,6 @@
 # 010 Create or rename a bot
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ Name a bot, say what it is for, rename later.
 
 ## Acceptance criteria
 
-- [ ] [097 Edit a bot's name, purpose and agents file](097-edit-a-bots-name-purpose-and-agents-file.md)
+- [x] [097 Edit a bot's name, purpose and agents file](097-edit-a-bots-name-purpose-and-agents-file.md)
 
 ## Notes
 

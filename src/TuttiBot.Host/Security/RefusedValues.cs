@@ -13,7 +13,7 @@ public sealed class RefusedValues(RequestDelegate next)
         }
         catch (DomainException refused)
         {
-            var errors = new Dictionary<string, string[]> { [refused.Field] = [refused.Message] };
+            var errors = refused.Errors.ToDictionary(field => field.Key, field => new[] { field.Value });
             await Results.ValidationProblem(errors).ExecuteAsync(context);
         }
         catch (BadHttpRequestException bad)

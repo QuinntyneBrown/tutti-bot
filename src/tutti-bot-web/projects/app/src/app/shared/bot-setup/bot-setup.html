@@ -1,0 +1,41 @@
+<header class="bot-setup__header">
+  <div class="bot-setup__heading">
+    <h1>{{ bot().hasValue() ? bot().value()?.name : 'Bot' }}</h1>
+    @if (subtitle()) {
+      <p class="page-subtitle">{{ subtitle() }}</p>
+    }
+  </div>
+  <ng-content select="[botSetupActions]" />
+</header>
+@if (state() !== 'missing') {
+  <tutti-tabs
+    label="Bot setup"
+    [tabs]="tabs"
+    [selected]="current()"
+    (selectedChange)="open($event)"
+  />
+}
+@switch (state()) {
+  @case ('content') {
+    <ng-content />
+  }
+  @case ('missing') {
+    <tutti-empty-state heading="There’s no bot here" text="It may have been deleted. Error 404.">
+      <a tutti-button variant="primary" routerLink="/bots">All bots</a>
+    </tutti-empty-state>
+  }
+  @case ('failed') {
+    <tutti-inline-message tone="danger" lead="This bot didn’t load.">
+      The host returned an error. Nothing was changed.
+    </tutti-inline-message>
+    <div>
+      <button tutti-button variant="primary" (click)="bot().reload()">Try again</button>
+    </div>
+  }
+  @default {
+    <section tutti-card role="status" aria-label="Loading this bot" aria-busy="true">
+      <tutti-skeleton shape="title" width="w-2-3" />
+      <tutti-skeleton width="fill" />
+    </section>
+  }
+}

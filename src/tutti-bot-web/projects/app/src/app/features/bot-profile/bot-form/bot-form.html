@@ -1,0 +1,50 @@
+@let saving = form().submitting();
+<form tutti-form (submit)="save()">
+  @if (failed()) {
+    <tutti-inline-message tone="danger" lead="Not saved.">
+      Your text is still here. Try again.
+    </tutti-inline-message>
+  } @else if (wrong(); as count) {
+    <tutti-inline-message
+      tone="danger"
+      [lead]="count === 1 ? 'Fix 1 field.' : 'Fix ' + count + ' fields.'"
+    >
+      Nothing was saved.
+    </tutti-inline-message>
+  }
+  <section tutti-card heading="Name and purpose" [headingLevel]="2">
+    <div class="bot-form__fields">
+      <tutti-form-field
+        label="Name"
+        help="1 to 60 characters."
+        [error]="form.name().errors()[0]?.message ?? ''"
+      >
+        <tutti-text-field [formField]="form.name" />
+      </tutti-form-field>
+      <tutti-form-field label="Purpose" [error]="form.purpose().errors()[0]?.message ?? ''">
+        <tutti-textarea [formField]="form.purpose" [rows]="4" [limit]="2000" counter />
+      </tutti-form-field>
+    </div>
+  </section>
+  <section tutti-card heading="Agents file" [headingLevel]="2">
+    <tutti-form-field
+      label="Standing instructions (Markdown)"
+      help="Only you can change this. Nothing a bot reads can."
+      [error]="form.agentsFile().errors()[0]?.message ?? ''"
+    >
+      <tutti-textarea [formField]="form.agentsFile" [rows]="10" [limit]="8000" counter />
+    </tutti-form-field>
+  </section>
+  <tutti-form-actions>
+    <button tutti-button variant="ghost" type="button" (click)="discard()">Discard changes</button>
+    <button
+      tutti-button
+      variant="primary"
+      type="submit"
+      [attr.aria-busy]="saving || null"
+      [disabled]="!connection.reachable()"
+    >
+      {{ saving ? 'Saving…' : 'Save' }}
+    </button>
+  </tutti-form-actions>
+</form>

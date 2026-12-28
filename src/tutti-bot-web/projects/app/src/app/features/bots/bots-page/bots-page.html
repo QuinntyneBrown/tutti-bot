@@ -66,4 +66,4 @@
   }
 }
 
-<app-bot-create-dialog [(open)]="creating" (created)="bots.reload()" />
+<app-bot-create-dialog [(open)]="creating" (created)="created($event)" />

@@ -14,20 +14,29 @@ public sealed class SqliteBotStore(Database database) : IBotStore
 
     public Bot? Find(Guid id) => database.Query(Columns + " WHERE id = $id", Read, ("$id", id)).SingleOrDefault();
 
-    public void Add(Bot bot)
+    public void Add(Bot bot) => Save(
+        "INSERT INTO bots (id, name, name_key, purpose, agents_file, status, steps_per_wake_up, daily_calls, heartbeat_minutes) "
+        + "VALUES ($id, $name, $key, $purpose, $agents, $status, $steps, $calls, $heartbeat)",
+        bot,
+        ("$status", bot.Status), ("$steps", bot.Limits.StepsPerWakeUp), ("$calls", bot.Limits.DailyCalls),
+        ("$heartbeat", bot.Limits.HeartbeatMinutes));
+
+    public void Update(Bot bot) => Save(
+        "UPDATE bots SET name = $name, name_key = $key, purpose = $purpose, agents_file = $agents WHERE id = $id", bot);
+
+    private void Save(string sql, Bot bot, params (string, object?)[] more)
     {
         try
         {
-            database.Execute(
-                "INSERT INTO bots (id, name, name_key, purpose, agents_file, status, steps_per_wake_up, daily_calls, heartbeat_minutes) "
-                + "VALUES ($id, $name, $key, $purpose, $agents, $status, $steps, $calls, $heartbeat)",
+            database.Execute(sql,
+            [
                 ("$id", bot.Id), ("$name", bot.Name), ("$key", bot.Name.ToUpperInvariant()), ("$purpose", bot.Purpose),
-                ("$agents", bot.AgentsFile), ("$status", bot.Status), ("$steps", bot.Limits.StepsPerWakeUp),
-                ("$calls", bot.Limits.DailyCalls), ("$heartbeat", bot.Limits.HeartbeatMinutes));
+                ("$agents", bot.AgentsFile), .. more,
+            ]);
         }
         catch (SqliteException refused) when (refused.SqliteExtendedErrorCode == 2067)
         {
-            throw new DomainException("name", "Another bot has that name.");
+            throw new DomainException("name", "A bot already has that name. Choose another name.");
         }
     }
 

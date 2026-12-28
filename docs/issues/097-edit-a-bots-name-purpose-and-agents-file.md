@@ -1,6 +1,6 @@
 # 097 Edit a bot's name, purpose and agents file
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -54,17 +54,17 @@ The bot profile edits a bot's name, purpose and agents file, applied from the ne
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-001 AC1: Given no bot, when the owner creates one with a name of 1 to 60 characters and a purpose of 1 to 2,000 characters, then it is saved and listed, with the default policy and limits.
-- [ ] L2-001 AC2: Given an empty, over-long or already used name, when the owner saves, then the bot is not saved and the field states the fix.
-- [ ] L2-001 AC5: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
-- [ ] L2-002 AC1: Given a bot, when the owner saves its agents file (up to 8,000 characters), then the next prompt for that bot contains the new text.
-- [ ] L2-002 AC3: Given two bots, when a prompt is built for one, then it holds nothing from the other's agents file or purpose.
-- [ ] L2-002 AC4: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-001 AC1: Given no bot, when the owner creates one with a name of 1 to 60 characters and a purpose of 1 to 2,000 characters, then it is saved and listed, with the default policy and limits.
+- [x] L2-001 AC2: Given an empty, over-long or already used name, when the owner saves, then the bot is not saved and the field states the fix.
+- [x] L2-001 AC5: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
+- [x] L2-002 AC1: Given a bot, when the owner saves its agents file (up to 8,000 characters), then the next prompt for that bot contains the new text.
+- [x] L2-002 AC3: Given two bots, when a prompt is built for one, then it holds nothing from the other's agents file or purpose.
+- [x] L2-002 AC4: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 51 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

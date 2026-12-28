@@ -1,7 +1,16 @@
 <tutti-dialog heading="New bot" [open]="open()" [busy]="form().submitting()" (closed)="close()">
   <div class="bot-form">
     @if (failed()) {
-      <tutti-alert tone="danger">The bot wasn’t created. Try again.</tutti-alert>
+      <tutti-inline-message tone="danger" lead="The bot wasn’t created.">
+        The host couldn’t save it. Your text is still here; try again.
+      </tutti-inline-message>
+    } @else if (wrong(); as count) {
+      <tutti-inline-message
+        tone="danger"
+        [lead]="count === 1 ? 'Fix 1 field.' : 'Fix ' + count + ' fields.'"
+      >
+        The bot isn’t saved yet.
+      </tutti-inline-message>
     }
     <tutti-form-field
       label="Name"
@@ -11,7 +20,7 @@
       <tutti-text-field [formField]="form.name" />
     </tutti-form-field>
     <tutti-form-field label="Purpose" [error]="form.purpose().errors()[0]?.message ?? ''">
-      <tutti-textarea [formField]="form.purpose" [rows]="4" [maxlength]="2000" counter />
+      <tutti-textarea [formField]="form.purpose" [rows]="4" [limit]="2000" counter />
     </tutti-form-field>
     <p class="bot-form__note">
       The new bot starts with the default policy and limits. You can change both afterwards.
