@@ -68,14 +68,5 @@ public sealed class ApprovalService(
         return new(now.State == ApprovalState.Declined, now.State == ApprovalState.Superseded ? approvals.PendingFor(now.ActionId) ?? now : now);
     }
 
-    /// <summary>Takes up approved actions that a stop left unfinished.</summary>
-    public void Resume()
-    {
-        foreach (var action in approvals.ApprovedAndRunning())
-        {
-            gate.Resume(action);
-        }
-    }
-
     private void Changed(ApprovalRequest request) => changes.Publish("approvals", request.BotId);
 }

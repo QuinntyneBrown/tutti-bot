@@ -8,7 +8,7 @@ public sealed class RecoveryModule : IServiceModule
     {
         services.AddSingleton<RecoveryService>();
         services.AddSingleton<IRecoveryStep, ExpiredApprovalsStep>();
-        services.AddSingleton<IRecoveryStep, ApprovedActionsStep>();
+        services.AddSingleton<IRecoveryStep, RunningActionsStep>();
         services.AddSingleton<IRecoveryStep, WakeUpsStep>();
     }
 }

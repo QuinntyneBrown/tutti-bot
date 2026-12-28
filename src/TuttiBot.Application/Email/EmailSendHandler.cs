@@ -11,7 +11,12 @@ public sealed class EmailSendHandler(EmailAccount account, IActionFiles files, O
 {
     public string Kind => EmailSendKind.Name;
 
-    public void Execute(BotAction action) => outside.Do(action, "The email", cancellation => SendAsync(action, cancellation));
+    public string What => "The email";
+
+    /// <summary>One whose attempt began is never sent again, whoever asks.</summary>
+    public bool SafeToRepeat => true;
+
+    public void Execute(BotAction action) => outside.Do(action, What, cancellation => SendAsync(action, cancellation));
 
     private async Task SendAsync(BotAction action, CancellationToken cancellation)
     {

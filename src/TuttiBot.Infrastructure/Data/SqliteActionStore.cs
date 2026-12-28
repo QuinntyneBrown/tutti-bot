@@ -17,6 +17,8 @@ public sealed class SqliteActionStore(Database database, TimeProvider clock) : I
         Columns + " WHERE wake_up_id = $wake AND state IN ('Proposed', 'Running') ORDER BY step, ordinal", Read,
         ("$wake", wakeUpId));
 
+    public IReadOnlyList<BotAction> Running() => database.QueryReadable("actions", Columns + " WHERE state = 'Running' ORDER BY rowid", Read);
+
     // Compare and set.
     public bool TryTransition(Guid actionId, ActionState from, ActionState to) => BotAction.Allows(from, to) && database.Execute(
         "UPDATE actions SET state = $to, ended_at = $ended WHERE id = $id AND state = $from", ("$id", actionId), ("$from", from), ("$to", to),

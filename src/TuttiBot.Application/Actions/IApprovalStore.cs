@@ -18,9 +18,6 @@ public interface IApprovalStore
     /// <summary>The content the owner approved for the action, or null.</summary>
     ActionContent? Approved(Guid actionId);
 
-    /// <summary>Actions that were approved and have not ended.</summary>
-    IReadOnlyList<BotAction> ApprovedAndRunning();
-
     /// <summary>Moves a Proposed action to Waiting with its request.</summary>
     void Ask(ApprovalRequest request);
 

@@ -1,51 +1,87 @@
 using System.Threading.Channels;
+using Microsoft.Extensions.Logging;
 using TuttiBot.Application.Changes;
-using TuttiBot.Application.Chat;
 using TuttiBot.Domain.Actions;
+using TuttiBot.Domain.Chat;
 
 namespace TuttiBot.Application.Actions;
 
-/// <summary>Carries out what leaves the computer, one after the other and each at most once.</summary>
-public sealed class OutsideActions(IActionStore actions, HostVoice voice, ChangeFeed changes, TimeProvider clock)
+/// <summary>Carries out what leaves the computer, one after the other and each at most once (L2-038).</summary>
+public sealed partial class OutsideActions(
+    IOutsideAttemptStore attempts, ChangeFeed changes, ICrashPoint crash, TimeProvider clock, ILogger<OutsideActions> logger)
 {
     private static readonly TimeSpan Limit = TimeSpan.FromSeconds(60);
     private readonly Channel<(BotAction Action, string What, Func<CancellationToken, Task> Effect)> waiting =
         Channel.CreateUnbounded<(BotAction, string, Func<CancellationToken, Task>)>();
 
-    /// <param name="what">What it is called where the owner reads of it, such as "The email".</param>
+    /// <param name="what">What is sent, where the owner reads of it, such as "The email".</param>
     public void Do(BotAction action, string what, Func<CancellationToken, Task> effect) => waiting.Writer.TryWrite((action, what, effect));
 
     public async Task RunAsync(CancellationToken stopping)
     {
         await foreach (var (action, what, effect) in waiting.Reader.ReadAllAsync(stopping))
         {
-            using var limit = new CancellationTokenSource(Limit, clock);
-            using var either = CancellationTokenSource.CreateLinkedTokenSource(limit.Token, stopping);
             try
             {
-                await effect(either.Token);
-                End(action, ActionState.Done, null);
+                crash.Reach("before-outside-action");
+                if (attempts.TryBegin(action))
+                {
+                    await AttemptAsync(action, what, effect, stopping);
+                }
             }
-            catch (OutsideException failure)
+            catch (Exception failure)
             {
-                End(action, ActionState.Failed, failure.Unclear
-                    ? $"{what} may or may not have been sent. {failure.Message} It isn’t sent again by itself."
-                    : $"{what} was not sent. {failure.Message}");
-            }
-            catch (Exception) when (!stopping.IsCancellationRequested)
-            {
-                End(action, ActionState.Failed, $"{what} may or may not have been sent. It isn’t sent again by itself.");
+                // What is saved says how far it came, and the next start goes by that.
+                LogFailed(logger, failure, action.Id);
             }
         }
     }
 
-    private void End(BotAction action, ActionState state, string? say)
+    /// <summary>Nobody knows whether it happened.</summary>
+    public void EndUnclear(BotAction action, string what) => End(
+        action, OutsideOutcome.Unclear, $"{what} may or may not have been sent, so its outcome is unclear. It won’t be sent again by itself.");
+
+    private async Task AttemptAsync(BotAction action, string what, Func<CancellationToken, Task> effect, CancellationToken stopping)
     {
-        if (actions.TryTransition(action.Id, ActionState.Running, state) && say is not null)
+        crash.Reach("during-outside-action");
+        using var limit = new CancellationTokenSource(Limit, clock);
+        using var either = CancellationTokenSource.CreateLinkedTokenSource(limit.Token, stopping);
+        try
         {
-            voice.Say(action.BotId, say);
+            await effect(either.Token);
+        }
+        catch (OutsideException failure) when (!failure.Unclear)
+        {
+            if (stopping.IsCancellationRequested)
+            {
+                // The stop came before anything was handed over, so the next start sends it.
+                attempts.Forget(action.Id);
+                return;
+            }
+
+            End(action, OutsideOutcome.NotDone, $"{what} was not sent. {failure.Message}");
+            return;
+        }
+        catch (Exception)
+        {
+            EndUnclear(action, what);
+            return;
         }
 
-        changes.Publish("work", action.BotId);
+        crash.Reach("after-outside-action");
+        End(action, OutsideOutcome.Done, null);
     }
+
+    private void End(BotAction action, OutsideOutcome outcome, string? say)
+    {
+        var message = say is null ? null : new Message(Guid.NewGuid(), action.BotId, Sender.Host, MessageChannel.Ui, say, clock.GetUtcNow());
+        if (attempts.End(action.Id, outcome, message))
+        {
+            changes.Publish("work", action.BotId);
+            changes.Publish("messages", action.BotId);
+        }
+    }
+
+    [LoggerMessage(1, LogLevel.Error, "Outside action {ActionId} stopped part-way")]
+    private static partial void LogFailed(ILogger logger, Exception failure, Guid actionId);
 }

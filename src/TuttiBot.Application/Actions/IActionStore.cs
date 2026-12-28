@@ -11,6 +11,9 @@ public interface IActionStore
     /// <summary>Proposed and Running actions, in order.</summary>
     IReadOnlyList<BotAction> Unfinished(Guid wakeUpId);
 
+    /// <summary>Running actions of every bot, in order.</summary>
+    IReadOnlyList<BotAction> Running();
+
     /// <summary>False, changing nothing, if not allowed or no longer <paramref name="from"/>.</summary>
     bool TryTransition(Guid actionId, ActionState from, ActionState to);
 

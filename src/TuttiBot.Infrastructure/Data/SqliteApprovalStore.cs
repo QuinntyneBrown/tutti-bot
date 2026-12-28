@@ -25,11 +25,6 @@ public sealed class SqliteApprovalStore(Database database, TimeProvider clock) :
     public ActionContent? Approved(Guid actionId) => database.Query(
         Columns + " WHERE p.action_id = $action AND p.state = 'Approved'", Read, ("$action", actionId)).SingleOrDefault()?.Content;
 
-    public IReadOnlyList<BotAction> ApprovedAndRunning() => database.QueryReadable(
-        "actions",
-        SqliteActionStore.Columns + " WHERE state = 'Running' AND id IN (SELECT action_id FROM approvals WHERE state = 'Approved') "
-        + "ORDER BY rowid", SqliteActionStore.Read);
-
     public void Ask(ApprovalRequest request) => database.InTransaction(connection =>
     {
         if (connection.Execute(

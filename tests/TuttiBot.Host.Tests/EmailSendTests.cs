@@ -5,14 +5,12 @@ using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
 using MimeKit;
 using TuttiBot.Infrastructure.Data;
-using TuttiBot.Infrastructure.Email;
 using TuttiBot.Testing;
 
 namespace TuttiBot.Host.Tests;
 
 public sealed class EmailSendTests : HostTest
 {
-    private const string Password = "synthetic-mail-password";
     private const string Body = "Hello,\r\n\r\nPlease renew it at £412.60. 🎯\r\n.\r\nThank you";
     private readonly byte[] quote = RandomNumberGenerator.GetBytes(5000);
 
@@ -21,7 +19,7 @@ public sealed class EmailSendTests : HostTest
     public async Task The_sent_message_equals_the_approved_content()
     {
         await using var smtp = await FakeSmtpProcess.StartAsync();
-        await using var host = await StartAsync(smtp, smtp.Port);
+        await using var host = await StartAsync(smtp);
         var bot = await host.CreateBotAsync();
         var file = Watched(host, bot, "quote ü.pdf");
         // Research text never holds the sign of an address, so the host turns "(at)" back.
@@ -48,7 +46,7 @@ public sealed class EmailSendTests : HostTest
         Assert.Equal(quote, bytes.ToArray());
 
         var jobs = (await Tutti.JobsAsync()).GetRawText();
-        Assert.DoesNotContain(Password, jobs);
+        Assert.DoesNotContain(MailHost.Password, jobs);
         Assert.All((await Tutti.JobsAsync()).EnumerateArray(), job =>
             Assert.Contains("think", job.GetProperty("draft").GetProperty("title").GetString()));
     }
@@ -65,7 +63,7 @@ public sealed class EmailSendTests : HostTest
     [InlineData("a@shop.example", "Hello", "large")]
     public async Task An_email_that_does_not_fit_is_never_asked(string to, string subject, string? attached)
     {
-        await using var host = await StartAsync(null, 587);
+        await using var host = await StartAsync();
         var bot = await host.CreateBotAsync();
         var watched = Watched(host, bot, "quote.pdf");
         var secret = Path.Combine(Folder.Path, "synthetic-secret.txt");
@@ -97,7 +95,8 @@ public sealed class EmailSendTests : HostTest
         await using var smtp = await FakeSmtpProcess.StartAsync();
         var closed = await FakeSmtpProcess.StartAsync();
         await closed.DisposeAsync();
-        await using var host = await StartAsync(smtp, closed.Port);
+        await using var host = await StartAsync(smtp);
+        await MailHost.SaveAsync(host, closed.Port);
         var bot = await host.CreateBotAsync();
         var email = new { to = "a@shop.example", subject = "Hello", body = "Hello" };
 
@@ -106,30 +105,13 @@ public sealed class EmailSendTests : HostTest
         await Poll.UntilAsync(() => State(host) == "Failed");
         await Poll.UntilAsync(() => Rows(host, "SELECT text FROM messages WHERE sender = 'Host'").Any(text =>
             text == "The email was not sent. localhost didn’t answer. Check the server name and port."));
-        await SaveAsync(host, smtp.Port);
+        await MailHost.SaveAsync(host, smtp.Port);
         await ApproveAsync(host, await ProposeAsync(host, bot, email));
         await Poll.UntilAsync(() => State(host) == "Done");
         Assert.Single(await smtp.MessagesAsync());
     }
 
-    private async Task<RunningHost> StartAsync(FakeSmtpProcess? smtp, int port)
-    {
-        var roots = new MailRoots();
-        if (smtp is not null)
-        {
-            roots.Extra.Add(smtp.Certificate);
-        }
-
-        var settings = new HostSettings { DataFolder = Path.Combine(Folder.Path, "data"), Port = 0, PollInterval = TimeSpan.FromMilliseconds(50) };
-        var host = await TestHosting.StartAsync(settings, Tutti.Url, Tutti.Token, replace: services => services.AddSingleton(roots));
-        await host.SignInAsync();
-        await SaveAsync(host, port);
-        return host;
-    }
-
-    private static async Task SaveAsync(RunningHost host, int port) => (await host.Client.PutAsJsonAsync(
-        "/api/settings/email",
-        new { server = "localhost", port, user = "bot@example.com", password = Password, ownerAddress = "ana@example.com" })).EnsureSuccessStatusCode();
+    private Task<RunningHost> StartAsync(FakeSmtpProcess? smtp = null) => MailHost.StartAsync(Path.Combine(Folder.Path, "data"), Tutti, smtp);
 
     /// <summary>A file in a folder that the bot watches.</summary>
     private string Watched(RunningHost host, Guid bot, string name)

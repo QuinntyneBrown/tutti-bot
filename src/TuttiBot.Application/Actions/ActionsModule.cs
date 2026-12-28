@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using TuttiBot.Application.Recovery;
 
 namespace TuttiBot.Application.Actions;
 
@@ -12,5 +13,6 @@ public sealed class ActionsModule : IServiceModule
         services.AddSingleton<ActionGate>();
         services.AddSingleton<ApprovalDrafter>();
         services.AddSingleton<ApprovalService>();
+        services.AddSingleton<IRecoveryStep, UnclearRecoveryStep>();
     }
 }

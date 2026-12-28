@@ -18,10 +18,11 @@ public sealed class FakeSmtpProcess : IAsyncDisposable
 
     /// <param name="security">How TLS is offered: <c>tls</c>, <c>starttls</c> or <c>none</c>.</param>
     /// <param name="name">The name its certificate is made for.</param>
-    public static async Task<FakeSmtpProcess> StartAsync(string security = "starttls", string name = "localhost")
+    /// <param name="silent">It keeps each message and never says so.</param>
+    public static async Task<FakeSmtpProcess> StartAsync(string security = "starttls", string name = "localhost", bool silent = false)
     {
         var script = Path.Combine(Repository.Root, "tests", "fakes", "run-fake-smtp.mjs");
-        var process = Process.Start(new ProcessStartInfo("node", [script, JsonSerializer.Serialize(new { security, name })])
+        var process = Process.Start(new ProcessStartInfo("node", [script, JsonSerializer.Serialize(new { security, name, silent })])
         {
             RedirectStandardInput = true,
             RedirectStandardOutput = true,

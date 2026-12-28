@@ -9,8 +9,9 @@ import { generate } from 'selfsigned';
  * @param {'tls'|'starttls'|'none'} [options.security] how TLS is offered
  * @param {string} [options.name] the name its certificate is made for
  * @param {boolean} [options.stall] accept the connection and never answer
+ * @param {boolean} [options.silent] keep each message and never say so
  */
-export async function startFakeSmtp({ security = 'tls', stall = false, name = 'localhost' } = {}) {
+export async function startFakeSmtp({ security = 'tls', stall = false, silent = false, name = 'localhost' } = {}) {
   const pem = await generate([{ name: 'commonName', value: name }], {
     keySize: 2048,
     algorithm: 'sha256',
@@ -119,7 +120,7 @@ export async function startFakeSmtp({ security = 'tls', stall = false, name = 'l
           messages.push({ ...mail, user, data: data.join('\r\n') });
           data = null;
           mail = { from: null, to: [] };
-          reply('250 Queued');
+          if (!silent) reply('250 Queued');
         }
       }
     }

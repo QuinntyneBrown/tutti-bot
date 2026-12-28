@@ -39,6 +39,8 @@ limit of 60 s, then commits the result. A timeout, a lost connection after the m
 restart with an open row gives `Failed` with outcome unclear. An error before anything was handed over, such
 as a refused connection, gives `Failed` with its reason. Neither is retried by the host.
 
+A stop before anything was handed over takes the attempt back, and the next start makes it (proposed by an agent).
+
 **Try again.** `POST /api/actions/{id}/retry` creates a new action with the same values, which goes through
 the gate. For outside kinds that always makes a new approval request, even if the bot's override says run.
 

@@ -18,8 +18,6 @@ internal sealed class ListedApprovals(IActionStore actions) : IApprovalStore, IA
 
     public ActionContent? Approved(Guid actionId) => null;
 
-    public IReadOnlyList<BotAction> ApprovedAndRunning() => [];
-
     public IReadOnlyList<ActionFile> Of(Guid actionId) => [];
 
     public void Ask(ApprovalRequest request)
