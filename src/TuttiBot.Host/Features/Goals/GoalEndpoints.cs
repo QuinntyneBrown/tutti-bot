@@ -1,3 +1,5 @@
+using System.Text.Json;
+using TuttiBot.Application.Actions;
 using TuttiBot.Application.Goals;
 
 namespace TuttiBot.Host.Features.Goals;
@@ -6,10 +8,15 @@ public sealed class GoalEndpoints : IEndpointModule
 {
     public void MapEndpoints(IEndpointRouteBuilder routes)
     {
-        routes.MapGet("/api/bots/{botId:guid}/goals", (Guid botId, IGoalStore goals) =>
+        routes.MapGet("/api/bots/{botId:guid}/goals", (Guid botId, IGoalStore goals, IApprovalStore approvals) =>
         {
             var notes = goals.Notes(botId, 1);
-            return goals.List(botId).Select(goal => GoalView.Of(goal, notes));
+            var asked = approvals.Pending().Where(request => request.BotId == botId && request.Content.Kind == GoalChangeKind.Name).ToList();
+            return goals.List(botId).Select(goal => GoalView.Of(goal, notes) with
+            {
+                ChangeWaiting = asked.Find(request => JsonSerializer.Deserialize<JsonElement>(request.Content.Values)
+                    .GetProperty("goalId").GetGuid() == goal.Id)?.Id,
+            });
         });
         routes.MapPost("/api/bots/{botId:guid}/goals", (Guid botId, GoalFields fields, GoalService goals) =>
             goals.Add(botId, fields.Title, fields.Description, fields.Status, fields.FollowUpOn) is { } goal

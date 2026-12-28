@@ -11,6 +11,14 @@
   @let shown = state();
   @switch (shown.kind) {
     @case ('content') {
+      @for (goal of shown.value; track goal.id) {
+        @if (goal.changeWaiting; as request) {
+          <tutti-banner tone="warning" action="Review" (acted)="review(request)">
+            {{ bot.hasValue() ? bot.value().name : 'The bot' }} wants to change “{{ goal.title }}”.
+            The goal stays as it is until you approve.
+          </tutti-banner>
+        }
+      }
       <section tutti-card flush>
         <ul tutti-list aria-label="Goals">
           @for (goal of shown.value; track goal.id) {

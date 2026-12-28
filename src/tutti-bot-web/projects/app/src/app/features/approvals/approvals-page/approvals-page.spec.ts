@@ -20,6 +20,7 @@ const REQUEST: Approval = {
     copies: ['b', 'c'],
     price: { amount: 5 },
   },
+  current: null,
   files: [{ name: 'quote.pdf', size: 184_000 }],
   digest: 'd1',
   state: 'Pending',
@@ -70,7 +71,14 @@ describe('ApprovalsPage', () => {
   it('shows the request in the address, else the first', async () => {
     await answer([
       REQUEST,
-      { ...REQUEST, id: 'r2', kind: 'future.kind', title: 'future.kind', values: {}, untrusted: true },
+      {
+        ...REQUEST,
+        id: 'r2',
+        kind: 'future.kind',
+        title: 'future.kind',
+        values: {},
+        untrusted: true,
+      },
     ]);
     expect(page.querySelector('h2')?.textContent).toBe('Send an email: Renewal');
 

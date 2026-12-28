@@ -9,6 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import {
+  Banner,
   Button,
   Card,
   EmptyState,
@@ -20,6 +21,7 @@ import {
   ToastService,
   type InlineStatusTone,
 } from '@tutti/components';
+import { Router } from '@angular/router';
 import { HostConnection } from '../../../core/events/host-connection';
 import { BotSetup } from '../../../shared/bot-setup/bot-setup';
 import { loadState } from '../../../shared/load-state';
@@ -43,6 +45,7 @@ const TONES: Readonly<Record<GoalStatus, InlineStatusTone>> = {
   templateUrl: './goals-page.html',
   styleUrl: './goals-page.scss',
   imports: [
+    Banner,
     BotSetup,
     Button,
     Card,
@@ -58,6 +61,7 @@ const TONES: Readonly<Record<GoalStatus, InlineStatusTone>> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GoalsPage {
+  private readonly router = inject(Router);
   private readonly toasts = inject(ToastService);
   private readonly locale = inject(LOCALE_ID);
   protected readonly connection = inject(HostConnection);
@@ -82,6 +86,7 @@ export class GoalsPage {
   constructor() {
     reloadOnChange(this.bot, () => this.connection.revision('bots'));
     reloadOnChange(this.goals, () => this.connection.revision('bots'));
+    reloadOnChange(this.goals, () => this.connection.revision('approvals'));
   }
 
   /** The bot's newest note stands for the description, which the dialog still shows. */
@@ -91,6 +96,10 @@ export class GoalsPage {
       ? `follow up ${formatDate(followUpOn, 'd MMM y', this.locale)}`
       : '';
     return [description, followUp].filter(Boolean).join(' · ');
+  }
+
+  protected review(request: string): void {
+    void this.router.navigate(['/approvals', request]);
   }
 
   protected edit(goal: Goal | null): void {

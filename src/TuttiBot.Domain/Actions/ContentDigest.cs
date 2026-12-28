@@ -18,6 +18,11 @@ public static class ContentDigest
             ["kind"] = content.Kind,
             ["values"] = Ordered(JsonNode.Parse(content.Values)),
         };
+        if (content.Current is not null)
+        {
+            canonical["current"] = Ordered(JsonNode.Parse(content.Current));
+        }
+
         return Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(canonical.ToJsonString())));
     }
 

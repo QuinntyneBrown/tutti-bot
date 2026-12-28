@@ -31,7 +31,7 @@ public sealed class GoalService(IGoalStore goals, IBotStore bots, ChangeFeed cha
     public Goal? Edit(
         Guid botId, Guid goalId, string? title, string? description, GoalStatus status, DateOnly? followUpOn, int? place)
     {
-        if (bots.Find(botId) is not { } bot || goals.List(botId).FirstOrDefault(goal => goal.Id == goalId) is not { } goal)
+        if (bots.Find(botId) is not { } bot || goals.Find(botId, goalId) is not { } goal)
         {
             return null;
         }

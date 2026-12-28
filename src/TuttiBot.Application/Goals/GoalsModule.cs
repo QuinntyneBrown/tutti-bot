@@ -12,5 +12,8 @@ public sealed class GoalsModule : IServiceModule
         services.AddSingleton<IPromptSection, GoalsSection>();
         services.AddSingleton<IActionKind, GoalProgressKind>();
         services.AddSingleton<IActionHandler, GoalProgressHandler>();
+        services.AddSingleton<IActionKind, GoalChangeKind>();
+        services.AddSingleton<IActionTarget, GoalChangeTarget>();
+        services.AddSingleton<IActionHandler, GoalChangeHandler>();
     }
 }

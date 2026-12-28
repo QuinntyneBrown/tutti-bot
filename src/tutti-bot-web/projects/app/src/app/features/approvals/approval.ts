@@ -10,6 +10,8 @@ export interface Approval {
   readonly title: string;
   readonly reason: string;
   readonly values: Readonly<Record<string, unknown>>;
+  /** What the action would change, as it is now. */
+  readonly current: Readonly<Record<string, unknown>> | null;
   readonly files: readonly ApprovalFile[];
   readonly digest: string;
   readonly state: 'Pending' | 'Approved' | 'Declined' | 'Expired' | 'Superseded';

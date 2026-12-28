@@ -16,6 +16,14 @@ public interface IGoalStore
     /// <summary>Deletes the goal and its notes. False when the bot has no such goal.</summary>
     bool Delete(Guid botId, Guid goalId);
 
+    Goal? Find(Guid botId, Guid goalId);
+
+    /// <summary>
+    /// Saves a goal the bot changed and marks its action as done, in one transaction. False, changing nothing, as for
+    /// <see cref="TryAdd"/> or when the goal or the running action is gone.
+    /// </summary>
+    bool TryChange(Goal goal, Guid actionId, DateTimeOffset at);
+
     /// <summary>The newest notes of each goal of the bot, oldest first.</summary>
     IReadOnlyList<GoalNote> Notes(Guid botId, int perGoal);
 

@@ -15,5 +15,5 @@ public sealed class GoalProgressKind(IGoalStore goals) : IActionKind
         FieldRule.Refuse(values, new FieldRule("goalId", FieldRule.IsId), FieldRule.Text("note", 500));
 
     public string? Refuse(JsonElement values, Guid botId) => Refuse(values)
-        ?? (goals.List(botId).Any(goal => goal.Id == values.GetProperty("goalId").GetGuid()) ? null : "The bot has no such goal");
+        ?? (goals.Find(botId, values.GetProperty("goalId").GetGuid()) is null ? "The bot has no such goal" : null);
 }

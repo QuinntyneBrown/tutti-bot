@@ -11,11 +11,7 @@ test('a bot notes its progress and the note shows with its time', async ({ page,
   const [bots, chat, goals] = [new BotsPage(page), new ChatPage(page), new GoalsPage(page)];
   await bots.create(aBot.name, aBot.purpose);
   await goals.open(aBot.name);
-  const [added] = await Promise.all([
-    page.waitForResponse((response) => response.request().method() === 'POST' && response.url().endsWith('/goals')),
-    goals.add('Renew the insurance', 'By 31 December'),
-  ]);
-  const { id: goalId } = await added.json();
+  const goalId = await goals.add('Renew the insurance', 'By 31 December');
   await tuttiBot.tutti('script', [
     {
       output: {

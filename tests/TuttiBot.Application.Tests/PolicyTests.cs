@@ -54,7 +54,7 @@ public sealed class PolicyTests : IActionStore, IActionLog, IPolicyStore, IActio
         action = new(default, default, default, 1, 0, kind, "{}", "Test", state);
         var approvals = new ListedApprovals(this);
         new ActionGate(
-            this, this, this, approvals, new(approvals, TimeProvider.System), new([this]), [this], new(),
+            this, this, this, approvals, new(approvals, [], TimeProvider.System), new([this]), [this], new(),
             NullLogger<ActionGate>.Instance).Decide(default);
     }
 

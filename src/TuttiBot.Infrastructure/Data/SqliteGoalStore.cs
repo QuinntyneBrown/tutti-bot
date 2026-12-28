@@ -16,6 +16,17 @@ public sealed class SqliteGoalStore(Database database) : IGoalStore
     public IReadOnlyList<Goal> List(Guid botId) =>
         database.Query(Columns + " WHERE bot_id = $bot ORDER BY position, rowid", Read, ("$bot", botId));
 
+    public Goal? Find(Guid botId, Guid goalId) =>
+        database.Query(Columns + " WHERE bot_id = $bot AND id = $id", Read, ("$bot", botId), ("$id", goalId)).SingleOrDefault();
+
+    public bool TryChange(Goal goal, Guid actionId, DateTimeOffset at) => database.InTransaction(connection =>
+        connection.Execute(
+            "UPDATE goals SET title = $title, description = $description, status = $status, follow_up_on = $on, untrusted = $untrusted "
+            + "WHERE id = $id AND bot_id = $bot AND EXISTS (SELECT 1 FROM actions WHERE id = $action AND state = 'Running') AND " + HasRoom,
+            [.. Values(goal), ("$untrusted", goal.Untrusted), ("$action", actionId)]) == 1
+        && connection.Execute(
+            "UPDATE actions SET state = 'Done', ended_at = $at WHERE id = $action", ("$action", actionId), ("$at", at)) == 1);
+
     public bool TryAdd(Goal goal) => database.Execute(
         "INSERT INTO goals (id, bot_id, title, description, status, follow_up_on, untrusted, position) "
         + "SELECT $id, $bot, $title, $description, $status, $on, $untrusted, "
