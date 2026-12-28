@@ -39,6 +39,9 @@ public sealed class SqliteWatchStore(Database database) : IWatchStore
     public bool Confirm(Guid botId, Guid itemId) => database.Execute(
         "UPDATE watch_items SET untrusted = 0 WHERE id = $id AND bot_id = $bot", ("$id", itemId), ("$bot", botId)) == 1;
 
+    public bool Delete(Guid botId, Guid itemId) =>
+        database.Execute("DELETE FROM watch_items WHERE id = $id AND bot_id = $bot", ("$id", itemId), ("$bot", botId)) == 1;
+
     /// <summary>Moves items to their next check, in the transaction of the wake-up that reports them.</summary>
     internal static void Move(SqliteConnection connection, IReadOnlyDictionary<Guid, DateTimeOffset> nextChecks)
     {

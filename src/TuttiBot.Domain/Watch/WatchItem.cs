@@ -28,7 +28,7 @@ public sealed record WatchItem(
         var address = string.IsNullOrWhiteSpace(url) ? null : url.Trim();
         if (address is not null && !IsWebAddress(address))
         {
-            errors["url"] = "Enter an address that starts with https:// or http://.";
+            errors["url"] = "Enter a full address starting with https://";
         }
 
         if (!Enum.IsDefined(interval))
@@ -36,9 +36,9 @@ public sealed record WatchItem(
             errors["interval"] = "Choose hourly, daily or weekly.";
         }
 
-        if (target is { Valid: false })
+        if (target is { Valid: false } or { Amount: 0 })
         {
-            errors["targetPrice"] = "Enter an amount of 0 or more and a currency such as GBP.";
+            errors["targetPrice"] = "Enter a price above 0, or leave it empty.";
         }
 
         if (errors.Count > 0)

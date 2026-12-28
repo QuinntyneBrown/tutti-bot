@@ -59,4 +59,13 @@
       }
     </tutti-drawer-section>
   }
+  <button
+    tuttiDrawerFooter
+    tutti-button
+    variant="danger-quiet"
+    [disabled]="!connection.reachable()"
+    (click)="stop.emit()"
+  >
+    Stop watching…
+  </button>
 </tutti-drawer>

@@ -16,6 +16,7 @@ import {
   Card,
   DescriptionList,
   Drawer,
+  DrawerFooter,
   DrawerSection,
   Fact,
   InlineMessage,
@@ -40,6 +41,7 @@ import { WatchlistApi } from '../watchlist-api';
     Card,
     DescriptionList,
     Drawer,
+    DrawerFooter,
     DrawerSection,
     Fact,
     InlineMessage,
@@ -58,6 +60,8 @@ export class WatchItemDrawer {
   readonly item = input.required<WatchItem | null>();
   readonly closed = output<void>();
   readonly confirmed = output<void>();
+  /** Asks to stop watching the item. */
+  readonly stop = output<void>();
 
   private readonly facts = viewChild<unknown, ElementRef<HTMLElement>>('facts', {
     read: ElementRef,

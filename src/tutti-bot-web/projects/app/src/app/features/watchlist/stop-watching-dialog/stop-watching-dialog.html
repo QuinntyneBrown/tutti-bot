@@ -1,0 +1,31 @@
+<tutti-dialog
+  heading="Stop watching this?"
+  [open]="item() !== null"
+  [busy]="busy()"
+  (closed)="closed.emit()"
+>
+  <div class="stop-watching">
+    @if (failed()) {
+      <tutti-inline-message tone="danger" lead="The item wasn’t removed.">
+        {{ botName() }} is still watching it. Try again.
+      </tutti-inline-message>
+    }
+    <p>
+      “{{ item()?.description }}” and its saved prices are removed from {{ botName() }}’s watchlist.
+    </p>
+  </div>
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" [disabled]="busy()" (click)="closed.emit()">
+      Keep watching
+    </button>
+    <button
+      tutti-button
+      variant="danger"
+      [busy]="busy()"
+      [disabled]="!connection.reachable()"
+      (click)="stop()"
+    >
+      {{ busy() ? 'Removing…' : 'Stop watching' }}
+    </button>
+  </ng-container>
+</tutti-dialog>

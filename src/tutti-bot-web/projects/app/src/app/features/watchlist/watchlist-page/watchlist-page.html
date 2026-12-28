@@ -1,10 +1,18 @@
 <header class="watchlist__header">
   <div>
-    <h1>Watchlist</h1>
+    <h1 #heading tabindex="-1">Watchlist</h1>
     <p class="page-subtitle">
       Things {{ botName() }} checks again on a schedule. Prices are exact records, not memories.
     </p>
   </div>
+  <button
+    tutti-button
+    variant="primary"
+    [disabled]="!connection.reachable()"
+    (click)="adding.set(true)"
+  >
+    Add item
+  </button>
 </header>
 
 @let shown = state();
@@ -43,7 +51,9 @@
       [text]="
         'Add a price, a page or a date you want checked, or ask ' + botName() + ' to in chat.'
       "
-    />
+    >
+      <button tutti-button variant="primary" (click)="adding.set(true)">Add an item</button>
+    </tutti-empty-state>
   }
   @case ('failed') {
     <tutti-inline-message tone="danger" lead="The watchlist didn’t load.">
@@ -73,4 +83,13 @@
   [item]="chosen()"
   (closed)="chosenId.set(null)"
   (confirmed)="confirmed()"
+  (stop)="stopping.set(chosen())"
+/>
+<app-add-watch-dialog [botId]="botId()" [(open)]="adding" (added)="added($event)" />
+<app-stop-watching-dialog
+  [botId]="botId()"
+  [botName]="botName()"
+  [item]="stopping()"
+  (closed)="stopping.set(null)"
+  (stopped)="stopped($event)"
 />

@@ -24,4 +24,7 @@ public interface IWatchStore
 
     /// <summary>Takes the outside mark off an item. False when the bot has no such item.</summary>
     bool Confirm(Guid botId, Guid itemId);
+
+    /// <summary>Deletes the item and its readings. False when the bot has no such item.</summary>
+    bool Delete(Guid botId, Guid itemId);
 }

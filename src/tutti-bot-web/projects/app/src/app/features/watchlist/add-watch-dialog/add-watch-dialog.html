@@ -1,0 +1,45 @@
+@let saving = form().submitting();
+<tutti-dialog heading="Watch something" [open]="open()" [busy]="saving" (closed)="close()">
+  <div class="add-watch">
+    @if (failed()) {
+      <tutti-inline-message tone="danger" lead="Not added.">
+        Your entries are still here. Try again.
+      </tutti-inline-message>
+    }
+    <tutti-form-field label="What to watch" [error]="form.description().errors()[0]?.message ?? ''">
+      <tutti-text-field [formField]="form.description" />
+    </tutti-form-field>
+    <tutti-form-field
+      label="Web address (optional)"
+      [error]="form.url().errors()[0]?.message ?? ''"
+    >
+      <tutti-text-field mono [formField]="form.url" />
+    </tutti-form-field>
+    <tutti-form-row>
+      <tutti-form-field label="Check">
+        <tutti-select [formField]="form.interval" [options]="intervals" />
+      </tutti-form-field>
+      <tutti-form-field label="Currency">
+        <tutti-select [formField]="form.currency" [options]="currencies" />
+      </tutti-form-field>
+    </tutti-form-row>
+    <tutti-form-field
+      label="Target price (optional)"
+      [error]="form.targetPrice().errors()[0]?.message ?? ''"
+    >
+      <tutti-text-field [formField]="form.targetPrice" />
+    </tutti-form-field>
+  </div>
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" [disabled]="saving" (click)="close()">Cancel</button>
+    <button
+      tutti-button
+      variant="primary"
+      [busy]="saving"
+      [disabled]="!connection.reachable()"
+      (click)="add()"
+    >
+      {{ saving ? 'Adding…' : 'Add item' }}
+    </button>
+  </ng-container>
+</tutti-dialog>

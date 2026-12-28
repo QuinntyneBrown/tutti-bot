@@ -15,7 +15,7 @@ public static class WatchFieldRules
         FieldRule.Text("description", WatchItem.DescriptionLength, required: adds),
         new("url", value => IsNull(value) || (value.ValueKind == JsonValueKind.String && WatchItem.IsWebAddress(value.GetString()!)), false),
         new("interval", value => value.ValueKind == JsonValueKind.String && Interval(value) is not null, adds),
-        new("targetPrice", value => IsNull(value) || Price(value) is { Valid: true }, false),
+        new("targetPrice", value => IsNull(value) || Price(value) is { Valid: true, Amount: > 0 }, false),
     ];
 
     /// <summary>The item with the fields that <paramref name="values"/> names, which must fit the rules.</summary>

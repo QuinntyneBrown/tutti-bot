@@ -1,12 +1,15 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   computed,
   effect,
   inject,
   input,
   linkedSignal,
+  signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import {
   Badge,
@@ -25,6 +28,8 @@ import { loadState } from '../../../shared/load-state';
 import { reloadOnChange } from '../../../shared/reload-on-change';
 import { when } from '../../../shared/when';
 import { BotsApi } from '../../bots/bots-api';
+import { AddWatchDialog } from '../add-watch-dialog/add-watch-dialog';
+import { StopWatchingDialog } from '../stop-watching-dialog/stop-watching-dialog';
 import { WatchItemDrawer } from '../watch-item-drawer/watch-item-drawer';
 import { type WatchItem } from '../watch-item';
 import { money, site } from '../watch-words';
@@ -36,6 +41,7 @@ import { WatchlistApi } from '../watchlist-api';
   templateUrl: './watchlist-page.html',
   styleUrl: './watchlist-page.scss',
   imports: [
+    AddWatchDialog,
     Badge,
     Button,
     Card,
@@ -45,6 +51,7 @@ import { WatchlistApi } from '../watchlist-api';
     List,
     ListItem,
     Skeleton,
+    StopWatchingDialog,
     WatchItemDrawer,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -70,6 +77,10 @@ export class WatchlistPage {
     const items = this.items.hasValue() ? this.items.value() : [];
     return items.find(({ id }) => id === this.chosenId()) ?? null;
   });
+  protected readonly adding = signal(false);
+  /** The item the owner is asked about before it is removed. */
+  protected readonly stopping = signal<WatchItem | null>(null);
+  private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
   /** The last price of each item the page has shown. */
   private known = new Map<string, string | undefined>();
 
@@ -87,6 +98,24 @@ export class WatchlistPage {
       ? `${money(last)} · seen ${when(new Date(last.readAt))} on ${site(last.source)}`
       : 'No price yet';
     return unconfirmed ? `${price} · added after reading outside text` : price;
+  }
+
+  protected added(item: WatchItem): void {
+    this.items.reload();
+    this.toasts.show({
+      tone: 'success',
+      title: 'Added to the watchlist',
+      text: `First check ${when(new Date(item.nextCheckAt))}.`,
+    });
+  }
+
+  protected stopped(item: WatchItem): void {
+    this.stopping.set(null);
+    this.chosenId.set(null);
+    this.items.update((items) => items?.filter(({ id }) => id !== item.id));
+    // The row that opened the drawer is gone.
+    this.heading().nativeElement.focus();
+    this.toasts.show({ title: 'Stopped watching' });
   }
 
   protected confirmed(): void {
