@@ -4,6 +4,7 @@
   kind="email.send"
   [actions]="actions()"
   [answering]="answering()"
+  [disabled]="disabled()"
   (approve)="events.push('approve')"
   (decline)="events.push('decline')"
   (retry)="events.push('retry')"

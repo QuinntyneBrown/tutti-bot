@@ -2,29 +2,24 @@
 import { aBot } from '../data/a-bot';
 import { anEmail } from '../data/an-email';
 import { ApprovalsPage } from '../pages/approvals-page';
-import { BotsPage } from '../pages/bots-page';
-import { ChatPage } from '../pages/chat-page';
 import { expectAccessible } from '../support/accessibility';
+import { propose } from '../support/propose';
 import { expect, test } from '../support/tutti-bot-fixture';
 import { WIDTHS, expectUsableAtEveryWidth } from '../support/viewports';
 
 test('a waiting email request shows recipient, subject and body in full', async ({ page, tuttiBot }) => {
-  const bots = new BotsPage(page);
-  const chat = new ChatPage(page);
   const approvals = new ApprovalsPage(page);
   await approvals.open();
   await expect(page.getByText('Nothing needs you')).toBeVisible();
   await expectAccessible(page);
 
   await page.goBack();
-  await bots.create(aBot.name, aBot.purpose);
-  await bots.chatLink(aBot.name).click();
-  await tuttiBot.propose(
+  await propose(
+    page,
+    tuttiBot,
     { kind: 'email.send', values: anEmail, reason: 'The insurance ends on 31 December.' },
     { kind: 'email.send', values: { ...anEmail, subject: 'A second email' }, reason: 'Test' },
   );
-  await chat.send('Renew my insurance');
-  await expect(chat.message('Renew my insurance')).toBeVisible();
 
   await approvals.open();
   await expect(approvals.rows).toHaveCount(2);

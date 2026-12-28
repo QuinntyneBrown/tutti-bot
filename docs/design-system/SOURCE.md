@@ -63,11 +63,11 @@ for each application's address.
 | `src/tutti-bot-web/projects/components/src/lib/app-shell/app-shell.ts` | `005d4a1708be` | Added: the app shell component. |
 | `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-actions.ts` | `22119246c568` | Added: the approval card component. |
 | `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-answer.ts` | `e85261530205` | Added: the approval card component. |
-| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.html` | `092441bb2451` | Added: the approval card component. |
+| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.html` | `326d547ac06b` | Added: the approval card component. It takes no answer while disabled, such as while the host does not answer. |
 | `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.scss` | `841da615a86f` | Added: the approval card component. |
-| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.spec.host.html` | `8f8f626f6750` | Added: the approval card component. |
-| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.spec.ts` | `fbfd06807bc5` | Added: the approval card component. |
-| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.ts` | `c228faabae28` | Added: the approval card component. |
+| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.spec.host.html` | `1e5eac35f7d1` | Added: the approval card component. It takes no answer while disabled, such as while the host does not answer. |
+| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.spec.ts` | `99261b42ac95` | Added: the approval card component. It takes no answer while disabled, such as while the host does not answer. |
+| `src/tutti-bot-web/projects/components/src/lib/approval-card/approval-card.ts` | `f049fb95bdc2` | Added: the approval card component. It takes no answer while disabled, such as while the host does not answer. |
 | `src/tutti-bot-web/projects/components/src/lib/centered-screen/centered-screen.html` | `f0e4b4cd86ae` | Added: the centered screen component. |
 | `src/tutti-bot-web/projects/components/src/lib/centered-screen/centered-screen.scss` | `d892c479d6df` | Added: the centered screen component. |
 | `src/tutti-bot-web/projects/components/src/lib/centered-screen/centered-screen.spec.host.html` | `aad75cfc2abc` | Added: the centered screen component. |

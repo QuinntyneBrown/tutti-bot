@@ -18,7 +18,7 @@
       <button
         tutti-button
         [busy]="answering() === 'decline'"
-        [disabled]="answering() !== null"
+        [disabled]="disabled() || answering() !== null"
         (click)="decline.emit()"
       >
         {{ answering() === 'decline' ? decliningLabel() : declineLabel() }}
@@ -27,7 +27,7 @@
         tutti-button
         variant="primary"
         [busy]="answering() === 'approve'"
-        [disabled]="answering() !== null"
+        [disabled]="disabled() || answering() !== null"
         (click)="approve.emit()"
       >
         {{ answering() === 'approve' ? approvingLabel() : approveLabel() }}

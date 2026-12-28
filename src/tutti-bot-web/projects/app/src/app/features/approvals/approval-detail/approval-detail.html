@@ -1,4 +1,18 @@
-<section tutti-approval-card actions="none" [heading]="title()" [kind]="approval().kind">
+<section
+  tutti-approval-card
+  [heading]="title()"
+  [kind]="approval().kind"
+  [approveLabel]="approveLabel()"
+  [answering]="answering()"
+  [disabled]="!seen() || !reachable()"
+  (approve)="approve.emit()"
+  (decline)="decline.emit()"
+>
+  @if (notice(); as notice) {
+    <tutti-inline-message [tone]="notice.tone" [lead]="notice.lead">
+      {{ notice.text }}
+    </tutti-inline-message>
+  }
   @if (approval().untrusted) {
     <tutti-inline-message tone="warning" lead="Asked because of outside text.">
       This was proposed after reading a web page or a file, so it asks you even if the policy says

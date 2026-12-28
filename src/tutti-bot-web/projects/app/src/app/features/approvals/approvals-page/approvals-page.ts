@@ -1,11 +1,33 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Button, Card, EmptyState, InlineMessage, Skeleton, SplitView } from '@tutti/components';
+import {
+  Button,
+  Card,
+  EmptyState,
+  InlineMessage,
+  Skeleton,
+  SplitView,
+  ToastService,
+  type ApprovalAnswer,
+} from '@tutti/components';
 import { HostConnection } from '../../../core/events/host-connection';
 import { reloadOnChange } from '../../../shared/reload-on-change';
+import { type Approval } from '../approval';
 import { ApprovalDetail } from '../approval-detail/approval-detail';
 import { ApprovalList } from '../approval-list/approval-list';
+import { type ApprovalNotice } from '../approval-notice';
 import { ApprovalsApi } from '../approvals-api';
+import { contentFacts } from '../content-facts';
 
 /** The actions that wait for the owner, and the whole of the chosen one. */
 @Component({
@@ -27,11 +49,17 @@ import { ApprovalsApi } from '../approvals-api';
 })
 export class ApprovalsPage {
   private readonly router = inject(Router);
+  private readonly api = inject(ApprovalsApi);
+  private readonly toasts = inject(ToastService);
+  protected readonly connection = inject(HostConnection);
 
   /** The chosen request, from the address. */
   readonly id = input<string>();
 
-  protected readonly approvals = inject(ApprovalsApi).pending();
+  protected readonly approvals = this.api.pending();
+  protected readonly answering = signal<ApprovalAnswer | null>(null);
+  protected readonly notice = signal<ApprovalNotice | null>(null);
+  private readonly region = viewChild<ElementRef<HTMLElement>>('region');
   protected readonly chosen = computed(() => {
     const all = this.approvals.hasValue() ? this.approvals.value() : [];
     return all.find((approval) => approval.id === this.id()) ?? all.at(0);
@@ -45,11 +73,86 @@ export class ApprovalsPage {
   });
 
   constructor() {
-    const connection = inject(HostConnection);
-    reloadOnChange(this.approvals, () => connection.revision('approvals'));
+    reloadOnChange(this.approvals, () => this.connection.revision('approvals'));
   }
 
   protected choose(id: string): void {
     void this.router.navigate(['/approvals', id]);
   }
+
+  protected answer(approval: Approval, answer: ApprovalAnswer): void {
+    if (this.answering()) return;
+    this.answering.set(answer);
+    this.notice.set(null);
+    this.api[answer](approval).subscribe({
+      next: () => this.answered(approval, answer),
+      error: (error: HttpErrorResponse) => {
+        const now =
+          error.status === 409 ? (error.error?.request as Approval | undefined) : undefined;
+        if (now) this.moved(approval, now);
+        else this.failed(approval);
+      },
+    });
+  }
+
+  private answered(approval: Approval, answer: ApprovalAnswer): void {
+    this.replace(approval);
+    this.toasts.show(
+      answer === 'approve'
+        ? {
+            tone: 'success',
+            title: 'Approved',
+            text: `${approval.bot} is carrying it out on this computer.`,
+            action: 'See the action log',
+            onAction: () => void this.router.navigate(['/log']),
+          }
+        : { title: 'Declined', text: 'Nothing was done.' },
+    );
+  }
+
+  /** Nothing ran: the request was closed, or its content changed and a new request takes its place. */
+  private moved(old: Approval, now: Approval): void {
+    if (now.state !== 'Pending') {
+      this.replace(old);
+      this.toasts.show({ title: 'Nothing was done', text: 'This request was already closed.' });
+      return;
+    }
+    this.notice.set({
+      approvalId: now.id,
+      tone: 'warning',
+      lead: 'Nothing was done.',
+      text: `${changed(old, now)} changed while you were reading. Check this new request.`,
+    });
+    this.replace(old, now);
+    void this.router.navigate(['/approvals', now.id]);
+  }
+
+  private failed(approval: Approval): void {
+    this.answering.set(null);
+    this.notice.set({
+      approvalId: approval.id,
+      tone: 'danger',
+      lead: 'Your answer wasn’t saved.',
+      text: 'The request is still waiting. Try again.',
+    });
+  }
+
+  private replace(old: Approval, now?: Approval): void {
+    this.answering.set(null);
+    this.approvals.update((all) =>
+      (all ?? []).flatMap((approval) => (approval.id !== old.id ? approval : (now ?? []))),
+    );
+    // The button that had the focus is gone or belongs to another request.
+    this.region()?.nativeElement.focus();
+  }
+}
+
+/** The names of the values that differ, such as "Price and body". */
+function changed(old: Approval, now: Approval): string {
+  const before = new Map(contentFacts(old).map((fact) => [fact.term, fact.text]));
+  const after = new Map(contentFacts(now).map((fact) => [fact.term, fact.text]));
+  const terms = [...new Set([...before.keys(), ...after.keys()])]
+    .filter((term) => before.get(term) !== after.get(term))
+    .map((term, index) => (index === 0 ? term : term.toLowerCase()));
+  return terms.length === 0 ? 'The content' : new Intl.ListFormat('en-GB').format(terms);
 }

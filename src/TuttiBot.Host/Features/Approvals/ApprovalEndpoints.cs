@@ -14,6 +14,8 @@ public sealed class ApprovalEndpoints : IEndpointModule
             approvals.Find(id) is { } request ? Results.Ok(View(request, bots)) : Results.NotFound());
         routes.MapPost("/api/approvals/{id:guid}/approve", (Guid id, Approval answer, ApprovalService service, IBotStore bots) =>
             Answer(service.Approve(id, answer.Digest ?? ""), bots));
+        routes.MapPost("/api/approvals/{id:guid}/decline", (Guid id, ApprovalService service, IBotStore bots) =>
+            Answer(service.Decline(id), bots));
     }
 
     /// <summary>409 carries the request the owner should look at now.</summary>

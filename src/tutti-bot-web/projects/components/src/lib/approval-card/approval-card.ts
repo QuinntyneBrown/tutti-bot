@@ -31,6 +31,8 @@ export class ApprovalCard {
   readonly kind = input.required<string>();
   readonly actions = input<ApprovalActions>('decide');
   readonly answering = input<ApprovalAnswer | null>(null);
+  /** No answer can be given now, such as while the host does not answer. */
+  readonly disabled = input(false);
   readonly approveLabel = input('Approve and send');
   readonly approvingLabel = input('Approving…');
   readonly declineLabel = input('Decline');

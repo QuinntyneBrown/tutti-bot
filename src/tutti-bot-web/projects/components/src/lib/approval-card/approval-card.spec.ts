@@ -13,6 +13,7 @@ import { ApprovalCard } from './approval-card';
 class Host {
   readonly actions = signal<ApprovalActions>('decide');
   readonly answering = signal<ApprovalAnswer | null>(null);
+  readonly disabled = signal(false);
   readonly events: string[] = [];
 }
 
@@ -53,6 +54,14 @@ describe('ApprovalCard', () => {
     expect(decline.hasAttribute('aria-busy')).toBe(false);
     expect(approve.getAttribute('aria-busy')).toBe('true');
     expect(approve.textContent?.trim()).toBe('Approving…');
+  });
+
+  it('takes no answer while disabled', async () => {
+    const { fixture, host, card, buttons } = await render();
+    host.disabled.set(true);
+    await fixture.whenStable();
+    expect(buttons().every((button) => button.disabled)).toBe(true);
+    expect(card.getAttribute('aria-busy')).toBeNull();
   });
 
   it('offers only retry, or nothing', async () => {

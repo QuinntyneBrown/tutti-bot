@@ -12,8 +12,15 @@
         [chosen]="approval.id"
         (choose)="choose($event)"
       />
-      <div role="region" aria-label="Chosen request">
-        <app-approval-detail [approval]="approval" />
+      <div #region role="region" aria-label="Chosen request" tabindex="-1">
+        <app-approval-detail
+          [approval]="approval"
+          [notice]="notice()?.approvalId === approval.id ? notice() : null"
+          [answering]="answering()"
+          [reachable]="connection.reachable()"
+          (approve)="answer(approval, 'approve')"
+          (decline)="answer(approval, 'decline')"
+        />
       </div>
     </tutti-split-view>
   } @else {

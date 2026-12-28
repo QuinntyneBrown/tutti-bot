@@ -50,6 +50,24 @@ public sealed class ApprovalService(
         return Approve(id, digest);
     }
 
+    /// <summary>Closes the request and its action. Nothing runs, whatever the content has become.</summary>
+    public ApprovalAnswer? Decline(Guid id)
+    {
+        if (approvals.Find(id) is not { } request)
+        {
+            return null;
+        }
+
+        var closed = request.ExpiresAt <= clock.GetUtcNow() ? ApprovalState.Expired : ApprovalState.Declined;
+        if (approvals.Close(request, closed, closed == ApprovalState.Expired ? ActionState.Expired : ActionState.Declined))
+        {
+            Changed(request);
+        }
+
+        var now = approvals.Find(id)!;
+        return new(now.State == ApprovalState.Declined, now.State == ApprovalState.Superseded ? approvals.PendingFor(now.ActionId) ?? now : now);
+    }
+
     /// <summary>Takes up approved actions that a stop left unfinished.</summary>
     public void Resume()
     {
