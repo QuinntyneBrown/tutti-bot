@@ -1,4 +1,5 @@
 using TuttiBot.Application.Changes;
+using TuttiBot.Application.Research;
 using TuttiBot.Application.Secrets;
 using TuttiBot.Application.Settings;
 using TuttiBot.Domain;
@@ -13,6 +14,7 @@ public sealed class EngineConnection(
     EngineGate gate,
     EngineStatus status,
     EngineSender sender,
+    ContainmentRecord containment,
     ChangeFeed changes)
 {
     public string? Address => settings.Get(SettingKeys.EngineAddress);
@@ -43,6 +45,11 @@ public sealed class EngineConnection(
         catch (EngineRefusedException)
         {
             throw new DomainException("address", "What answers at this address isn’t Tutti.");
+        }
+
+        if (uri.ToString() != Address)
+        {
+            containment.Clear();
         }
 
         secrets.Set(SecretNames.TuttiToken, token);

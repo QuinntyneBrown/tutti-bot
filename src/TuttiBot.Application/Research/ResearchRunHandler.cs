@@ -3,7 +3,6 @@ using TuttiBot.Application.Actions;
 using TuttiBot.Application.Bots;
 using TuttiBot.Application.Chat;
 using TuttiBot.Application.Engine;
-using TuttiBot.Application.Settings;
 using TuttiBot.Application.Think;
 using TuttiBot.Application.Wake;
 using TuttiBot.Domain;
@@ -18,7 +17,7 @@ public sealed class ResearchRunHandler(
     IActionStore actions,
     IEngineRequestStore requests,
     IResearchStore research,
-    ISettingStore settings,
+    ContainmentRecord containment,
     IWakeStore wakes,
     CallBudget budget,
     RequestPlanner planner,
@@ -62,7 +61,7 @@ public sealed class ResearchRunHandler(
 
     private string Prompt(BotAction action)
     {
-        if (settings.Get(SettingKeys.ContainmentCheck) is null)
+        if (!containment.Passed)
         {
             throw new DomainException(
                 "research", "I didn’t start that research: the check that the research agent is contained is not recorded in Settings.");

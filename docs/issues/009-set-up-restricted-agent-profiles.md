@@ -1,6 +1,6 @@
 # 009 Set up restricted agent profiles
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -20,7 +20,7 @@ Configure both Tutti profiles and record the containment check.
 
 - [x] [094 Keep jobs waiting for a missing profile and say how to add it](094-keep-jobs-waiting-for-a-missing-profile-and-say-how-to-add-it.md)
 - [x] [095 Show the connection and profiles on Settings](095-show-the-connection-and-profiles-on-settings.md)
-- [ ] [096 Record the containment check before any research](096-record-the-containment-check-before-any-research.md)
+- [x] [096 Record the containment check before any research](096-record-the-containment-check-before-any-research.md)
 
 ## Notes
 

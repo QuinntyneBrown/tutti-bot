@@ -8,5 +8,6 @@ export const PROFILE_STATES: Readonly<
   Unknown: { text: 'Checked with the first job', tone: 'neutral' },
   Available: { text: 'Available', tone: 'success' },
   Missing: { text: 'Not found', tone: 'danger' },
+  On: { text: 'Research on', tone: 'success' },
   Off: { text: 'Research off', tone: 'warning' },
 };

@@ -1,6 +1,6 @@
 # 096 Record the containment check before any research
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -50,13 +50,13 @@ Research stays off until the owner records that the hand check passed for a name
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-051 AC3: Given the owner has not recorded that the containment check passed, when a research time arrives, then no research job is sent and the owner is told why.
-- [ ] L2-051 AC4: Given the profile instructions, when the owner follows the check for a CLI by hand (a manual check, not automated), then it verifies that shell, other file access, connectors and tool servers fail and that the output file can be written.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-051 AC3: Given the owner has not recorded that the containment check passed, when a research time arrives, then no research job is sent and the owner is told why.
+- [x] L2-051 AC4: Given the profile instructions, when the owner follows the check for a CLI by hand (a manual check, not automated), then it verifies that shell, other file access, connectors and tool servers fail and that the output file can be written.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 34 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

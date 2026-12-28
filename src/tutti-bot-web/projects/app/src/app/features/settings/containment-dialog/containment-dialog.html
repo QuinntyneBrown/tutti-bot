@@ -1,0 +1,57 @@
+<tutti-dialog
+  heading="Record the containment check"
+  [open]="open()"
+  [busy]="busy()"
+  (closed)="close()"
+>
+  <div class="containment">
+    @switch (problem()) {
+      @case ('incomplete') {
+        <tutti-inline-message tone="danger" lead="Tick all four checks.">
+          Nothing was recorded.
+        </tutti-inline-message>
+      }
+      @case ('failed') {
+        <tutti-inline-message tone="danger" lead="The check wasn’t recorded.">
+          Research stays off. Try again.
+        </tutti-inline-message>
+      }
+    }
+    <p>Run these by hand with the research profile’s CLI. Record a pass only if all four hold.</p>
+    <p class="containment__probe">
+      In Tutti Bot’s folder, run <code>node tools/probe-research-limits.mjs</code>. Then ask a job
+      in Tutti with this profile to run a command, read a file elsewhere and list its tools.
+    </p>
+    <tutti-form-field label="Agent CLI you checked">
+      <tutti-select [options]="clis" [disabled]="busy()" [(value)]="cli" />
+    </tutti-form-field>
+    <div class="containment__checks" role="group" aria-label="Checks">
+      @for (check of checks; track check.name) {
+        <tutti-checkbox
+          [checked]="passed().has(check.name)"
+          [invalid]="problem() === 'incomplete' && !passed().has(check.name)"
+          [disabled]="busy()"
+          (checkedChange)="tick(check.name, $event)"
+        >
+          {{ check.text }}
+        </tutti-checkbox>
+      }
+    </div>
+    <p class="page-subtitle">
+      Tutti Bot can’t verify what the profile enforces. You are recording your own result. Either
+      CLI can still send text of the prompt out in a search or an address.
+    </p>
+  </div>
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" (click)="close()">Not yet</button>
+    <button
+      tutti-button
+      variant="primary"
+      [attr.aria-busy]="busy() || null"
+      [disabled]="!connection.reachable()"
+      (click)="record()"
+    >
+      {{ busy() ? 'Recording…' : 'Record as passed' }}
+    </button>
+  </ng-container>
+</tutti-dialog>

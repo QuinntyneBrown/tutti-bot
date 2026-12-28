@@ -8,6 +8,7 @@ public sealed class ResearchModule : IServiceModule
 {
     public void AddServices(IServiceCollection services)
     {
+        services.AddSingleton<ContainmentRecord>();
         services.AddSingleton<IActionKind, ResearchRunKind>();
         services.AddSingleton<IActionHandler, ResearchRunHandler>();
         services.AddSingleton<IJobResultHandler, ResearchResultHandler>();

@@ -6,10 +6,15 @@
     </p>
     <ul tutti-list aria-label="Profiles">
       @for (profile of shown(); track profile.name) {
-        <li tutti-list-item wrap [label]="profile.name" [meta]="profile.purpose">
+        <li tutti-list-item wrap [label]="profile.name" [meta]="meta(profile)">
           <tutti-inline-status tuttiListTrail [tone]="states[profile.state].tone">
             {{ states[profile.state].text }}
           </tutti-inline-status>
+          @if (profile.state === 'Off') {
+            <button tutti-button tuttiListTrail size="sm" (click)="recording.set(true)">
+              Record check…
+            </button>
+          }
         </li>
       }
     </ul>
@@ -35,3 +40,4 @@
     </details>
   </div>
 </section>
+<app-containment-dialog [(open)]="recording" />

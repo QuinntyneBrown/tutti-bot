@@ -11,4 +11,7 @@ public enum ProfileState
 
     /// <summary>Research waits for the owner's containment check (L2-051).</summary>
     Off,
+
+    /// <summary>The owner recorded the check, so research may run.</summary>
+    On,
 }
