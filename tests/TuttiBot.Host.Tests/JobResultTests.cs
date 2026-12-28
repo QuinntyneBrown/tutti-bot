@@ -87,7 +87,8 @@ public sealed class JobResultTests : HostTest
         await UntilAsync(() => Find(host, id).State == RequestState.Accepted);
         Assert.Equal("Queued", (await Tutti.JobsAsync())[0].GetProperty("status").GetString());
         // Running is saved, as an earlier report would leave it, so that Queued is an older status.
-        Store(host).Save(Find(host, id) with { JobStatus = JobStatus.Running });
+        // It takes the way of every report, so that one arriving at the same moment cannot write over it.
+        host.App.Services.GetRequiredService<JobUpdates>().Change(id, saved => saved with { JobStatus = JobStatus.Running });
         await FollowAgainAsync(host);
         Assert.Equal(JobStatus.Running, Find(host, id).JobStatus);
 
