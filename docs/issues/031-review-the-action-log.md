@@ -1,6 +1,6 @@
 # 031 Review the action log
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -20,7 +20,7 @@ Filter actions to see why each ran and its outcome.
 
 - [x] [144 Record every action for review](144-record-every-action-for-review.md)
 - [x] [145 Read and filter the action log](145-read-and-filter-the-action-log.md)
-- [ ] [146 Open one action log entry](146-open-one-action-log-entry.md)
+- [x] [146 Open one action log entry](146-open-one-action-log-entry.md)
 
 ## Notes
 

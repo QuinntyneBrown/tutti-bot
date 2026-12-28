@@ -4,10 +4,12 @@ import {
   ElementRef,
   computed,
   inject,
+  input,
   linkedSignal,
   signal,
   viewChild,
 } from '@angular/core';
+import { Router } from '@angular/router';
 import {
   Button,
   Card,
@@ -27,6 +29,7 @@ import { reloadOnChange } from '../../../shared/reload-on-change';
 import { when } from '../../../shared/when';
 import { BotsApi } from '../../bots/bots-api';
 import { PolicyApi } from '../../policy/policy-api';
+import { ActionEntryDrawer } from '../action-entry-drawer/action-entry-drawer';
 import { type ActionFilter } from '../action-filter';
 import { type ActionListing } from '../action-listing';
 import { ActionLogApi } from '../action-log-api';
@@ -42,6 +45,7 @@ const ALL: ActionFilter = { bot: '', kind: '', outcome: '' };
   templateUrl: './action-log-page.html',
   styleUrl: './action-log-page.scss',
   imports: [
+    ActionEntryDrawer,
     Button,
     Card,
     EmptyState,
@@ -62,6 +66,10 @@ export class ActionLogPage {
   protected readonly titleOf = titleOf;
   protected readonly toneOf = toneOf;
 
+  /** The opened entry, from the address. */
+  readonly id = input<string>();
+
+  private readonly router = inject(Router);
   private readonly botList = inject(BotsApi).list();
   protected readonly bots = computed(() => (this.botList.hasValue() ? this.botList.value() : []));
   private readonly rules = inject(PolicyApi).of(() => '');
@@ -105,6 +113,10 @@ export class ActionLogPage {
     return [row.bot ?? 'Deleted bot', when(new Date(row.endedAt)), policyOf(row)]
       .filter(Boolean)
       .join(' · ');
+  }
+
+  protected open(id?: number): void {
+    void this.router.navigate(id === undefined ? ['/log'] : ['/log', id]);
   }
 
   protected turn(page: number): void {

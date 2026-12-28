@@ -14,17 +14,21 @@
     <div tutti-card flush>
       <ul tutti-list aria-label="Actions">
         @for (row of shown.value.items; track row.id) {
-          <li
-            tutti-list-item
-            wrap
-            class="action-log__row"
-            [label]="titleOf(row)"
-            [meta]="meta(row)"
-          >
-            <tutti-kind-tag tuttiListTrail [kind]="row.kind ?? 'unknown'" />
-            <tutti-inline-status tuttiListTrail [tone]="toneOf(row.outcome)">
-              {{ row.outcome }}
-            </tutti-inline-status>
+          <li>
+            <button
+              tutti-list-item
+              interactive
+              wrap
+              class="action-log__row"
+              [label]="titleOf(row)"
+              [meta]="meta(row)"
+              (click)="open(row.id)"
+            >
+              <tutti-kind-tag tuttiListTrail [kind]="row.kind ?? 'unknown'" />
+              <tutti-inline-status tuttiListTrail [tone]="toneOf(row.outcome)">
+                {{ row.outcome }}
+              </tutti-inline-status>
+            </button>
           </li>
         }
       </ul>
@@ -74,3 +78,5 @@
     </div>
   }
 }
+
+<app-action-entry-drawer [id]="id()" (closed)="open()" />

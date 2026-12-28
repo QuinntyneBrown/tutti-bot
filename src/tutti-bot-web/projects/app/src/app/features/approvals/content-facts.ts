@@ -35,8 +35,8 @@ export function contentFacts(approval: Approval): ContentFact[] {
       ];
 }
 
-/** What the action would change, a line for each field that holds something. */
-function linesOf(current: Readonly<Record<string, unknown>>): string {
+/** A line for each field that holds something, such as what an action would change. */
+export function linesOf(current: Readonly<Record<string, unknown>>): string {
   return Object.entries(current)
     .filter(([, value]) => value !== null && value !== '')
     .map(([name, value]) => `${termOf(name)}: ${textOf(value)}`)

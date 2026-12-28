@@ -1,0 +1,32 @@
+<tutti-drawer [heading]="heading()" [open]="!!id()" (closed)="closed.emit()">
+  @if (entry(); as entry) {
+    <ng-container tuttiDrawerEyebrow>
+      <tutti-kind-tag [kind]="entry.row.kind ?? 'unknown'" />
+      <tutti-inline-status [tone]="toneOf(entry.row.outcome)">
+        {{ entry.row.outcome }}
+      </tutti-inline-status>
+    </ng-container>
+  }
+  @if (entry()) {
+    <dl tutti-description-list aria-label="About this action">
+      @for (fact of facts(); track fact.term) {
+        <div tutti-fact [term]="fact.term" [mono]="fact.mono ?? false">
+          <span class="action-entry__text">{{ fact.text }}</span>
+        </div>
+      }
+    </dl>
+  } @else if (missing()) {
+    <p>The action log has no entry with this address.</p>
+  } @else if (resource.error()) {
+    <tutti-inline-message tone="danger" lead="This entry didn’t load.">
+      The host returned an error. Nothing was changed.
+    </tutti-inline-message>
+    <div>
+      <button tutti-button variant="primary" (click)="resource.reload()">Try again</button>
+    </div>
+  } @else {
+    <div role="status" aria-label="Loading this entry" aria-busy="true">
+      <tutti-skeleton width="fill" />
+    </div>
+  }
+</tutti-drawer>
