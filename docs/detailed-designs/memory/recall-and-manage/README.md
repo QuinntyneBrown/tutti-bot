@@ -39,7 +39,7 @@ body and result are erased at once, its job is looked up if the send ended uncle
 prompt is built again with the next `rebuild` number, which leaves `attempt` for the invalid-answer retry. Also the pre-migration copy of the database is removed after a successful upgrade. The dialog states that the chat message remains and that prompts already sent stay
 in Tutti's history and with the AI provider.
 
-**UI.** `MemoriesPage` lists 50 a page, the last changed first (proposed by an agent), with text, type, source and both dates, with `memory-correct-dialog`
+**UI.** `MemoriesPage` lists 50 a page, the newest first (proposed by an agent), with text, type, source and both dates, with `memory-correct-dialog`
 and `memory-delete-dialog`.
 
 ## Requirements

@@ -27,7 +27,7 @@ public sealed class MemoryListTests : HostTest
 
     // Traces to: L2-021
     [Fact]
-    public async Task Memories_come_50_at_a_time_and_the_last_changed_first()
+    public async Task Memories_come_50_at_a_time_and_the_newest_first()
     {
         await using var host = await SignedInAsync();
         var bot = await host.CreateBotAsync();

@@ -171,6 +171,21 @@ public sealed class SqliteMemoryStore(Database database) : IMemoryStore
     private static void ClearJobs(SqliteConnection connection, Guid batchId) =>
         connection.Execute("UPDATE engine_requests SET body = '', result = NULL WHERE batch_id = $id", ("$id", batchId));
 
+    public void Correct(BotScope scope, Guid memoryId, string text, float[]? vector, string? model, DateTimeOffset now) =>
+        database.InTransaction(connection =>
+        {
+            (string, object?)[] values =
+            [
+                ("$id", memoryId), ("$bot", scope.BotId), ("$text", text), ("$vector", Bytes(vector)), ("$model", model), ("$now", now),
+            ];
+            connection.Execute(
+                "INSERT INTO memory_versions (memory_id, bot_id, text, until) SELECT id, bot_id, text, $now FROM memories "
+                + "WHERE id = $id AND bot_id = $bot", values);
+            connection.Execute(
+                "UPDATE memories SET text = $text, vector = $vector, model = $model, updated_at = $now, owner_corrected = 1, untrusted = 0 "
+                + "WHERE id = $id AND bot_id = $bot", values);
+        });
+
     public IReadOnlyList<Guid>? Delete(BotScope scope, Guid memoryId)
     {
         var withdrawn = database.InTransaction(connection =>
@@ -271,10 +286,12 @@ public sealed class SqliteMemoryStore(Database database) : IMemoryStore
         }
     }
 
+    private static byte[]? Bytes(float[]? vector) => vector is null ? null : MemoryMarshal.AsBytes<float>(vector).ToArray();
+
     private static (string, object?)[] Values(Memory memory) =>
     [
         ("$id", memory.Id), ("$bot", memory.BotId), ("$type", memory.Type), ("$text", memory.Text),
-        ("$vector", memory.Vector is { } vector ? MemoryMarshal.AsBytes<float>(vector).ToArray() : null), ("$model", memory.Model),
+        ("$vector", Bytes(memory.Vector)), ("$model", memory.Model),
         ("$updated", memory.UpdatedAt), ("$sources", JsonSerializer.Serialize(memory.Sources)),
     ];
 

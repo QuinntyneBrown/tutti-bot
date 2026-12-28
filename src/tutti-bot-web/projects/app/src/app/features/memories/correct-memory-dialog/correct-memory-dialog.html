@@ -1,0 +1,34 @@
+@let saving = form().submitting();
+<tutti-dialog
+  heading="Correct this memory"
+  [open]="memory() !== null"
+  [busy]="saving"
+  (closed)="close()"
+>
+  <div class="correct-memory">
+    @if (failed()) {
+      <tutti-inline-message tone="danger" lead="Not saved.">
+        The memory is unchanged. Try again.
+      </tutti-inline-message>
+    }
+    <tutti-form-field
+      label="Memory"
+      help="Your wording replaces the bot’s. Only a later message from you can change it."
+      [error]="form.text().errors()[0]?.message ?? ''"
+    >
+      <tutti-textarea [formField]="form.text" [rows]="4" [limit]="500" counter />
+    </tutti-form-field>
+  </div>
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" (click)="close()">Cancel</button>
+    <button
+      tutti-button
+      variant="primary"
+      [attr.aria-busy]="saving || null"
+      [disabled]="!connection.reachable()"
+      (click)="save()"
+    >
+      {{ saving ? 'Saving…' : 'Save correction' }}
+    </button>
+  </ng-container>
+</tutti-dialog>

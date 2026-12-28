@@ -11,6 +11,9 @@ export class MemoriesPage {
   readonly loading: Locator;
   readonly failure: Locator;
   readonly tryAgain: Locator;
+  readonly dialog: Locator;
+  readonly text: Locator;
+  readonly save: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { level: 1, name: 'Memories' });
@@ -23,6 +26,19 @@ export class MemoriesPage {
     this.loading = page.getByRole('status', { name: 'Loading memories' });
     this.failure = page.getByRole('main').getByRole('alert').filter({ hasText: 'Memories didn’t load.' });
     this.tryAgain = page.getByRole('button', { name: 'Try again' });
+    this.dialog = page.getByRole('dialog', { name: 'Correct this memory' });
+    this.text = this.dialog.getByRole('textbox', { name: 'Memory' });
+    this.save = this.dialog.getByRole('button', { name: 'Save correction' });
+  }
+
+  correctButton(text: string): Locator {
+    return this.page.getByRole('button', { name: `Correct: ${text}` });
+  }
+
+  async correct(from: string, to: string): Promise<void> {
+    await this.correctButton(from).click();
+    await this.text.fill(to);
+    await this.save.click();
   }
 
   item(text: string): Locator {

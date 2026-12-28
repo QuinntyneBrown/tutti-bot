@@ -23,6 +23,17 @@
             @if (memory.corrected) {
               <tutti-badge>Corrected by you</tutti-badge>
             }
+            <span class="memories__actions">
+              <button
+                tutti-icon-button
+                [label]="'Correct: ' + memory.text"
+                tooltip="Correct"
+                [disabled]="!connection.reachable()"
+                (click)="correcting.set(memory)"
+              >
+                <tutti-icon name="pencil" />
+              </button>
+            </span>
           </li>
         }
       </ul>
@@ -66,3 +77,9 @@
     </div>
   }
 }
+<app-correct-memory-dialog
+  [botId]="botId()"
+  [memory]="correcting()"
+  (closed)="correcting.set(null)"
+  (saved)="corrected()"
+/>

@@ -56,6 +56,9 @@ public interface IMemoryStore
 
     void CompareLater(ExtractionBatch batch, DateTimeOffset nextTryAt);
 
+    /// <summary>Saves the owner's text with its vector, if there is one, and keeps the old text as an earlier version.</summary>
+    void Correct(BotScope scope, Guid memoryId, string text, float[]? vector, string? model, DateTimeOffset now);
+
     /// <summary>
     /// Erases the memory with its vector and earlier texts, suppresses its source messages, and withdraws the requests
     /// in progress whose prompt holds any of it, in one transaction.

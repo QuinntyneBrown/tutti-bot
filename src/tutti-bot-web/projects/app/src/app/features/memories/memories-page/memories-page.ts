@@ -13,12 +13,15 @@ import {
   Button,
   Card,
   EmptyState,
+  Icon,
+  IconButton,
   InlineMessage,
   KindTag,
   List,
   ListItem,
   Pagination,
   Skeleton,
+  ToastService,
 } from '@tutti/components';
 import { HostConnection } from '../../../core/events/host-connection';
 import { BotPicker } from '../../../shared/bot-picker/bot-picker';
@@ -26,6 +29,7 @@ import { type LoadState } from '../../../shared/load-state';
 import { reloadOnChange } from '../../../shared/reload-on-change';
 import { shortDay } from '../../../shared/short-day';
 import { BotsApi } from '../../bots/bots-api';
+import { CorrectMemoryDialog } from '../correct-memory-dialog/correct-memory-dialog';
 import { MemoriesApi } from '../memories-api';
 import { type Memory } from '../memory';
 import { type MemoryListing } from '../memory-listing';
@@ -42,7 +46,10 @@ const PAGE_SIZE = 50;
     BotPicker,
     Button,
     Card,
+    CorrectMemoryDialog,
     EmptyState,
+    Icon,
+    IconButton,
     InlineMessage,
     KindTag,
     List,
@@ -53,6 +60,9 @@ const PAGE_SIZE = 50;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MemoriesPage {
+  private readonly toasts = inject(ToastService);
+  protected readonly connection = inject(HostConnection);
+
   readonly botId = input.required<string>();
 
   private readonly bot = inject(BotsApi).one(() => this.botId());
@@ -82,12 +92,16 @@ export class MemoriesPage {
     if (!listing) return { kind: 'loading' };
     return listing.total === 0 ? { kind: 'empty' } : { kind: 'content', value: listing };
   });
+  /** The memory whose text the owner puts right. */
+  protected readonly correcting = linkedSignal<string, Memory | null>({
+    source: this.botId,
+    computation: () => null,
+  });
   private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
 
   constructor() {
-    const connection = inject(HostConnection);
-    reloadOnChange(this.bot, () => connection.revision('bots'));
-    reloadOnChange(this.memories, () => connection.revision('memories'));
+    reloadOnChange(this.bot, () => this.connection.revision('bots'));
+    reloadOnChange(this.memories, () => this.connection.revision('memories'));
   }
 
   protected range({ items, page, total }: MemoryListing): string {
@@ -103,6 +117,16 @@ export class MemoriesPage {
     this.page.set(page);
     // The buttons are below the list, and reading goes on at its top.
     this.heading().nativeElement.scrollIntoView();
+  }
+
+  protected corrected(): void {
+    this.correcting.set(null);
+    this.memories.reload();
+    this.toasts.show({
+      tone: 'success',
+      title: 'Memory corrected',
+      text: 'Marked as corrected by you.',
+    });
   }
 
   protected meta(memory: Memory): string {

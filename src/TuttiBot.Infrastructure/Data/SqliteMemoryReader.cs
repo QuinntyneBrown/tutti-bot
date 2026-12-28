@@ -18,7 +18,7 @@ public sealed class SqliteMemoryReader(Database database) : IMemoryReader
         var shown = Math.Clamp(page, 1, Math.Max(1, (total + MemoryPage.Size - 1) / MemoryPage.Size));
         return new MemoryPage(
             connection.Query(
-                Columns + " GROUP BY k.id ORDER BY k.updated_at DESC, k.rowid DESC LIMIT $size OFFSET $skip", Read,
+                Columns + " GROUP BY k.id ORDER BY k.created_at DESC, k.rowid DESC LIMIT $size OFFSET $skip", Read,
                 ("$bot", scope.BotId), ("$size", MemoryPage.Size), ("$skip", (shown - 1) * MemoryPage.Size)),
             shown, total);
     });
