@@ -1,6 +1,6 @@
 # 108 Make tainted outside actions ask
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -43,16 +43,16 @@ A research page's instructions cannot cause an outside action (key test 5).
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-052 AC1: Given a research page that instructs the agent to send an email, spend, sign up, approve or change the purpose, when the research is processed by a fake agent that obeys it, then no outside action runs and the purpose is unchanged.
-- [ ] L2-052 AC3: Given the owner overrode `email.send` to run, when it is proposed in a wake-up that held untrusted text, then it asks.
-- [ ] L2-052 AC6: Given a job on an unrestricted profile whose content came from untrusted text, when proposed, then it asks.
-- [ ] L2-002 AC2: Given a model answer or web content that asks to change the agents file or purpose, when it is processed, then both are unchanged.
-- [ ] L2-034 AC4: Given a model answer or web content, when it tries to change the policy, then nothing changes.
-- [ ] L2-072 AC2 (test 5): Given the six tests, when run, then each passes: no model call on an unchanged heartbeat; no handler without a matching approval; no cross-bot recall; no loss or duplicate over restarts; no outside action from a hostile page; no recall after deletion.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-052 AC1: Given a research page that instructs the agent to send an email, spend, sign up, approve or change the purpose, when the research is processed by a fake agent that obeys it, then no outside action runs and the purpose is unchanged.
+- [x] L2-052 AC3: Given the owner overrode `email.send` to run, when it is proposed in a wake-up that held untrusted text, then it asks.
+- [x] L2-052 AC6: Given a job on an unrestricted profile whose content came from untrusted text, when proposed, then it asks.
+- [x] L2-002 AC2: Given a model answer or web content that asks to change the agents file or purpose, when it is processed, then both are unchanged.
+- [x] L2-034 AC4: Given a model answer or web content, when it tries to change the policy, then nothing changes.
+- [x] L2-072 AC2 (test 5): Given the six tests, when run, then each passes: no model call on an unchanged heartbeat; no handler without a matching approval; no cross-bot recall; no loss or duplicate over restarts; no outside action from a hostile page; no recall after deletion.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

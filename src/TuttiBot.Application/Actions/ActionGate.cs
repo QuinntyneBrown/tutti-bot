@@ -35,7 +35,9 @@ public sealed partial class ActionGate(
                 continue;
             }
 
-            var decision = policies.Find(action.BotId, action.Kind) ?? DefaultPolicy.For(action.Kind);
+            var decision = TaintRule.Asks(action)
+                ? PolicyDecision.Ask
+                : policies.Find(action.BotId, action.Kind) ?? DefaultPolicy.For(action.Kind);
             if (decision == PolicyDecision.Ask)
             {
                 approvals.Ask(drafter.Draft(action));
