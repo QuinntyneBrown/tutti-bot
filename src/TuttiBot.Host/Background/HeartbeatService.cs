@@ -1,5 +1,6 @@
 using TuttiBot.Application.Bots;
 using TuttiBot.Application.Changes;
+using TuttiBot.Application.Engine;
 using TuttiBot.Domain.Bots;
 using TuttiBot.Domain.Wake;
 
@@ -10,7 +11,7 @@ namespace TuttiBot.Host.Background;
 /// while the host was off.
 /// </summary>
 public sealed class HeartbeatService(
-    IBotStore bots, CheckRunner checks, TimeProvider clock, HostSettings options, ILogger<HeartbeatService> logger)
+    IBotStore bots, CheckRunner checks, AgentStateMonitor agent, TimeProvider clock, HostSettings options, ILogger<HeartbeatService> logger)
     : RepeatingService(logger)
 {
     private Dictionary<Guid, DateTimeOffset>? lastRuns;
@@ -22,6 +23,12 @@ public sealed class HeartbeatService(
         lastRuns = active.ToDictionary(
             bot => bot.Id,
             bot => before is null ? DateTimeOffset.MinValue : before.GetValueOrDefault(bot.Id, clock.GetUtcNow()));
+        if (agent.Pause is not null)
+        {
+            // The markers stay, so the first run afterwards finds all that changed and raises one wake-up.
+            return;
+        }
+
         foreach (var bot in active)
         {
             var now = clock.GetUtcNow();

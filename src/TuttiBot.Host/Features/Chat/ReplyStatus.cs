@@ -1,13 +1,17 @@
 using TuttiBot.Application.Engine;
 using TuttiBot.Application.Wake;
 using TuttiBot.Domain.Bots;
+using TuttiBot.Domain.Engine;
 using TuttiBot.Domain.Wake;
 
 namespace TuttiBot.Host.Features.Chat;
 
 /// <summary>Reads from saved state what becomes of the owner's last message, so it is the same after a restart.</summary>
-public sealed class ReplyStatus(IWakeStore wakes, IEngineRequestStore requests, EngineStatus engine, DataConsent consent)
+public sealed class ReplyStatus(IWakeStore wakes, IEngineRequestStore requests, EngineStatus engine, DataConsent consent, AgentStateMonitor agent)
 {
+    /// <summary>Tutti's summary of a job whose output fails its schema (client API, Output).</summary>
+    private const string Mismatch = "The output does not match the schema";
+
     public ReplyState For(Bot bot)
     {
         if (bot.Status == BotStatus.Paused)
@@ -30,9 +34,11 @@ public sealed class ReplyStatus(IWakeStore wakes, IEngineRequestStore requests, 
             WakeState.Done when wake is { More: true, StepCount: > 0 } && wake.StepCount >= bot.Limits.StepsPerWakeUp =>
                 new(false, ReplyReason.StepLimit,
                     $"{bot.Name} stopped after {Steps(wake.StepCount)}, the limit for one wake-up. Send a message to continue."),
-            WakeState.Done when wake.More && requests.FindStep(wake.Id, wake.StepCount + 1) is { Ended: true } =>
+            WakeState.Done when wake.More && requests.FindStep(wake.Id, wake.StepCount + 1) is { Ended: true } last =>
                 new(false, ReplyReason.InvalidAnswer,
-                    "The model’s reply didn’t match the expected form twice, so nothing was done."),
+                    last is { JobStatus: JobStatus.Failed, Problem: { } problem } && problem != Mismatch
+                        ? $"The agent failed twice, so nothing was done. Tutti says: “{problem}”"
+                        : "The model’s reply didn’t match the expected form twice, so nothing was done."),
             _ => new(false),
         };
     }
@@ -59,10 +65,10 @@ public sealed class ReplyStatus(IWakeStore wakes, IEngineRequestStore requests, 
         var stopped = engine.State == EngineState.Unreachable
             ? "Tutti isn’t answering. The message is kept and will be tried again."
             : null;
-        var detail = stopped ?? job?.WaitingMessage;
+        var detail = stopped ?? job?.WaitingMessage ?? (job is null && agent.Pause is { Told: true } pause ? pause.Message : null);
         return new(true, detail is null ? null : ReplyReason.Waiting, detail)
         {
-            QueuedSince = stopped is null && detail is not null ? job!.FirstSentAt : null,
+            QueuedSince = stopped is null && detail is not null ? job?.FirstSentAt : null,
         };
     }
 }

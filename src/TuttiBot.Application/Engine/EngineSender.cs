@@ -174,7 +174,7 @@ public sealed partial class EngineSender(
         updates.Change(request.Id, saved => saved.JobId is not null ? saved : saved with
         {
             State = RequestState.Accepted, JobId = jobId, NextTryAt = null, WaitingMessage = waiting?.Message,
-            WaitingReason = waiting?.Reason,
+            WaitingReason = waiting?.Reason, WaitingUntil = waiting?.Until,
         });
         crash.Reach(CrashPoints.AfterJobId);
         signals.FollowNow();

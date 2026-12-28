@@ -26,6 +26,7 @@ public sealed partial class WakeUpHandler(
     ChangeFeed changes,
     ICrashPoint crash,
     CallBudget budget,
+    AgentStateMonitor agent,
     HostVoice voice,
     ILogger<WakeUpHandler> logger)
 {
@@ -77,7 +78,14 @@ public sealed partial class WakeUpHandler(
     private async Task<bool> StepAsync(Bot bot, WakeUp wakeUp, CancellationToken stopping)
     {
         var step = wakeUp.StepCount + 1;
-        var request = requests.FindStep(wakeUp.Id, step) switch
+        var known = requests.FindStep(wakeUp.Id, step);
+        if (wakeUp.Origin != WakeOrigin.Message && known is null or { Withdrawn: true } && agent.Pause is not null)
+        {
+            wakes.SetState(wakeUp.Id, WakeState.Held, HeldReason.AgentPaused);
+            return false;
+        }
+
+        var request = known switch
         {
             null => Ask(bot, wakeUp, step, attempt: 1),
             { Withdrawn: true } withdrawn => Ask(bot, wakeUp, step, withdrawn.Attempt, withdrawn.Rebuild + 1),

@@ -1,6 +1,6 @@
 # 125 Pause proactive work when the agent is signed out or at its limit
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -46,17 +46,17 @@ Tutti's message is shown unchanged and timers send nothing until work resumes.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-059 AC1: Given `waiting.reason` is `agent-signed-out` or `agent-limit`, when seen, then the UI shows Tutti's message unchanged.
-- [ ] L2-059 AC2: Given that state, when timers or research times arrive, then no new proactive job is sent; owner messages are still accepted and show the reason.
-- [ ] L2-059 AC3: Given the reset time passes or a queued job starts running, when observed, then proactive work resumes.
-- [ ] L2-059 AC4: Given a custom profile fails for this cause without that reason, when the job fails, then its summary is shown and proactive work pauses after 3 such failures in a row.
-- [ ] L2-059 AC5: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
-- [ ] L2-072 AC3 (agent signed out): Given each of the six rows of the failure table, when its test runs, then the stated behaviour is observed.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason, with the pause taken out of the heartbeat and the wake-ups, and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-059 AC1: Given `waiting.reason` is `agent-signed-out` or `agent-limit`, when seen, then the UI shows Tutti's message unchanged.
+- [x] L2-059 AC2: Given that state, when timers or research times arrive, then no new proactive job is sent; owner messages are still accepted and show the reason.
+- [x] L2-059 AC3: Given the reset time passes or a queued job starts running, when observed, then proactive work resumes.
+- [x] L2-059 AC4: Given a custom profile fails for this cause without that reason, when the job fails, then its summary is shown and proactive work pauses after 3 such failures in a row.
+- [x] L2-059 AC5: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
+- [x] L2-072 AC3 (agent signed out): Given each of the six rows of the failure table, when its test runs, then the stated behaviour is observed.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 39 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

@@ -38,6 +38,9 @@ public sealed record EngineRequest(
     /// <summary>Tutti's code for why no computer takes the job, such as <c>missing-capabilities</c>.</summary>
     public string? WaitingReason { get; init; }
 
+    /// <summary>When Tutti expects that to end, if it knows.</summary>
+    public DateTimeOffset? WaitingUntil { get; init; }
+
     /// <summary>What Tutti says of a job that did not succeed. An agent can have written it, so it is outside text.</summary>
     public string? Problem { get; init; }
 

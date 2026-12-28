@@ -57,6 +57,7 @@ public sealed class JobUpdates(IEngineRequestStore requests, JobResultDispatcher
             JobAttempt = job.Attempt,
             WaitingMessage = job.Waiting?.Message,
             WaitingReason = job.Waiting?.Reason,
+            WaitingUntil = job.Waiting?.Until,
             Result = result,
             Problem = state is RequestState.Failed or RequestState.Cancelled ? job.Summary : null,
             StartedAt = job.StartedAt,

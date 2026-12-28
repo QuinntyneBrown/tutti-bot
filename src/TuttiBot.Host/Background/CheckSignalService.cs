@@ -1,13 +1,14 @@
 using TuttiBot.Application.Bots;
 using TuttiBot.Application.Changes;
+using TuttiBot.Application.Engine;
 using TuttiBot.Domain.Bots;
 using TuttiBot.Domain.Wake;
 
 namespace TuttiBot.Host.Background;
 
-/// <summary>Runs a check as soon as something signals it (L2-006). The heartbeat finds what a stop here misses.</summary>
+/// <summary>Runs a check as soon as something signals it (L2-006). The heartbeat finds what a stop or a pause misses.</summary>
 public sealed partial class CheckSignalService(
-    CheckSignals signals, CheckRunner checks, IBotStore bots, ILogger<CheckSignalService> logger) : BackgroundService
+    CheckSignals signals, CheckRunner checks, AgentStateMonitor agent, IBotStore bots, ILogger<CheckSignalService> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -17,7 +18,7 @@ public sealed partial class CheckSignalService(
             {
                 try
                 {
-                    if (bots.Find(botId) is { Status: BotStatus.Active } bot)
+                    if (agent.Pause is null && bots.Find(botId) is { Status: BotStatus.Active } bot)
                     {
                         await checks.RunAsync(bot, WakeOrigin.Event, stoppingToken, check);
                     }

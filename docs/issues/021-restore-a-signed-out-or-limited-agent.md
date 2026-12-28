@@ -1,6 +1,6 @@
 # 021 Restore a signed-out or limited agent
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ See Tutti's reason; proactive work pauses, then resumes.
 
 ## Acceptance criteria
 
-- [ ] [125 Pause proactive work when the agent is signed out or at its limit](125-pause-proactive-work-when-the-agent-is-signed-out-or-at-its-limit.md)
+- [x] [125 Pause proactive work when the agent is signed out or at its limit](125-pause-proactive-work-when-the-agent-is-signed-out-or-at-its-limit.md)
 
 ## Notes
 

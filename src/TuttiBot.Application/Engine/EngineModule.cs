@@ -11,6 +11,7 @@ public sealed class EngineModule : IServiceModule
         services.AddSingleton<DataConsent>();
         services.AddSingleton<EngineStatus>();
         services.AddSingleton<EngineConnection>();
+        services.AddSingleton<AgentStateMonitor>();
         services.AddSingleton<JobUpdates>();
         services.AddSingleton<JobReport>();
         services.AddSingleton<JobStreamSet>();

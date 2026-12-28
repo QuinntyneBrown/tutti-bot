@@ -61,7 +61,7 @@ Tutti; their shape is `<TO SUPPLY>`, so the double defines a provisional one for
 
 **Agent signed out or at its limit.** `AgentStateMonitor` reads `waiting.reason`. `agent-signed-out` and
 `agent-limit` set a pause with Tutti's `message`, unchanged, and `until` if given. While paused,
-`ProactiveGate` holds timer, event and research wake-ups as `Held`. A chat message is saved and its reply
+the checks of timers, events and research times wait with their markers, and a wake-up saved before is `Held`. A chat message is saved and its reply
 line shows the message. The pause ends at `until`, when a queued job starts running, or when a model job sent for an owner message
 succeeds. Tutti may not
 recognise these states under a custom profile ([ADR 0017](../../../adr/0017-research-limits.md)), so 3 failed
