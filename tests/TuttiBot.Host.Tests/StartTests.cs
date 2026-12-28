@@ -1,6 +1,8 @@
 using System.Net.Http.Json;
 using System.Net.Sockets;
 using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
+using TuttiBot.Infrastructure.Data;
 using TuttiBot.Testing;
 
 namespace TuttiBot.Host.Tests;
@@ -18,7 +20,8 @@ public sealed class StartTests : HostTest
 
         var health = await host.Client.GetFromJsonAsync<JsonElement>("/api/health");
 
-        Assert.Equal(1, health.GetProperty("database").GetProperty("schema").GetInt32());
+        var latest = host.App.Services.GetRequiredService<MigrationRunner>().LatestVersion;
+        Assert.Equal(latest, health.GetProperty("database").GetProperty("schema").GetInt32());
         Assert.Equal("Connected", health.GetProperty("engine").GetProperty("state").GetString());
     }
 

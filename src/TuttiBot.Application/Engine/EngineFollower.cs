@@ -36,6 +36,8 @@ public sealed class EngineFollower(
         dispatcher.Dispatch();
     }
 
+    private static long? Length(DateTimeOffset? from, DateTimeOffset? to) => (long?)(to - from)?.TotalMilliseconds;
+
     private void Apply(EngineRequest request, JobDetail job)
     {
         if (!JobProgress.Accepts(request.JobStatus, request.JobAttempt, job.Status, job.Attempt))
@@ -63,6 +65,9 @@ public sealed class EngineFollower(
             JobAttempt = job.Attempt,
             WaitingMessage = job.Waiting?.Message,
             Result = result,
+            QueuedMs = Length(job.CreatedAt, job.StartedAt),
+            RunMs = Length(job.StartedAt, job.CompletedAt),
+            JobMs = Length(job.CreatedAt, job.CompletedAt),
         };
         if (next == request)
         {

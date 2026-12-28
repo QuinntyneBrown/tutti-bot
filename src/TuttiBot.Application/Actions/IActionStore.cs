@@ -1,3 +1,4 @@
+using TuttiBot.Application.Chat;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Domain.Chat;
 
@@ -11,6 +12,6 @@ public interface IActionStore
     /// <summary>False, changing nothing, if not allowed or no longer <paramref name="from"/>.</summary>
     bool TryTransition(Guid actionId, ActionState from, ActionState to);
 
-    /// <summary>Saves the reply of an action and marks it done, in one transaction and only once.</summary>
-    void CompleteWithMessage(Guid actionId, Message message);
+    /// <summary>Saves the reply of an action with its timing and marks it done, in one transaction and only once.</summary>
+    void CompleteWithMessage(Guid actionId, Message message, ReplyTiming? timing = null);
 }

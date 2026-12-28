@@ -1,6 +1,6 @@
 # 001 Ask a bot for work
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -28,7 +28,7 @@ Send a message; the bot replies and starts Tutti jobs.
 - [x] [068 Split the chat screen into transcript, composer and reply status](068-split-the-chat-screen-into-transcript-composer-and-reply-status.md)
 - [x] [069 Keep a long chat quick](069-keep-a-long-chat-quick.md)
 - [x] [070 Say why no reply will follow](070-say-why-no-reply-will-follow.md)
-- [ ] [071 Record how long each chat reply takes](071-record-how-long-each-chat-reply-takes.md)
+- [x] [071 Record how long each chat reply takes](071-record-how-long-each-chat-reply-takes.md)
 - [x] [072 Keep secrets in the macOS Keychain](072-keep-secrets-in-the-macos-keychain.md)
 - [x] [073 Keep secrets in Windows Credential Manager](073-keep-secrets-in-windows-credential-manager.md)
 

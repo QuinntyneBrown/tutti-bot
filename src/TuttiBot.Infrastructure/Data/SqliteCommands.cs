@@ -28,6 +28,9 @@ public static class SqliteCommands
     public static string? TextOrNull(this SqliteDataReader reader, int column) =>
         reader.IsDBNull(column) ? null : reader.GetString(column);
 
+    public static long? LongOrNull(this SqliteDataReader reader, int column) =>
+        reader.IsDBNull(column) ? null : reader.GetInt64(column);
+
     public static Guid Id(this SqliteDataReader reader, int column) => Guid.Parse(reader.GetString(column));
 
     public static Guid? IdOrNull(this SqliteDataReader reader, int column) => reader.IsDBNull(column) ? null : reader.Id(column);

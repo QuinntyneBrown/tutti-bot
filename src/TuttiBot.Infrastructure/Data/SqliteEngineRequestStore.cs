@@ -9,7 +9,7 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
     private const string Columns =
         "SELECT id, bot_id, purpose, body, key, state, wake_up_id, step, attempt, job_id, first_sent_at, next_try_at, "
         + "send_failures, job_status, job_attempt, waiting_message, result, action_id, conversation_id, batch_id, "
-        + "retry_of FROM engine_requests";
+        + "retry_of, queued_ms, run_ms, job_ms FROM engine_requests";
 
     public void Add(EngineRequest request) => database.Execute(
         "INSERT INTO engine_requests (id, bot_id, purpose, body, key, state, wake_up_id, step, attempt, job_status, "
@@ -27,6 +27,9 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
         Columns + " WHERE wake_up_id = $wake AND step = $step ORDER BY attempt DESC LIMIT 1", Read,
         ("$wake", wakeUpId), ("$step", step)).SingleOrDefault();
 
+    public IReadOnlyList<EngineRequest> Thinking(Guid wakeUpId) => database.Query(
+        Columns + " WHERE wake_up_id = $wake AND purpose = 'Think' ORDER BY rowid", Read, ("$wake", wakeUpId));
+
     public EngineRequest? FindForAction(Guid actionId) => database.Query(
         Columns + " WHERE action_id = $action ORDER BY attempt DESC LIMIT 1", Read, ("$action", actionId)).SingleOrDefault();
 
@@ -39,10 +42,11 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
     public void Save(EngineRequest request) => database.Execute(
         "UPDATE engine_requests SET state = $state, job_id = $job, first_sent_at = $first, next_try_at = $next, "
         + "send_failures = $failures, job_status = $status, job_attempt = $jobAttempt, waiting_message = $waiting, "
-        + "result = $result WHERE id = $id",
+        + "result = $result, queued_ms = $queued, run_ms = $run, job_ms = $total WHERE id = $id",
         ("$id", request.Id), ("$state", request.State), ("$job", request.JobId), ("$first", request.FirstSentAt),
         ("$next", request.NextTryAt), ("$failures", request.SendFailures), ("$status", request.JobStatus),
-        ("$jobAttempt", request.JobAttempt), ("$waiting", request.WaitingMessage), ("$result", request.Result));
+        ("$jobAttempt", request.JobAttempt), ("$waiting", request.WaitingMessage), ("$result", request.Result),
+        ("$queued", request.QueuedMs), ("$run", request.RunMs), ("$total", request.JobMs));
 
     public IReadOnlyList<EngineRequest> Unhandled() => database.Query(
         Columns + " WHERE state IN ('Succeeded', 'Failed', 'Cancelled', 'Refused') AND handled_at IS NULL ORDER BY rowid", Read);
@@ -62,5 +66,8 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
         ConversationId = r.IdOrNull(18),
         BatchId = r.IdOrNull(19),
         RetryOf = r.IdOrNull(20),
+        QueuedMs = r.LongOrNull(21),
+        RunMs = r.LongOrNull(22),
+        JobMs = r.LongOrNull(23),
     };
 }

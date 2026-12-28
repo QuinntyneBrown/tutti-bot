@@ -17,9 +17,9 @@ const SIGN_INS = 10;
 const JOB = /^\/api\/jobs\/([^/]+)(?:\/(cancel|events|output|artifacts)(?:\/([^/]+))?)?$/;
 const WORKFLOW = /^\/api\/client\/(workflows\/[^/]+\/runs|runs\/[^/]+(\/events)?)$/;
 
-export async function startTuttiDouble({ token = 'tutti_test_token', waiting, control = false } = {}) {
+export async function startTuttiDouble({ token = 'tutti_test_token', waiting, control = false, times } = {}) {
   const client = { id: randomUUID(), name: 'Test client' };
-  const book = jobBook({ agent: scriptedAgent(), waiting, client });
+  const book = jobBook({ agent: scriptedAgent(), waiting, client, times });
   const streams = eventStreams(book);
   const requests = [];
   const undocumented = [];

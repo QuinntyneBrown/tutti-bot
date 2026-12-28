@@ -1,12 +1,18 @@
 using System.Text.Json;
 using TuttiBot.Application.Changes;
+using TuttiBot.Application.Chat;
+using TuttiBot.Application.Engine;
+using TuttiBot.Application.Wake;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Domain.Chat;
+using TuttiBot.Domain.Wake;
 
 namespace TuttiBot.Application.Actions;
 
 /// <summary>Saves the bot's reply to the owner.</summary>
-public sealed class MessageOwnerHandler(IActionStore actions, ChangeFeed changes, ICrashPoint crash, TimeProvider clock) : IActionHandler
+public sealed class MessageOwnerHandler(
+    IActionStore actions, IWakeStore wakes, IEngineRequestStore requests, ChangeFeed changes, ICrashPoint crash, TimeProvider clock)
+    : IActionHandler
 {
     public string Kind => "message.owner";
 
@@ -25,8 +31,14 @@ public sealed class MessageOwnerHandler(IActionStore actions, ChangeFeed changes
 
         var reply = new Message(
             Guid.NewGuid(), action.BotId, Sender.Bot, MessageChannel.Ui, text.GetString()!, clock.GetUtcNow(), action.Tainted);
-        actions.CompleteWithMessage(action.Id, reply);
+        actions.CompleteWithMessage(action.Id, reply, Timing(action, reply));
         crash.Reach("after-reply");
         changes.Publish("messages", action.BotId);
     }
+
+    /// <summary>Only an answer to the owner has a delay to measure.</summary>
+    private ReplyTiming? Timing(BotAction action, Message reply) =>
+        wakes.Find(action.WakeUpId) is { Origin: WakeOrigin.Message } wake
+            ? ReplyTiming.Of(reply.Id, reply.BotId, reply.At - wake.CreatedAt, requests.Thinking(wake.Id))
+            : null;
 }

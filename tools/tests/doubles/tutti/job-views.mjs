@@ -4,13 +4,13 @@ const NODE = '11111111-1111-4111-8111-111111111111';
 const NODE_NAME = 'Test computer';
 
 export function jobViews({ client, waiting }) {
-  const at = (job, after) => new Date(job.created + after).toISOString();
+  const at = (time) => new Date(time).toISOString();
   const sender = { ...client, kind: 'cli' };
   const ended = (job) => ENDED.includes(job.status);
   const times = (job) => ({
-    createdAt: at(job, 0),
-    ...(job.attempt ? { node: NODE, startedAt: at(job, 1500) } : {}),
-    ...(ended(job) ? { completedAt: at(job, 4000) } : {}),
+    createdAt: at(job.created),
+    ...(job.attempt ? { node: NODE, startedAt: at(job.started) } : {}),
+    ...(ended(job) ? { completedAt: at(job.completed) } : {}),
     ...(job.status === 'Cancelled' ? { reason: 'cancelled', cancelledBy: sender } : {}),
     ...(waiting() && job.status === 'Queued' ? { waiting: waiting() } : {}),
   });
@@ -36,12 +36,12 @@ export function jobViews({ client, waiting }) {
     },
 
     history: (job) => [
-      ['JobCreated', 0], ...(job.attempt ? [['JobStarted', 1500]] : []),
-      ...(ended(job) ? [[job.status === 'Cancelled' ? 'JobCancelled' : 'JobCompleted', 4000]] : []),
-    ].map(([type, after], sequence) => ({
-      type, jobId: job.id, origin: NODE, sequence, timestamp: job.created + after, at: at(job, after),
+      ['JobCreated', job.created], ...(job.attempt ? [['JobStarted', job.started]] : []),
+      ...(ended(job) ? [[job.status === 'Cancelled' ? 'JobCancelled' : 'JobCompleted', job.completed]] : []),
+    ].map(([type, time], sequence) => ({
+      type, jobId: job.id, origin: NODE, sequence, timestamp: time, at: at(time),
     })),
 
-    lines: (job) => job.lines.map((text, i) => ({ at: at(job, 2000 + i), text })),
+    lines: (job) => job.lines.map((text, i) => ({ at: at((job.started ?? job.created) + i), text })),
   };
 }

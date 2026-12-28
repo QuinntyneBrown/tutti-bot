@@ -36,7 +36,7 @@ test('a token is never sent over plain HTTP to another computer', () => {
 });
 
 test('through Tutti it reports the queue time from the job', async () => {
-  const tutti = await startTuttiDouble();
+  const tutti = await startTuttiDouble({ times: { queued: 1500, run: 2500 } });
   const folder = await mkdtemp(join(tmpdir(), 'tutti-bot-test-'));
   try {
     const out = join(folder, 'results.json');

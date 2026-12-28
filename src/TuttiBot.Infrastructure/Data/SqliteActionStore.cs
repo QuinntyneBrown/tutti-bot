@@ -1,5 +1,6 @@
 using Microsoft.Data.Sqlite;
 using TuttiBot.Application.Actions;
+using TuttiBot.Application.Chat;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Domain.Chat;
 
@@ -19,11 +20,15 @@ public sealed class SqliteActionStore(Database database) : IActionStore
     public bool TryTransition(Guid actionId, ActionState from, ActionState to) => BotAction.Allows(from, to) && database.Execute(
         "UPDATE actions SET state = $to WHERE id = $id AND state = $from", ("$id", actionId), ("$from", from), ("$to", to)) == 1;
 
-    public void CompleteWithMessage(Guid actionId, Message message) => database.InTransaction(connection =>
+    public void CompleteWithMessage(Guid actionId, Message message, ReplyTiming? timing = null) => database.InTransaction(connection =>
     {
         if (connection.Execute("UPDATE actions SET state = 'Done' WHERE id = $id AND state = 'Running'", ("$id", actionId)) == 1)
         {
             SqliteChatStore.Insert(connection, message, actionId);
+            if (timing is not null)
+            {
+                SqliteReplyTimingStore.Insert(connection, timing);
+            }
         }
     });
 

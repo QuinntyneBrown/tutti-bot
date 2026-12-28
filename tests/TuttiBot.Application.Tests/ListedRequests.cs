@@ -17,6 +17,9 @@ internal sealed class ListedRequests : IEngineRequestStore
 
     public EngineRequest? FindStep(Guid wakeUpId, int step) => all.LastOrDefault(r => r.WakeUpId == wakeUpId && r.Step == step);
 
+    public IReadOnlyList<EngineRequest> Thinking(Guid wakeUpId) =>
+        [.. all.Where(r => r.WakeUpId == wakeUpId && r.Purpose == RequestPurpose.Think)];
+
     public EngineRequest? FindForAction(Guid actionId) => all.LastOrDefault(r => r.ActionId == actionId);
 
     public IReadOnlyList<EngineRequest> DueToSend(DateTimeOffset now) =>

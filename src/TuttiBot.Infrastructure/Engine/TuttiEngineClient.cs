@@ -48,7 +48,12 @@ public sealed class TuttiEngineClient(HttpClient http, ISettingStore settings, I
         }
 
         return new JobDetail(
-            jobId, Status(root), root.GetProperty("attemptCount").GetInt32(), output, summary, Waiting(root));
+            jobId, Status(root), root.GetProperty("attemptCount").GetInt32(), output, summary, Waiting(root))
+        {
+            CreatedAt = Time(root, "createdAt"),
+            StartedAt = Time(root, "startedAt"),
+            CompletedAt = Time(root, "completedAt"),
+        };
     }
 
     public async Task CancelJobAsync(Guid jobId, CancellationToken cancellation)
@@ -108,6 +113,9 @@ public sealed class TuttiEngineClient(HttpClient http, ISettingStore settings, I
     }
 
     private static JobStatus Status(JsonElement job) => Enum.Parse<JobStatus>(job.GetProperty("status").GetString()!);
+
+    private static DateTimeOffset? Time(JsonElement job, string name) =>
+        job.TryGetProperty(name, out var at) ? at.GetDateTimeOffset() : null;
 
     private static JobWaiting? Waiting(JsonElement job) => job.TryGetProperty("waiting", out var waiting)
         ? new JobWaiting(

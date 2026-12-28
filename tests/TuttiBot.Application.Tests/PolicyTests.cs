@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using TuttiBot.Application.Actions;
+using TuttiBot.Application.Chat;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Domain.Chat;
 
@@ -65,6 +66,6 @@ public sealed class PolicyTests : IActionStore, IActionLog, IPolicyStore, IActio
     public PolicyDecision? Find(Guid botId, string kind) => null;
     public string? Refuse(System.Text.Json.JsonElement values) => null;
     void IActionHandler.Execute(BotAction a) => runs++;
-    void IActionStore.CompleteWithMessage(Guid actionId, Message message) { }
+    void IActionStore.CompleteWithMessage(Guid actionId, Message message, ReplyTiming? timing) { }
     void IActionLog.Reject(BotAction a, string why) => Assert.Fail(why);
 }

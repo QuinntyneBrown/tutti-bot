@@ -11,6 +11,9 @@ public interface IEngineRequestStore
     /// <summary>The latest attempt of a wake-up's thinking step.</summary>
     EngineRequest? FindStep(Guid wakeUpId, int step);
 
+    /// <summary>Every thinking job of a wake-up, retries included.</summary>
+    IReadOnlyList<EngineRequest> Thinking(Guid wakeUpId);
+
     /// <summary>The latest attempt of the job an action started.</summary>
     EngineRequest? FindForAction(Guid actionId);
 

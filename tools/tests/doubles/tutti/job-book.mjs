@@ -5,7 +5,8 @@ import { ENDED, jobViews } from './job-views.mjs';
 
 const KEY_PERIOD_MS = 24 * 3600 * 1000;
 
-export function jobBook({ agent, waiting, client }) {
+export function jobBook({ agent, waiting, client, times }) {
+  // `times` ({ queued, run }, in ms) are the lengths each job reports instead of the real ones.
   const jobs = new Map();
   const keys = new Map();
   let held = false;
@@ -36,6 +37,7 @@ export function jobBook({ agent, waiting, client }) {
 
   function end(job, status, result) {
     job.status = status;
+    job.completed = times ? job.started + times.run : now();
     job.result = result;
     record(job);
     if (job.draft.callback) void sendCallback(job, new Date(now()).toISOString()).then((sent) => { job.called = sent ? 'sent' : 'failed'; });
@@ -58,6 +60,7 @@ export function jobBook({ agent, waiting, client }) {
     if (job.status === 'Queued') {
       job.status = 'Running';
       job.attempt = 1;
+      job.started = times ? job.created + times.queued : now();
       record(job);
     }
     if (!held) {

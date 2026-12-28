@@ -29,5 +29,13 @@ public sealed record EngineRequest(
     /// <summary>The request whose invalid answer this one asks for again.</summary>
     public Guid? RetryOf { get; init; }
 
+    /// <summary>How long the ended job waited, as Tutti reports it. Null if it reported no start.</summary>
+    public long? QueuedMs { get; init; }
+
+    public long? RunMs { get; init; }
+
+    /// <summary>From the job's creation to its end.</summary>
+    public long? JobMs { get; init; }
+
     public bool Ended => State is RequestState.Succeeded or RequestState.Failed or RequestState.Cancelled or RequestState.Refused;
 }

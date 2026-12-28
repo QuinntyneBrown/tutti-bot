@@ -52,11 +52,12 @@ public sealed class MigrationTests : IDisposable
     public void A_failed_migration_rolls_back_and_stops_the_start()
     {
         using var database = new Database(new DataFolder(folder.Path));
-        new MigrationRunner(database).Run();
-        var broken = new MigrationRunner(database, [new Migration(1, "one", "SELECT 1"), new Migration(2, "two", "CREATE TABLE half (a); nonsense")]);
+        var runner = new MigrationRunner(database);
+        runner.Run();
+        var broken = new MigrationRunner(database, [new Migration(runner.LatestVersion + 1, "next", "CREATE TABLE half (a); nonsense")]);
 
         Assert.Throws<SqliteException>(broken.Run);
-        Assert.Equal(1, broken.CurrentVersion);
+        Assert.Equal(runner.LatestVersion, broken.CurrentVersion);
         using var connection = database.Open();
         using var command = connection.CreateCommand();
         command.CommandText = "SELECT count(*) FROM sqlite_master WHERE name = 'half'";
