@@ -57,7 +57,7 @@ export class ApprovalsPage {
   /** The chosen request, from the address. */
   readonly id = input<string>();
 
-  protected readonly approvals = this.api.pending();
+  protected readonly approvals = this.api.list();
   protected readonly state = loadState(this.approvals);
   protected readonly answering = signal<ApprovalAnswer | null>(null);
   protected readonly notice = signal<ApprovalNotice | null>(null);
@@ -68,7 +68,7 @@ export class ApprovalsPage {
   });
   protected readonly summary = computed(() => {
     if (!this.approvals.hasValue()) return 'Requests expire after 24 hours';
-    const waiting = this.approvals.value().length;
+    const waiting = this.approvals.value().filter(({ state }) => state === 'Pending').length;
     return waiting === 0
       ? 'Nothing is waiting for you'
       : `${waiting} waiting · requests expire after 24 hours`;
@@ -115,8 +115,12 @@ export class ApprovalsPage {
   /** Nothing ran: the request was closed, or its content changed and a new request takes its place. */
   private moved(old: Approval, now: Approval): void {
     if (now.state !== 'Pending') {
-      this.replace(old);
-      this.toasts.show({ title: 'Nothing was done', text: 'This request was already closed.' });
+      const expired = now.state === 'Expired';
+      this.replace(old, expired ? now : undefined);
+      this.toasts.show({
+        title: 'Nothing was done',
+        text: expired ? 'This request expired.' : 'This request was already closed.',
+      });
       return;
     }
     this.notice.set({

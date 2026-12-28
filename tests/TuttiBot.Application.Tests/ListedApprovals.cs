@@ -14,6 +14,8 @@ internal sealed class ListedApprovals(IActionStore actions) : IApprovalStore, IA
 
     public IReadOnlyList<ApprovalRequest> Pending() => Asked;
 
+    public IReadOnlyList<ApprovalRequest> Expired(DateTimeOffset since) => [];
+
     public ActionContent? Approved(Guid actionId) => null;
 
     public IReadOnlyList<BotAction> ApprovedAndRunning() => [];

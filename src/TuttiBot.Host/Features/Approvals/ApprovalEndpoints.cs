@@ -6,10 +6,13 @@ namespace TuttiBot.Host.Features.Approvals;
 
 public sealed class ApprovalEndpoints : IEndpointModule
 {
+    /// <summary>Long enough to see after a week away; the action log keeps them all (ADR 0024).</summary>
+    private static readonly TimeSpan ShownExpired = TimeSpan.FromDays(7);
+
     public void MapEndpoints(IEndpointRouteBuilder routes)
     {
-        routes.MapGet("/api/approvals", (IApprovalStore approvals, IBotStore bots) =>
-            approvals.Pending().Select(request => View(request, bots)));
+        routes.MapGet("/api/approvals", (IApprovalStore approvals, IBotStore bots, TimeProvider clock) =>
+            approvals.Pending().Concat(approvals.Expired(clock.GetUtcNow() - ShownExpired)).Select(request => View(request, bots)));
         routes.MapGet("/api/approvals/{id:guid}", (Guid id, IApprovalStore approvals, IBotStore bots) =>
             approvals.Find(id) is { } request ? Results.Ok(View(request, bots)) : Results.NotFound());
         routes.MapPost("/api/approvals/{id:guid}/approve", (Guid id, Approval answer, ApprovalService service, IBotStore bots) =>

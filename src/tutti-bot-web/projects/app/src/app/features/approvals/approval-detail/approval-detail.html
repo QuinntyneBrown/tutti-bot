@@ -3,6 +3,7 @@
   [heading]="title()"
   [kind]="approval().kind"
   [approveLabel]="approveLabel()"
+  [actions]="expired() ? 'none' : 'decide'"
   [answering]="answering()"
   [disabled]="!seen() || !reachable()"
   (approve)="approve.emit()"
@@ -13,7 +14,11 @@
       {{ notice.text }}
     </tutti-inline-message>
   }
-  @if (approval().untrusted) {
+  @if (expired()) {
+    <tutti-inline-message lead="This request expired.">
+      It was older than 24 hours, so nothing ran and it can’t be approved.
+    </tutti-inline-message>
+  } @else if (approval().untrusted) {
     <tutti-inline-message tone="warning" lead="Asked because of outside text.">
       This was proposed after reading a web page or a file, so it asks you even if the policy says
       run.
@@ -22,7 +27,7 @@
   <dl tutti-description-list>
     <div tutti-fact term="Bot">{{ approval().bot }}</div>
     <div tutti-fact term="Why">{{ approval().reason }}</div>
-    <div tutti-fact term="Expires">Expires {{ expires() }}</div>
+    <div tutti-fact term="Expires">{{ expired() ? 'Expired' : 'Expires' }} {{ expires() }}</div>
     @for (fact of content(); track $index) {
       <div tutti-fact [term]="fact.term">
         <span class="approval-detail__content">{{ fact.text }}</span>

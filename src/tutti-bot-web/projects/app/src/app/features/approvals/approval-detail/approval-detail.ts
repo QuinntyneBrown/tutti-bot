@@ -45,6 +45,7 @@ export class ApprovalDetail {
   protected readonly seen = signal(false);
 
   protected readonly title = computed(() => this.approval().title);
+  protected readonly expired = computed(() => this.approval().state === 'Expired');
   protected readonly expires = computed(() => when(new Date(this.approval().expiresAt)));
   protected readonly content = computed(() => contentFacts(this.approval()));
   protected readonly approveLabel = computed(() => approveLabelOf(this.approval()));

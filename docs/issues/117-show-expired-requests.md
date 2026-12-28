@@ -1,6 +1,6 @@
 # 117 Show expired requests
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -46,13 +46,13 @@ The owner sees which requests expired.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-037 AC1 (owner sees): Given a request made 24 hours ago, when the check runs, then it becomes Expired and the owner sees it as expired.
-- [ ] L2-037 AC5 (Approvals screen): The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-037 AC1 (owner sees): Given a request made 24 hours ago, when the check runs, then it becomes Expired and the owner sees it as expired.
+- [x] L2-037 AC5 (Approvals screen): The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

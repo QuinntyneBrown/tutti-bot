@@ -9,7 +9,11 @@
           [selected]="row.id === chosen()"
           (click)="choose.emit(row.id)"
         >
-          <tutti-kind-tag [kind]="row.kind" />
+          @if (row.expired) {
+            <tutti-badge>Expired</tutti-badge>
+          } @else {
+            <tutti-kind-tag [kind]="row.kind" />
+          }
         </button>
       </li>
     }

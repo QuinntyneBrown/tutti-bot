@@ -7,8 +7,8 @@ import { type Approval } from './approval';
 export class ApprovalsApi {
   private readonly http = inject(HttpClient);
 
-  /** The requests that wait for the owner, newest first. */
-  pending() {
+  /** The requests that wait for the owner, newest first, then those that expired in the last days. */
+  list() {
     return httpResource<Approval[]>(() => '/api/approvals');
   }
 

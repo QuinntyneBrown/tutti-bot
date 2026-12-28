@@ -1,6 +1,6 @@
 # 017 Find a request expired
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -19,7 +19,7 @@ An unanswered request expires and can no longer run.
 ## Acceptance criteria
 
 - [x] [116 Expire an unanswered request](116-expire-an-unanswered-request.md)
-- [ ] [117 Show expired requests](117-show-expired-requests.md)
+- [x] [117 Show expired requests](117-show-expired-requests.md)
 
 ## Notes
 

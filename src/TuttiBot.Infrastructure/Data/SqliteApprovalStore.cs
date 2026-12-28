@@ -19,6 +19,9 @@ public sealed class SqliteApprovalStore(Database database, TimeProvider clock) :
     public IReadOnlyList<ApprovalRequest> Pending() =>
         database.Query(Columns + " WHERE p.state = 'Pending' ORDER BY p.rowid DESC", Read);
 
+    public IReadOnlyList<ApprovalRequest> Expired(DateTimeOffset since) => database.Query(
+        Columns + " WHERE p.state = 'Expired' AND p.expires_at >= $since ORDER BY p.expires_at DESC", Read, ("$since", since));
+
     public ActionContent? Approved(Guid actionId) => database.Query(
         Columns + " WHERE p.action_id = $action AND p.state = 'Approved'", Read, ("$action", actionId)).SingleOrDefault()?.Content;
 

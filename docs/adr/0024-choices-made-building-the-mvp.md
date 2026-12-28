@@ -18,6 +18,7 @@ here with its reason. None changes the architecture.
 | 4 | The first sign-in, while no Tutti address is stored, opens setup. | Nothing else works before it. |
 | 5 | The Edit goal dialog has "Place in the list" and "Delete…". | `L2-003` lets the owner order goals, and no mock shows a control for it. A field needs no new pattern and works with a keyboard and on a phone. |
 | 6 | A comparison can add, replace or ignore, never delete. A replaced memory keeps its earlier texts and all its sources, which go with it when it is deleted. | Architecture section 6 names those three. One wrong answer of a model must not erase what the owner said, and a deletion must also cover the message that the first text came from (`L2-022`). |
+| 7 | Approvals lists expired requests for 7 days, below those that wait. | `L2-037` lets the owner see what expired; a week covers an absence and keeps the list short. The action log keeps them all. |
 
 ## Consequences
 

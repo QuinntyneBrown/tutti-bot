@@ -12,6 +12,9 @@ public interface IApprovalStore
     /// <summary>The requests that wait for the owner, newest first.</summary>
     IReadOnlyList<ApprovalRequest> Pending();
 
+    /// <summary>The requests that expired since then, the last one first.</summary>
+    IReadOnlyList<ApprovalRequest> Expired(DateTimeOffset since);
+
     /// <summary>The content the owner approved for the action, or null.</summary>
     ActionContent? Approved(Guid actionId);
 
