@@ -71,10 +71,10 @@ public sealed class FollowStreamTests : HostTest
         }
 
         await Poll.UntilAsync(() => Jobs(host).Count(job => job == "Running") == 25);
-        await Poll.UntilAsync(async () => (await StreamsAsync()).Select((_, i) => i).Count() >= JobStreamSet.Most);
+        await Poll.UntilAsync(async () => (await Tutti.StreamsAsync()).GetProperty("open").GetInt32() == JobStreamSet.Most);
 
-        var streamed = (await CallsAsync()).Where(call => call.EndsWith("/events", StringComparison.Ordinal)).Distinct().ToList();
-        Assert.Equal(20, streamed.Count);
+        // Which jobs have one can change, but never how many.
+        Assert.Equal(20, (await Tutti.StreamsAsync()).GetProperty("most").GetInt32());
         Assert.Contains("/api/jobs?status=active&limit=200", await CallsAsync());
 
         await Tutti.ReleaseAsync();

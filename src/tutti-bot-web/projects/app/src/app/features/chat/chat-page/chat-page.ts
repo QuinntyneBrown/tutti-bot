@@ -84,6 +84,8 @@ export class ChatPage {
   constructor() {
     reloadOnChange(this.latest, () => this.connection.revision('messages'));
     reloadOnChange(this.latest, () => this.connection.revision('health'));
+    // Tutti can say later why the reply waits.
+    reloadOnChange(this.latest, () => this.connection.revision('work'));
     reloadOnChange(this.bot, () => this.connection.revision('bots'));
   }
 

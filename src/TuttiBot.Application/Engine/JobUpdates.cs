@@ -18,6 +18,10 @@ public sealed class JobUpdates(IEngineRequestStore requests, JobResultDispatcher
             if (requests.Find(requestId) is { Ended: false } saved && change(saved) is { } next && next != saved)
             {
                 requests.Save(next);
+                if (next with { LastEventId = saved.LastEventId, LastOutputAt = saved.LastOutputAt } != saved)
+                {
+                    changes.Publish("work", saved.BotId);
+                }
             }
         }
     }
@@ -46,7 +50,7 @@ public sealed class JobUpdates(IEngineRequestStore requests, JobResultDispatcher
             (state, result) = (RequestState.Failed, null);
         }
 
-        var next = request with
+        return request with
         {
             State = state,
             JobStatus = job.Status,
@@ -60,12 +64,6 @@ public sealed class JobUpdates(IEngineRequestStore requests, JobResultDispatcher
             RunMs = Length(job.StartedAt, job.CompletedAt),
             JobMs = Length(job.CreatedAt, job.CompletedAt),
         };
-        if (next with { LastEventId = request.LastEventId } != request)
-        {
-            changes.Publish("work", request.BotId);
-        }
-
-        return next;
     });
 
     private static long? Length(DateTimeOffset? from, DateTimeOffset? to) => (long?)(to - from)?.TotalMilliseconds;

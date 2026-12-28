@@ -5,11 +5,13 @@ const MAX_STREAMS = 20;
 
 export function eventStreams(book) {
   let open = 0;
+  let most = 0;
 
   /** Starts a stream, or answers false when the token has 20 open. */
   function begin(response) {
     if (open >= MAX_STREAMS) return false;
     open += 1;
+    most = Math.max(most, open);
     response.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' });
     const keepalive = setInterval(() => response.write(': keepalive\n\n'), 20_000).unref();
     response.on('close', () => {
@@ -20,6 +22,9 @@ export function eventStreams(book) {
   }
 
   return {
+    /** How many streams are open, and the most that were at once. */
+    count: () => ({ open, most }),
+
     events(request, response, job) {
       if (!begin(response)) return false;
       response.write('retry: 2000\n\n');

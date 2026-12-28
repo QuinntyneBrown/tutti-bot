@@ -14,6 +14,7 @@ export async function startControl(double) {
     start: () => double.start(),
     jobs: () => [...double.jobs.values()].map(({ id, draft, status, cancelled }) => ({ id, draft, status, cancelled })),
     requests: () => double.requests,
+    streams: () => double.streams(),
     say: ({ id, line }) => double.say(id, line),
     undocumented: () => double.undocumented(),
   };

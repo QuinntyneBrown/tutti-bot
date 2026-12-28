@@ -70,6 +70,8 @@ test('the progress button lists jobs without a model call and announces the answ
   await expect(chat.replyStatus).toHaveText(
     /^Still waiting in Tutti’s queue since \d\d:\d\d: “Waiting for a free slot on this computer”$/,
   );
+  await tuttiBot.tutti('wait', { reason: 'all-busy', message: 'Every computer is busy' });
+  await expect(chat.replyStatus).toContainText('“Every computer is busy”');
   const jobs = (await tuttiBot.tutti<unknown[]>('jobs')).length;
 
   await chat.progressButton.focus();

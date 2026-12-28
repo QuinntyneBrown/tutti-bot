@@ -127,6 +127,7 @@ export async function startTuttiDouble({ token = 'tutti_test_token', waiting, co
     token,
     jobs: book.jobs,
     requests,
+    streams: streams.count,
     script: book.script,
     hold: book.hold,
     release: book.release,
