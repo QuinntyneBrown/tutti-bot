@@ -31,4 +31,8 @@ internal sealed class ListedApprovals(IActionStore actions) : IApprovalStore, IA
     public bool Close(ApprovalRequest request, ApprovalState state, ActionState action) => throw new NotSupportedException();
 
     public void Supersede(ApprovalRequest old, ApprovalRequest fresh) => throw new NotSupportedException();
+
+    public void AskAnew(BotAction old, BotAction again, ApprovalRequest fresh) => throw new NotSupportedException();
+
+    public void Copy(Guid from, Guid to) => throw new NotSupportedException();
 }

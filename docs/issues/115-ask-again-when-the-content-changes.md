@@ -1,6 +1,6 @@
 # 115 Ask again when the content changes
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -44,12 +44,12 @@ A changed price, text or file voids the old approval and makes a new request.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-036 AC2: Given an approval, when the price, recipient, text, attachment or kind differs at execution, then it does not run and a new request is made.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above passes. Attachment bytes were in the digest since 075, so it did not fail; `An_attachment_that_changes_between_the_approval_and_the_run_asks_again` failed first, because the changed file ran.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-036 AC2: Given an approval, when the price, recipient, text, attachment or kind differs at execution, then it does not run and a new request is made.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

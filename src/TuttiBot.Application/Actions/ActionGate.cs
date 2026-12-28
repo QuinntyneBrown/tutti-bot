@@ -11,6 +11,7 @@ public sealed partial class ActionGate(
     IActionLog log,
     IPolicyStore policies,
     IApprovalStore approvals,
+    IActionFiles files,
     ApprovalDrafter drafter,
     ActionKindRegistry kinds,
     IEnumerable<IActionHandler> handlers,
@@ -51,10 +52,27 @@ public sealed partial class ActionGate(
     }
 
     /// <summary>Calls the handler of a Running action, with the approved content if the owner was asked.</summary>
-    public void Run(BotAction action) => Handler(action)?.Execute(
-        approvals.Approved(action.Id) is { } content
-            ? action with { Kind = content.Kind, Values = content.Values, Approved = true }
-            : action);
+    public void Run(BotAction action)
+    {
+        if (approvals.Approved(action.Id) is not { } content)
+        {
+            Handler(action)?.Execute(action);
+            return;
+        }
+
+        var approved = action with { Kind = content.Kind, Values = content.Values, Approved = true };
+        // The values run from the approved copy, but files lie in a folder and may have changed since.
+        if (files.Of(action.Id).SequenceEqual(content.Files))
+        {
+            Handler(approved)?.Execute(approved);
+            return;
+        }
+
+        var again = approved with { Id = Guid.NewGuid(), State = ActionState.Waiting, Approved = false };
+        files.Copy(action.Id, again.Id);
+        approvals.AskAnew(action, again, drafter.Draft(again));
+        changes.Publish("approvals", action.BotId);
+    }
 
     /// <summary>Runs an action again that a stop left Running, if its handler says that is safe.</summary>
     public void Resume(BotAction action)

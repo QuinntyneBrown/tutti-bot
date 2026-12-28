@@ -29,4 +29,10 @@ public interface IApprovalStore
 
     /// <summary>Replaces a pending request; the action keeps waiting.</summary>
     void Supersede(ApprovalRequest old, ApprovalRequest fresh);
+
+    /// <summary>
+    /// Ends an approved action that has not run as Failed and saves the same action anew with its own request, because
+    /// a Running action never waits again (L2-035).
+    /// </summary>
+    void AskAnew(BotAction old, BotAction again, ApprovalRequest fresh);
 }

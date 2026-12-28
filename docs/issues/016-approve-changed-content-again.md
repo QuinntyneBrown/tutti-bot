@@ -1,6 +1,6 @@
 # 016 Approve changed content again
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ Changed content voids the old approval and asks again.
 
 ## Acceptance criteria
 
-- [ ] [115 Ask again when the content changes](115-ask-again-when-the-content-changes.md)
+- [x] [115 Ask again when the content changes](115-ask-again-when-the-content-changes.md)
 
 ## Notes
 

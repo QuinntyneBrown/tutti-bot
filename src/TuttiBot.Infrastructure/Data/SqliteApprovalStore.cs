@@ -5,7 +5,7 @@ using TuttiBot.Domain.Actions;
 
 namespace TuttiBot.Infrastructure.Data;
 
-public sealed class SqliteApprovalStore(Database database) : IApprovalStore
+public sealed class SqliteApprovalStore(Database database, TimeProvider clock) : IApprovalStore
 {
     private const string Columns =
         "SELECT p.id, p.bot_id, p.action_id, a.reason, p.content, p.state, p.expires_at, a.tainted "
@@ -52,6 +52,22 @@ public sealed class SqliteApprovalStore(Database database) : IApprovalStore
         if (connection.Execute(
             "UPDATE approvals SET state = 'Superseded' WHERE id = $id AND state = 'Pending'", ("$id", old.Id)) == 1)
         {
+            Insert(connection, fresh);
+        }
+    });
+
+    public void AskAnew(BotAction old, BotAction again, ApprovalRequest fresh) => database.InTransaction(connection =>
+    {
+        if (connection.Execute(
+            "UPDATE actions SET state = 'Failed', ended_at = $at WHERE id = $id AND state = 'Running'",
+            ("$id", old.Id), ("$at", clock.GetUtcNow())) == 1)
+        {
+            connection.Execute(
+                "UPDATE approvals SET state = 'Superseded' WHERE action_id = $id AND state = 'Approved'", ("$id", old.Id));
+            var place = connection.Query(
+                "SELECT MAX(ordinal) + 1 FROM actions WHERE wake_up_id = $wake AND step = $step", r => r.GetInt32(0),
+                ("$wake", old.WakeUpId), ("$step", old.Step)).Single();
+            SqliteActionStore.Insert(connection, again with { Ordinal = place });
             Insert(connection, fresh);
         }
     });

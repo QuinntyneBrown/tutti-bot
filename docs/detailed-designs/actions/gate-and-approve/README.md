@@ -64,7 +64,9 @@ each attachment. Attachments are copied into the data folder when the action is 
 the digested content. `Approve(requestId, digest)` recomputes the digest from the current action and files
 before `Waiting → Running`. On a mismatch the request becomes `Superseded`, the action stays `Waiting` with a
 new request, and the API answers `409` with it. The handler receives the content parsed from the approved
-snapshot, not from the model.
+snapshot, not from the model. If a stop came between the approval and the run and a file changed meanwhile, that
+action ends as `Failed` without running and the same action is made anew with its own request, because `Running`
+never goes back to `Waiting` (proposed by an agent).
 
 **Expiry.** A request lives `approvalLifetimeHours` (default 24, 1 to 168). `ApprovalExpiry` runs at start,
 before any answer is accepted, and every minute. Each answer also checks the time.
