@@ -27,9 +27,9 @@ test('a chat of 10,000 messages is usable in two seconds and loads 50', async ({
   expect(await chat.typingDelay('x')).toBeLessThan(100);
   await expect(chat.composer).toHaveValue('x');
 
-  // Scrolling up to the button loads the page before, and what was being read stays in view.
-  await chat.message('message 9951').scrollIntoViewIfNeeded();
-  await page.mouse.wheel(0, -5_000);
+  // Scrolling up to the button loads the page before, and what was being read stays in view. A second scroll could
+  // come after that page and really move past the message.
+  await chat.earlierButton.scrollIntoViewIfNeeded();
   await expect(chat.messages).toHaveCount(100);
   await expect(chat.message('message 9951')).toBeInViewport();
   await expectAccessible(page);
