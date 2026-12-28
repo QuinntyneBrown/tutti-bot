@@ -130,7 +130,7 @@ public sealed class SharedRecordsTests : HostTest
 
         await using var host = await SignedInAsync();
         await Poll.UntilAsync(() => Store(host).SearchContacts("").Rows.Count == 1);
-        Assert.False(Store(host).TrySave(Store(host).FindContact(action)! with { Name = "Twice" }, action, host.Clock.GetUtcNow()));
+        Assert.False(Store(host).TrySave((Contact)Store(host).Find(RecordType.Contact, action)! with { Name = "Twice" }, action, host.Clock.GetUtcNow()));
         Assert.Equal("Priya", Assert.Single(Store(host).SearchContacts("").Rows).Name);
     }
 

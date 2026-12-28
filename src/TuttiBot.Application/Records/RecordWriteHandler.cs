@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text.Json;
 using TuttiBot.Application.Actions;
 using TuttiBot.Application.Bots;
@@ -22,23 +21,22 @@ public sealed class RecordWriteHandler(
     {
         using var held = JsonDocument.Parse(action.Values);
         var values = held.RootElement;
+        var type = RecordFields.TypeOf(values)!.Value;
         var now = clock.GetUtcNow();
-        var old = values.TryGetProperty("id", out var id) ? records.FindContact(id.GetGuid()) : null;
+        var old = values.TryGetProperty("id", out var id) ? records.Find(type, id.GetGuid()) : null;
         if (id.ValueKind != JsonValueKind.Undefined && old is null)
         {
             actions.TryTransition(action.Id, ActionState.Running, ActionState.Failed);
             return;
         }
 
-        var record = new Contact(
+        var record = RecordFields.Apply(type, old, values, new(
             old?.Id ?? action.Id,
-            values.TryGetProperty("name", out var name) ? name.GetString()!.Trim() : old!.Name,
-            values.TryGetProperty("notes", out var notes) ? notes.GetString()!.Trim() : old?.Notes ?? "",
             values.TryGetProperty("followUpOn", out var on) ? FollowUp(on, old) : old?.FollowUp,
             action.BotId,
             source.Of(action, values.TryGetProperty("source", out var claimed) ? claimed.GetString() : null),
             now,
-            old?.Untrusted == true || action.Tainted);
+            old?.Untrusted == true || action.Tainted));
         if (records.TrySave(record, action.Id, now))
         {
             changes.Publish("records");
@@ -46,9 +44,7 @@ public sealed class RecordWriteHandler(
     }
 
     // The bots the owner chose stay; otherwise it is the default bot, since a bot does not choose who is woken.
-    private FollowUp? FollowUp(JsonElement on, SharedRecord? old) => on.GetString() is { } day
-        ? new(
-            DateOnly.ParseExact(day, "yyyy-MM-dd", CultureInfo.InvariantCulture),
-            old?.FollowUp?.BotIds ?? [defaultBot.Find()!.Id])
+    private FollowUp? FollowUp(JsonElement on, SharedRecord? old) => RecordFields.Day(on) is { } day
+        ? new(day, old?.FollowUp?.BotIds ?? [defaultBot.Find()!.Id])
         : null;
 }

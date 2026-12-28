@@ -18,6 +18,33 @@ describe('contentFacts', () => {
     ]);
   });
 
+  // Traces to: L2-024
+  it('shows the record that a deletion takes', () => {
+    const approval: Partial<Approval> = {
+      kind: 'records.delete',
+      values: { type: 'event', id: 'e1' },
+      current: {
+        record: 'Life event: Nana’s 70th birthday',
+        date: '2027-01-09',
+        note: '',
+        everyYear: null,
+        followUp: '2027-01-02',
+        writtenBy: 'You',
+        writtenAt: '2020-12-12T19:04:00Z',
+        source: 'This app',
+      },
+      files: [],
+    };
+
+    expect(contentFacts(approval as Approval)).toEqual([
+      { term: 'Record', text: 'Life event: Nana’s 70th birthday' },
+      { term: 'Date', text: '9 January 2027' },
+      { term: 'Follow up', text: '2 January 2027' },
+      { term: 'Written by', text: expect.stringMatching(/^You, 1[23] December \d\d:04$/) },
+      { term: 'Source', text: 'This app' },
+    ]);
+  });
+
   // Traces to: L2-052
   it('shows the whole question of research, what goes with it and where it goes', () => {
     const question = 'What does it cost? '.repeat(100);

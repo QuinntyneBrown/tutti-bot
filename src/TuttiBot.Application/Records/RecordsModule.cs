@@ -15,7 +15,10 @@ public sealed class RecordsModule : IServiceModule
         services.AddSingleton<IActionKind, RecordsQueryKind>();
         services.AddSingleton<IActionHandler, RecordsQueryHandler>();
         services.AddSingleton<IActionKind, RecordsWriteKind>();
-        services.AddSingleton<IActionTarget, RecordWriteTarget>();
+        services.AddSingleton<IActionTarget>(all => ActivatorUtilities.CreateInstance<RecordTarget>(all, RecordsWriteKind.Name));
         services.AddSingleton<IActionHandler, RecordWriteHandler>();
+        services.AddSingleton<IActionKind, RecordsDeleteKind>();
+        services.AddSingleton<IActionTarget>(all => ActivatorUtilities.CreateInstance<RecordTarget>(all, RecordsDeleteKind.Name));
+        services.AddSingleton<IActionHandler, RecordDeleteHandler>();
     }
 }

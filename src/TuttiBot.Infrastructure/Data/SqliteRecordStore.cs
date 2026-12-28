@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 using Microsoft.Data.Sqlite;
 using TuttiBot.Application.Records;
 using TuttiBot.Domain.Records;
@@ -16,16 +17,53 @@ public sealed class SqliteRecordStore(Database database) : IRecordStore
 
     private const string Contacts = "SELECT id, name, notes, " + Common + " FROM contacts r ";
 
-    public Contact? FindContact(Guid id) => database.Query(Contacts + "WHERE id = $id", Contact, ("$id", id)).SingleOrDefault()?.Record;
+    private const string Entities = "SELECT id, name, kind, " + Common + " FROM entities r ";
+
+    private const string Events =
+        "SELECT id, date, title, notes, yearly, (SELECT group_concat(contact_id) FROM life_event_contacts WHERE life_event_id = r.id), "
+        + Common + " FROM life_events r ";
+
+    public SharedRecord? Find(RecordType type, Guid id) => type switch
+    {
+        RecordType.Contact => Find(Contacts, Contact, id),
+        RecordType.Entity => Find(Entities, Entity, id),
+        _ => Find(Events, Event, id),
+    };
 
     public Found<Contact> SearchContacts(string text) => Search(
         "contacts", Contacts + "WHERE name LIKE $like ESCAPE '\\' OR notes LIKE $like ESCAPE '\\' ORDER BY name COLLATE NOCASE, id",
         Contact, ("$like", Like(text)));
 
+    public Found<Entity> SearchEntities(string text) => Search(
+        "entities", Entities + "WHERE name LIKE $like ESCAPE '\\' OR kind LIKE $like ESCAPE '\\' ORDER BY name COLLATE NOCASE, id",
+        Entity, ("$like", Like(text)));
+
+    public Found<LifeEvent> EventsOf(Guid contactId) => Search(
+        "life_events", Events + "WHERE id IN (SELECT life_event_id FROM life_event_contacts WHERE contact_id = $contact) ORDER BY date, id",
+        Event, ("$contact", contactId));
+
+    public Found<LifeEvent> EventsBetween(DateOnly from, DateOnly to) =>
+        Search("life_events", Events + "WHERE date BETWEEN $from AND $to ORDER BY date, id", Event, ("$from", from), ("$to", to));
+
+    public IReadOnlyDictionary<Guid, string> ContactNames(IReadOnlyCollection<Guid> ids) => database.Query(
+        "SELECT id, name FROM contacts WHERE id IN (SELECT value FROM json_each($ids))", r => (Id: r.Id(0), Name: r.GetString(1)),
+        ("$ids", JsonSerializer.Serialize(ids))).ToDictionary(contact => contact.Id, contact => contact.Name);
+
+    public bool TryDelete(RecordType type, Guid id, Guid? actionId, DateTimeOffset at) => database.InTransaction(connection =>
+    {
+        var table = type switch { RecordType.Contact => "contacts", RecordType.Entity => "entities", _ => "life_events" };
+        if (connection.Query($"SELECT 1 FROM {table} WHERE id = $id", r => r.GetInt32(0), ("$id", id)).Count == 0 || !End(connection, actionId, at))
+        {
+            return false;
+        }
+
+        connection.Execute("DELETE FROM follow_up_bots WHERE record_id = $id", ("$id", id));
+        return connection.Execute($"DELETE FROM {table} WHERE id = $id", ("$id", id)) == 1;
+    });
+
     public bool TrySave(SharedRecord record, Guid? actionId, DateTimeOffset at) => database.InTransaction(connection =>
     {
-        if (actionId is not null && connection.Execute(
-            "UPDATE actions SET state = 'Done', ended_at = $at WHERE id = $id AND state = 'Running'", ("$id", actionId), ("$at", at)) == 0)
+        if (!End(connection, actionId, at))
         {
             return false;
         }
@@ -34,6 +72,23 @@ public sealed class SqliteRecordStore(Database database) : IRecordStore
         {
             case Contact contact:
                 Save(connection, "contacts", contact, ("name", contact.Name), ("notes", contact.Notes));
+                break;
+            case Entity entity:
+                Save(connection, "entities", entity, ("name", entity.Name), ("kind", entity.Kind));
+                break;
+            case LifeEvent happens:
+                Save(
+                    connection, "life_events", happens,
+                    ("date", happens.Date), ("title", happens.Title), ("notes", happens.Notes), ("yearly", happens.Yearly));
+                connection.Execute("DELETE FROM life_event_contacts WHERE life_event_id = $id", ("$id", happens.Id));
+                foreach (var contact in happens.ContactIds)
+                {
+                    // One that was deleted since is left out.
+                    connection.Execute(
+                        "INSERT INTO life_event_contacts (life_event_id, contact_id) SELECT $id, id FROM contacts WHERE id = $contact",
+                        ("$id", happens.Id), ("$contact", contact));
+                }
+
                 break;
             default:
                 throw new InvalidOperationException($"No table for {record.GetType().Name}");
@@ -47,6 +102,10 @@ public sealed class SqliteRecordStore(Database database) : IRecordStore
 
         return true;
     });
+
+    /// <summary>Ends the running action, if there is one. False when it no longer runs.</summary>
+    private static bool End(SqliteConnection connection, Guid? actionId, DateTimeOffset at) => actionId is null || connection.Execute(
+        "UPDATE actions SET state = 'Done', ended_at = $at WHERE id = $id AND state = 'Running'", ("$id", actionId), ("$at", at)) == 1;
 
     /// <summary>The text as a value for LIKE in which nothing is a wildcard.</summary>
     private static string Like(string text) =>
@@ -70,15 +129,30 @@ public sealed class SqliteRecordStore(Database database) : IRecordStore
     private static Row<Contact> Contact(SqliteDataReader r) => Read(r, 3, (followUp, writer, source, at, untrusted) =>
         new Contact(r.Id(0), r.GetString(1), r.GetString(2), followUp, writer, source, at, untrusted));
 
+    private static Row<Entity> Entity(SqliteDataReader r) => Read(r, 3, (followUp, writer, source, at, untrusted) =>
+        new Entity(r.Id(0), r.GetString(1), r.GetString(2), followUp, writer, source, at, untrusted));
+
+    private static Row<LifeEvent> Event(SqliteDataReader r) => Read(r, 6, (followUp, writer, source, at, untrusted) =>
+        new LifeEvent(
+            r.Id(0), Day(r.GetString(1)), r.GetString(2), r.GetString(3), r.GetBoolean(4), Ids(r.TextOrNull(5)), followUp, writer, source, at,
+            untrusted));
+
+    private static DateOnly Day(string text) => DateOnly.ParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+
+    private static List<Guid> Ids(string? text) => [.. (text ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).Select(Guid.Parse)];
+
     /// <param name="at">Where the common columns begin.</param>
     private static Row<T> Read<T>(SqliteDataReader r, int at, Func<FollowUp?, Guid?, string, DateTimeOffset, bool, T> make) => new(
         make(
             r.TextOrNull(at) is { } on
-                ? new(DateOnly.ParseExact(on, "yyyy-MM-dd", CultureInfo.InvariantCulture), [.. (r.TextOrNull(at + 5) ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).Select(Guid.Parse)])
+                ? new(Day(on), Ids(r.TextOrNull(at + 5)))
                 : null,
             r.GetString(at + 1) is var writer && writer == Owner ? null : Guid.Parse(writer),
             r.GetString(at + 2), Database.Time(r.GetString(at + 3)), r.GetBoolean(at + 4)),
         r.GetInt32(at + 6));
+
+    private T? Find<T>(string sql, Func<SqliteDataReader, Row<T>> map, Guid id) where T : SharedRecord =>
+        database.Query(sql + "WHERE id = $id", map, ("$id", id)).SingleOrDefault()?.Record;
 
     private Found<T> Search<T>(string table, string sql, Func<SqliteDataReader, Row<T>> map, params (string, object?)[] parameters)
         where T : SharedRecord

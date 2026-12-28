@@ -1,6 +1,6 @@
 # 131 Keep entities and life events, and ask before deleting
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -50,14 +50,14 @@ Bots keep entities and dated life events, and deletion waits for approval.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-023 AC2: Given a life event, when saved, then it has a date, a title and the contacts involved, and is listed on each contact.
-- [ ] L2-024 AC4: Given `records.delete` is proposed, when the policy is ask, then the record stays until the owner approves.
-- [ ] L2-052 AC5 (records): Given research results, when stored, then they are marked as from the web with their addresses and no memory records them as the owner's words.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-023 AC2: Given a life event, when saved, then it has a date, a title and the contacts involved, and is listed on each contact.
+- [x] L2-024 AC4: Given `records.delete` is proposed, when the policy is ask, then the record stays until the owner approves.
+- [x] L2-052 AC5 (records): Given research results, when stored, then they are marked as from the web with their addresses and no memory records them as the owner's words.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 55 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

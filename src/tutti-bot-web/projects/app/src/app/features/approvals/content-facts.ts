@@ -1,8 +1,13 @@
 import { type Approval } from './approval';
 import { type ContentFact } from './content-fact';
+import { recordFacts } from './record-facts';
 
 /** Every value and file of a request. Nothing is left out or shortened, also of a kind this screen does not know. */
 export function contentFacts(approval: Approval): ContentFact[] {
+  // The record says itself what would go; its type and ID in the values add nothing.
+  if (approval.kind === 'records.delete' && approval.current) {
+    return recordFacts(approval.current, termOf);
+  }
   const isEmail = approval.kind === 'email.send';
   const facts = [
     ...(approval.current ? [{ term: 'Now', text: linesOf(approval.current) }] : []),
