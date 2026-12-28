@@ -3,6 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { type Page } from '@playwright/test';
 import { TestProcess } from './test-process';
 
 const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
@@ -72,6 +73,15 @@ export class TuttiBot {
   /** Moves the host's clock. */
   async passTime(seconds: number): Promise<void> {
     await this.control('clock', { seconds });
+  }
+
+  /** Lets a day pass in three parts, with the page using its session between them so that it does not expire. */
+  async passDay(page: Page): Promise<void> {
+    for (let part = 0; part < 3; part++) {
+      await this.passTime(8 * 3600);
+      await page.reload();
+      await page.getByRole('heading', { level: 1 }).waitFor();
+    }
   }
 
   /** Drives the Tutti double: `script`, `hold`, `release`, `wait`, `fault`, `jobs`, … */

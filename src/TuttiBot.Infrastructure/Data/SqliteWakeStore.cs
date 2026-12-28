@@ -15,6 +15,9 @@ public sealed class SqliteWakeStore(Database database) : IWakeStore
     public IReadOnlyList<WakeUp> Open() =>
         database.Query(Columns + " WHERE state IN ('Pending', 'Handling') ORDER BY rowid", Read);
 
+    public WakeUp? LastFromOwner(Guid botId) => database.Query(
+        Columns + " WHERE bot_id = $bot AND origin = 'Message' ORDER BY rowid DESC LIMIT 1", Read, ("$bot", botId)).SingleOrDefault();
+
     public IReadOnlyList<WakeUp> Held(HeldReason reason) =>
         database.Query(Columns + " WHERE state = 'Held' AND held_reason = $reason ORDER BY rowid", Read, ("$reason", reason));
 

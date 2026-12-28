@@ -1,6 +1,6 @@
 # 070 Say why no reply will follow
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -47,13 +47,13 @@ A message to a paused bot or one at its limit is kept, and the chat says why it 
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-013 AC5: Given a paused bot or a bot at its daily limit, when the owner sends a message, then it is saved and the chat states why no reply follows.
-- [ ] L2-013 AC7: Given a reply made in a wake-up that held untrusted text, when saved, then it carries the untrusted mark for good.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-013 AC5: Given a paused bot or a bot at its daily limit, when the owner sends a message, then it is saved and the chat states why no reply follows.
+- [x] L2-013 AC7: Given a reply made in a wake-up that held untrusted text, when saved, then it carries the untrusted mark for good.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 28 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

@@ -5,25 +5,49 @@ using TuttiBot.Domain.Wake;
 
 namespace TuttiBot.Host.Features.Chat;
 
+/// <summary>Reads from saved state what becomes of the owner's last message, so it is the same after a restart.</summary>
 public sealed class ReplyStatus(IWakeStore wakes, IEngineRequestStore requests, EngineStatus engine)
 {
     public ReplyState For(Bot bot)
     {
-        var held = wakes.Held(HeldReason.DailyLimit).Any(wake => wake.BotId == bot.Id);
-        var open = wakes.Open().LastOrDefault(wake => wake.BotId == bot.Id && wake.Origin == WakeOrigin.Message);
-        if (open is null)
+        if (bot.Status == BotStatus.Paused)
         {
-            return bot.Status == BotStatus.Paused ? new(false, $"{bot.Name} is paused.")
-                : new(false, held ? $"{bot.Name} has reached today’s limit." : null);
+            return new(false, ReplyReason.Paused,
+                $"{bot.Name} is paused. Your message is saved and no reply will follow until you resume.");
         }
 
+        if (wakes.LastFromOwner(bot.Id) is not { } wake)
+        {
+            return new(false);
+        }
+
+        return wake.State switch
+        {
+            WakeState.Pending or WakeState.Handling => Waiting(wake),
+            WakeState.Held when wake.HeldReason == HeldReason.DailyLimit => new(false, ReplyReason.DailyLimit,
+                $"{bot.Name} has used all {bot.Limits.DailyCalls} calls today. Your message is saved; a reply follows after "
+                + "midnight. “How’s it going?” still works."),
+            WakeState.Done when wake is { More: true, StepCount: > 0 } && wake.StepCount >= bot.Limits.StepsPerWakeUp =>
+                new(false, ReplyReason.StepLimit,
+                    $"{bot.Name} stopped after {Steps(wake.StepCount)}, the limit for one wake-up. Send a message to continue."),
+            WakeState.Done when wake.More && requests.FindStep(wake.Id, wake.StepCount + 1) is { Ended: true } =>
+                new(false, ReplyReason.InvalidAnswer,
+                    "The model’s reply didn’t match the expected form twice, so nothing was done."),
+            _ => new(false),
+        };
+    }
+
+    private static string Steps(int count) => count == 1 ? "1 step" : $"{count} steps";
+
+    private ReplyState Waiting(WakeUp wake)
+    {
         var detail = engine.State switch
         {
             EngineState.Unreachable => "Tutti isn’t answering. The message is kept and will be tried again.",
             EngineState.TokenRejected => "Tutti refused the token.",
             EngineState.NotConfigured => "Tutti isn’t set up yet. The message is kept.",
-            _ => requests.FindStep(open.Id, open.StepCount + 1)?.WaitingMessage,
+            _ => requests.FindStep(wake.Id, wake.StepCount + 1)?.WaitingMessage,
         };
-        return new(true, detail);
+        return new(true, detail is null ? null : ReplyReason.Waiting, detail);
     }
 }

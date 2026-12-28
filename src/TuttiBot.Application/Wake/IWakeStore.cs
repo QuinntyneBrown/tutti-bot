@@ -10,6 +10,9 @@ public interface IWakeStore
     /// <summary>The wake-ups still to be handled (Pending or Handling), oldest first.</summary>
     IReadOnlyList<WakeUp> Open();
 
+    /// <summary>The wake-up of the owner's newest message to the bot.</summary>
+    WakeUp? LastFromOwner(Guid botId);
+
     IReadOnlyList<WakeUp> Held(HeldReason reason);
 
     void SetState(Guid id, WakeState state, HeldReason? reason = null, DateOnly? heldOn = null);

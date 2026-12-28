@@ -1,5 +1,8 @@
+import { type ReplyReason } from './reply-reason';
+
 export interface ReplyState {
   readonly pending: boolean;
-  /** Why the reply waits, when it does. */
+  readonly reason: ReplyReason | null;
+  /** The reason in words. */
   readonly detail: string | null;
 }

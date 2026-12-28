@@ -4,16 +4,22 @@
     <h1>Chat with {{ name }}</h1>
   </header>
 
+  @let reply = latest.value().reply;
+  @if (reply.detail && reply.reason !== 'InvalidAnswer') {
+    <app-reply-status [botId]="botId()" [botName]="name" [reply]="reply" />
+  }
   <app-chat-transcript
     [botName]="name"
     [messages]="messages()"
     [more]="more()"
     [earlierState]="earlierState()"
     [saving]="saving()"
-    [thinking]="latest.value().reply.pending"
+    [thinking]="reply.pending"
     (earlier)="showEarlier()"
   />
-  <app-reply-status [reply]="latest.value().reply" />
+  @if (reply.reason === 'InvalidAnswer') {
+    <app-reply-status [botId]="botId()" [botName]="name" [reply]="reply" />
+  }
   <app-chat-composer
     [botName]="name"
     [reachable]="connection.reachable()"

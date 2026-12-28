@@ -1,7 +1,6 @@
 :host {
+  position: sticky;
+  z-index: var(--z-sticky);
+  inset-block-start: 0;
   display: block;
-
-  &:empty {
-    display: none;
-  }
 }

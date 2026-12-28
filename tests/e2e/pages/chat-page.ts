@@ -7,6 +7,10 @@ export class ChatPage {
   readonly replyStatus: Locator;
   /** The status under a message that is not saved yet. */
   readonly saving: Locator;
+  /** Why a reply waits or will not come. */
+  readonly reason: Locator;
+  readonly changeLimit: Locator;
+  readonly seeJob: Locator;
   readonly emptyState: Locator;
   readonly earlierButton: Locator;
   readonly earlierFailed: Locator;
@@ -20,6 +24,9 @@ export class ChatPage {
     this.messages = page.getByRole('list', { name: /^Messages with / }).getByRole('listitem');
     this.saving = this.messages.getByText('Saving…');
     this.replyStatus = this.messages.getByRole('status').filter({ hasNotText: 'Saving…' });
+    this.reason = page.locator('app-reply-status').locator('p, .inline-message__body').first();
+    this.changeLimit = page.getByRole('button', { name: 'Change limit' });
+    this.seeJob = page.getByRole('link', { name: 'See the job' });
     this.earlierButton = page.getByRole('button', { name: 'Show 50 earlier messages' });
     this.earlierFailed = page.getByRole('alert').filter({ hasText: 'Earlier messages didn’t load.' });
     this.tryAgain = page.getByRole('button', { name: 'Try again' });

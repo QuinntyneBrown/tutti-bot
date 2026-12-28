@@ -70,6 +70,16 @@ public sealed class RunningHost : IAsyncDisposable
         response.EnsureSuccessStatusCode();
     }
 
+    /// <summary>Lets a day pass in three parts, using the session between them so that it does not expire.</summary>
+    public async Task PassDayAsync()
+    {
+        foreach (var _ in Enumerable.Range(0, 3))
+        {
+            Clock.Advance(TimeSpan.FromHours(8));
+            (await Client.GetAsync("/api/bots")).EnsureSuccessStatusCode();
+        }
+    }
+
     /// <summary>The transcript once <paramref name="until"/> holds for it, read for at most 20 s.</summary>
     public async Task<IReadOnlyList<(string Sender, string Text)>> TranscriptAsync(
         Guid botId, Func<IReadOnlyList<(string Sender, string Text)>, bool> until)
