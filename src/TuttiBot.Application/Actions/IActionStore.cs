@@ -11,6 +11,9 @@ public interface IActionStore
     /// <summary>Proposed and Running actions, in order.</summary>
     IReadOnlyList<BotAction> Unfinished(Guid wakeUpId);
 
+    /// <summary>The wake-up's done actions of one kind, in order.</summary>
+    IReadOnlyList<BotAction> Done(Guid wakeUpId, string kind);
+
     /// <summary>Running actions of every bot, in order.</summary>
     IReadOnlyList<BotAction> Running();
 

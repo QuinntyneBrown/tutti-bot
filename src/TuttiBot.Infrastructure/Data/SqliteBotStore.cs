@@ -14,6 +14,8 @@ public sealed class SqliteBotStore(Database database) : IBotStore
 
     public Bot? Find(Guid id) => database.Query(Columns + " WHERE id = $id", Read, ("$id", id)).SingleOrDefault();
 
+    public Bot? First() => database.Query(Columns + " ORDER BY rowid LIMIT 1", Read).SingleOrDefault();
+
     public void Add(Bot bot) => Save(
         "INSERT INTO bots (id, name, name_key, purpose, agents_file, status, steps_per_wake_up, daily_calls, heartbeat_minutes) "
         + "VALUES ($id, $name, $key, $purpose, $agents, $status, $steps, $calls, $heartbeat)",

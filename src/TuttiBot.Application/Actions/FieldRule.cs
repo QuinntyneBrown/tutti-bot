@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 
 namespace TuttiBot.Application.Actions;
@@ -37,6 +38,9 @@ public sealed record FieldRule(string Name, Func<JsonElement, bool> Accepts, boo
 
     public static bool IsText(JsonElement value, int max) => value.ValueKind == JsonValueKind.String
         && value.GetString() is { } text && !string.IsNullOrWhiteSpace(text) && text.Length <= max;
+
+    public static bool IsDay(JsonElement value) => value.ValueKind == JsonValueKind.String
+        && DateOnly.TryParseExact(value.GetString(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _);
 
     public static bool IsId(JsonElement value) => value.ValueKind == JsonValueKind.String && value.TryGetGuid(out _);
 }

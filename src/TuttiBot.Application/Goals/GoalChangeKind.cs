@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text.Json;
 using TuttiBot.Application.Actions;
 using TuttiBot.Domain.Goals;
@@ -20,12 +19,9 @@ public sealed class GoalChangeKind(IGoalStore goals) : IActionKind
         FieldRule.Text("title", Goal.TitleLength, required: false),
         new FieldRule("description", value => value.ValueKind == JsonValueKind.String && value.GetString()!.Length <= Goal.DescriptionLength, false),
         new FieldRule("status", value => value.ValueKind == JsonValueKind.String && Enum.GetNames<GoalStatus>().Contains(value.GetString()), false),
-        new FieldRule("followUpOn", value => value.ValueKind == JsonValueKind.Null || IsDay(value), false))
+        new FieldRule("followUpOn", value => value.ValueKind == JsonValueKind.Null || FieldRule.IsDay(value), false))
         ?? (values.EnumerateObject().Count() == 1 ? "Nothing to change" : null);
 
     public string? Refuse(JsonElement values, Guid botId) => Refuse(values)
         ?? (goals.Find(botId, new GoalChange(values).GoalId) is null ? "The bot has no such goal" : null);
-
-    private static bool IsDay(JsonElement value) => value.ValueKind == JsonValueKind.String
-        && DateOnly.TryParseExact(value.GetString(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _);
 }

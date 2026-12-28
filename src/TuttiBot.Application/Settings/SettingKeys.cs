@@ -19,6 +19,9 @@ public static class SettingKeys
     /// <summary>When Tutti last answered, to the minute.</summary>
     public const string EngineReadAt = "engine.read-at";
 
+    /// <summary>The ID of the bot that gets what is addressed to none.</summary>
+    public const string DefaultBot = "bots.default";
+
     /// <summary>When the owner acknowledged what leaves the computer (L2-053).</summary>
     public const string DataAcknowledgedAt = "data.acknowledged-at";
 

@@ -61,6 +61,8 @@ public sealed class PolicyTests : IActionStore, IActionLog, IPolicyStore, IActio
     BotAction? IActionStore.Find(Guid actionId) => action;
     public IReadOnlyList<BotAction> Running() => [];
 
+    public IReadOnlyList<BotAction> Done(Guid wakeUpId, string kind) => [];
+
     public IReadOnlyList<BotAction> Unfinished(Guid wakeUpId) => [action];
 
     public bool TryTransition(Guid actionId, ActionState from, ActionState to)
