@@ -35,7 +35,14 @@ public sealed class ControlServer : IAsyncDisposable
             return Results.Ok();
         });
         app.MapPost("/test/sql", (SqlCommand command) => Results.Ok(database.Execute(command.Sql)));
-        app.MapPost("/test/executed", () => Results.Ok(executed.Select(action => new { action.Kind, action.Values })));
+        app.MapPost("/test/executed", () =>
+        {
+            // The host may add to it meanwhile.
+            lock (executed)
+            {
+                return Results.Ok(executed.Select(action => new { action.Kind, action.Values }).ToList());
+            }
+        });
         await app.StartAsync();
         return new ControlServer(app);
     }
