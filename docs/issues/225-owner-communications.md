@@ -11,5 +11,5 @@
 ## Slices
 
 - [x] [194 Decide one exact request by WhatsApp](194-decide-one-exact-request-by-whatsapp.md)
-- [ ] [195 Save and test notice settings without exposing credentials](195-save-and-test-notice-settings-without-exposing-credentials.md)
+- [x] [195 Save and test notice settings without exposing credentials](195-save-and-test-notice-settings-without-exposing-credentials.md)
 - [ ] [196 Keep notices available through a sidecar outage](196-keep-notices-available-through-a-sidecar-outage.md)

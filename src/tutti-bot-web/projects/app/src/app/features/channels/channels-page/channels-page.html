@@ -2,6 +2,7 @@
 
 @if (link.hasValue()) {
   <app-whatsapp-panel [link]="link.value()" (changed)="link.reload()" />
+  <app-email-form />
 } @else if (link.error()) {
   <tutti-inline-message tone="danger" lead="Channels didn’t load.">
     The host returned an error. Nothing was changed.

@@ -1,0 +1,73 @@
+<section tutti-card heading="Email" [headingLevel]="2">
+  <tutti-badge tuttiCardAside>Outbound only</tutti-badge>
+  @if (settings.error()) {
+    <tutti-inline-message tone="danger" lead="Email settings didn’t load.">
+      Nothing was changed.
+    </tutti-inline-message>
+    <button tutti-button (click)="settings.reload()">Reload email settings</button>
+  } @else if (account(); as saved) {
+    <form tutti-form (submit)="save()">
+      <p class="page-subtitle">
+        Sends notices to you and emails you have approved. Incoming mail isn’t read.
+      </p>
+      @if (failure()) {
+        <tutti-inline-message tone="danger" [lead]="failure()">{{ detail() }}</tutti-inline-message>
+      }
+      <div class="email-form__fields" role="group" aria-label="Mail account" [attr.inert]="busy() ? '' : null">
+        <tutti-form-field label="SMTP server" [error]="form.server().errors()[0]?.message ?? ''">
+          <tutti-text-field [formField]="form.server" autocomplete="off" />
+        </tutti-form-field>
+        <tutti-form-field label="Port" [error]="form.port().errors()[0]?.message ?? ''">
+          <tutti-text-field [formField]="form.port" />
+        </tutti-form-field>
+        <tutti-form-field label="User name" [error]="form.user().errors()[0]?.message ?? ''">
+          <tutti-text-field [formField]="form.user" autocomplete="username" />
+        </tutti-form-field>
+        <tutti-form-field
+          label="Password"
+          [error]="form.password().errors()[0]?.message ?? ''"
+          [help]="
+            saved.passwordStored
+              ? 'Stored in ' + saved.passwordStore + '. Leave blank to keep it.'
+              : ''
+          "
+        >
+          <tutti-text-field
+            [formField]="form.password"
+            type="password"
+            autocomplete="new-password"
+          />
+        </tutti-form-field>
+        <tutti-form-field
+          label="Send notices to"
+          [error]="form.ownerAddress().errors()[0]?.message ?? ''"
+        >
+          <tutti-text-field [formField]="form.ownerAddress" type="email" autocomplete="email" />
+        </tutti-form-field>
+      </div>
+      <tutti-radio-group
+        legend="Send notices and approval requests on"
+        [options]="channels"
+        orientation="horizontal"
+        [(value)]="chosen"
+        [disabled]="!!busy()"
+      />
+      <div class="email-form__actions">
+        <button tutti-button variant="primary" type="submit" [disabled]="disabled()">
+          Save email settings
+        </button>
+        <button
+          tutti-button
+          type="button"
+          [disabled]="disabled() || changed()"
+          (click)="sendTest()"
+        >
+          Send test email
+        </button>
+        <span role="status">{{ busy() || success() }}</span>
+      </div>
+    </form>
+  } @else {
+    <p role="status">Loading email settings…</p>
+  }
+</section>

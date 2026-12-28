@@ -1,3 +1,4 @@
+import { EmailForm } from '../email-form/email-form';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Button, Card, InlineMessage, Skeleton } from '@tutti/components';
 import { HostConnection } from '../../../core/events/host-connection';
@@ -10,7 +11,7 @@ import { WhatsAppPanel } from '../whatsapp-panel/whatsapp-panel';
   selector: 'app-channels-page',
   templateUrl: './channels-page.html',
   styleUrl: './channels-page.scss',
-  imports: [Button, Card, InlineMessage, Skeleton, WhatsAppPanel],
+  imports: [Button, Card, InlineMessage, Skeleton, EmailForm, WhatsAppPanel],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChannelsPage {

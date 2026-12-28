@@ -1,6 +1,10 @@
 import { type Locator, type Page } from '@playwright/test';
 
 export class ChannelsPage {
+  readonly email: Locator;
+  readonly password: Locator;
+  readonly saveEmail: Locator;
+  readonly testEmail: Locator;
   readonly whatsApp: Locator;
   readonly number: Locator;
   readonly showCode: Locator;
@@ -15,6 +19,10 @@ export class ChannelsPage {
   readonly loading: Locator;
 
   constructor(private readonly page: Page) {
+    this.email = page.getByRole('region', { name: 'Email' });
+    this.password = this.email.getByLabel('Password');
+    this.saveEmail = this.email.getByRole('button', { name: 'Save email settings' });
+    this.testEmail = this.email.getByRole('button', { name: 'Send test email' });
     this.whatsApp = page.getByRole('region', { name: 'WhatsApp' });
     this.number = this.whatsApp.getByLabel('Your WhatsApp number');
     this.showCode = this.whatsApp.getByRole('button', { name: 'Show pairing code' });
@@ -27,6 +35,13 @@ export class ChannelsPage {
     this.alert = page.getByRole('main').getByRole('alert');
     this.tryAgain = page.getByRole('button', { name: 'Try again' });
     this.loading = page.getByRole('status', { name: 'Loading the channels' });
+  }
+
+  async fillEmail(server: string): Promise<void> {
+    await this.email.getByLabel('SMTP server').fill(server);
+    await this.email.getByLabel('User name').fill('bot@example.com');
+    await this.password.fill('synthetic-mail-password');
+    await this.email.getByLabel('Send notices to').fill('owner@example.com');
   }
 
   async open(): Promise<void> {

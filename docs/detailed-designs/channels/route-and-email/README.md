@@ -38,7 +38,11 @@ or subject, more than one recipient in a field, and attachments outside the watc
 all. An `email.send` message is built from the approved content only. The product opens no mailbox: no IMAP or
 POP client is referenced.
 
-**UI.** `ChannelsPage`, with the email form and the WhatsApp state.
+**UI.** Channels reads and updates the account at `/api/settings/email`. The optional `notices` field
+selects ui, whatsapp or email. Omission keeps the previous choice. An owner without an account can
+select ui or whatsapp with the mail fields empty. The password is cleared after a successful save.
+Only a separate press of Send test email posts to `/api/settings/email/test` for the saved account.
+The browser test host replaces the mail sender, including for account tests.
 
 ## Requirements
 

@@ -3,6 +3,8 @@
 //
 //   --data <folder>  --tutti <url>  --token <token>  [--port <port>]  [--ui <folder>]
 using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using TuttiBot.Application.Email;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Host;
@@ -28,7 +30,7 @@ if (Value("--ui") is { } ui)
 // Email is only recorded, so no journey needs a mail server.
 var executed = new List<BotAction>();
 await using var host = await TestHosting.StartAsync(settings, new Uri(Required("--tutti")), Required("--token"), replace: services =>
-    services.RemoveEmail().AddRecordingAction(EmailSendKind.Name, executed));
+    services.RemoveAll<IMailSender>().AddSingleton<IMailSender, JourneyMailSender>().RemoveEmail().AddRecordingAction(EmailSendKind.Name, executed));
 await using var control = await ControlServer.StartAsync(host, executed);
 Console.WriteLine(JsonSerializer.Serialize(new { url = host.Url.ToString().TrimEnd('/'), link = host.SignInLink(), control = control.Url }));
 while (await Console.In.ReadLineAsync() is not null)

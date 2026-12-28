@@ -1,5 +1,7 @@
 using TuttiBot.Application.Email;
 using TuttiBot.Application.Secrets;
+using TuttiBot.Application.Settings;
+using TuttiBot.Domain;
 using TuttiBot.Host.Features.Setup;
 
 namespace TuttiBot.Host.Features.Channels;
@@ -10,12 +12,28 @@ public sealed class EmailSettingsEndpoints : IEndpointModule
     public void MapEndpoints(IEndpointRouteBuilder routes)
     {
         routes.MapGet("/api/settings/email", View);
-        routes.MapPut("/api/settings/email", (EmailSettingsRequest wanted, EmailAccount account) =>
+        routes.MapPut("/api/settings/email", (EmailSettingsRequest wanted, EmailAccount account, ISettingStore store) =>
         {
             try
             {
-                account.Save(wanted.Server, wanted.Port, wanted.User, wanted.Password, wanted.OwnerAddress);
-                return Results.Ok(View(account));
+                if (wanted.Notices is not (null or "ui" or "email" or "whatsapp"))
+                {
+                    throw new DomainException("notices", "Select a notice channel.");
+                }
+
+                if (wanted.Notices is "email" or null || account.Settings is not null
+                    || !string.IsNullOrWhiteSpace(wanted.Server) || !string.IsNullOrWhiteSpace(wanted.User)
+                    || !string.IsNullOrEmpty(wanted.Password) || !string.IsNullOrWhiteSpace(wanted.OwnerAddress))
+                {
+                    account.Save(wanted.Server, wanted.Port, wanted.User, wanted.Password, wanted.OwnerAddress);
+                }
+
+                if (wanted.Notices is not null)
+                {
+                    store.Set(SettingKeys.Notices, wanted.Notices);
+                }
+
+                return Results.Ok(View(account, store));
             }
             catch (SecretStoreUnavailableException unavailable)
             {
@@ -25,12 +43,13 @@ public sealed class EmailSettingsEndpoints : IEndpointModule
         routes.MapPost("/api/settings/email/test", TestAsync);
     }
 
-    private static object View(EmailAccount account)
+    private static object View(EmailAccount account, ISettingStore store)
     {
         var kept = account.Settings;
         return new
         {
             server = kept?.Server, port = kept?.Port, user = kept?.User, ownerAddress = kept?.OwnerAddress, passwordStored = kept is not null,
+            notices = store.Get(SettingKeys.Notices) ?? "ui",
             passwordStore = TokenStoreName.Here,
         };
     }
