@@ -91,11 +91,9 @@ public sealed class ResearchJobTests : HostTest
         await using (var first = await SignedInAsync())
         {
             bot = await ReadyAsync(first);
-            await Tutti.WaitAsync(new { reason = "no-computer", message = "Busy" });
+            await Tutti.HoldAsync("tutti-bot research");
             await first.SendAsync(bot, "Find a synthetic price");
-            await Tutti.WaitAsync(new { });
             await Poll.UntilAsync(async () => (await Tutti.JobsAsync()).GetArrayLength() == 2);
-            await Tutti.HoldAsync();
         }
 
         await Tutti.ReleaseAsync();

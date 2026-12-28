@@ -5,7 +5,6 @@ using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
-using MimeKit.Text;
 using TuttiBot.Application.Email;
 
 namespace TuttiBot.Infrastructure.Email;
@@ -24,7 +23,7 @@ public sealed class SmtpMailSender(MailRoots roots) : IMailSender
             await client.ConnectAsync(settings.Server, settings.Port, SecurityOf(settings.Port), cancellation);
             await client.AuthenticateAsync(settings.User, password, cancellation);
         }
-        catch (Exception failure) when (failure is not OperationCanceledException || !cancellation.IsCancellationRequested)
+        catch (Exception failure)
         {
             throw new MailException(
                 failure switch
@@ -66,7 +65,13 @@ public sealed class SmtpMailSender(MailRoots roots) : IMailSender
 
     private static MimeMessage Compose(EmailSettings settings, MailMessage message)
     {
-        var mail = new MimeMessage { Subject = message.Subject, Body = new TextPart(TextFormat.Plain) { Text = message.Body } };
+        var body = new BodyBuilder { TextBody = message.Body };
+        foreach (var file in message.Attachments)
+        {
+            body.Attachments.Add(file.Name, file.Content);
+        }
+
+        var mail = new MimeMessage { Subject = message.Subject, Body = body.ToMessageBody() };
         mail.From.Add(new MailboxAddress("Tutti Bot", settings.Sender));
         mail.To.Add(new MailboxAddress("", message.To));
         return mail;

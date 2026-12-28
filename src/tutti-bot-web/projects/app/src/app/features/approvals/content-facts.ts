@@ -3,10 +3,11 @@ import { type ContentFact } from './content-fact';
 
 /** Every value and file of a request. Nothing is left out or shortened, also of a kind this screen does not know. */
 export function contentFacts(approval: Approval): ContentFact[] {
+  const isEmail = approval.kind === 'email.send';
   const facts = [
     ...(approval.current ? [{ term: 'Now', text: linesOf(approval.current) }] : []),
     ...Object.entries(approval.values).map(([name, value]) => ({
-      term: termOf(name),
+      term: isEmail && name === 'attachments' ? 'Taken from' : termOf(name),
       text: textOf(value),
     })),
     ...(approval.kind === 'research.run'
@@ -23,7 +24,7 @@ export function contentFacts(approval: Approval): ContentFact[] {
     : [
         ...facts,
         {
-          term: 'Files',
+          term: isEmail ? 'Attachments' : 'Files',
           text: approval.files.map((file) => `${file.name} · ${sizeOf(file.size)}`).join('\n'),
         },
       ];

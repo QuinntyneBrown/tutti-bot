@@ -15,6 +15,9 @@ public sealed record BotAction(
     /// <summary>The owner approved the content that a handler is given.</summary>
     public bool Approved { get; init; }
 
+    /// <summary>The files kept with it, as a handler is given them.</summary>
+    public IReadOnlyList<ActionFile> Files { get; init; } = [];
+
     /// <summary>When it was done or failed.</summary>
     public DateTimeOffset? EndedAt { get; init; }
 

@@ -21,6 +21,7 @@ public sealed partial class WakeUpHandler(
     RequestSignals signals,
     Thinker thinker,
     ActionGate gate,
+    ActionKindRegistry kinds,
     ChangeFeed changes,
     ICrashPoint crash,
     CallBudget budget,
@@ -96,7 +97,8 @@ public sealed partial class WakeUpHandler(
         if (request.State == RequestState.Succeeded && thinker.Read(request.Result) is { } answer)
         {
             var actions = answer.Actions.Select((proposal, ordinal) => new BotAction(
-                Guid.NewGuid(), bot.Id, wakeUp.Id, step, ordinal, proposal.Kind, proposal.Values.GetRawText(),
+                Guid.NewGuid(), bot.Id, wakeUp.Id, step, ordinal, proposal.Kind,
+                (kinds.Find(proposal.Kind)?.Settle(proposal.Values) ?? proposal.Values).GetRawText(),
                 proposal.Reason, ActionState.Proposed, wakes.Find(wakeUp.Id)!.Tainted)).ToList();
             wakes.SaveStep(wakeUp, step, request.Id, answer.More, actions);
             crash.Reach("after-step-saved");

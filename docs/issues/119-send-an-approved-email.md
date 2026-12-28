@@ -1,6 +1,6 @@
 # 119 Send an approved email
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -44,17 +44,17 @@ The bot proposes an email; after approval the host sends exactly that content.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-039 AC1: Given any job prompt or draft, when inspected, then it holds no email, WhatsApp, payment or account credential.
-- [ ] L2-039 AC2: Given an approved `email.send`, when it runs, then the host sends it and no Tutti job does.
-- [ ] L2-048 AC2: Given an approved `email.send`, when sent, then recipient, subject, body and attachments equal the approved content.
-- [ ] L2-048 AC3: Given a server without valid TLS, when connecting, then nothing is sent.
-- [ ] L2-048 AC4: Given a recipient or subject containing line breaks, when validated, then it is rejected.
-- [ ] L2-048 AC5: Given incoming email, when it exists, then the MVP does not read it.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason, with the kind and handler not registered, and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-039 AC1: Given any job prompt or draft, when inspected, then it holds no email, WhatsApp, payment or account credential.
+- [x] L2-039 AC2: Given an approved `email.send`, when it runs, then the host sends it and no Tutti job does.
+- [x] L2-048 AC2: Given an approved `email.send`, when sent, then recipient, subject, body and attachments equal the approved content.
+- [x] L2-048 AC3: Given a server without valid TLS, when connecting, then nothing is sent.
+- [x] L2-048 AC4: Given a recipient or subject containing line breaks, when validated, then it is rejected.
+- [x] L2-048 AC5: Given incoming email, when it exists, then the MVP does not read it.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 48 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

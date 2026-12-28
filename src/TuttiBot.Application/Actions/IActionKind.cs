@@ -14,4 +14,10 @@ public interface IActionKind
 
     /// <summary>Also why they do not fit this bot, for a kind whose values name something the bot must own.</summary>
     string? Refuse(JsonElement values, Guid botId) => Refuse(values);
+
+    /// <summary>The values as they are kept, checked and shown to the owner.</summary>
+    JsonElement Settle(JsonElement values) => values;
+
+    /// <summary>The files that values which are not refused name. The gate keeps a copy of each with the action.</summary>
+    IReadOnlyList<string> Files(JsonElement values, Guid botId) => [];
 }

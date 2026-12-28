@@ -48,7 +48,8 @@ public sealed class TuttiDoubleProcess : IAsyncDisposable
 
     public Task ResumeAsync() => SendAsync("start", new { });
 
-    public Task HoldAsync() => SendAsync("hold", new { });
+    /// <summary>Lets no job end whose title holds the text, until <see cref="ReleaseAsync"/>.</summary>
+    public Task HoldAsync(string title = "") => SendAsync("hold", new { title });
 
     public Task ReleaseAsync() => SendAsync("release", new { });
 

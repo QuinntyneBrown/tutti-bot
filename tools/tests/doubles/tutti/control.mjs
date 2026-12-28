@@ -5,7 +5,7 @@ import http from 'node:http';
 export async function startControl(double) {
   const routes = {
     script: (answers) => double.script(answers),
-    hold: () => double.hold(),
+    hold: ({ title }) => double.hold(title),
     release: () => double.release(),
     fault: (fault) => double.fault(fault),
     wait: (waiting) => double.wait(waiting?.reason ? waiting : null),

@@ -9,7 +9,8 @@ export function jobBook({ agent, waiting, client, times }) {
   // `times` ({ queued, run }, in ms) are the lengths each job reports instead of the real ones.
   const jobs = new Map();
   const keys = new Map();
-  let held = false;
+  // The part of a title whose jobs do not end; every title holds the empty text.
+  let held = null;
   let waits = waiting ?? null;
   let offset = 0;
   let sequence = 0;
@@ -63,7 +64,7 @@ export function jobBook({ agent, waiting, client, times }) {
       job.started = times ? job.created + times.queued : now();
       record(job);
     }
-    if (!held) {
+    if (held === null || !job.draft.title.includes(held)) {
       const { output, status = 'Succeeded', summary = 'Scripted answer' } = job.answer;
       say(job, summary);
       end(job, status, { summary, exitCode: status === 'Succeeded' ? 0 : 1, ...(output === undefined ? {} : { output }) });
@@ -80,9 +81,9 @@ export function jobBook({ agent, waiting, client, times }) {
     jobs,
     progress,
     script: (answers) => agent.script(answers),
-    hold: () => { held = true; },
+    hold: (title = '') => { held = title; },
     release() {
-      held = false;
+      held = null;
       progressAll();
     },
     /** A stream tells each new reason, and that a computer took the job when there is none. */

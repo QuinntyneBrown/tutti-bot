@@ -16,11 +16,11 @@ public sealed class ActionRegistryTests : HostTest
     public async Task An_unregistered_kind_is_logged_with_why_and_has_no_effect()
     {
         await ScriptAsync(
-            Proposal("email.send", new { to = "ana@example.com" }),
+            Proposal("calendar.write", new { to = "ana@example.com" }),
             Proposal("message.owner", new { text = "Done." }));
         await using var host = await RepliesDoneAsync();
 
-        Assert.Equal([$"email.send|{{\"to\":\"ana@example.com\"}}|Test|{Unregistered}|Rejected"], Log(host));
+        Assert.Equal([$"calendar.write|{{\"to\":\"ana@example.com\"}}|Test|{Unregistered}|Rejected"], Log(host));
         Assert.Equal(["message.owner|Test|Done"], Actions(host));
     }
 

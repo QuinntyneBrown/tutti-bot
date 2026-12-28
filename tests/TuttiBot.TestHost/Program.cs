@@ -3,6 +3,7 @@
 //
 //   --data <folder>  --tutti <url>  --token <token>  [--port <port>]  [--ui <folder>]
 using System.Text.Json;
+using TuttiBot.Application.Email;
 using TuttiBot.Domain.Actions;
 using TuttiBot.Host;
 using TuttiBot.Testing;
@@ -23,10 +24,10 @@ if (Value("--ui") is { } ui)
     settings = settings with { UiFolder = Path.GetFullPath(ui) };
 }
 
-// Kinds whose real handler does not exist yet only record what they are given.
+// Email is only recorded, so no journey needs a mail server.
 var executed = new List<BotAction>();
 await using var host = await TestHosting.StartAsync(settings, new Uri(Required("--tutti")), Required("--token"), replace: services =>
-    services.AddRecordingAction("email.send", executed));
+    services.RemoveEmail().AddRecordingAction(EmailSendKind.Name, executed));
 await using var control = await ControlServer.StartAsync(host, executed);
 Console.WriteLine(JsonSerializer.Serialize(new { url = host.Url.ToString().TrimEnd('/'), link = host.SignInLink(), control = control.Url }));
 while (await Console.In.ReadLineAsync() is not null)

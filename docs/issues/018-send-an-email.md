@@ -1,6 +1,6 @@
 # 018 Send an email
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -19,7 +19,7 @@ Approve a drafted email; exactly that content is sent.
 ## Acceptance criteria
 
 - [x] [118 Store mail settings and send over TLS](118-store-mail-settings-and-send-over-tls.md)
-- [ ] [119 Send an approved email](119-send-an-approved-email.md)
+- [x] [119 Send an approved email](119-send-an-approved-email.md)
 
 ## Notes
 

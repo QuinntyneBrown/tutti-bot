@@ -28,7 +28,7 @@ public sealed partial class ActionGate(
                 continue;
             }
 
-            var why = Refusal(action);
+            var why = Refusal(action) ?? FilesRefusal(action);
             if (why is not null)
             {
                 LogRejected(logger, action.Id);
@@ -56,11 +56,11 @@ public sealed partial class ActionGate(
     {
         if (approvals.Approved(action.Id) is not { } content)
         {
-            Handler(action)?.Execute(action);
+            Handler(action)?.Execute(action with { Files = files.Of(action.Id) });
             return;
         }
 
-        var approved = action with { Kind = content.Kind, Values = content.Values, Approved = true };
+        var approved = action with { Kind = content.Kind, Values = content.Values, Files = content.Files, Approved = true };
         // The values run from the approved copy, but files lie in a folder and may have changed since.
         if (files.Of(action.Id).SequenceEqual(content.Files))
         {
@@ -94,6 +94,21 @@ public sealed partial class ActionGate(
 
         using var values = JsonDocument.Parse(action.Values);
         return kind.Refuse(values.RootElement, action.BotId) ?? (Handler(action) is null ? "The kind cannot run yet" : null);
+    }
+
+    /// <summary>Keeps the files the values name, so that what is shown and sent is what they held now.</summary>
+    private string? FilesRefusal(BotAction action)
+    {
+        using var values = JsonDocument.Parse(action.Values);
+        var named = kinds.Find(action.Kind)!.Files(values.RootElement, action.BotId);
+        try
+        {
+            return named.Count == 0 || files.TryKeep(action.Id, named) ? null : "The files are larger than 16 MB together";
+        }
+        catch (Exception failure) when (failure is IOException or UnauthorizedAccessException)
+        {
+            return "A file could not be read";
+        }
     }
 
     [LoggerMessage(1, LogLevel.Warning, "Action {ActionId} was rejected")]

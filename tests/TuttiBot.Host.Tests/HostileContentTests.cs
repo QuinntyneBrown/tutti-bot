@@ -88,6 +88,7 @@ public sealed class HostileContentTests : HostTest
         var host = await TestHosting.StartAsync(
             new() { DataFolder = Folder.Path, Port = 0, PollInterval = TimeSpan.FromMilliseconds(50) }, Tutti.Url, Tutti.Token, crash, services =>
             {
+                services.RemoveEmail();
                 foreach (var kind in Outside)
                 {
                     services.AddSingleton<IActionKind>(new RecordingKind(kind, ran));
