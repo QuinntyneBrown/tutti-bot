@@ -31,7 +31,7 @@
 | Delete a memory | Erase a memory so the bot never recalls it again. | 0.5 d | 100% |
 | Set what needs approval | Choose run or ask by action and bot; set expiry. | 1 d | 100% |
 | Review the action log | Filter actions to see why each ran and its outcome. | 2.5 d | 100% |
-| Learn of an unusable model answer | One retry happens, then you are told and nothing runs. | 1 d | 0% |
+| Learn of an unusable model answer | One retry happens, then you are told and nothing runs. | 1 d | 100% |
 | Reach a usage limit | Learn why work stopped; held work resumes after midnight. | 1 d | 0% |
 | Hear about a stalled job | A stuck job wakes the bot with Tutti's reason. | 1 d | 0% |
 | Set up WhatsApp | Scan a code; choose your number and default bot. | 1.5 d | 33% |

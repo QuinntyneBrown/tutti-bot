@@ -92,6 +92,7 @@ public sealed class ComparisonTests : HostTest
         var bot = await host.CreateBotAsync();
         await LearnAsync(host, bot, "Ana lives in Porto", null);
         await StartLearningAsync(host, bot, "Ana lives with Rui", "Owner", new { nonsense = true });
+        await Tutti.ScriptAsync(new { output = new { nonsense = true } });
         await Poll.UntilAsync(() => Rows(host, "SELECT state FROM extraction_batches WHERE attempts = 2") is ["Comparing"]);
         Assert.Single(Rows(host, "SELECT id FROM memories"));
 

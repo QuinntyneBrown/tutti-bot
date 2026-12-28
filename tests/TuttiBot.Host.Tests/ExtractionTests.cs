@@ -103,17 +103,18 @@ public sealed class ExtractionTests : HostTest
         await using var host = await SignedInAsync();
         var bot = await host.CreateBotAsync();
         await SayAsync(host, bot, "I take my tea without sugar", "Noted");
-        await Tutti.ScriptAsync(new { output = new { nonsense = true } });
+        var nonsense = new { output = new { nonsense = true } };
+        await Tutti.ScriptAsync(nonsense, nonsense);
         host.Clock.Advance(Quiet * 1.1);
         await Poll.UntilAsync(() => Rows(host, "SELECT state FROM extraction_batches") is ["Failed"]);
         Assert.Empty(Rows(host, "SELECT id FROM memories"));
 
-        await Tutti.ScriptAsync(Memories(("fact", "Takes no sugar", Rows(host, "SELECT id FROM messages")[0])));
+        await Tutti.ScriptAsync(Memories(("fact", "Takes no sugar", Rows(host, "SELECT id FROM messages ORDER BY rowid")[0])));
         host.Clock.Advance(Quiet * 1.1);
         await Poll.UntilAsync(() => Rows(host, "SELECT text FROM memories") is ["Takes no sugar"]);
 
         var prompts = await PromptsAsync();
-        Assert.Equal(2, prompts.Count);
+        Assert.Equal(3, prompts.Count);
         Assert.All(prompts, prompt => Assert.Contains("without sugar", prompt));
     }
 

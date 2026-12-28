@@ -27,7 +27,7 @@ public sealed class JobFactory
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
     };
 
-    public EngineRequest Think(Guid botId, WakeUp wakeUp, int step, int attempt, int rebuild, Prompt prompt) => Draft(
+    public EngineRequest Think(Guid botId, WakeUp wakeUp, int step, int attempt, int rebuild, Prompt prompt, Guid? retryOf = null) => Draft(
         new JobSpec(botId, RequestPurpose.Think, prompt.Text)
         {
             Schema = ThinkSchema.Json,
@@ -36,6 +36,7 @@ public sealed class JobFactory
             Step = step,
             Attempt = attempt,
             Rebuild = rebuild,
+            RetryOf = retryOf,
         });
 
     /// <summary>The request to save. It is already Refused when its prompt or body is over the limit.</summary>
@@ -47,7 +48,7 @@ public sealed class JobFactory
         var draft = new JsonObject
         {
             ["kind"] = "custom",
-            ["title"] = $"tutti-bot {spec.Purpose.ToString().ToLowerInvariant()} {id:N}",
+            ["title"] = Title(spec.Purpose, id),
             ["prompt"] = Prompt(spec),
             ["timeLimitSeconds"] = Math.Clamp(spec.TimeLimitSeconds ?? (thinks ? ThinkingSeconds : 1800), 60, 14_400),
             ["priority"] = spec.Urgent ? "high" : "normal",
@@ -84,6 +85,27 @@ public sealed class JobFactory
             Rebuild = spec.Rebuild,
         };
     }
+
+    /// <summary>The same draft as a new job.</summary>
+    public EngineRequest Again(EngineRequest request)
+    {
+        var id = Guid.NewGuid();
+        var draft = JsonNode.Parse(request.Body)!.AsObject();
+        draft["title"] = Title(request.Purpose, id);
+        draft["dedupKey"] = id.ToString("N");
+        draft.Remove("callback"); // It names the first request.
+        return new EngineRequest(
+            id, request.BotId, request.Purpose, draft.ToJsonString(Json), id.ToString("N"), RequestState.Saved,
+            request.WakeUpId, request.Step, request.Attempt + 1)
+        {
+            ActionId = request.ActionId,
+            ConversationId = request.ConversationId,
+            BatchId = request.BatchId,
+            RetryOf = request.Id,
+        };
+    }
+
+    private static string Title(RequestPurpose purpose, Guid id) => $"tutti-bot {purpose.ToString().ToLowerInvariant()} {id:N}";
 
     private static string Prompt(JobSpec spec)
     {

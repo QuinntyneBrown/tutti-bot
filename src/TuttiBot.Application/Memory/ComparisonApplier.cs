@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using TuttiBot.Application.Changes;
+using TuttiBot.Application.Chat;
 using TuttiBot.Application.Engine;
 using TuttiBot.Domain.Engine;
 using TuttiBot.Domain.Memories;
@@ -9,7 +10,13 @@ namespace TuttiBot.Application.Memory;
 
 /// <summary>Does what a comparison decided, as far as each item was offered that choice.</summary>
 public sealed partial class ComparisonApplier(
-    IMemoryStore memories, IEmbeddingModel model, ChangeFeed changes, TimeProvider clock, ILogger<ComparisonApplier> logger) : IJobResultHandler
+    IMemoryStore memories,
+    IEmbeddingModel model,
+    HostVoice voice,
+    ChangeFeed changes,
+    TimeProvider clock,
+    ILogger<ComparisonApplier> logger)
+    : IJobResultHandler
 {
     public RequestPurpose Purpose => RequestPurpose.Compare;
 
@@ -31,6 +38,12 @@ public sealed partial class ComparisonApplier(
         if (request.State != RequestState.Succeeded || !model.Available)
         {
             LogFailed(logger, request.Id, batch.Attempts);
+            if (batch.Attempts == 1 && AnswerRetryPolicy.GaveUp(request))
+            {
+                voice.Say(request.BotId,
+                    "I couldn’t save what I learned: the model’s reply didn’t match the expected form twice. I’ll try again later.");
+            }
+
             memories.CompareLater(batch, clock.GetUtcNow() + batch.Pause);
             return;
         }

@@ -9,9 +9,6 @@ namespace TuttiBot.Host.Features.Chat;
 /// <summary>Reads from saved state what becomes of the owner's last message, so it is the same after a restart.</summary>
 public sealed class ReplyStatus(IWakeStore wakes, IEngineRequestStore requests, EngineStatus engine, DataConsent consent, AgentStateMonitor agent)
 {
-    /// <summary>Tutti's summary of a job whose output fails its schema (client API, Output).</summary>
-    private const string Mismatch = "The output does not match the schema";
-
     public ReplyState For(Bot bot)
     {
         if (bot.Status == BotStatus.Paused)
@@ -36,7 +33,7 @@ public sealed class ReplyStatus(IWakeStore wakes, IEngineRequestStore requests, 
                     $"{bot.Name} stopped after {Steps(wake.StepCount)}, the limit for one wake-up. Send a message to continue."),
             WakeState.Done when wake.More && requests.FindStep(wake.Id, wake.StepCount + 1) is { Ended: true, State: not RequestState.Cancelled } last =>
                 new(false, ReplyReason.InvalidAnswer,
-                    last is { JobStatus: JobStatus.Failed, Problem: { } problem } && problem != Mismatch
+                    last is { JobStatus: JobStatus.Failed, Problem: { } problem } && problem != AnswerRetryPolicy.Mismatch
                         ? $"The agent failed twice, so nothing was done. Tutti says: “{problem}”"
                         : "The model’s reply didn’t match the expected form twice, so nothing was done."),
             _ => new(false),

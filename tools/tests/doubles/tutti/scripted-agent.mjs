@@ -3,6 +3,9 @@
 
 const MESSAGE = /^## The owner's message\r?\n([^\n]*)/m;
 
+/** Answers that find nothing, for what a host asks beside its bots' next steps, by the field each must have. */
+const NOTHING = { items: { items: [] }, decisions: { decisions: [] }, findings: { summary: 'Nothing found', findings: [] } };
+
 export function scriptedAgent() {
   const queue = [];
   return {
@@ -12,7 +15,10 @@ export function scriptedAgent() {
     /** `{ output }` or `{ status: 'Failed', summary }` for one job. */
     answer(draft) {
       if (queue.length) return queue.shift();
-      if (draft.output?.schema?.required?.includes('actions')) {
+      const required = draft.output?.schema?.required ?? [];
+      const nothing = Object.keys(NOTHING).find((field) => required.includes(field));
+      if (nothing) return { output: NOTHING[nothing] };
+      if (required.includes('actions')) {
         const said = MESSAGE.exec(draft.prompt)?.[1]?.trim() ?? 'nothing';
         return {
           output: {

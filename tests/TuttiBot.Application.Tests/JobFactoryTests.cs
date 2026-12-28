@@ -152,7 +152,7 @@ public sealed class JobFactoryTests
     private Task SendAsync()
     {
         var dispatcher = new JobResultDispatcher(
-            requests, [], new CheckSignals(), new NoCrashPoint(), TimeProvider.System, NullLogger<JobResultDispatcher>.Instance);
+            requests, [], null!, new CheckSignals(), new NoCrashPoint(), TimeProvider.System, NullLogger<JobResultDispatcher>.Instance);
         var gate = new EngineGate(new InMemorySettings(), TimeProvider.System);
         var consent = new DataConsent(new InMemorySettings(), signals, changes, TimeProvider.System);
         consent.Give();

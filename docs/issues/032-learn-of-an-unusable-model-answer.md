@@ -1,6 +1,6 @@
 # 032 Learn of an unusable model answer
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -18,7 +18,7 @@ One retry happens, then you are told and nothing runs.
 
 ## Acceptance criteria
 
-- [ ] [147 Retry once and tell the owner when an answer stays unusable](147-retry-once-and-tell-the-owner-when-an-answer-stays-unusable.md)
+- [x] [147 Retry once and tell the owner when an answer stays unusable](147-retry-once-and-tell-the-owner-when-an-answer-stays-unusable.md)
 
 ## Notes
 

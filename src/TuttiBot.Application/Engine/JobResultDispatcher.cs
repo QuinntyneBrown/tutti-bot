@@ -12,6 +12,7 @@ namespace TuttiBot.Application.Engine;
 public sealed partial class JobResultDispatcher(
     IEngineRequestStore requests,
     IEnumerable<IJobResultHandler> handlers,
+    AnswerRetryPolicy retries,
     CheckSignals checks,
     ICrashPoint crash,
     TimeProvider clock,
@@ -56,6 +57,11 @@ public sealed partial class JobResultDispatcher(
                 try
                 {
                     crash.Reach(CrashPoints.BeforeHandling);
+                    if (entry.Schema is not null && retries.TryAgain(request))
+                    {
+                        continue;
+                    }
+
                     entry.Handler.Handle(request);
                     crash.Reach(CrashPoints.AfterHandling);
                     requests.MarkHandled(request.Id, clock.GetUtcNow());

@@ -30,6 +30,9 @@ public interface IEngineRequestStore
     /// <summary>Ended requests that have no handled time yet, oldest first.</summary>
     IReadOnlyList<EngineRequest> Unhandled();
 
+    /// <summary>Saves the retry of an ended request and marks that one as handled, unless it already was, in one transaction.</summary>
+    void Replace(EngineRequest ended, EngineRequest retry);
+
     /// <summary>Saves when the request was handled; a time already saved stays.</summary>
     void MarkHandled(Guid id, DateTimeOffset at);
 }

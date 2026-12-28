@@ -47,9 +47,11 @@ public sealed class JobResultTests : HostTest
     {
         await using var host = await StartAsync();
         var id = await AddAsync(host, new { summary = 1 });
-        await UntilAsync(() => HandledAt(host, id) is not null);
+        await UntilAsync(() => handler.Handled.Count == 1);
 
+        // It was asked for once more, and that answer did not fit either.
         var handled = Assert.Single(handler.Handled);
+        Assert.Equal(id, handled.RetryOf);
         Assert.Equal((RequestState.Failed, JobStatus.Succeeded), (handled.State, handled.JobStatus));
         Assert.Null(handled.Result);
         Assert.Equal(RequestState.Failed, Find(host, id).State);

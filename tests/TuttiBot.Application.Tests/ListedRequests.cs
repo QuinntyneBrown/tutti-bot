@@ -33,5 +33,7 @@ internal sealed class ListedRequests : IEngineRequestStore
 
     public IReadOnlyList<EngineRequest> Unhandled() => [.. all.Where(r => r.Ended && !handled.Contains(r.Id))];
 
+    public void Replace(EngineRequest ended, EngineRequest retry) => throw new NotSupportedException();
+
     public void MarkHandled(Guid id, DateTimeOffset at) => handled.Add(id);
 }

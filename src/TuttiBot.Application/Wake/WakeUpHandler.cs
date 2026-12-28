@@ -88,7 +88,7 @@ public sealed partial class WakeUpHandler(
         var request = known switch
         {
             null => Ask(bot, wakeUp, step, attempt: 1),
-            { Withdrawn: true } withdrawn => Ask(bot, wakeUp, step, withdrawn.Attempt, withdrawn.Rebuild + 1),
+            { Withdrawn: true } withdrawn => Ask(bot, wakeUp, step, withdrawn.Attempt, withdrawn.Rebuild + 1, withdrawn.RetryOf),
             var asked => asked,
         };
         if (request is null)
@@ -125,7 +125,7 @@ public sealed partial class WakeUpHandler(
         if (request.Attempt == 1)
         {
             LogRetry(logger, request.Id);
-            return Ask(bot, wakeUp, step, attempt: 2) is not null;
+            return Ask(bot, wakeUp, step, attempt: 2, retryOf: request.Id) is not null;
         }
 
         LogGaveUp(logger, request.Id);
@@ -134,12 +134,12 @@ public sealed partial class WakeUpHandler(
         return false;
     }
 
-    private EngineRequest? Ask(Bot bot, WakeUp wakeUp, int step, int attempt, int rebuild = 0)
+    private EngineRequest? Ask(Bot bot, WakeUp wakeUp, int step, int attempt, int rebuild = 0, Guid? retryOf = null)
     {
         EngineRequest request;
         try
         {
-            request = thinker.Ask(bot, wakeUp, step, attempt, rebuild);
+            request = thinker.Ask(bot, wakeUp, step, attempt, rebuild, retryOf);
         }
         catch (DomainException e)
         {

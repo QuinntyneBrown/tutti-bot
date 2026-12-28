@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
+using TuttiBot.Application.Chat;
 using TuttiBot.Application.Engine;
 using TuttiBot.Application.Think;
 using TuttiBot.Domain.Engine;
@@ -9,7 +10,13 @@ namespace TuttiBot.Application.Memory;
 
 /// <summary>Saves what an extraction found to be compared, or has the same messages read again later.</summary>
 public sealed partial class ExtractionResultHandler(
-    IMemoryStore memories, ComparisonService comparison, SecretGuard guard, TimeProvider clock, ILogger<ExtractionResultHandler> logger) : IJobResultHandler
+    IMemoryStore memories,
+    ComparisonService comparison,
+    SecretGuard guard,
+    HostVoice voice,
+    TimeProvider clock,
+    ILogger<ExtractionResultHandler> logger)
+    : IJobResultHandler
 {
     public RequestPurpose Purpose => RequestPurpose.Extract;
 
@@ -31,6 +38,12 @@ public sealed partial class ExtractionResultHandler(
         if (request.State != RequestState.Succeeded)
         {
             LogFailed(logger, request.Id, batch.Attempts);
+            if (batch.Attempts == 1 && AnswerRetryPolicy.GaveUp(request))
+            {
+                voice.Say(request.BotId,
+                    "I couldn’t learn from our last messages: the model’s reply didn’t match the expected form twice. I’ll read them again later.");
+            }
+
             memories.Fail(batch, clock.GetUtcNow() + batch.Pause);
             return;
         }

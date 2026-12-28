@@ -4,7 +4,7 @@ using TuttiBot.Domain.Engine;
 
 namespace TuttiBot.Infrastructure.Data;
 
-public sealed class SqliteEngineRequestStore(Database database) : IEngineRequestStore
+public sealed class SqliteEngineRequestStore(Database database, TimeProvider clock) : IEngineRequestStore
 {
     internal const string Columns =
         "SELECT id, bot_id, purpose, body, key, state, wake_up_id, step, attempt, job_id, first_sent_at, next_try_at, "
@@ -61,6 +61,17 @@ public sealed class SqliteEngineRequestStore(Database database) : IEngineRequest
     public IReadOnlyList<EngineRequest> Unhandled() => database.QueryReadable(
         "engine_requests",
         Columns + " WHERE state IN ('Succeeded', 'Failed', 'Cancelled', 'Refused') AND handled_at IS NULL ORDER BY rowid", Read);
+
+    // Without a handled number: what comes of the retry is what the bot hears of.
+    public void Replace(EngineRequest ended, EngineRequest retry) => database.InTransaction(connection =>
+    {
+        if (connection.Execute(
+                "UPDATE engine_requests SET handled_at = $now WHERE id = $id AND handled_at IS NULL",
+                ("$id", ended.Id), ("$now", clock.GetUtcNow())) == 1)
+        {
+            Insert(connection, retry);
+        }
+    });
 
     public void MarkHandled(Guid id, DateTimeOffset at) => database.Execute(
         "UPDATE engine_requests SET handled_at = $at, "

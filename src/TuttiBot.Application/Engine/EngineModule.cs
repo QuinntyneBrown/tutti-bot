@@ -17,6 +17,7 @@ public sealed class EngineModule : IServiceModule
         services.AddSingleton<JobStreamSet>();
         services.AddSingleton<CallBudget>();
         services.AddSingleton<JobFactory>();
+        services.AddSingleton<AnswerRetryPolicy>();
         services.AddSingleton<RequestPlanner>();
         services.AddSingleton<RequestSignals>();
         services.AddSingleton<EngineSender>();

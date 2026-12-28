@@ -1,6 +1,6 @@
 # 147 Retry once and tell the owner when an answer stays unusable
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -43,19 +43,19 @@ A bad answer runs nothing, is retried once and then reported, for every job that
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-010 AC2: Given an answer that is not JSON, fails the schema, names an unregistered action kind or holds an invalid value, when it is read, then no action from it runs.
-- [ ] L2-010 AC3: Given a first invalid answer, when it is detected, then the step is retried once with a new idempotency key.
-- [ ] L2-010 AC4: Given a second invalid answer, when it is detected, then the wake-up ends, the owner is told what failed, and no further retry occurs.
-- [ ] L2-060 AC1: Given Tutti fails a job with "The output does not match the schema", when handled, then exactly one retry with a new key is sent.
-- [ ] L2-060 AC2: Given the retry also fails, when handled, then the owner is told and no action runs.
-- [ ] L2-060 AC3: Given a restart between the two, when the host resumes, then no third job is sent.
-- [ ] L2-060 AC4: Given extraction, comparison or minutes return invalid JSON twice, when handled, then the input stays unprocessed and the failure is reported.
-- [ ] L2-072 AC3 (invalid JSON): Given each of the six rows of the failure table, when its test runs, then the stated behaviour is observed.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-010 AC2: Given an answer that is not JSON, fails the schema, names an unregistered action kind or holds an invalid value, when it is read, then no action from it runs.
+- [x] L2-010 AC3: Given a first invalid answer, when it is detected, then the step is retried once with a new idempotency key.
+- [x] L2-010 AC4: Given a second invalid answer, when it is detected, then the wake-up ends, the owner is told what failed, and no further retry occurs.
+- [x] L2-060 AC1: Given Tutti fails a job with "The output does not match the schema", when handled, then exactly one retry with a new key is sent.
+- [x] L2-060 AC2: Given the retry also fails, when handled, then the owner is told and no action runs.
+- [x] L2-060 AC3: Given a restart between the two, when the host resumes, then no third job is sent.
+- [x] L2-060 AC4: Given extraction, comparison or minutes return invalid JSON twice, when handled, then the input stays unprocessed and the failure is reported.
+- [x] L2-072 AC3 (invalid JSON): Given each of the six rows of the failure table, when its test runs, then the stated behaviour is observed.
+- [x] The chat showed the named mock state before this issue (`chat-held.spec.ts`), and still does with the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 37 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

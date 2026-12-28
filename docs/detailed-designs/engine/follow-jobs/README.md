@@ -73,7 +73,10 @@ ends after 60 minutes; one more failure pauses again.
 **Invalid answer.** Tutti fails a job with "The output does not match the schema"; the host's own validation
 can also reject a succeeded answer. `AnswerRetryPolicy` creates one new request with a new key and records
 `retry_of`. A second failure ends the step, tells the owner and leaves the input unprocessed. The count lives
-in the request rows, so a restart does not add a third.
+in the request rows, so a restart does not add a third. Messages that could not be read or compared are tried again
+later (`L2-016`), again with one retry each time, and the owner is told only the first time (proposed by an agent).
+A retry takes one of the day's calls; without one left, the first answer counts as the failure. What came of a
+research job, retry included, is reported by the wake-up that its end raises.
 
 ## Requirements
 
