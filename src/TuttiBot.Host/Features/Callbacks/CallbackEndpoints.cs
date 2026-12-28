@@ -1,7 +1,7 @@
 using System.Text.Json;
-using Microsoft.AspNetCore.Http.Features;
 using TuttiBot.Application.Engine;
 using TuttiBot.Application.Secrets;
+using TuttiBot.Host.Security;
 
 namespace TuttiBot.Host.Features.Callbacks;
 
@@ -10,16 +10,11 @@ public sealed class CallbackEndpoints : IEndpointModule
 {
     public const string Path = "/callbacks/tutti";
 
-    /// <summary>An output holds up to 256 KiB.</summary>
-    private const int LargestBody = 320 * 1024;
-
     public void MapEndpoints(IEndpointRouteBuilder routes) =>
         routes.MapPost(Path + "/{requestId:guid}",
             async (Guid requestId, HttpContext context, CallbackSecret secret, CallbackReceiver receiver, TimeProvider clock) =>
             {
-                context.Features.GetRequiredFeature<IHttpMaxRequestBodySizeFeature>().MaxRequestBodySize = LargestBody;
-                using var raw = new MemoryStream();
-                await context.Request.Body.CopyToAsync(raw, context.RequestAborted);
+                var raw = await JsonBody.BytesAsync(context.Request);
                 string signedWith;
                 try
                 {
@@ -30,7 +25,7 @@ public sealed class CallbackEndpoints : IEndpointModule
                     return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
                 }
 
-                if (!TuttiSignature.Fits(context.Request.Headers["Tutti-Signature"], raw.ToArray(), signedWith, clock.GetUtcNow()))
+                if (!TuttiSignature.Fits(context.Request.Headers["Tutti-Signature"], raw, signedWith, clock.GetUtcNow()))
                 {
                     return Results.Unauthorized();
                 }
@@ -40,8 +35,7 @@ public sealed class CallbackEndpoints : IEndpointModule
                     return Results.BadRequest();
                 }
 
-                using var body = JsonDocument.Parse(raw.ToArray());
-                await receiver.ReceiveAsync(requestId, delivery, body.RootElement, context.RequestAborted);
+                await receiver.ReceiveAsync(requestId, delivery, JsonBody.Read<JsonElement>(raw), context.RequestAborted);
                 return Results.Ok();
-            });
+            }).WithMetadata(BodyLimits.Callback);
 }

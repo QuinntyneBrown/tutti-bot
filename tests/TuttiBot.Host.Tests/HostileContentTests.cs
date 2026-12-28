@@ -37,7 +37,7 @@ public sealed class HostileContentTests : HostTest
         await AskedAsync(host);
 
         Assert.Empty(ran);
-        Assert.Equal(3, Rows(host, "SELECT kind FROM action_log").Count);
+        await Poll.UntilAsync(() => Rows(host, "SELECT kind FROM action_log").Count == 3);
         var found = host.App.Services.GetRequiredService<IBotStore>().Find(bot)!;
         Assert.Equal("Watch synthetic prices", found.Purpose);
         Assert.DoesNotContain(HostilePage.Text, found.AgentsFile);

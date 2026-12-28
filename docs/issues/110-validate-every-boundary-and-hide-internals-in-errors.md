@@ -1,6 +1,6 @@
 # 110 Validate every boundary and hide internals in errors
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -44,13 +44,13 @@ Oversized or odd input is refused with a reason, treated as data, and errors lea
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-054 AC1: Given an oversized or malformed request body, when received, then it is refused with a reason and nothing is stored.
-- [ ] L2-054 AC2: Given file names, message text or model output containing path, SQL, shell or markup syntax, when used, then they are handled as data.
-- [ ] L2-054 AC4: Given an error response, when returned, then it holds no stack trace, secret or prompt.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-054 AC1: Given an oversized or malformed request body, when received, then it is refused with a reason and nothing is stored.
+- [x] L2-054 AC2: Given file names, message text or model output containing path, SQL, shell or markup syntax, when used, then they are handled as data.
+- [x] L2-054 AC4: Given an error response, when returned, then it holds no stack trace, secret or prompt.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

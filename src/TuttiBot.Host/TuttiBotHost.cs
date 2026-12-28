@@ -17,8 +17,6 @@ namespace TuttiBot.Host;
 /// <summary>Composes the one host process. Tests replace outside adapters and keep every other part real.</summary>
 public static class TuttiBotHost
 {
-    private const int LargestBody = 256 * 1024;
-
     /// <summary>Takes the data folder, brings the database up to date and starts listening on loopback.</summary>
     public static async Task<WebApplication> StartAsync(HostSettings options, Action<IServiceCollection>? replace = null)
     {
@@ -83,7 +81,7 @@ public static class TuttiBotHost
         // Only these endpoints exist: no configuration file or variable can add one that is not loopback.
         builder.WebHost.UseKestrelCore().ConfigureKestrel(kestrel =>
         {
-            kestrel.Limits.MaxRequestBodySize = LargestBody;
+            kestrel.Limits.MaxRequestBodySize = BodyLimits.Default;
             kestrel.AddServerHeader = false;
             if (options.Port == 0)
             {
@@ -96,6 +94,8 @@ public static class TuttiBotHost
         });
         builder.Services.AddRoutingCore();
         builder.Services.AddProblemDetails();
+        // Without it a body that is no JSON answers 400 and no word about why.
+        builder.Services.Configure<RouteHandlerOptions>(routes => routes.ThrowOnBadRequest = true);
         builder.Services.ConfigureHttpJsonOptions(json => json.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
         builder.Services.AddSingleton(options);
         builder.Services.AddSingleton(folder);
@@ -113,6 +113,7 @@ public static class TuttiBotHost
         var app = builder.Build();
         app.UseMiddleware<SecurityHeaders>();
         app.UseMiddleware<HostGuard>();
+        app.UseExceptionHandler();
         app.UseMiddleware<RefusedValues>();
         app.UseRouting();
         app.UseMiddleware<SessionGuard>();

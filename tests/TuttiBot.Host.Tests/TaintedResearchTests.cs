@@ -16,10 +16,9 @@ public sealed class TaintedResearchTests : HostTest
     [Fact]
     public async Task Research_after_outside_text_waits_with_the_whole_question()
     {
-        Guid bot;
         await using (var first = await SignedInAsync())
         {
-            bot = await ProposeAsync(first);
+            await ProposeAsync(first);
             await AskedAsync(first);
         }
 
@@ -32,8 +31,7 @@ public sealed class TaintedResearchTests : HostTest
 
         await AnswerAsync(host, asked, "approve");
         await Poll.UntilAsync(async () => await ResearchJobsAsync() == 2);
-        Assert.Contains(Question.Trim(), (await Tutti.JobsAsync()).EnumerateArray().Last().GetProperty("draft").GetProperty("prompt").GetString());
-        Assert.NotEqual(Guid.Empty, bot);
+        Assert.Single(await ResearchPromptsAsync(), prompt => prompt.Contains(Question.Trim()));
     }
 
     // Traces to: L2-052, L2-043
@@ -51,7 +49,7 @@ public sealed class TaintedResearchTests : HostTest
     }
 
     /// <summary>The owner asks for research, and its hostile result has the bot propose more.</summary>
-    private async Task<Guid> ProposeAsync(RunningHost host)
+    private async Task ProposeAsync(RunningHost host)
     {
         host.App.Services.GetRequiredService<ISettingStore>().Set(SettingKeys.ContainmentCheck, """{"cli":"claude","on":"2026-12-28"}""");
         var (bot, item) = (await host.CreateBotAsync(), Guid.NewGuid());
@@ -62,7 +60,6 @@ public sealed class TaintedResearchTests : HostTest
         await Tutti.ScriptAsync(
             Research(new { question = "What does it cost?" }), HostilePage.Found, Research(new { question = Question, watchItemIds = new[] { item } }));
         await host.SendAsync(bot, "Find a synthetic price");
-        return bot;
     }
 
     private static object Research(object values) =>
@@ -82,8 +79,12 @@ public sealed class TaintedResearchTests : HostTest
         Assert.True(response.StatusCode is HttpStatusCode.OK or HttpStatusCode.NoContent, $"{response.StatusCode}");
     }
 
-    private async Task<int> ResearchJobsAsync() => (await Tutti.JobsAsync()).EnumerateArray()
-        .Count(job => job.GetProperty("draft").GetProperty("title").GetString()!.Contains("tutti-bot research"));
+    private async Task<int> ResearchJobsAsync() => (await ResearchPromptsAsync()).Count;
+
+    private async Task<List<string>> ResearchPromptsAsync() => [.. (await Tutti.JobsAsync()).EnumerateArray()
+        .Select(job => job.GetProperty("draft"))
+        .Where(draft => draft.GetProperty("title").GetString()!.Contains("tutti-bot research"))
+        .Select(draft => draft.GetProperty("prompt").GetString()!)];
 
     private static List<string> Rows(RunningHost host, string sql) =>
         host.App.Services.GetRequiredService<Database>().Query(sql, row => row.GetString(0));

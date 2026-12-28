@@ -1,4 +1,5 @@
 using TuttiBot.Application.Channels;
+using TuttiBot.Host.Security;
 using TuttiBot.Infrastructure.Channels;
 
 namespace TuttiBot.Host.Features.Sidecar;
@@ -15,7 +16,7 @@ public sealed class SidecarEndpoints : IEndpointModule
                 return Results.Unauthorized();
             }
 
-            var sent = await request.ReadFromJsonAsync<SidecarEvent>(request.HttpContext.RequestAborted);
+            var sent = JsonBody.Read<SidecarEvent>(await JsonBody.BytesAsync(request));
             return sent is null ? Results.BadRequest() : handler.Handle(sent);
-        });
+        }).WithMetadata(BodyLimits.Message);
 }

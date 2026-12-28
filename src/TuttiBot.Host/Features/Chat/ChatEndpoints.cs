@@ -1,6 +1,7 @@
 using TuttiBot.Application.Bots;
 using TuttiBot.Application.Chat;
 using TuttiBot.Domain.Chat;
+using TuttiBot.Host.Security;
 
 namespace TuttiBot.Host.Features.Chat;
 
@@ -33,6 +34,6 @@ public sealed class ChatEndpoints : IEndpointModule
 
                 var receipt = receive.Handle(bot, request.Text!, MessageChannel.Ui);
                 return Results.Accepted(value: MessageView.Of(receipt.Message));
-            });
+            }).WithMetadata(BodyLimits.Message);
     }
 }

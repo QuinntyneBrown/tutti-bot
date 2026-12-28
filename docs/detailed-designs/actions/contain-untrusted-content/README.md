@@ -41,7 +41,8 @@ the sidecar, which alone calls WhatsApp. The UI bundles its fonts and scripts. `
 Setup and stored as acknowledged before the first job; `EngineSender` refuses to send without it. The data
 folder is owner-only.
 
-**Validation.** `InputLimits` holds every size and range. Kestrel refuses bodies over 64 KiB on the UI API
+**Validation.** Each type of the domain holds the sizes and ranges of its own values, and `BodyLimits` those of
+the routes. Kestrel refuses bodies over 64 KiB on the UI API
 and over 256 KiB on the two message routes; callbacks may be 320 KiB. Every boundary maps input to a typed request and validates
 it before use: API, sidecar events, Tutti answers, watched file names and model output. SQL is parameterised.
 `ProcessRunner` starts the sidecar with an argument list and no shell. Errors are problem details with a code,
