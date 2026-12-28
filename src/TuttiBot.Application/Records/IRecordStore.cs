@@ -22,6 +22,9 @@ public interface IRecordStore
     /// <summary>The names of those of the contacts that exist.</summary>
     IReadOnlyDictionary<Guid, string> ContactNames(IReadOnlyCollection<Guid> ids);
 
+    /// <summary>The records that the bot follows up and whose first follow-up day is not after <paramref name="until"/>.</summary>
+    IReadOnlyList<SharedRecord> FollowedBy(Guid botId, DateOnly until);
+
     /// <summary>
     /// Adds the record or replaces the one with its ID, and marks the action that wrote it, if one did, as done, in
     /// one transaction. False, saving nothing, when that action no longer runs.

@@ -1,6 +1,6 @@
 # 132 Wake follow-up bots for birthdays and renewals
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -44,12 +44,12 @@ A follow-up bot is woken once for each due event.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-023 AC4: Given a follow-up date on a shared record, when it falls due, then the bots assigned to follow it up are woken.
-- [ ] L2-005 AC4 (follow-up): Given a follow-up date or watchlist recheck time at or before now, when the check runs, then it is reported once until it is rescheduled or closed.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-023 AC4: Given a follow-up date on a shared record, when it falls due, then the bots assigned to follow it up are woken.
+- [x] L2-005 AC4 (follow-up): Given a follow-up date or watchlist recheck time at or before now, when the check runs, then it is reported once until it is rescheduled or closed.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
 
 ## Notes
 

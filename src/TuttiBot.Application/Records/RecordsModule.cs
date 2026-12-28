@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using TuttiBot.Application.Actions;
+using TuttiBot.Application.Changes;
 using TuttiBot.Application.Think;
 
 namespace TuttiBot.Application.Records;
@@ -11,6 +12,7 @@ public sealed class RecordsModule : IServiceModule
         services.AddSingleton<RecordText>();
         services.AddSingleton<RecordSource>();
         services.AddSingleton<RecordQueryCatalog>();
+        services.AddSingleton<ICheck, FollowUpCheck>();
         services.AddSingleton<IPromptSection, QueryResultsSection>();
         services.AddSingleton<IActionKind, RecordsQueryKind>();
         services.AddSingleton<IActionHandler, RecordsQueryHandler>();

@@ -5,4 +5,8 @@ namespace TuttiBot.Domain.Records;
 /// <param name="Source">Where it came from, in words or as an address.</param>
 /// <param name="Untrusted">Written after reading outside text, and not yet confirmed by the owner.</param>
 public abstract record SharedRecord(
-    Guid Id, FollowUp? FollowUp, Guid? WrittenBy, string Source, DateTimeOffset WrittenAt, bool Untrusted);
+    Guid Id, FollowUp? FollowUp, Guid? WrittenBy, string Source, DateTimeOffset WrittenAt, bool Untrusted)
+{
+    /// <summary>The last day up to <paramref name="today"/> on which its follow-up fell due, or null when none has.</summary>
+    public virtual DateOnly? DueBy(DateOnly today) => FollowUp?.On <= today ? FollowUp.On : null;
+}

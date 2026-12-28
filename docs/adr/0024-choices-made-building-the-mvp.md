@@ -24,6 +24,7 @@ here with its reason. None changes the architecture.
 | 10 | A bot's prompt lists what it watches, with the amount, currency and time of the last price, as the host's own text. The address of the page stays out, and a research time leaves out the prices. A price counts only for an item that the research named. | A number, a three-letter code and a time cannot hold instructions. Marking them as outside text would make each later action of a bot that watches prices ask first. |
 | 11 | A life event can come again every year. Only its first date is kept, and 29 February counts as 28 February in a year without it. | Birthdays and renewals return, a check-up does not, and a moved date would lose the year. |
 | 12 | A bot that writes a record cannot choose who follows it up: that is the default bot until the owner chooses. The host says where a record came from, and takes an address from a bot only when what woke the bot holds it. | `L2-023` names the default bot, and a bot must not wake others or invent a source. |
+| 13 | The follow-up check also reports the bot's active goals. A yearly event is reported as many days before each time as before the first. | `L2-005` speaks of any follow-up date, and a goal's date did nothing until now. |
 
 ## Consequences
 
