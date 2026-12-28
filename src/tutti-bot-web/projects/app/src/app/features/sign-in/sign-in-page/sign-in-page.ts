@@ -1,14 +1,25 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CenteredScreen, ErrorPage, Lockup } from '@tutti/components';
+import {
+  AppFrame,
+  Button,
+  CodeBlock,
+  ErrorPage,
+  Spinner,
+  ThemeToggle,
+  TopBar,
+} from '@tutti/components';
 import { Session } from '../../../core/session/session';
+import { HostWatch } from '../host-watch';
+import { SIGN_IN, SIGN_IN_MESSAGES } from '../sign-in-messages';
 
 @Component({
   selector: 'app-sign-in-page',
   templateUrl: './sign-in-page.html',
   styleUrl: './sign-in-page.scss',
-  imports: [CenteredScreen, ErrorPage, Lockup],
+  imports: [AppFrame, Button, CodeBlock, ErrorPage, Spinner, ThemeToggle, TopBar],
+  providers: [HostWatch],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignInPage {
@@ -16,25 +27,9 @@ export class SignInPage {
   private readonly router = inject(Router);
   private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
 
-  protected readonly message = computed(() => {
-    switch (this.fragment()) {
-      case 'used':
-        return {
-          heading: 'That link has been used',
-          text: 'Each sign-in link works once. Make a new one in a terminal.',
-        };
-      case 'expired':
-        return {
-          heading: 'You were signed out',
-          text: 'This page wasn’t used for 12 hours. Make a new link in a terminal to carry on.',
-        };
-      default:
-        return {
-          heading: 'Open Tutti Bot from this computer',
-          text: 'You’re not signed in. Run this in a terminal; it opens a link that works once, for 60 seconds.',
-        };
-    }
-  });
+  protected readonly host = inject(HostWatch);
+  protected readonly signingIn = computed(() => !!this.fragment()?.startsWith('token='));
+  protected readonly message = computed(() => SIGN_IN_MESSAGES[this.fragment() ?? ''] ?? SIGN_IN);
 
   constructor() {
     effect(() => {

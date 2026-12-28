@@ -114,11 +114,11 @@ describe('Shell', () => {
   });
 
   it('says when the host stops answering', async () => {
-    expect(page.textContent).not.toContain('Host not answering');
+    expect(page.textContent).not.toContain('Tutti Bot’s host isn’t answering');
 
     await vi.advanceTimersByTimeAsync(10_000);
     TestBed.tick();
 
-    expect(page.textContent).toContain('Host not answering');
+    expect(page.textContent).toContain('Tutti Bot’s host isn’t answering');
   });
 });

@@ -1,8 +1,28 @@
-<main tutti-centered-screen narrow>
-  <div class="sign-in">
-    <tutti-lockup size="lg" />
-    <tutti-error-page icon="lock" [heading]="message().heading" [text]="message().text">
-      <pre class="sign-in__command">tutti-bot open</pre>
-    </tutti-error-page>
-  </div>
-</main>
+<tutti-app-frame>
+  <tutti-top-bar brandHref="/bots" [themeToggle]="false">
+    <tutti-theme-toggle />
+  </tutti-top-bar>
+  <main class="sign-in">
+    @if (signingIn()) {
+      <tutti-spinner size="lg" />
+      <h1 role="status">Signing you in…</h1>
+      <p>Checking your link.</p>
+    } @else if (!host.reachable()) {
+      <tutti-error-page
+        icon="unplug"
+        heading="Tutti Bot isn’t running"
+        text="The host on this computer didn’t answer. It starts when you sign in to this computer. If its port is taken, its log says which one."
+      >
+        <button tutti-button variant="primary" (click)="host.ask()">Try again</button>
+      </tutti-error-page>
+    } @else {
+      <tutti-error-page
+        [icon]="message().icon"
+        [heading]="message().heading"
+        [text]="message().text"
+      >
+        <tutti-code-block code="tutti-bot open" label="Command" />
+      </tutti-error-page>
+    }
+  </main>
+</tutti-app-frame>

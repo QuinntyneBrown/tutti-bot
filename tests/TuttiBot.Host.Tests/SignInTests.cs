@@ -26,7 +26,7 @@ public sealed class SignInTests : HostTest
         Assert.Contains("httponly", cookie);
         Assert.Contains("samesite=strict", cookie);
         Assert.Equal("/sign-in#used", again.Headers.Location!.OriginalString);
-        Assert.Equal("/sign-in#used", expired.Headers.Location!.OriginalString);
+        Assert.Equal("/sign-in#late", expired.Headers.Location!.OriginalString);
     }
 
     // Traces to: L2-049

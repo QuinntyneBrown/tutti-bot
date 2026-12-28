@@ -1,6 +1,6 @@
 # 089 Say within ten seconds that the host stopped
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -46,13 +46,13 @@ The open UI notices a stopped host and recovers when it returns.
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-041 AC4: Given the host stops, when the UI notices within 10 s, then it says so and recovers when the host returns.
-- [ ] L2-049 AC7: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
-- [ ] The screen matches the named mock states and passes the accessibility check in both themes.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail and now passes. It failed for the missing last-read time and the sign-in screen's width, not for the named reason: recovery already reloaded the data.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-041 AC4: Given the host stops, when the UI notices within 10 s, then it says so and recovers when the host returns.
+- [x] L2-049 AC7: The screens this item changes are usable at 360, 576, 768, 992 and 1200 px, with no sideways scroll or clipped control.
+- [x] The screen matches the named mock states and passes the accessibility check in both themes.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 29 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

@@ -6,6 +6,7 @@ export class ShellPage {
   readonly themeToggle: Locator;
   readonly menuButton: Locator;
   readonly drawer: Locator;
+  readonly offlineBanner: Locator;
 
   /** The number of waiting requests, in the top bar. */
   readonly approvalCount: Locator;
@@ -14,6 +15,7 @@ export class ShellPage {
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { level: 1 });
     this.themeToggle = page.getByRole('button', { name: /Switch to (light|dark) theme/ });
+    this.offlineBanner = this.banner('Tutti Bot’s host isn’t answering.');
     this.menuButton = page.getByRole('button', { name: 'Open navigation' });
     this.approvalCount = page.getByRole('banner').getByRole('link', { name: /approvals? waiting$/ });
     this.toasts = page.locator('tutti-toast');

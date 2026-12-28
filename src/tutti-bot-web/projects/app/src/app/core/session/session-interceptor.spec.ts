@@ -42,4 +42,14 @@ describe('sessionInterceptor', () => {
     expect(TestBed.inject(Session).signedIn()).toBe(false);
     expect(navigate).toHaveBeenCalledWith(['/sign-in'], { fragment: 'expired' });
   });
+
+  it('says that a change was refused, and keeps the session', () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    http.post('/api/bots', {}).subscribe({ error: () => undefined });
+
+    server.expectOne('/api/bots').flush(null, { status: 403, statusText: 'Forbidden' });
+
+    expect(TestBed.inject(Session).signedIn()).toBe(true);
+    expect(navigate).toHaveBeenCalledWith(['/sign-in'], { fragment: 'refused' });
+  });
 });

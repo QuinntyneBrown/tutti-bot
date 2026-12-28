@@ -17,6 +17,10 @@ export const sessionInterceptor: HttpInterceptorFn = (request, next) => {
         session.end();
         void router.navigate(['/sign-in'], { fragment: 'expired' });
       }
+      // Another page's origin or a wrong address; the session itself is still good.
+      if (error instanceof HttpErrorResponse && error.status === 403) {
+        void router.navigate(['/sign-in'], { fragment: 'refused' });
+      }
       return throwError(() => error);
     }),
   );

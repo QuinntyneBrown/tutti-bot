@@ -18,7 +18,10 @@
     <tutti-sidebar-navigation [groups]="groups()" (navigate)="open($event)" />
     @if (!connection.reachable()) {
       <tutti-banner tuttiAppShellHeader tone="danger">
-        Host not answering. Changes are off until it answers again.
+        Tutti Bot’s host isn’t answering.
+        @if (connection.heardAt(); as at) {
+          What you see was read at {{ at | date: 'HH:mm' }}.
+        }
       </tutti-banner>
     }
     <router-outlet />

@@ -28,11 +28,15 @@ export class HostConnection {
     approvals: 0,
     health: 0,
   });
+  private readonly heard = signal<Date | null>(null);
   private run: AbortController | null = null;
   private attempt: AbortController | null = null;
   private silence: ReturnType<typeof setTimeout> | undefined;
 
   readonly reachable = this.answering.asReadonly();
+
+  /** When the host was last heard, so what a screen shows is no newer. */
+  readonly heardAt = this.heard.asReadonly();
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.stop());
@@ -83,6 +87,7 @@ export class HostConnection {
   private receive(event: ServerEvent): void {
     this.listenForSilence();
     this.answering.set(true);
+    this.heard.set(new Date());
     if (event.name === 'changed') {
       this.bump((JSON.parse(event.data) as { area: Area }).area);
     }

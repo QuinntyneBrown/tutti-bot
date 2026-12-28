@@ -6,9 +6,10 @@ public sealed class AuthEndpoints : IEndpointModule
     {
         routes.MapGet(SessionGuard.SignInPath, (string? code, SignInLinks links, Sessions sessions, HttpContext context) =>
         {
-            if (code is null || !links.Redeem(code))
+            var state = code is null ? LinkState.Used : links.Redeem(code);
+            if (state != LinkState.Good)
             {
-                return Results.Redirect("/sign-in#used");
+                return Results.Redirect(state == LinkState.Expired ? "/sign-in#late" : "/sign-in#used");
             }
 
             var (id, token) = sessions.Start();

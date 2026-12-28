@@ -15,5 +15,9 @@ public sealed class SignInLinks(HostAddress address, TimeProvider clock)
         return $"{address.Url}/api/auth/link?code={code}";
     }
 
-    public bool Redeem(string code) => codes.TryRemove(Hashes.Of(code), out var until) && clock.GetUtcNow() < until;
+    /// <summary>A link that was never made counts as used.</summary>
+    public LinkState Redeem(string code) =>
+        !codes.TryRemove(Hashes.Of(code), out var until) ? LinkState.Used
+        : clock.GetUtcNow() < until ? LinkState.Good
+        : LinkState.Expired;
 }

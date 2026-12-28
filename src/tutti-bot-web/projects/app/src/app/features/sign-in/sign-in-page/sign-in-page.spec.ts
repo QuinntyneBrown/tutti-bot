@@ -1,4 +1,6 @@
 // Traces to: L2-059 (signing in with a one-use link)
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -9,6 +11,8 @@ describe('SignInPage', () => {
   beforeEach(() =>
     TestBed.configureTestingModule({
       providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
         provideRouter([
           { path: 'sign-in', component: SignInPage },
           { path: 'bots', children: [] },
@@ -36,7 +40,9 @@ describe('SignInPage', () => {
   it.each([
     ['/sign-in', 'Open Tutti Bot from this computer'],
     ['/sign-in#used', 'That link has been used'],
+    ['/sign-in#late', 'That link has expired'],
     ['/sign-in#expired', 'You were signed out'],
+    ['/sign-in#refused', 'That change was refused'],
   ])('explains %s', async (url, heading) => {
     const page = await open(url);
 

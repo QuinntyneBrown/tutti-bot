@@ -84,7 +84,7 @@ test('the progress button lists jobs without a model call and announces the answ
   await expectUsableAtEveryWidth(page, [chat.progressButton]);
 
   await tuttiBot.stopHost();
-  await expect(shell.banner('Host not answering')).toBeVisible({ timeout: 15_000 });
+  await expect(shell.offlineBanner).toBeVisible({ timeout: 15_000 });
   await expect(chat.progressButton).toBeDisabled();
   await tuttiBot.startHost();
   await expect(chat.progressButton).toBeEnabled({ timeout: 15_000 });

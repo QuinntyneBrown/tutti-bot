@@ -25,11 +25,11 @@ test('a message wakes the bot, which answers, and the chat survives a host resta
   await expect(chat.message('Scripted reply to: Is the test camera cheaper?')).toBeVisible();
 
   await tuttiBot.stopHost();
-  await expect(shell.banner('Host not answering')).toBeVisible({ timeout: 11_000 });
+  await expect(shell.offlineBanner).toBeVisible({ timeout: 11_000 });
   await expect(chat.sendButton).toBeDisabled();
 
   await tuttiBot.startHost();
-  await expect(shell.banner('Host not answering')).toBeHidden();
+  await expect(shell.offlineBanner).toBeHidden();
   await expect(chat.message('Scripted reply to: Is the test camera cheaper?')).toBeVisible();
   await chat.send('And now?');
   await expect(chat.message('Scripted reply to: And now?')).toBeVisible();

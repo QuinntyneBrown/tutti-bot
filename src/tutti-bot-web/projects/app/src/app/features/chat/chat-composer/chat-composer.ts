@@ -20,6 +20,11 @@ export class ChatComposer {
   readonly text = model('');
   readonly send = output<string>();
 
+  protected readonly help = computed(() =>
+    this.reachable()
+      ? 'Up to 4,000 characters. Prompts, including recalled memories, go to your AI provider.'
+      : 'You can send again when the host is back.',
+  );
   protected readonly error = computed(() =>
     this.text().length > LONGEST
       ? `Shorten this to 4,000 characters or fewer. It is ${COUNT.format(this.text().length)} now.`

@@ -47,7 +47,7 @@ test('the last count stays while the host is down and is read again after', asyn
   await expect(shell.approvalCount).toBeVisible();
 
   await tuttiBot.stopHost();
-  await expect(shell.banner('Host not answering')).toBeVisible({ timeout: 15_000 });
+  await expect(shell.offlineBanner).toBeVisible({ timeout: 15_000 });
   await expect(shell.approvalCount).toHaveAccessibleName('1 approval waiting');
 
   await tuttiBot.startHost();

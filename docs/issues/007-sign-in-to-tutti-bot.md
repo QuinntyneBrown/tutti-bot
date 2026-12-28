@@ -1,6 +1,6 @@
 # 007 Sign in to Tutti Bot
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Epic
 
@@ -19,7 +19,7 @@ Open a single-use link and reach every screen.
 ## Acceptance criteria
 
 - [x] [088 Show the design system patterns and keep every screen addressed](088-show-the-design-system-patterns-and-keep-every-screen-addressed.md)
-- [ ] [089 Say within ten seconds that the host stopped](089-say-within-ten-seconds-that-the-host-stopped.md)
+- [x] [089 Say within ten seconds that the host stopped](089-say-within-ten-seconds-that-the-host-stopped.md)
 
 ## Notes
 
