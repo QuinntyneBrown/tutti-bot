@@ -21,7 +21,7 @@ Send a message; the bot replies and starts Tutti jobs.
 - [x] [061 Register action kinds and validate every proposal](061-register-action-kinds-and-validate-every-proposal.md)
 - [x] [062 Build the prompt from separate sections with a budget](062-build-the-prompt-from-separate-sections-with-a-budget.md)
 - [x] [063 Name the key tests and failure rows and keep doubles isolated](063-name-the-key-tests-and-failure-rows-and-keep-doubles-isolated.md)
-- [ ] [064 Check the Tutti double against the client API](064-check-the-tutti-double-against-the-client-api.md)
+- [x] [064 Check the Tutti double against the client API](064-check-the-tutti-double-against-the-client-api.md)
 - [x] [065 Hand each ended job to a handler for its purpose](065-hand-each-ended-job-to-a-handler-for-its-purpose.md)
 - [ ] [066 Draft any job from its purpose within Tutti's limits](066-draft-any-job-from-its-purpose-within-tuttis-limits.md)
 - [ ] [067 Run research the bot proposes as a restricted Tutti job](067-run-research-the-bot-proposes-as-a-restricted-tutti-job.md)

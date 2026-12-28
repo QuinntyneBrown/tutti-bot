@@ -56,7 +56,28 @@ public sealed class TuttiDoubleProcess : IAsyncDisposable
 
     public Task<JsonElement> JobsAsync() => SendAsync("jobs", new { });
 
+    /// <summary>Prints a line of a running job.</summary>
+    public Task SayAsync(Guid jobId, string line) => SendAsync("say", new { id = jobId, line });
+
+    /// <summary>Lets Tutti's own time pass, such as the 24 hours of an idempotency key.</summary>
+    public Task AdvanceAsync(TimeSpan by) => SendAsync("advance", new { seconds = by.TotalSeconds });
+
+    /// <summary>The calls so far that Tutti's client API does not document.</summary>
+    public async Task<IReadOnlyList<string>> UndocumentedAsync() =>
+        [.. (await SendAsync("undocumented", new { })).EnumerateArray().Select(call => call.GetString()!)];
+
+    /// <summary>Fails the test when the host called anything outside the client API (L2-027).</summary>
     public async ValueTask DisposeAsync()
+    {
+        var strays = process.HasExited ? [] : await UndocumentedAsync();
+        await StopAsync();
+        if (strays.Count > 0)
+        {
+            throw new InvalidOperationException($"Not in Tutti's client API: {string.Join(", ", strays)}.");
+        }
+    }
+
+    private async Task StopAsync()
     {
         control.Dispose();
         process.StandardInput.Close();

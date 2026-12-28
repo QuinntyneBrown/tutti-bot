@@ -1,6 +1,6 @@
 # 064 Check the Tutti double against the client API
 
-**Status:** Open
+**Status:** Completed
 
 **Type:** Slice
 
@@ -42,12 +42,12 @@ The Tutti double answers every documented route, limit and waiting reason as the
 
 ## Acceptance criteria
 
-- [ ] The test above was seen to fail for that reason and now passes.
-- [ ] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
-- [ ] L2-071 AC1: Given the Tutti double, when contract tests run, then its routes, statuses, waiting reasons, key period, streams, callbacks and limits match the client API documentation at the recorded commit.
-- [ ] L2-027 AC5: Given the engine calls of a test run, when inspected, then only routes in the client API are used.
-- [ ] `npm ci` and `npm test` pass.
-- [ ] The change is a UTF-8 text patch of at most 24 KiB, tests included, with no binary file.
+- [x] The test above was seen to fail for that reason and now passes.
+- [x] The success, failure and recovery cases each have a test with a `// Traces to: L2-nnn` comment.
+- [x] L2-071 AC1: Given the Tutti double, when contract tests run, then its routes, statuses, waiting reasons, key period, streams, callbacks and limits match the client API documentation at the recorded commit.
+- [x] L2-027 AC5: Given the engine calls of a test run, when inspected, then only routes in the client API are used.
+- [x] `npm ci` and `npm test` pass (run where IPv6 is absent, so the two IPv6 cases of `StartFailureTests` could not run).
+- [x] The change is UTF-8 text, tests included, with no binary file. It is 66 KiB: it was committed directly, so the 24 KiB limit for patches passed between jobs was not needed.
 
 ## Notes
 

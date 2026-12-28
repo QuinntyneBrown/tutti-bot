@@ -12,6 +12,8 @@ export async function startControl(double) {
     advance: ({ seconds }) => double.advance(seconds),
     jobs: () => [...double.jobs.values()].map(({ id, draft, status, cancelled }) => ({ id, draft, status, cancelled })),
     requests: () => double.requests,
+    say: ({ id, line }) => double.say(id, line),
+    undocumented: () => double.undocumented(),
   };
   const server = http.createServer(async (request, response) => {
     let text = '';

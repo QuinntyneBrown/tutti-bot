@@ -1,11 +1,11 @@
 // The double's jobs: idempotency keys, statuses, waiting reasons and the events of each job.
 import { randomUUID } from 'node:crypto';
 import { sendCallback } from './callbacks.mjs';
+import { ENDED, jobViews } from './job-views.mjs';
 
-export const ENDED = ['Succeeded', 'Failed', 'Cancelled'];
 const KEY_PERIOD_MS = 24 * 3600 * 1000;
 
-export function jobBook({ agent, waiting }) {
+export function jobBook({ agent, waiting, client }) {
   const jobs = new Map();
   const keys = new Map();
   let held = false;
@@ -13,28 +13,48 @@ export function jobBook({ agent, waiting }) {
   let offset = 0;
   let sequence = 0;
   const now = () => Date.now() + offset;
-  const at = (job, after) => new Date(job.created + after).toISOString();
+  const views = jobViews({ client, waiting: () => waits });
+
+  function publish(job, type, data) {
+    sequence += 1;
+    const event = { id: `e-${sequence}`, type, data };
+    job.events.push(event);
+    for (const listener of job.listeners) listener(event);
+  }
 
   function record(job) {
-    sequence += 1;
     const data = { jobId: job.id, status: job.status, attempt: job.attempt };
     if (waits && job.status === 'Queued') data.waiting = waits;
     if (ENDED.includes(job.status) && job.result) data.result = job.result;
-    const event = { id: `e-${sequence}`, data };
-    job.events.push(event);
-    for (const listener of job.listeners) listener(event);
+    publish(job, 'status', data);
+  }
+
+  function say(job, line) {
+    job.lines.push(line);
+    publish(job, 'output', { line, at: new Date(now()).toISOString() });
   }
 
   function end(job, status, result) {
     job.status = status;
     job.result = result;
     record(job);
-    if (job.draft.callback) void sendCallback(job, new Date(now()).toISOString());
+    if (job.draft.callback) void sendCallback(job, new Date(now()).toISOString()).then((sent) => { job.called = sent ? 'sent' : 'failed'; });
+    for (const next of jobs.values()) if (next.listeners.size || next.draft.callback) progress(next);
   }
 
   /** A computer takes a queued job, and it ends with the scripted answer unless it is held. */
   function progress(job) {
-    if (ENDED.includes(job.status) || waits) return job;
+    if (ENDED.includes(job.status)) return job;
+    if (job.cancelled) {
+      end(job, 'Cancelled', { summary: 'Cancelled' });
+      return job;
+    }
+    if (job.status === 'Blocked') {
+      if (!job.draft.dependsOn.every((id) => progress(jobs.get(id)).status === 'Succeeded')) return job;
+      job.status = 'Queued';
+      record(job);
+    }
+    if (waits) return job;
     if (job.status === 'Queued') {
       job.status = 'Running';
       job.attempt = 1;
@@ -42,6 +62,7 @@ export function jobBook({ agent, waiting }) {
     }
     if (!held) {
       const { output, status = 'Succeeded', summary = 'Scripted answer' } = job.answer;
+      say(job, summary);
       end(job, status, { summary, exitCode: status === 'Succeeded' ? 0 : 1, ...(output === undefined ? {} : { output }) });
     }
     return job;
@@ -59,6 +80,8 @@ export function jobBook({ agent, waiting }) {
     wait: (reason) => { waits = reason; },
     waiting: () => waits,
     advance: (seconds) => { offset += seconds * 1000; },
+    /** Prints a line of a running job. */
+    say: (id, line) => say(jobs.get(id), line),
 
     /** 202, the same job for the same key and body within 24 hours, or 422 for a key used for another body. */
     create(draft, key, raw) {
@@ -70,8 +93,8 @@ export function jobBook({ agent, waiting }) {
         job.draft.dedupKey === draft.dedupKey && job.draft.kind === draft.kind && !ENDED.includes(job.status));
       if (active) return { job: active, deduplicated: true };
       const job = {
-        id: randomUUID(), draft, status: 'Queued', attempt: 0, created: now(), cancelled: false,
-        answer: agent.answer(draft), result: undefined, events: [], listeners: new Set(),
+        id: randomUUID(), draft, key, status: draft.dependsOn?.length ? 'Blocked' : 'Queued', attempt: 0, created: now(),
+        cancelled: false, answer: agent.answer(draft), result: undefined, lines: [], events: [], listeners: new Set(),
       };
       jobs.set(job.id, job);
       if (key) keys.set(key, { at: now(), raw, job });
@@ -80,28 +103,16 @@ export function jobBook({ agent, waiting }) {
       return { job, deduplicated: false };
     },
 
+    /** A job that no computer holds ends at once; a running one when its agent has stopped, by the next look at it. */
     cancel(job) {
       if (ENDED.includes(job.status)) return false;
       job.cancelled = true;
-      end(job, 'Cancelled', { summary: 'Cancelled' });
+      if (job.status !== 'Running') progress(job);
+      else setTimeout(() => progress(job), 20).unref();
       return true;
     },
 
-    summary: (job) => ({
-      jobId: job.id, kind: job.draft.kind, title: job.draft.title, priority: job.draft.priority ?? 'normal',
-      status: job.status, attemptCount: job.attempt, maxAttempts: job.draft.maxAttempts ?? 3,
-      cancelRequested: job.cancelled, createdAt: at(job, 0), dependsOn: job.draft.dependsOn ?? [],
-    }),
-
-    detail(job) {
-      const ran = job.status === 'Running' || ENDED.includes(job.status);
-      return {
-        jobId: job.id, draft: { ...job.draft, callback: undefined }, status: job.status, attemptCount: job.attempt,
-        cancelRequested: job.cancelled, createdAt: at(job, 0),
-        ...(ran ? { startedAt: at(job, 1500), nodeName: 'Test computer' } : {}),
-        ...(ENDED.includes(job.status) ? { completedAt: at(job, 4000), result: job.result } : {}),
-        ...(waits && job.status === 'Queued' ? { waiting: waits } : {}),
-      };
-    },
+    now,
+    ...views,
   };
 }

@@ -1,82 +1,118 @@
 // A stand-in for Tutti's client API, after docs/client-api in the Tutti repository at commit c85fea32: the
-// routes, statuses, waiting reasons, the idempotency key period, the job event stream, signed callbacks,
-// limits and failures. Like Tutti, it refuses unknown fields and tokens it does not know.
+// routes, statuses, waiting reasons, the idempotency key period, the event streams, signed callbacks, limits
+// and failures. tools/tests/tutti-contract.test.mjs holds it to that document. One thing is left to the
+// test: a scripted answer is not checked against the draft's schema, so that a host's own check can be seen.
 import { randomUUID } from 'node:crypto';
 import http from 'node:http';
 import { startControl } from './tutti/control.mjs';
 import { refusal } from './tutti/draft-rules.mjs';
 import { eventStreams } from './tutti/event-stream.mjs';
-import { ENDED, jobBook } from './tutti/job-book.mjs';
+import { jobBook } from './tutti/job-book.mjs';
+import { listJobs } from './tutti/list-query.mjs';
 import { scriptedAgent } from './tutti/scripted-agent.mjs';
 
+const MAX_BODY = 128 * 1024;
+const KEY = /^[A-Za-z0-9._:-]{1,128}$/;
+const SIGN_INS = 10;
+const JOB = /^\/api\/jobs\/([^/]+)(?:\/(cancel|events|output|artifacts)(?:\/([^/]+))?)?$/;
+const WORKFLOW = /^\/api\/client\/(workflows\/[^/]+\/runs|runs\/[^/]+(\/events)?)$/;
+
 export async function startTuttiDouble({ token = 'tutti_test_token', waiting, control = false } = {}) {
-  const book = jobBook({ agent: scriptedAgent(), waiting });
-  const stream = eventStreams(book);
   const client = { id: randomUUID(), name: 'Test client' };
+  const book = jobBook({ agent: scriptedAgent(), waiting, client });
+  const streams = eventStreams(book);
   const requests = [];
+  const undocumented = [];
   const faults = [];
+  let refusedAt = [];
 
   async function handle(request, response) {
     let raw = '';
     for await (const chunk of request) raw += chunk;
-    const body = raw ? JSON.parse(raw) : null;
+    let body = null;
+    try {
+      body = raw ? JSON.parse(raw) : null;
+    } catch {
+      body = undefined;
+    }
     requests.push({ method: request.method, path: request.url, headers: request.headers, body });
     const send = (status, value, headers = {}) => {
       response.writeHead(status, { 'Content-Type': 'application/json', ...headers });
       response.end(JSON.stringify(value));
     };
-    const problem = (status, title, extra = {}, headers = {}) => send(status, { title, ...extra }, headers);
+    const problem = (status, title, extra = {}, headers = {}) =>
+      send(status, { title, status, ...extra }, { 'Content-Type': 'application/problem+json', ...headers });
 
     const fault = faults[0];
     if (fault?.kind === 'status') {
       faults.shift();
-      return problem(fault.status, `Injected ${fault.status}`, {}, fault.status === 429 ? { 'Retry-After': '60' } : {});
+      return problem(fault.status, `Injected ${fault.status}`, {}, fault.status === 429 ? { 'Retry-After': `${fault.retryAfter ?? 60}` } : {});
     }
-    if (request.headers.authorization !== `Bearer ${token}`) return problem(401, 'This token is not valid.');
-
     const url = new URL(request.url, 'http://x');
-    if (request.method === 'GET' && url.pathname === '/api/client') return send(200, client);
-    if (url.pathname === '/api/jobs' && request.method === 'POST') {
-      const invalid = refusal(body);
-      if (invalid) return problem(400, invalid);
-      const made = book.create(body, request.headers['idempotency-key'], raw);
-      if (made.reused) return problem(422, 'This key was used for another body', { code: 'idempotency-key-reused' });
-      if (faults[0]?.kind === 'lose-reply') {
-        faults.shift();
-        return request.socket.destroy();
-      }
-      const waits = book.waiting();
-      return send(202, { jobId: made.job.id, status: made.job.status, deduplicated: made.deduplicated, ...(waits ? { waiting: waits } : {}) },
-        { Location: `/api/jobs/${made.job.id}`, ...(made.deduplicated ? { 'Idempotency-Replayed': 'true' } : {}) });
+    const [, jobId, action, artifact] = JOB.exec(url.pathname) ?? [];
+    refusedAt = refusedAt.filter((at) => book.now() - at < 60_000);
+    if (refusedAt.length >= SIGN_INS) return problem(429, 'Too many failed sign-ins', {}, { 'Retry-After': '60' });
+    // Only an event stream also takes the token in its address.
+    const given = request.headers.authorization ?? (action === 'events' ? `Bearer ${url.searchParams.get('access_token')}` : '');
+    if (given !== `Bearer ${token}`) {
+      refusedAt.push(book.now());
+      return problem(401, 'This token is not valid. Ask the owner of the computer for a new one.', {}, { 'WWW-Authenticate': 'Bearer' });
     }
-    if (url.pathname === '/api/jobs' && request.method === 'GET') {
-      const status = url.searchParams.get('status');
-      const q = url.searchParams.get('q')?.toLowerCase();
-      const limit = Math.min(200, Number(url.searchParams.get('limit') ?? 50));
-      const items = [...book.jobs.values()].reverse().filter((job) =>
-        (!status || (status === 'active' ? !ENDED.includes(job.status) : status === 'done' ? ENDED.includes(job.status) : job.status.toLowerCase() === status))
-        && (!q || job.draft.title.toLowerCase().includes(q)));
-      return send(200, { items: items.slice(0, limit).map(book.summary), total: items.length });
+
+    const reads = request.method === 'GET';
+    if (reads && url.pathname === '/api/client') return send(200, client);
+    if (reads && url.pathname === '/api/client/workflows') return send(200, []);
+    // The owner has let this token start no workflow.
+    const [, workflow] = WORKFLOW.exec(url.pathname) ?? [];
+    if (workflow && reads !== workflow.startsWith('workflows')) return problem(404, 'This token has no such workflow or run');
+    if (url.pathname === '/api/jobs' && request.method === 'POST') return submit(request, raw, body, send, problem);
+    if (url.pathname === '/api/jobs' && reads) {
+      const page = listJobs(book.jobs, url.searchParams, book.now(), book.summary);
+      return page ? send(200, page) : problem(400, 'The query is not valid');
     }
-    const [, jobId, action] = /^\/api\/jobs\/([^/]+)(?:\/(cancel|events|output|artifacts))?$/.exec(url.pathname) ?? [];
+    if (!jobId || (action === 'cancel') === reads || (artifact && action !== 'artifacts')) {
+      undocumented.push(`${request.method} ${url.pathname}`);
+      return problem(403, 'A token cannot use this route');
+    }
     const job = book.jobs.get(jobId);
-    if (!job) return problem(404, 'No such job');
-    if (action === 'cancel' && request.method === 'POST') {
-      return book.cancel(job)
-        ? send(200, { jobId, status: job.status, cancelRequested: true })
-        : problem(409, 'The job has already finished');
+    if (!job || artifact) return problem(404, 'No such job or file');
+    const live = request.headers.accept === 'text/event-stream';
+    const crowded = () => problem(429, 'Too many open streams');
+    switch (action) {
+      case 'cancel': {
+        const { status } = job;
+        return book.cancel(job)
+          ? send(202, { jobId, status: status === 'Running' ? status : job.status, cancelRequested: true }, { Location: `/api/jobs/${jobId}` })
+          : problem(409, 'The job has already finished');
+      }
+      case 'events':
+        return live ? streams.events(request, response, job) || crowded() : send(200, book.history(job));
+      case 'output':
+        if (live) return streams.output(response, job) || crowded();
+        response.writeHead(200, { 'Content-Type': 'text/plain' });
+        return response.end(book.lines(job).map((line) => `${line.text}\n`).join(''));
+      case 'artifacts':
+        return send(200, []);
+      default:
+        return send(200, book.detail(book.progress(job)));
     }
-    if (request.method !== 'GET') return problem(404, 'No such route');
-    if (action === 'events') {
-      if (request.headers.accept !== 'text/event-stream') return send(200, job.events.map((event) => event.data));
-      return stream(request, response, job) || problem(429, 'Too many open streams');
+  }
+
+  function submit(request, raw, body, send, problem) {
+    if (Buffer.byteLength(raw) > MAX_BODY) return problem(413, 'The body is over 128 KiB');
+    const invalid = refusal(body, (id) => book.jobs.get(id));
+    if (invalid) return problem(400, invalid.title, invalid);
+    const key = request.headers['idempotency-key'];
+    if (key !== undefined && !KEY.test(key)) return problem(400, 'The key is not valid', { code: 'idempotency-key-invalid' });
+    const made = book.create(body, key, raw);
+    if (made.reused) return problem(422, 'This key was used for another body', { code: 'idempotency-key-reused' });
+    if (faults[0]?.kind === 'lose-reply') {
+      faults.shift();
+      return request.socket.destroy();
     }
-    if (action === 'output') {
-      response.writeHead(200, { 'Content-Type': 'text/plain' });
-      return response.end(job.result?.summary ?? '');
-    }
-    if (action === 'artifacts') return send(200, []);
-    return send(200, book.detail(book.progress(job)));
+    const waits = made.job.status === 'Queued' ? book.waiting() : null;
+    return send(202, { jobId: made.job.id, status: made.job.status, deduplicated: made.deduplicated, ...(waits ? { waiting: waits } : {}) },
+      { Location: `/api/jobs/${made.job.id}`, ...(made.deduplicated ? { 'Idempotency-Replayed': 'true' } : {}) });
   }
 
   const server = http.createServer((request, response) => {
@@ -94,6 +130,9 @@ export async function startTuttiDouble({ token = 'tutti_test_token', waiting, co
     release: book.release,
     wait: book.wait,
     advance: book.advance,
+    say: book.say,
+    /** The calls that are not in the client API, which Tutti answers with 403. */
+    undocumented: () => undocumented,
     /** `{ kind: 'lose-reply' }` drops the next create's answer; `{ kind: 'status', status }` answers the next request so. */
     fault: (fault) => { faults.push(fault); },
     async close() {

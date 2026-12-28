@@ -115,7 +115,7 @@ test('cancel ends a job once', () => using({}, async ({ tutti, call, send }) => 
   tutti.hold();
   const { jobId } = (await send(draft())).body;
   const cancelled = await call(`/api/jobs/${jobId}/cancel`, { method: 'POST' });
-  assert.equal(cancelled.status, 200);
+  assert.equal(cancelled.status, 202);
   assert.equal((await call(`/api/jobs/${jobId}`)).body.status, 'Cancelled');
   assert.equal((await call(`/api/jobs/${jobId}/cancel`, { method: 'POST' })).status, 409);
 }));

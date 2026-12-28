@@ -76,6 +76,29 @@ public sealed class TuttiEngineClientTests : IAsyncLifetime
         Assert.Contains(events, one => one.Type == "status" && one.Data.Contains("Cancelled"));
     }
 
+    // Traces to: L2-027
+    [Fact]
+    public async Task A_run_calls_only_routes_of_the_client_API_and_any_other_is_named()
+    {
+        await client.GetClientAsync(default);
+        await tutti.HoldAsync();
+        var job = (await client.CreateJobAsync(Body, "key-5", default)).JobId;
+        await client.FindJobsAsync("think", default);
+        await client.ListActiveAsync(default);
+        await client.GetJobAsync(job, default);
+        await client.CancelJobAsync(job, default);
+        await foreach (var _ in client.FollowAsync(job, null, default))
+        {
+        }
+
+        Assert.Empty(await tutti.UndocumentedAsync());
+        var other = await TuttiDoubleProcess.StartAsync();
+        using var http = new HttpClient { BaseAddress = other.Url, DefaultRequestHeaders = { { "Authorization", $"Bearer {other.Token}" } } };
+        using var refused = await http.GetAsync("api/nodes");
+        Assert.Equal(System.Net.HttpStatusCode.Forbidden, refused.StatusCode);
+        await Assert.ThrowsAsync<InvalidOperationException>(async () => await other.DisposeAsync());
+    }
+
     // Traces to: L2-058
     [Theory]
     [InlineData(429, EngineState.Unreachable)]

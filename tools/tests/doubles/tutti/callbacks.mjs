@@ -1,4 +1,4 @@
-// Posts Tutti's signed callback when a job ends, with the documented retries shortened for tests.
+// Posts Tutti's signed callback when a job ends, with the documented retries shortened for tests. Says whether it arrived.
 import { createHmac, randomUUID } from 'node:crypto';
 
 export async function sendCallback(job, occurredAt, { delays = [30, 60, 120, 240] } = {}) {
@@ -16,10 +16,11 @@ export async function sendCallback(job, occurredAt, { delays = [30, 60, 120, 240
         body,
         signal: AbortSignal.timeout(10_000),
       });
-      if (response.ok || response.status === 410) return;
+      if (response.ok || response.status === 410) return response.ok;
     } catch {
       // Not reachable: try again.
     }
     if (attempt < delays.length) await new Promise((resolve) => setTimeout(resolve, delays[attempt]).unref());
   }
+  return false;
 }

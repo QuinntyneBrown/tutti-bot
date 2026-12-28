@@ -25,8 +25,11 @@ The test scenarios for every acceptance criterion are in [tests.md](tests.md).
 | Clock | `FakeTimeProvider` (.NET `TimeProvider`) | advance, time zone, clock change |
 
 The Tutti double implements the routes, statuses, waiting reasons, key period, streams, callbacks and limits
-of the client API at Tutti commit `c85fea32`; `docs/client-api` was unchanged at `c497d26e`. Contract tests
-send each documented request and compare the answer's shape.
+of the client API at Tutti commit `c85fea32`; `docs/client-api` was unchanged at `bbe464b`. Contract tests
+send each documented request and compare the answer with `tools/tests/client-api-contract.json`, which holds the
+routes and schemas of that commit's `openapi.yaml`. A call outside the client API gets `403`, and stopping the
+double then fails the .NET test that made it. A scripted answer is not checked against the draft's schema, so
+that a test can see the host's own check.
 
 `TuttiBot.TestHost` accepts `--data`, `--port 0` and the doubles' addresses, prints one JSON line with its
 address and a sign-in link, and exposes `/test/clock`, `/test/faults` and `/test/wake` on a second loopback
