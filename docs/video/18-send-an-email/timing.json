@@ -1,0 +1,107 @@
+[
+  {
+    "chapter": "Send an email",
+    "start": 0.0,
+    "out": 4.458333333333333,
+    "cues": [
+      [
+        0.7,
+        3.978666666666667,
+        "Which attachment goes out if a quote changes after review?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Read the whole proposal",
+    "start": 4.458333333333333,
+    "out": 17.0,
+    "cues": [
+      [
+        4.895833333333333,
+        8.1745,
+        "In this example the bot proposes a renewal email."
+      ],
+      [
+        8.3245,
+        10.7285,
+        "Open Approvals and select the request."
+      ],
+      [
+        10.8785,
+        14.285166666666667,
+        "Check the recipient, subject, amount and attached quote."
+      ],
+      [
+        14.435166666666667,
+        16.5405,
+        "Decline if any detail is wrong."
+      ]
+    ]
+  },
+  {
+    "chapter": "The approved copy",
+    "start": 17.0,
+    "out": 31.291666666666668,
+    "cues": [
+      [
+        17.4375,
+        21.1215,
+        "The host test replaces the original file after review."
+      ],
+      [
+        21.2715,
+        24.166166666666665,
+        "When you choose Approve, the saved copy is used."
+      ],
+      [
+        24.316166666666668,
+        27.6375,
+        "A fake mail server receives the exact attachment shown."
+      ],
+      [
+        27.7875,
+        30.8315,
+        "To send a revised quote, request a fresh proposal."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the outcome",
+    "start": 31.291666666666668,
+    "out": 41.291666666666664,
+    "cues": [
+      [
+        31.729166666666668,
+        34.45316666666667,
+        "A refused connection can leave a failed send."
+      ],
+      [
+        34.60316666666667,
+        37.07116666666667,
+        "An unclear outcome needs a different check."
+      ],
+      [
+        37.22116666666667,
+        40.841166666666666,
+        "Look for evidence of delivery before risking a second copy."
+      ]
+    ]
+  },
+  {
+    "chapter": "Match the message",
+    "start": 41.291666666666664,
+    "out": 49.041666666666664,
+    "cues": [
+      [
+        41.729166666666664,
+        44.0265,
+        "Check the email entry in the action log."
+      ],
+      [
+        44.1765,
+        47.45516666666666,
+        "Match the recipient and subject to your intended message."
+      ]
+    ]
+  }
+]
