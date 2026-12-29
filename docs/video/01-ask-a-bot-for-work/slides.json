@@ -1,0 +1,71 @@
+[
+  {
+    "kind": "title",
+    "title": "Ask a bot|for work",
+    "captions": false
+  },
+  {
+    "kind": "screen",
+    "title": "A question for Scout",
+    "image": "camera-draft.png",
+    "focus": [
+      0.72,
+      0.51,
+      1.55
+    ],
+    "note": "Message to Scout|Send",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Back in the same chat",
+    "image": "camera-reply.png",
+    "focus": [
+      0.45,
+      0.19,
+      1.4
+    ],
+    "note": "Your question|Scout’s reply",
+    "click": false
+  },
+  {
+    "kind": "terminal",
+    "title": "src/TuttiBot.Application/Chat/ReceiveMessage.cs",
+    "lines": [
+      "if (wakeUp is not null)",
+      "{",
+      "queue.Enqueue(wakeUp);"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "One question, one job",
+    "nodes": [
+      [
+        "Wake queue",
+        "Scout"
+      ],
+      [
+        "Tutti",
+        "Thinking job"
+      ],
+      [
+        "Chat",
+        "Saved reply"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "When a send fails",
+    "lines": [
+      "Not sent.",
+      "Draft retained",
+      "Send"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "One saved exchange"
+  }
+]

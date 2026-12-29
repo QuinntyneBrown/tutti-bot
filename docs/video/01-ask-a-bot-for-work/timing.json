@@ -1,0 +1,126 @@
+[
+  {
+    "chapter": "Opening",
+    "start": 0.0,
+    "out": 5.0,
+    "cues": [
+      [
+        0.8,
+        2.6773333333333333,
+        "Has the price of that camera dropped?"
+      ],
+      [
+        2.8673333333333333,
+        4.339333333333333,
+        "Let’s ask Scout to check."
+      ]
+    ]
+  },
+  {
+    "chapter": "Compose",
+    "start": 5.0,
+    "out": 12.958333333333334,
+    "cues": [
+      [
+        5.5375,
+        7.6495,
+        "Under Bots, choose Chat with Scout."
+      ],
+      [
+        7.8395,
+        11.060833333333333,
+        "In Message to Scout, ask if the test camera is cheaper."
+      ],
+      [
+        11.250833333333333,
+        12.1895,
+        "Click Send."
+      ]
+    ]
+  },
+  {
+    "chapter": "Reply",
+    "start": 12.958333333333334,
+    "out": 20.375,
+    "cues": [
+      [
+        13.495833333333334,
+        16.3545,
+        "Here’s our question, followed by Scout’s reply."
+      ],
+      [
+        16.5445,
+        19.7445,
+        "Our test bot echoes the question to show it got through."
+      ]
+    ]
+  },
+  {
+    "chapter": "Source",
+    "start": 20.375,
+    "out": 26.958333333333332,
+    "cues": [
+      [
+        20.9125,
+        23.9205,
+        "The host saves the message and a wake-up together."
+      ],
+      [
+        24.1105,
+        26.329166666666666,
+        "This line queues the wake-up for Scout."
+      ]
+    ]
+  },
+  {
+    "chapter": "Inside the host",
+    "start": 26.958333333333332,
+    "out": 36.75,
+    "cues": [
+      [
+        27.495833333333334,
+        29.885166666666667,
+        "Scout’s turn starts with that saved question."
+      ],
+      [
+        30.075166666666668,
+        33.2325,
+        "The host asks Tutti to run one local thinking job."
+      ],
+      [
+        33.4225,
+        36.1105,
+        "The reply goes back into the same conversation."
+      ]
+    ]
+  },
+  {
+    "chapter": "Retry",
+    "start": 36.75,
+    "out": 43.125,
+    "cues": [
+      [
+        37.2875,
+        40.0395,
+        "If you see Not sent, your draft stays in the box."
+      ],
+      [
+        40.2295,
+        42.490833333333335,
+        "Check the text, then click Send again."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check",
+    "start": 43.125,
+    "out": 49.041666666666664,
+    "cues": [
+      [
+        43.6625,
+        47.28916666666667,
+        "Reload the chat and check for one question and one reply."
+      ]
+    ]
+  }
+]
