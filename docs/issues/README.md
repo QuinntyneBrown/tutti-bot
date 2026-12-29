@@ -102,3 +102,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [257 Verify check how work is going journey end to end](257-verify-check-how-work-is-going.md)
 - [258 Verify create or rename a bot journey end to end](258-verify-create-or-rename-a-bot.md)
 - [259 Verify give a bot direction journey end to end](259-verify-give-a-bot-direction.md)
+- [260 Verify decline an action journey end to end](260-verify-decline-an-action.md)
