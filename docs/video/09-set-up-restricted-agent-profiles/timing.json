@@ -1,0 +1,241 @@
+[
+  {
+    "chapter": "Set up restricted agent profiles",
+    "start": 0.0,
+    "out": 7.208333333333333,
+    "cues": [
+      [
+        0.7,
+        3.7933333333333334,
+        "Research is off, even though you can see both profiles."
+      ],
+      [
+        4.028333333333333,
+        6.567,
+        "Start in Settings, under Agent profiles."
+      ]
+    ]
+  },
+  {
+    "chapter": "Find the examples",
+    "start": 7.208333333333333,
+    "out": 11.208333333333334,
+    "cues": [
+      [
+        7.645833333333333,
+        9.693833333333334,
+        "Choose How to configure a profile."
+      ]
+    ]
+  },
+  {
+    "chapter": "Match your agent",
+    "start": 11.208333333333334,
+    "out": 20.875,
+    "cues": [
+      [
+        11.645833333333334,
+        14.0565,
+        "Pick the examples for your command line tool."
+      ],
+      [
+        14.2915,
+        17.512833333333333,
+        "In Tutti’s settings file, add both under Tutti Agents."
+      ],
+      [
+        17.747833333333332,
+        20.243833333333335,
+        "Set the path to your tool, then restart Tutti."
+      ]
+    ]
+  },
+  {
+    "chapter": "Tutti:Agents",
+    "start": 20.875,
+    "out": 31.75,
+    "cues": [
+      [
+        21.3125,
+        23.381833333333333,
+        "Think can write only its output file."
+      ],
+      [
+        23.616833333333332,
+        25.7715,
+        "Research also gets to read the web."
+      ],
+      [
+        26.0065,
+        28.6305,
+        "Search terms can still carry text from the prompt."
+      ],
+      [
+        28.8655,
+        31.126833333333334,
+        "Back in Settings, choose Record check."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the limits",
+    "start": 31.75,
+    "out": 39.833333333333336,
+    "cues": [
+      [
+        32.1875,
+        35.408833333333334,
+        "Run the probe shown here, then test a Tutti research job."
+      ],
+      [
+        35.64383333333333,
+        39.227833333333336,
+        "Ask it to run a command, read an outside file and list tools."
+      ]
+    ]
+  },
+  {
+    "chapter": "Four conditions",
+    "start": 39.833333333333336,
+    "out": 53.875,
+    "cues": [
+      [
+        40.270833333333336,
+        43.81216666666667,
+        "A shell command and a read outside the job must both fail."
+      ],
+      [
+        44.04716666666667,
+        46.927166666666665,
+        "Connectors and tool servers must be unavailable."
+      ],
+      [
+        47.162166666666664,
+        49.828833333333336,
+        "Check that the job can still write its output file."
+      ],
+      [
+        50.063833333333335,
+        53.13583333333333,
+        "What if you choose Record as passed with only three ticks?"
+      ]
+    ]
+  },
+  {
+    "chapter": "A missing check",
+    "start": 53.875,
+    "out": 61.166666666666664,
+    "cues": [
+      [
+        54.3125,
+        56.08316666666666,
+        "Three ticks leave research off."
+      ],
+      [
+        56.31816666666667,
+        58.3235,
+        "If any test fails, choose Not yet."
+      ],
+      [
+        58.5585,
+        60.5425,
+        "Fix the profile and test it again."
+      ]
+    ]
+  },
+  {
+    "chapter": "Record your result",
+    "start": 61.166666666666664,
+    "out": 71.625,
+    "cues": [
+      [
+        61.604166666666664,
+        64.27083333333333,
+        "This example uses a simulated pass."
+      ],
+      [
+        64.50583333333333,
+        67.9405,
+        "Select the tool you checked and tick only verified results."
+      ],
+      [
+        68.1755,
+        70.8635,
+        "If all four passed, choose Record as passed."
+      ]
+    ]
+  },
+  {
+    "chapter": "A failed save",
+    "start": 71.625,
+    "out": 77.25,
+    "cues": [
+      [
+        72.0625,
+        74.51583333333333,
+        "The save failed, but your ticks are still there."
+      ],
+      [
+        74.75083333333333,
+        76.5215,
+        "Choose Record as passed again."
+      ]
+    ]
+  },
+  {
+    "chapter": "Read the status",
+    "start": 77.25,
+    "out": 83.91666666666667,
+    "cues": [
+      [
+        77.6875,
+        79.05283333333334,
+        "Look for Research on."
+      ],
+      [
+        79.28783333333334,
+        81.03716666666666,
+        "Tutti Bot records your result."
+      ],
+      [
+        81.27216666666666,
+        83.29883333333333,
+        "It can’t verify those limits for you."
+      ]
+    ]
+  },
+  {
+    "chapter": "ContainmentRecord.cs · Save",
+    "start": 83.91666666666667,
+    "out": 91.45833333333333,
+    "cues": [
+      [
+        84.35416666666667,
+        87.21283333333334,
+        "The host checks the tool name and all four answers."
+      ],
+      [
+        87.44783333333334,
+        90.8185,
+        "It saves the tool and time, then signals a health change."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check after restart",
+    "start": 91.45833333333333,
+    "out": 99.41666666666667,
+    "cues": [
+      [
+        91.89583333333333,
+        94.8825,
+        "Restart Tutti Bot and check the research row again."
+      ],
+      [
+        95.1175,
+        97.69883333333334,
+        "If you change Tutti’s address, repeat the checks."
+      ]
+    ]
+  }
+]
