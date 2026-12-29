@@ -110,3 +110,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [265 Verify ride out a Tutti outage journey end to end](265-verify-ride-out-a-tutti-outage.md)
 - [266 Verify restore a signed-out or limited agent journey end to end](266-verify-restore-a-signed-out-or-limited-agent.md)
 - [267 Verify watch a price or item journey end to end](267-verify-watch-a-price-or-item.md)
+- [268 Verify be reminded of follow-ups journey end to end](268-verify-be-reminded-of-follow-ups.md)
