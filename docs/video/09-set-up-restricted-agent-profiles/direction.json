@@ -1,0 +1,896 @@
+{
+  "id": "09",
+  "title": "Set up restricted agent profiles",
+  "disposition": "produce",
+  "rationale": "Missing on audited and fetched main. Both index links empty. Show manual verification and a simulated record. No claim that any installed CLI passes.",
+  "approved": true,
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Set up restricted|agent profiles",
+      "captions": false
+    },
+    {
+      "kind": "screen",
+      "title": "Find the examples",
+      "image": "profiles-closed.png",
+      "focus": [
+        0.29,
+        0.63,
+        1.65
+      ],
+      "note": "Agent profiles|Instructions",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Match your agent",
+      "image": "profiles-open.png",
+      "focus": [
+        0.35,
+        0.55,
+        1.65
+      ],
+      "note": "Two profiles|Two examples each",
+      "click": false
+    },
+    {
+      "kind": "exchange",
+      "title": "Tutti:Agents",
+      "lines": [
+        "tutti-bot-think · Output only",
+        "tutti-bot-research · Web and output",
+        "No shell or other files"
+      ]
+    },
+    {
+      "kind": "screen",
+      "title": "Check the limits",
+      "image": "manual-check.png",
+      "focus": [
+        0.49,
+        0.35,
+        1.73
+      ],
+      "note": "Manual check|Four results",
+      "click": false
+    },
+    {
+      "kind": "screen",
+      "title": "Four conditions",
+      "image": "three-ready.png",
+      "focus": [
+        0.61,
+        0.77,
+        1.6
+      ],
+      "note": "Three ticks|One missing",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "A missing check",
+      "image": "three-checks.png",
+      "focus": [
+        0.49,
+        0.29,
+        1.65
+      ],
+      "note": "Nothing recorded",
+      "click": false
+    },
+    {
+      "kind": "screen",
+      "title": "Record your result",
+      "image": "checks-ready.png",
+      "focus": [
+        0.61,
+        0.77,
+        1.6
+      ],
+      "note": "Simulated pass|Four ticks",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "A failed save",
+      "image": "record-retry.png",
+      "focus": [
+        0.61,
+        0.77,
+        1.6
+      ],
+      "note": "Save failed|Ticks kept",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Read the status",
+      "image": "research-on.png",
+      "focus": [
+        0.69,
+        0.53,
+        1.7
+      ],
+      "note": "Research on|Test fixture",
+      "click": false
+    },
+    {
+      "kind": "terminal",
+      "title": "ContainmentRecord.cs · Save",
+      "lines": [
+        "settings.Set(SettingKeys.ContainmentCheck, value);",
+        "changes.Publish(\"health\");"
+      ]
+    },
+    {
+      "kind": "end",
+      "title": "Check after restart"
+    }
+  ],
+  "segments": [
+    {
+      "id": "09-01-01",
+      "chapter": "Set up restricted agent profiles",
+      "shot": 1,
+      "line": 1,
+      "text": "Research is off, even though you can see both profiles.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational opening, give the obstacle room, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the five-node opening orbit and Tutti Bot lockup framing Set up restricted agent profiles.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-01-02",
+      "chapter": "Set up restricted agent profiles",
+      "shot": 1,
+      "line": 2,
+      "text": "Start in Settings, under Agent profiles.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational opening, give the obstacle room, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the five-node opening orbit and Tutti Bot lockup framing Set up restricted agent profiles.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-02-01",
+      "chapter": "Find the examples",
+      "shot": 2,
+      "line": 1,
+      "text": "Choose How to configure a profile.",
+      "emphasis": "How to configure a profile",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye without rushing, land the instruction on How to configure a profile"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 420
+      },
+      "visualCue": "At +0 ms, show profiles-closed.png focused on settings.howTo (How to configure a profile) before activation. Use the native late pointer and click ring after 88% of the shot.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "09-03-01",
+      "chapter": "Match your agent",
+      "shot": 3,
+      "line": 1,
+      "text": "Pick the examples for your command line tool.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show profiles-open.png focused on tutti-bot-think example with the native focus ring.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "09-03-02",
+      "chapter": "Match your agent",
+      "shot": 3,
+      "line": 2,
+      "text": "In Tutti’s settings file, add both under Tutti Agents.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep profiles-open.png focused on tutti-bot-think example with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-03-03",
+      "chapter": "Match your agent",
+      "shot": 3,
+      "line": 3,
+      "text": "Set the path to your tool, then restart Tutti.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep profiles-open.png focused on tutti-bot-think example with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-04-01",
+      "chapter": "Tutti:Agents",
+      "shot": 4,
+      "line": 1,
+      "text": "Think can write only its output file.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Separate the choices clearly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the staggered callouts in order, tutti-bot-think · Output only, tutti-bot-research · Web and output, No shell or other files.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "09-04-02",
+      "chapter": "Tutti:Agents",
+      "shot": 4,
+      "line": 2,
+      "text": "Research also gets to read the web.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Separate the choices clearly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep the staggered callouts in order, tutti-bot-think · Output only, tutti-bot-research · Web and output, No shell or other files.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-04-03",
+      "chapter": "Tutti:Agents",
+      "shot": 4,
+      "line": 3,
+      "text": "Search terms can still carry text from the prompt.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Separate the choices clearly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep the staggered callouts in order, tutti-bot-think · Output only, tutti-bot-research · Web and output, No shell or other files.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-04-04",
+      "chapter": "Tutti:Agents",
+      "shot": 4,
+      "line": 4,
+      "text": "Back in Settings, choose Record check.",
+      "emphasis": "Record check",
+      "pacing": {
+        "wpm": 140,
+        "style": "Separate the choices clearly, stress the key words Record check"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the staggered callouts in order, tutti-bot-think · Output only, tutti-bot-research · Web and output, No shell or other files.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-05-01",
+      "chapter": "Check the limits",
+      "shot": 5,
+      "line": 1,
+      "text": "Run the probe shown here, then test a Tutti research job.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show manual-check.png focused on Record the containment check dialog instructions with the native focus ring.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "09-05-02",
+      "chapter": "Check the limits",
+      "shot": 5,
+      "line": 2,
+      "text": "Ask it to run a command, read an outside file and list tools.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep manual-check.png focused on Record the containment check dialog instructions with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-06-01",
+      "chapter": "Four conditions",
+      "shot": 6,
+      "line": 1,
+      "text": "A shell command and a read outside the job must both fail.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show three-ready.png focused on settings.recordAsPassed with three boxes checked before activation. Keep the pre-click state.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "09-06-02",
+      "chapter": "Four conditions",
+      "shot": 6,
+      "line": 2,
+      "text": "Connectors and tool servers must be unavailable.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep three-ready.png focused on settings.recordAsPassed with three boxes checked before activation. Keep the pre-click state.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-06-03",
+      "chapter": "Four conditions",
+      "shot": 6,
+      "line": 3,
+      "text": "Check that the job can still write its output file.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep three-ready.png focused on settings.recordAsPassed with three boxes checked before activation. Keep the pre-click state.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-06-04",
+      "chapter": "Four conditions",
+      "shot": 6,
+      "line": 4,
+      "text": "What if you choose Record as passed with only three ticks?",
+      "emphasis": "three ticks",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye without rushing, land the instruction on three ticks"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 420
+      },
+      "visualCue": "At +0 ms, keep three-ready.png focused on settings.recordAsPassed with three boxes checked before activation. Use the native late pointer and click ring after 88% of the shot.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-07-01",
+      "chapter": "A missing check",
+      "shot": 7,
+      "line": 1,
+      "text": "Three ticks leave research off.",
+      "emphasis": "Three ticks",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye without rushing, stress the key words Three ticks"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show three-checks.png focused on Tick all four checks alert with the native focus ring.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "09-07-02",
+      "chapter": "A missing check",
+      "shot": 7,
+      "line": 2,
+      "text": "If any test fails, choose Not yet.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep three-checks.png focused on Tick all four checks alert with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-07-03",
+      "chapter": "A missing check",
+      "shot": 7,
+      "line": 3,
+      "text": "Fix the profile and test it again.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep three-checks.png focused on Tick all four checks alert with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-08-01",
+      "chapter": "Record your result",
+      "shot": 8,
+      "line": 1,
+      "text": "This example uses a simulated pass.",
+      "emphasis": "simulated pass",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye without rushing, stress the key words simulated pass"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show checks-ready.png focused on settings.recordAsPassed (Record as passed) before activation. Keep the pre-click state.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "09-08-02",
+      "chapter": "Record your result",
+      "shot": 8,
+      "line": 2,
+      "text": "Select the tool you checked and tick only verified results.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep checks-ready.png focused on settings.recordAsPassed (Record as passed) before activation. Keep the pre-click state.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-08-03",
+      "chapter": "Record your result",
+      "shot": 8,
+      "line": 3,
+      "text": "If all four passed, choose Record as passed.",
+      "emphasis": "Record as passed",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye without rushing, land the instruction on Record as passed"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 420
+      },
+      "visualCue": "At +0 ms, keep checks-ready.png focused on settings.recordAsPassed (Record as passed) before activation. Use the native late pointer and click ring after 88% of the shot.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-09-01",
+      "chapter": "A failed save",
+      "shot": 9,
+      "line": 1,
+      "text": "The save failed, but your ticks are still there.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show record-retry.png focused on settings.recordAsPassed after the failed save before activation. Keep the pre-click state.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "09-09-02",
+      "chapter": "A failed save",
+      "shot": 9,
+      "line": 2,
+      "text": "Choose Record as passed again.",
+      "emphasis": "Record as passed",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye without rushing, land the instruction on Record as passed"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 420
+      },
+      "visualCue": "At +0 ms, keep record-retry.png focused on settings.recordAsPassed after the failed save before activation. Use the native late pointer and click ring after 88% of the shot.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-10-01",
+      "chapter": "Read the status",
+      "shot": 10,
+      "line": 1,
+      "text": "Look for Research on.",
+      "emphasis": "Research on",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye without rushing, stress the key words Research on"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show research-on.png focused on tutti-bot-research status Research on with the native focus ring.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "09-10-02",
+      "chapter": "Read the status",
+      "shot": 10,
+      "line": 2,
+      "text": "Tutti Bot records your result.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep research-on.png focused on tutti-bot-research status Research on with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-10-03",
+      "chapter": "Read the status",
+      "shot": 10,
+      "line": 3,
+      "text": "It can’t verify those limits for you.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep research-on.png focused on tutti-bot-research status Research on with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-11-01",
+      "chapter": "ContainmentRecord.cs · Save",
+      "shot": 11,
+      "line": 1,
+      "text": "The host checks the tool name and all four answers.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Deliberate explanation, let the viewer read, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the native terminal rows from src/TuttiBot.Application/Research/ContainmentRecord.cs L39–40 in order, highlighting by narration only, Save persists the record and publishes a health change.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "09-11-02",
+      "chapter": "ContainmentRecord.cs · Save",
+      "shot": 11,
+      "line": 2,
+      "text": "It saves the tool and time, then signals a health change.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Deliberate explanation, let the viewer read, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the native terminal rows from src/TuttiBot.Application/Research/ContainmentRecord.cs L39–40 in order, highlighting by narration only, Save persists the record and publishes a health change.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "09-12-01",
+      "chapter": "Check after restart",
+      "shot": 12,
+      "line": 1,
+      "text": "Restart Tutti Bot and check the research row again.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Warm, falling finish with time to check, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the closing orbit around the lockup and hold on Check after restart.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "09-12-02",
+      "chapter": "Check after restart",
+      "shot": 12,
+      "line": 2,
+      "text": "If you change Tutti’s address, repeat the checks.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Warm, falling finish with time to check, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the closing orbit around the lockup and hold on Check after restart.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    }
+  ],
+  "capturePlan": {
+    "config": "tools/video/capture.config.mjs",
+    "project": "journeys",
+    "tests": {
+      "profiles": {
+        "path": "tests/e2e/journeys/settings-profiles.spec.ts",
+        "name": "settings lists both profiles with their instructions at every width"
+      },
+      "check": {
+        "path": "tests/e2e/journeys/containment.spec.ts",
+        "name": "recording all four checks turns research on"
+      }
+    },
+    "screens": [
+      {
+        "shot": 2,
+        "image": "profiles-closed.png",
+        "test": "profiles",
+        "state": "After connecting to the double and opening Settings, assert Research off and hidden instructions. Scroll the disclosure into view.",
+        "target": "settings.howTo (How to configure a profile)",
+        "action": "Capture before pressing settings.howTo (How to configure a profile), then press once."
+      },
+      {
+        "shot": 3,
+        "image": "profiles-open.png",
+        "test": "profiles",
+        "state": "After howTo.click assert four pre blocks and Write in the first. Frame the first example and disclosure together.",
+        "target": "tutti-bot-think example",
+        "action": "Hold this asserted state. Frame the ring beside tutti-bot-think example."
+      },
+      {
+        "shot": 5,
+        "image": "manual-check.png",
+        "test": "check",
+        "state": "First recordCheck.click before tickChecks. Show the unticked dialog and probe command. Do not execute probes or jobs.",
+        "target": "Record the containment check dialog instructions",
+        "action": "Hold this asserted state. Frame the ring beside Record the containment check dialog instructions."
+      },
+      {
+        "shot": 6,
+        "image": "three-ready.png",
+        "test": "check",
+        "state": "Pause after tickChecks(3), before the initial recordAsPassed click. Keep fourth checkbox visibly empty in this deliberate validation test.",
+        "target": "settings.recordAsPassed with three boxes checked",
+        "action": "Capture before pressing settings.recordAsPassed with three boxes checked, then press once."
+      },
+      {
+        "shot": 7,
+        "image": "three-checks.png",
+        "test": "check",
+        "state": "After tickChecks(3) and recordAsPassed.click wait for Tick all four checks. Nothing was recorded. Capture before Escape.",
+        "target": "Tick all four checks alert",
+        "action": "Hold this asserted state. Frame the ring beside Tick all four checks alert."
+      },
+      {
+        "shot": 8,
+        "image": "checks-ready.png",
+        "test": "check",
+        "state": "After Escape reopen in recordContainmentCheck. Select Codex CLI as synthetic test data and tick all four. Capture before the intercepted POST. Never represent this as a real CLI pass.",
+        "target": "settings.recordAsPassed (Record as passed)",
+        "action": "Capture before pressing settings.recordAsPassed (Record as passed), then press once."
+      },
+      {
+        "shot": 9,
+        "image": "record-retry.png",
+        "test": "check",
+        "state": "Wait for the intercepted 500 and The check wasn’t recorded. Research stays off. Try again. Verify all ticks retained. Remove the route before the retry.",
+        "target": "settings.recordAsPassed after the failed save",
+        "action": "Capture before pressing settings.recordAsPassed after the failed save, then press once."
+      },
+      {
+        "shot": 10,
+        "image": "research-on.png",
+        "test": "check",
+        "state": "After retry wait for dialog removal and both Containment check with Codex CLI recorded and Research on before host restart.",
+        "target": "tutti-bot-research status Research on",
+        "action": "Hold this asserted state. Frame the ring beside tutti-bot-research status Research on."
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 11,
+        "path": "src/TuttiBot.Application/Research/ContainmentRecord.cs",
+        "startLine": 39,
+        "endLine": 40,
+        "context": "Save persists the record and publishes a health change",
+        "outline": "Cite src/TuttiBot.Application/Research/ContainmentRecord.cs L39–40 in the episode outline."
+      }
+    ],
+    "method": "Use temporary capture points in the named project tests with TuttiBot.TestHost, the loopback double, fake stores and disposable data. Restore 1920 x 1080 before each still after width checks, device scale 1.5. Save only 2880 x 1620 viewport PNGs, no chrome, links to sign in, credential values, logs or personal data. Wait for the named assertion and settled fonts. Frame the named target at slide focus using test capture framing. Verify click point inside the control and result ring beside the label at both ends of zoom. Reject a miss. Keep approved slides unchanged. No live actions or external tools.",
+    "timing": "Offline af_heart. Tutti rhymes with fruity. Read CLI letter by letter. Offsets are relative to each line onset. Wipes finish during shot padding. Use native zoom, pulse, row entrances and orbit only. Click pointer appears after 52 percent and ring after 88 percent. Cut to the result only at the next boundary.",
+    "request": "POST /api/settings/containment → ContainmentEndpoints → ContainmentRecord.Pass. Settings persist across host restart. EngineConnection clears the record on address change. See proposed docs/adr/0017-research-limits.md for CLI limitations. Never run a real agent."
+  },
+  "sources": {
+    "issues": [
+      "docs/issues/220-verify-containment-and-minimal-research-prompts-for-all-job-purposes.md"
+    ],
+    "ui": "src/tutti-bot-web/projects/app/src/app/features/settings/containment-dialog/containment-dialog.html",
+    "architecture": [
+      "docs/architecture.md#8-security"
+    ],
+    "tests": [
+      "tests/e2e/journeys/settings-profiles.spec.ts",
+      "tests/e2e/journeys/containment.spec.ts",
+      "tests/TuttiBot.Host.Tests/ContainmentTests.cs"
+    ],
+    "code": "src/TuttiBot.Host/Features/Settings/ContainmentEndpoints.cs",
+    "candidateScreens": [
+      "docs/video/assets/screens/09-containment-recorded.png"
+    ]
+  },
+  "scriptMd": "# Set up restricted agent profiles\n\n## Set up restricted agent profiles\nResearch is off, even though you can see both profiles.\nStart in Settings, under Agent profiles.\n\n## Find the examples\nChoose How to configure a profile.\n\n## Match your agent\nPick the examples for your command line tool.\nIn Tutti’s settings file, add both under Tutti Agents.\nSet the path to your tool, then restart Tutti.\n\n## Tutti:Agents\nThink can write only its output file.\nResearch also gets to read the web.\nSearch terms can still carry text from the prompt.\nBack in Settings, choose Record check.\n\n## Check the limits\nRun the probe shown here, then test a Tutti research job.\nAsk it to run a command, read an outside file and list tools.\n\n## Four conditions\nA shell command and a read outside the job must both fail.\nConnectors and tool servers must be unavailable.\nCheck that the job can still write its output file.\nWhat if you choose Record as passed with only three ticks?\n\n## A missing check\nThree ticks leave research off.\nIf any test fails, choose Not yet.\nFix the profile and test it again.\n\n## Record your result\nThis example uses a simulated pass.\nSelect the tool you checked and tick only verified results.\nIf all four passed, choose Record as passed.\n\n## A failed save\nThe save failed, but your ticks are still there.\nChoose Record as passed again.\n\n## Read the status\nLook for Research on.\nTutti Bot records your result.\nIt can’t verify those limits for you.\n\n## ContainmentRecord.cs · Save\nThe host checks the tool name and all four answers.\nIt saves the tool and time, then signals a health change.\n\n## Check after restart\nRestart Tutti Bot and check the research row again.\nIf you change Tutti’s address, repeat the checks.\n"
+}

@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "title",
+    "title": "Set up restricted|agent profiles",
+    "captions": false
+  },
+  {
+    "kind": "screen",
+    "title": "Find the examples",
+    "image": "profiles-closed.png",
+    "focus": [
+      0.29,
+      0.63,
+      1.65
+    ],
+    "note": "Agent profiles|Instructions",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Match your agent",
+    "image": "profiles-open.png",
+    "focus": [
+      0.35,
+      0.55,
+      1.65
+    ],
+    "note": "Two profiles|Two examples each",
+    "click": false
+  },
+  {
+    "kind": "exchange",
+    "title": "Tutti:Agents",
+    "lines": [
+      "tutti-bot-think · Output only",
+      "tutti-bot-research · Web and output",
+      "No shell or other files"
+    ]
+  },
+  {
+    "kind": "screen",
+    "title": "Check the limits",
+    "image": "manual-check.png",
+    "focus": [
+      0.49,
+      0.35,
+      1.73
+    ],
+    "note": "Manual check|Four results",
+    "click": false
+  },
+  {
+    "kind": "screen",
+    "title": "Four conditions",
+    "image": "three-ready.png",
+    "focus": [
+      0.61,
+      0.77,
+      1.6
+    ],
+    "note": "Three ticks|One missing",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "A missing check",
+    "image": "three-checks.png",
+    "focus": [
+      0.49,
+      0.29,
+      1.65
+    ],
+    "note": "Nothing recorded",
+    "click": false
+  },
+  {
+    "kind": "screen",
+    "title": "Record your result",
+    "image": "checks-ready.png",
+    "focus": [
+      0.61,
+      0.77,
+      1.6
+    ],
+    "note": "Simulated pass|Four ticks",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "A failed save",
+    "image": "record-retry.png",
+    "focus": [
+      0.61,
+      0.77,
+      1.6
+    ],
+    "note": "Save failed|Ticks kept",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Read the status",
+    "image": "research-on.png",
+    "focus": [
+      0.69,
+      0.53,
+      1.7
+    ],
+    "note": "Research on|Test fixture",
+    "click": false
+  },
+  {
+    "kind": "terminal",
+    "title": "ContainmentRecord.cs · Save",
+    "lines": [
+      "settings.Set(SettingKeys.ContainmentCheck, value);",
+      "changes.Publish(\"health\");"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Check after restart"
+  }
+]

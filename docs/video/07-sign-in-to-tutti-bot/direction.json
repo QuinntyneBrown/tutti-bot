@@ -1,0 +1,656 @@
+{
+  "id": "07",
+  "title": "Sign in to Tutti Bot",
+  "disposition": "produce",
+  "rationale": "Missing on audited and fetched main. Both index links empty. A used link and protected navigation demonstrate fresh sign-in and return to Settings without exposing a link.",
+  "approved": true,
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Sign in to|Tutti Bot",
+      "captions": false
+    },
+    {
+      "kind": "screen",
+      "title": "An old link",
+      "image": "used-link.png",
+      "focus": [
+        0.49,
+        0.39,
+        1.65
+      ],
+      "note": "One use|Sixty seconds",
+      "click": false
+    },
+    {
+      "kind": "flow",
+      "title": "A fresh link",
+      "nodes": [
+        [
+          "Open command",
+          "Current user"
+        ],
+        [
+          "Local host",
+          "Issue link"
+        ],
+        [
+          "Browser",
+          "Open locally"
+        ]
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "SignInLinks.cs · Redemption",
+      "lines": [
+        "!codes.TryRemove(Hashes.Of(code), out var until) ? LinkState.Used",
+        ": clock.GetUtcNow() < until ? LinkState.Good",
+        ": LinkState.Expired;"
+      ]
+    },
+    {
+      "kind": "screen",
+      "title": "Try a protected screen",
+      "image": "signed-in-bots.png",
+      "focus": [
+        0.063,
+        0.49,
+        1.7
+      ],
+      "note": "Main menu|Settings",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Check access",
+      "image": "settings-open.png",
+      "focus": [
+        0.23,
+        0.14,
+        1.52
+      ],
+      "note": "Settings|Tutti",
+      "click": false
+    },
+    {
+      "kind": "screen",
+      "title": "A session ends",
+      "image": "session-ended.png",
+      "focus": [
+        0.49,
+        0.55,
+        1.64
+      ],
+      "note": "Idle session|Fresh link",
+      "click": false
+    },
+    {
+      "kind": "screen",
+      "title": "Resume your work",
+      "image": "settings-return.png",
+      "focus": [
+        0.34,
+        0.46,
+        1.54
+      ],
+      "note": "Same tab|Settings",
+      "click": false
+    },
+    {
+      "kind": "end",
+      "title": "Check the sidebar"
+    }
+  ],
+  "segments": [
+    {
+      "id": "07-01-01",
+      "chapter": "Sign in to Tutti Bot",
+      "shot": 1,
+      "line": 1,
+      "text": "You signed in, then closed the tab by mistake.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational opening, give the obstacle room, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the five-node opening orbit and Tutti Bot lockup framing Sign in to Tutti Bot.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "07-01-02",
+      "chapter": "Sign in to Tutti Bot",
+      "shot": 1,
+      "line": 2,
+      "text": "What happens if you use the same link again?",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational opening, give the obstacle room, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the five-node opening orbit and Tutti Bot lockup framing Sign in to Tutti Bot.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "07-02-01",
+      "chapter": "An old link",
+      "shot": 2,
+      "line": 1,
+      "text": "That link has been used.",
+      "emphasis": "used",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye without rushing, stress the key words used"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show used-link.png focused on That link has been used heading with the native focus ring.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "07-02-02",
+      "chapter": "An old link",
+      "shot": 2,
+      "line": 2,
+      "text": "Even an unused link expires after sixty seconds.",
+      "emphasis": "sixty seconds",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye without rushing, stress the key words sixty seconds"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep used-link.png focused on That link has been used heading with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "07-02-03",
+      "chapter": "An old link",
+      "shot": 2,
+      "line": 3,
+      "text": "Run the open command shown here.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep used-link.png focused on That link has been used heading with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "07-03-01",
+      "chapter": "A fresh link",
+      "shot": 3,
+      "line": 1,
+      "text": "The command asks the running host for a new link.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Trace the sequence evenly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the pulse traveling left to right through Open command → Local host → Browser.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "07-03-02",
+      "chapter": "A fresh link",
+      "shot": 3,
+      "line": 2,
+      "text": "It uses a pipe restricted to your account.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Trace the sequence evenly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep the pulse traveling left to right through Open command → Local host → Browser.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "07-03-03",
+      "chapter": "A fresh link",
+      "shot": 3,
+      "line": 3,
+      "text": "Your browser opens the link automatically.",
+      "emphasis": "automatically",
+      "pacing": {
+        "wpm": 140,
+        "style": "Trace the sequence evenly, stress the key words automatically"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the pulse traveling left to right through Open command → Local host → Browser.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "07-04-01",
+      "chapter": "SignInLinks.cs · Redemption",
+      "shot": 4,
+      "line": 1,
+      "text": "The host removes the link’s hash as it checks the code.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Deliberate explanation, let the viewer read, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the native terminal rows from src/TuttiBot.Host/Security/SignInLinks.cs L20–22 in order, highlighting by narration only, Redeem removes the hash before testing the deadline.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "07-04-02",
+      "chapter": "SignInLinks.cs · Redemption",
+      "shot": 4,
+      "line": 2,
+      "text": "That stops a second use.",
+      "emphasis": "second use",
+      "pacing": {
+        "wpm": 140,
+        "style": "Deliberate explanation, let the viewer read, stress the key words second use"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep the native terminal rows from src/TuttiBot.Host/Security/SignInLinks.cs L20–22 in order, highlighting by narration only, Redeem removes the hash before testing the deadline.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "07-04-03",
+      "chapter": "SignInLinks.cs · Redemption",
+      "shot": 4,
+      "line": 3,
+      "text": "A valid code starts a session.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Deliberate explanation, let the viewer read, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the native terminal rows from src/TuttiBot.Host/Security/SignInLinks.cs L20–22 in order, highlighting by narration only, Redeem removes the hash before testing the deadline.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "07-05-01",
+      "chapter": "Try a protected screen",
+      "shot": 5,
+      "line": 1,
+      "text": "The browser now has a session cookie and a separate token.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show signed-in-bots.png focused on Main navigation link Settings before activation. Keep the pre-click state.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "07-05-02",
+      "chapter": "Try a protected screen",
+      "shot": 5,
+      "line": 2,
+      "text": "The local host checks both on protected requests.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep signed-in-bots.png focused on Main navigation link Settings before activation. Keep the pre-click state.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "07-05-03",
+      "chapter": "Try a protected screen",
+      "shot": 5,
+      "line": 3,
+      "text": "From Bots, choose Settings.",
+      "emphasis": "Settings",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye without rushing, land the instruction on Settings"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 420
+      },
+      "visualCue": "At +0 ms, keep signed-in-bots.png focused on Main navigation link Settings before activation. Use the native late pointer and click ring after 88% of the shot.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "07-06-01",
+      "chapter": "Check access",
+      "shot": 6,
+      "line": 1,
+      "text": "Settings opens with your connection details.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show settings-open.png focused on Settings heading with the native focus ring.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "07-06-02",
+      "chapter": "Check access",
+      "shot": 6,
+      "line": 2,
+      "text": "On a fresh installation, sign-in leads to setup first.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep settings-open.png focused on Settings heading with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "07-07-01",
+      "chapter": "A session ends",
+      "shot": 7,
+      "line": 1,
+      "text": "After twelve idle hours, your session ends.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show session-ended.png focused on tutti-bot open command with the native focus ring.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "07-07-02",
+      "chapter": "A session ends",
+      "shot": 7,
+      "line": 2,
+      "text": "Run the open command again.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep session-ended.png focused on tutti-bot open command with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "07-07-03",
+      "chapter": "A session ends",
+      "shot": 7,
+      "line": 3,
+      "text": "Use the fresh link in the same tab to resume your work.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep session-ended.png focused on tutti-bot open command with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "07-08-01",
+      "chapter": "Resume your work",
+      "shot": 8,
+      "line": 1,
+      "text": "Here we’re back in Settings.",
+      "emphasis": "back in Settings",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye without rushing, stress the key words back in Settings"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, show settings-return.png focused on Agent profiles region in restored Settings with the native focus ring.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "07-09-01",
+      "chapter": "Check the sidebar",
+      "shot": 9,
+      "line": 1,
+      "text": "Choose another screen from the sidebar.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Warm, falling finish with time to check, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the closing orbit around the lockup and hold on Check the sidebar.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "07-09-02",
+      "chapter": "Check the sidebar",
+      "shot": 9,
+      "line": 2,
+      "text": "Check that its heading matches the link you picked.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Warm, falling finish with time to check, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the closing orbit around the lockup and hold on Check the sidebar.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    }
+  ],
+  "capturePlan": {
+    "config": "tools/video/capture.config.mjs",
+    "project": "journeys",
+    "tests": {
+      "used": {
+        "path": "tests/e2e/journeys/shell.spec.ts",
+        "name": "a used link explains itself and a new one signs in"
+      },
+      "restore": {
+        "path": "tests/e2e/journeys/session-recovery.spec.ts",
+        "name": "recovering an expired sign-in returns the owner to the current screen"
+      }
+    },
+    "screens": [
+      {
+        "shot": 2,
+        "image": "used-link.png",
+        "test": "used",
+        "state": "Open the same synthetic link twice off camera. Wait for signIn.message to equal That link has been used. Capture the app body after redirect only.",
+        "target": "That link has been used heading",
+        "action": "Hold this asserted state. Frame the ring beside That link has been used heading."
+      },
+      {
+        "shot": 5,
+        "image": "signed-in-bots.png",
+        "test": "restore",
+        "state": "At test entry after fixture redemption on configured host, assert /bots and Bots heading. Capture before the first navigation click.",
+        "target": "Main navigation link Settings",
+        "action": "Capture before pressing Main navigation link Settings, then press once."
+      },
+      {
+        "shot": 6,
+        "image": "settings-open.png",
+        "test": "restore",
+        "state": "After the click wait for /settings, Settings h1 and the Tutti region before deleting sessions.",
+        "target": "Settings heading",
+        "action": "Hold this asserted state. Frame the ring beside Settings heading."
+      },
+      {
+        "shot": 7,
+        "image": "session-ended.png",
+        "test": "restore",
+        "state": "Delete fixture sessions as in the test and reload. Wait for /sign-in and the open command, with no URL or browser chrome.",
+        "target": "tutti-bot open command",
+        "action": "Hold this asserted state. Frame the ring beside tutti-bot open command."
+      },
+      {
+        "shot": 8,
+        "image": "settings-return.png",
+        "test": "restore",
+        "state": "Delete only fixture sessions, reload and wait for /sign-in. Redeem a fresh fixture link in the same tab off camera. Wait for /settings and Settings h1, then frame Agent profiles.",
+        "target": "Agent profiles region in restored Settings",
+        "action": "Hold this asserted state. Frame the ring beside Agent profiles region in restored Settings."
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 4,
+        "path": "src/TuttiBot.Host/Security/SignInLinks.cs",
+        "startLine": 20,
+        "endLine": 22,
+        "context": "Redeem removes the hash before testing the deadline",
+        "outline": "Cite src/TuttiBot.Host/Security/SignInLinks.cs L20–22 in the episode outline."
+      }
+    ],
+    "method": "Use temporary capture points in the named project tests with TuttiBot.TestHost, the loopback double, fake stores and disposable data. Restore 1920 x 1080 before each still after width checks, device scale 1.5. Save only 2880 x 1620 viewport PNGs, no chrome, links to sign in, credential values, logs or personal data. Wait for the named assertion and settled fonts. Frame the named target at slide focus using test capture framing. Verify click point inside the control and result ring beside the label at both ends of zoom. Reject a miss. Keep approved slides unchanged. No live actions or external tools.",
+    "timing": "Offline af_heart. Tutti rhymes with fruity. Read CLI letter by letter. Offsets are relative to each line onset. Wipes finish during shot padding. Use native zoom, pulse, row entrances and orbit only. Click pointer appears after 52 percent and ring after 88 percent. Cut to the result only at the next boundary."
+  },
+  "sources": {
+    "issues": [
+      "docs/issues/240-preserve-current-screen-on-session-recovery.md"
+    ],
+    "ui": "src/tutti-bot-web/projects/app/src/app/features/sign-in/sign-in-page/sign-in-page.html",
+    "architecture": [
+      "docs/architecture.md#8-security"
+    ],
+    "tests": [
+      "tests/e2e/journeys/setup-model.spec.ts",
+      "tests/e2e/journeys/shell.spec.ts",
+      "tests/TuttiBot.Host.Tests/SignInTests.cs"
+    ],
+    "code": "src/TuttiBot.Host/Security/SignInLinks.cs",
+    "candidateScreens": [
+      "docs/video/assets/screens/07-settings-recovered.png"
+    ]
+  },
+  "scriptMd": "# Sign in to Tutti Bot\n\n## Sign in to Tutti Bot\nYou signed in, then closed the tab by mistake.\nWhat happens if you use the same link again?\n\n## An old link\nThat link has been used.\nEven an unused link expires after sixty seconds.\nRun the open command shown here.\n\n## A fresh link\nThe command asks the running host for a new link.\nIt uses a pipe restricted to your account.\nYour browser opens the link automatically.\n\n## SignInLinks.cs · Redemption\nThe host removes the link’s hash as it checks the code.\nThat stops a second use.\nA valid code starts a session.\n\n## Try a protected screen\nThe browser now has a session cookie and a separate token.\nThe local host checks both on protected requests.\nFrom Bots, choose Settings.\n\n## Check access\nSettings opens with your connection details.\nOn a fresh installation, sign-in leads to setup first.\n\n## A session ends\nAfter twelve idle hours, your session ends.\nRun the open command again.\nUse the fresh link in the same tab to resume your work.\n\n## Resume your work\nHere we’re back in Settings.\n\n## Check the sidebar\nChoose another screen from the sidebar.\nCheck that its heading matches the link you picked.\n"
+}

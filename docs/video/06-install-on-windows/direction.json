@@ -1,0 +1,599 @@
+{
+  "id": "06",
+  "title": "Install on Windows",
+  "disposition": "produce",
+  "rationale": "Missing on audited and fetched main. Both index links empty. Use the release preview and a first-run setup check. No desktop installation or task execution.",
+  "approved": true,
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Install on|Windows",
+      "captions": false
+    },
+    {
+      "kind": "terminal",
+      "title": "Preview the release",
+      "lines": [
+        ".\\installer\\install.ps1 -DryRun"
+      ]
+    },
+    {
+      "kind": "exchange",
+      "title": "Review the plan",
+      "lines": [
+        "Program files and data folder",
+        "Node path",
+        "Task at sign-in · Tutti Bot"
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "install.ps1 · The trigger",
+      "lines": [
+        "<LogonTrigger>",
+        "<Enabled>true</Enabled>",
+        "<UserId>$user</UserId>"
+      ]
+    },
+    {
+      "kind": "flow",
+      "title": "When the host starts",
+      "nodes": [
+        [
+          "Windows",
+          "User signs in"
+        ],
+        [
+          "Task",
+          "Start host"
+        ],
+        [
+          "Host",
+          "Serve local app"
+        ]
+      ]
+    },
+    {
+      "kind": "exchange",
+      "title": "Open the installed host",
+      "lines": [
+        "Installer output · Open it with",
+        "Tutti address",
+        "Client token"
+      ]
+    },
+    {
+      "kind": "screen",
+      "title": "Check the local app",
+      "image": "windows-connected.png",
+      "focus": [
+        0.64,
+        0.57,
+        1.65
+      ],
+      "note": "Setup|Step one",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "The next setup step",
+      "image": "windows-profiles.png",
+      "focus": [
+        0.45,
+        0.23,
+        1.6
+      ],
+      "note": "Step two|Agent profiles",
+      "click": false
+    },
+    {
+      "kind": "end",
+      "title": "Check at sign-in"
+    }
+  ],
+  "segments": [
+    {
+      "id": "06-01-01",
+      "chapter": "Install on Windows",
+      "shot": 1,
+      "line": 1,
+      "text": "Windows has restarted, but your bots are quiet.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational opening, give the obstacle room, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the five-node opening orbit and Tutti Bot lockup framing Install on Windows.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "06-01-02",
+      "chapter": "Install on Windows",
+      "shot": 1,
+      "line": 2,
+      "text": "First, sign in to Windows.",
+      "emphasis": "sign in to Windows",
+      "pacing": {
+        "wpm": 140,
+        "style": "Conversational opening, give the obstacle room, stress the key words sign in to Windows"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the five-node opening orbit and Tutti Bot lockup framing Install on Windows.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "06-02-01",
+      "chapter": "Preview the release",
+      "shot": 2,
+      "line": 1,
+      "text": "Install Tutti and Node version twenty-two or later first.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Deliberate explanation, let the viewer read, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the release preview command only.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "06-02-02",
+      "chapter": "Preview the release",
+      "shot": 2,
+      "line": 2,
+      "text": "Unpack the Windows release and open PowerShell there.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Deliberate explanation, let the viewer read, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep the release preview command only.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "06-02-03",
+      "chapter": "Preview the release",
+      "shot": 2,
+      "line": 3,
+      "text": "Run the installer with the dry run switch.",
+      "emphasis": "dry run",
+      "pacing": {
+        "wpm": 140,
+        "style": "Deliberate explanation, let the viewer read, stress the key words dry run"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the release preview command only.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "06-03-01",
+      "chapter": "Review the plan",
+      "shot": 3,
+      "line": 1,
+      "text": "Nothing changed.",
+      "emphasis": "Nothing changed",
+      "pacing": {
+        "wpm": 140,
+        "style": "Separate the choices clearly, stress the key words Nothing changed"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the staggered callouts in order, Program files and data folder, Node path, Task at sign-in · Tutti Bot.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "06-03-02",
+      "chapter": "Review the plan",
+      "shot": 3,
+      "line": 2,
+      "text": "Check the folders, the Node path and the Tutti Bot task.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Separate the choices clearly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep the staggered callouts in order, Program files and data folder, Node path, Task at sign-in · Tutti Bot.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "06-03-03",
+      "chapter": "Review the plan",
+      "shot": 3,
+      "line": 3,
+      "text": "If a file is damaged, download a fresh release and retry.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Separate the choices clearly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep the staggered callouts in order, Program files and data folder, Node path, Task at sign-in · Tutti Bot.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "06-03-04",
+      "chapter": "Review the plan",
+      "shot": 3,
+      "line": 4,
+      "text": "To install, run the same command without the switch.",
+      "emphasis": "without the switch",
+      "pacing": {
+        "wpm": 140,
+        "style": "Separate the choices clearly, stress the key words without the switch"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the staggered callouts in order, Program files and data folder, Node path, Task at sign-in · Tutti Bot.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "06-04-01",
+      "chapter": "install.ps1 · The trigger",
+      "shot": 4,
+      "line": 1,
+      "text": "The installer creates a task for your Windows account.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Deliberate explanation, let the viewer read, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the native terminal rows from installer/windows/install.ps1 L57–59 in order, highlighting by narration only, the task definition ties logon to this user.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "06-04-02",
+      "chapter": "install.ps1 · The trigger",
+      "shot": 4,
+      "line": 2,
+      "text": "It asks Windows to run it right away.",
+      "emphasis": "right away",
+      "pacing": {
+        "wpm": 140,
+        "style": "Deliberate explanation, let the viewer read, stress the key words right away"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the native terminal rows from installer/windows/install.ps1 L57–59 in order, highlighting by narration only, the task definition ties logon to this user.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "06-05-01",
+      "chapter": "When the host starts",
+      "shot": 5,
+      "line": 1,
+      "text": "If that first start fails, the files are still installed.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Trace the sequence evenly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the pulse traveling left to right through Windows → Task → Host.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "06-05-02",
+      "chapter": "When the host starts",
+      "shot": 5,
+      "line": 2,
+      "text": "Windows runs that task each time you sign in.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Trace the sequence evenly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep the pulse traveling left to right through Windows → Task → Host.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "06-05-03",
+      "chapter": "When the host starts",
+      "shot": 5,
+      "line": 3,
+      "text": "The host serves the app on this computer.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Trace the sequence evenly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the pulse traveling left to right through Windows → Task → Host.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "06-06-01",
+      "chapter": "Open the installed host",
+      "shot": 6,
+      "line": 1,
+      "text": "Use the open command printed by the installer.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Separate the choices clearly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the staggered callouts in order, Installer output · Open it with, Tutti address, Client token.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "06-06-02",
+      "chapter": "Open the installed host",
+      "shot": 6,
+      "line": 2,
+      "text": "In setup, connect with your Tutti address and client token.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Separate the choices clearly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the staggered callouts in order, Installer output · Open it with, Tutti address, Client token.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "06-07-01",
+      "chapter": "Check the local app",
+      "shot": 7,
+      "line": 1,
+      "text": "Look for Connected, then choose Continue.",
+      "emphasis": "Continue",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye without rushing, land the instruction on Continue"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 420
+      },
+      "visualCue": "At +0 ms, show windows-connected.png focused on setup.continueButton (Continue) before activation. Use the native late pointer and click ring after 88% of the shot.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "06-08-01",
+      "chapter": "The next setup step",
+      "shot": 8,
+      "line": 1,
+      "text": "Step two shows Agent profiles.",
+      "emphasis": "Agent profiles",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye without rushing, stress the key words Agent profiles"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show windows-profiles.png focused on Agent profiles step heading with the native focus ring.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "06-08-02",
+      "chapter": "The next setup step",
+      "shot": 8,
+      "line": 2,
+      "text": "That tells you the local app is responding.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep windows-profiles.png focused on Agent profiles step heading with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "06-09-01",
+      "chapter": "Check at sign-in",
+      "shot": 9,
+      "line": 1,
+      "text": "At your next Windows sign-in, run the open command again.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Warm, falling finish with time to check, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the closing orbit around the lockup and hold on Check at sign-in.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "06-09-02",
+      "chapter": "Check at sign-in",
+      "shot": 9,
+      "line": 2,
+      "text": "Check that the app opens without starting the host by hand.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Warm, falling finish with time to check, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the closing orbit around the lockup and hold on Check at sign-in.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    }
+  ],
+  "capturePlan": {
+    "config": "tools/video/capture.config.mjs",
+    "project": "journeys",
+    "tests": {
+      "first": {
+        "path": "tests/e2e/journeys/setup-model.spec.ts",
+        "name": "setup states what leaves the computer, then the first bot answers"
+      }
+    },
+    "screens": [
+      {
+        "shot": 7,
+        "image": "windows-connected.png",
+        "test": "first",
+        "state": "Clear settings in the fixture. Redeem its fresh link off camera, connect with the double and wait for Connected and Test client. Keep Client token masked.",
+        "target": "setup.continueButton (Continue)",
+        "action": "Capture before pressing setup.continueButton (Continue), then press once."
+      },
+      {
+        "shot": 8,
+        "image": "windows-profiles.png",
+        "test": "first",
+        "state": "Wait for Step 2 of 4 · Agent profiles and both profile rows before viewport checks.",
+        "target": "Agent profiles step heading",
+        "action": "Hold this asserted state. Frame the ring beside Agent profiles step heading."
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 4,
+        "path": "installer/windows/install.ps1",
+        "startLine": 57,
+        "endLine": 59,
+        "context": "the task definition ties logon to this user",
+        "outline": "Cite installer/windows/install.ps1 L57–59 in the episode outline."
+      }
+    ],
+    "method": "Use temporary capture points in the named project tests with TuttiBot.TestHost, the loopback double, fake stores and disposable data. Restore 1920 x 1080 before each still after width checks, device scale 1.5. Save only 2880 x 1620 viewport PNGs, no chrome, links to sign in, credential values, logs or personal data. Wait for the named assertion and settled fonts. Frame the named target at slide focus using test capture framing. Verify click point inside the control and result ring beside the label at both ends of zoom. Reject a miss. Keep approved slides unchanged. No live actions or external tools.",
+    "timing": "Offline af_heart. Tutti rhymes with fruity. Read CLI letter by letter. Offsets are relative to each line onset. Wipes finish during shot padding. Use native zoom, pulse, row entrances and orbit only. Click pointer appears after 52 percent and ring after 88 percent. Cut to the result only at the next boundary.",
+    "preview": {
+      "shot": 2,
+      "path": "scripts/install-windows.test.mjs",
+      "test": "a dry run lists every file and task and changes nothing",
+      "evidence": "installer/windows/install.ps1 L179–192 lists files, data folder, Node and task Tutti Bot at sign-in. Display only the command, then summarize the dry-run output in shot three. Use the fake scheduler and temporary paths for dry-run evidence only."
+    }
+  },
+  "sources": {
+    "issues": [
+      "docs/issues/247-windows-installer-upgrade-and-uninstall.md"
+    ],
+    "ui": "src/tutti-bot-web/projects/app/src/app/features/sign-in/sign-in-page/sign-in-page.html",
+    "architecture": [
+      "docs/architecture.md#9-installation"
+    ],
+    "tests": [
+      "tests/e2e/journeys/shell.spec.ts",
+      "tests/TuttiBot.Host.Tests/InstallFileTests.cs",
+      "scripts/install-windows.test.mjs"
+    ],
+    "code": "installer/windows/install.ps1"
+  },
+  "scriptMd": "# Install on Windows\n\n## Install on Windows\nWindows has restarted, but your bots are quiet.\nFirst, sign in to Windows.\n\n## Preview the release\nInstall Tutti and Node version twenty-two or later first.\nUnpack the Windows release and open PowerShell there.\nRun the installer with the dry run switch.\n\n## Review the plan\nNothing changed.\nCheck the folders, the Node path and the Tutti Bot task.\nIf a file is damaged, download a fresh release and retry.\nTo install, run the same command without the switch.\n\n## install.ps1 · The trigger\nThe installer creates a task for your Windows account.\nIt asks Windows to run it right away.\n\n## When the host starts\nIf that first start fails, the files are still installed.\nWindows runs that task each time you sign in.\nThe host serves the app on this computer.\n\n## Open the installed host\nUse the open command printed by the installer.\nIn setup, connect with your Tutti address and client token.\n\n## Check the local app\nLook for Connected, then choose Continue.\n\n## The next setup step\nStep two shows Agent profiles.\nThat tells you the local app is responding.\n\n## Check at sign-in\nAt your next Windows sign-in, run the open command again.\nCheck that the app opens without starting the host by hand.\n"
+}

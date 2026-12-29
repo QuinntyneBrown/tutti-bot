@@ -1,0 +1,683 @@
+{
+  "id": "10",
+  "title": "Create or rename a bot",
+  "disposition": "produce",
+  "rationale": "Missing on audited and fetched main. Both index links empty. Use the tested Scout to Atlas edit with both validation and retry.",
+  "approved": true,
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Create or|rename a bot",
+      "captions": false
+    },
+    {
+      "kind": "exchange",
+      "title": "Start in Bots",
+      "lines": [
+        "New bot",
+        "Name · Scout",
+        "Purpose · Watch synthetic prices"
+      ]
+    },
+    {
+      "kind": "screen",
+      "title": "Give the bot a purpose",
+      "image": "new-scout.png",
+      "focus": [
+        0.61,
+        0.66,
+        1.78
+      ],
+      "note": "Scout|Watch synthetic prices",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Find Scout",
+      "image": "scout-listed.png",
+      "focus": [
+        0.75,
+        0.39,
+        1.55
+      ],
+      "note": "Scout|Set up",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Edit the profile",
+      "image": "scout-profile.png",
+      "focus": [
+        0.36,
+        0.31,
+        1.49
+      ],
+      "note": "Name and purpose|Agents file",
+      "click": false
+    },
+    {
+      "kind": "screen",
+      "title": "Fix both fields",
+      "image": "duplicate-name.png",
+      "focus": [
+        0.35,
+        0.36,
+        1.68
+      ],
+      "note": "Name taken|8,000 character limit",
+      "click": false
+    },
+    {
+      "kind": "screen",
+      "title": "Retry the edit",
+      "image": "atlas-retry.png",
+      "focus": [
+        0.73,
+        0.85,
+        1.47
+      ],
+      "note": "Not saved|Text retained",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Confirm the new name",
+      "image": "atlas-saved.png",
+      "focus": [
+        0.24,
+        0.15,
+        1.65
+      ],
+      "note": "Atlas|Saved",
+      "click": false
+    },
+    {
+      "kind": "flow",
+      "title": "One bot, one identity",
+      "nodes": [
+        [
+          "Profile",
+          "Send edit"
+        ],
+        [
+          "Host",
+          "Validate fields"
+        ],
+        [
+          "Bot store",
+          "Update by ID"
+        ]
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "BotService.cs · Edit",
+      "lines": [
+        "bots.Update(edited);",
+        "changes.Publish(\"bots\", id);",
+        "return edited;"
+      ]
+    },
+    {
+      "kind": "end",
+      "title": "Reload the profile"
+    }
+  ],
+  "segments": [
+    {
+      "id": "10-01-01",
+      "chapter": "Create or rename a bot",
+      "shot": 1,
+      "line": 1,
+      "text": "Scout needs a clearer name, but Finch is already taken.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational opening, give the obstacle room, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the five-node opening orbit and Tutti Bot lockup framing Create or rename a bot.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "10-01-02",
+      "chapter": "Create or rename a bot",
+      "shot": 1,
+      "line": 2,
+      "text": "Let’s follow Scout from the start.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational opening, give the obstacle room, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the five-node opening orbit and Tutti Bot lockup framing Create or rename a bot.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "10-02-01",
+      "chapter": "Start in Bots",
+      "shot": 2,
+      "line": 1,
+      "text": "In Bots, choose New bot and enter Scout as the name.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Separate the choices clearly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the staggered callouts in order, New bot, Name · Scout, Purpose · Watch synthetic prices.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "10-02-02",
+      "chapter": "Start in Bots",
+      "shot": 2,
+      "line": 2,
+      "text": "For Purpose, enter Watch synthetic prices.",
+      "emphasis": "Watch synthetic prices",
+      "pacing": {
+        "wpm": 140,
+        "style": "Separate the choices clearly, stress the key words Watch synthetic prices"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the staggered callouts in order, New bot, Name · Scout, Purpose · Watch synthetic prices.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "10-03-01",
+      "chapter": "Give the bot a purpose",
+      "shot": 3,
+      "line": 1,
+      "text": "Check both fields, then choose Create bot.",
+      "emphasis": "Create bot",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye without rushing, land the instruction on Create bot"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 420
+      },
+      "visualCue": "At +0 ms, show new-scout.png focused on New bot dialog button Create bot before activation. Use the native late pointer and click ring after 88% of the shot.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "10-04-01",
+      "chapter": "Find Scout",
+      "shot": 4,
+      "line": 1,
+      "text": "Scout appears with the default policy and limits.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show scout-listed.png focused on bots.setUpLink for Scout before activation. Keep the pre-click state.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "10-04-02",
+      "chapter": "Find Scout",
+      "shot": 4,
+      "line": 2,
+      "text": "To rename Scout, choose Set up.",
+      "emphasis": "Set up",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye without rushing, land the instruction on Set up"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 420
+      },
+      "visualCue": "At +0 ms, keep scout-listed.png focused on bots.setUpLink for Scout before activation. Use the native late pointer and click ring after 88% of the shot.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "10-05-01",
+      "chapter": "Edit the profile",
+      "shot": 5,
+      "line": 1,
+      "text": "For this test, enter Finch in lower case in the Name field.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show scout-profile.png focused on Name field on Scout profile with the native focus ring.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "10-05-02",
+      "chapter": "Edit the profile",
+      "shot": 5,
+      "line": 2,
+      "text": "Put a long draft in Standing instructions and choose Save.",
+      "emphasis": "Save",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye without rushing, stress the key words Save"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep scout-profile.png focused on Name field on Scout profile with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "10-06-01",
+      "chapter": "Fix both fields",
+      "shot": 6,
+      "line": 1,
+      "text": "Changing the capitals doesn’t make Finch a new name.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show duplicate-name.png focused on Name error for Finch with the native focus ring.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "10-06-02",
+      "chapter": "Fix both fields",
+      "shot": 6,
+      "line": 2,
+      "text": "The agents file is also over eight thousand characters.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, keep duplicate-name.png focused on Name error for Finch with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "10-06-03",
+      "chapter": "Fix both fields",
+      "shot": 6,
+      "line": 3,
+      "text": "Shorten the instructions, enter Atlas and save again.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep duplicate-name.png focused on Name error for Finch with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "10-07-01",
+      "chapter": "Retry the edit",
+      "shot": 7,
+      "line": 1,
+      "text": "This time the request failed, but the form kept your text.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show atlas-retry.png focused on profile.save (Save) before activation. Keep the pre-click state.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "10-07-02",
+      "chapter": "Retry the edit",
+      "shot": 7,
+      "line": 2,
+      "text": "Choose Save again.",
+      "emphasis": "Save",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye without rushing, land the instruction on Save"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 420
+      },
+      "visualCue": "At +0 ms, keep atlas-retry.png focused on profile.save (Save) before activation. Use the native late pointer and click ring after 88% of the shot.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "10-08-01",
+      "chapter": "Confirm the new name",
+      "shot": 8,
+      "line": 1,
+      "text": "The heading now reads Atlas.",
+      "emphasis": "Atlas",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye without rushing, stress the key words Atlas"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show atlas-saved.png focused on Atlas profile heading with the native focus ring.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "10-08-02",
+      "chapter": "Confirm the new name",
+      "shot": 8,
+      "line": 2,
+      "text": "The next prompt uses the new instructions.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Guide the eye without rushing, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep atlas-saved.png focused on Atlas profile heading with the native focus ring.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "10-09-01",
+      "chapter": "One bot, one identity",
+      "shot": 9,
+      "line": 1,
+      "text": "The profile sends the edit to the host with Scout’s identifier.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Trace the sequence evenly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the pulse traveling left to right through Profile → Host → Bot store.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "10-09-02",
+      "chapter": "One bot, one identity",
+      "shot": 9,
+      "line": 2,
+      "text": "The host checks the fields before updating the same bot.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Trace the sequence evenly, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the pulse traveling left to right through Profile → Host → Bot store.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "10-10-01",
+      "chapter": "BotService.cs · Edit",
+      "shot": 10,
+      "line": 1,
+      "text": "The store updates the bot in the local database.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Deliberate explanation, let the viewer read, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the native terminal rows from src/TuttiBot.Application/Bots/BotService.cs L29–31 in order, highlighting by narration only, Edit writes the existing bot then publishes its ID.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "10-10-02",
+      "chapter": "BotService.cs · Edit",
+      "shot": 10,
+      "line": 2,
+      "text": "Then the service tells listeners which bot changed.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Deliberate explanation, let the viewer read, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the native terminal rows from src/TuttiBot.Application/Bots/BotService.cs L29–31 in order, highlighting by narration only, Edit writes the existing bot then publishes its ID.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "10-11-01",
+      "chapter": "Reload the profile",
+      "shot": 11,
+      "line": 1,
+      "text": "Reload and look for Atlas and the shorter instructions.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Warm, falling finish with time to check, even volume to keep the explanation connected"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 175
+      },
+      "visualCue": "At +0 ms, show the closing orbit around the lockup and hold on Reload the profile.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "10-11-02",
+      "chapter": "Reload the profile",
+      "shot": 11,
+      "line": 2,
+      "text": "That confirms both changes survived.",
+      "emphasis": "both changes",
+      "pacing": {
+        "wpm": 140,
+        "style": "Warm, falling finish with time to check, stress the key words both changes"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, keep the closing orbit around the lockup and hold on Reload the profile.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    }
+  ],
+  "capturePlan": {
+    "config": "tools/video/capture.config.mjs",
+    "project": "journeys",
+    "tests": {
+      "edit": {
+        "path": "tests/e2e/journeys/bot-edit.spec.ts",
+        "name": "a bot is renamed and instructed, and refusals keep the text"
+      }
+    },
+    "screens": [
+      {
+        "shot": 3,
+        "image": "new-scout.png",
+        "test": "edit",
+        "state": "Create Finch first. During the second BotsPage.create, pause after filling Name Scout and Purpose Watch synthetic prices in New bot.",
+        "target": "New bot dialog button Create bot",
+        "action": "Capture before pressing New bot dialog button Create bot, then press once."
+      },
+      {
+        "shot": 4,
+        "image": "scout-listed.png",
+        "test": "edit",
+        "state": "Wait for dialog hidden, default policy and limits message and Scout region. Frame Scout before clicking its Set up link.",
+        "target": "bots.setUpLink for Scout",
+        "action": "Capture before pressing bots.setUpLink for Scout, then press once."
+      },
+      {
+        "shot": 5,
+        "image": "scout-profile.png",
+        "test": "edit",
+        "state": "Wait for profile.heading Scout before changing any values. Show Name, Purpose and Standing instructions.",
+        "target": "Name field on Scout profile",
+        "action": "Hold this asserted state. Frame the ring beside Name field on Scout profile."
+      },
+      {
+        "shot": 6,
+        "image": "duplicate-name.png",
+        "test": "edit",
+        "state": "After 8024 synthetic characters and profile.rename with lowercase finch, assert Fix 2 fields. Nothing was saved. and focused Name with Finch conflict.",
+        "target": "Name error for Finch",
+        "action": "Hold this asserted state. Frame the ring beside Name error for Finch."
+      },
+      {
+        "shot": 7,
+        "image": "atlas-retry.png",
+        "test": "edit",
+        "state": "After filling Write in plain English. and profile.rename Atlas under intercepted PUT 500, verify Not saved and retained values. Remove the interceptor. Scroll Save into view.",
+        "target": "profile.save (Save)",
+        "action": "Capture before pressing profile.save (Save), then press once."
+      },
+      {
+        "shot": 8,
+        "image": "atlas-saved.png",
+        "test": "edit",
+        "state": "After the retry assert profile.saved and profile.heading Atlas. Scroll to heading before reload.",
+        "target": "Atlas profile heading",
+        "action": "Hold this asserted state. Frame the ring beside Atlas profile heading."
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 10,
+        "path": "src/TuttiBot.Application/Bots/BotService.cs",
+        "startLine": 29,
+        "endLine": 31,
+        "context": "Edit writes the existing bot then publishes its ID",
+        "outline": "Cite src/TuttiBot.Application/Bots/BotService.cs L29–31 in the episode outline."
+      }
+    ],
+    "method": "Use temporary capture points in the named project tests with TuttiBot.TestHost, the loopback double, fake stores and disposable data. Restore 1920 x 1080 before each still after width checks, device scale 1.5. Save only 2880 x 1620 viewport PNGs, no chrome, links to sign in, credential values, logs or personal data. Wait for the named assertion and settled fonts. Frame the named target at slide focus using test capture framing. Verify click point inside the control and result ring beside the label at both ends of zoom. Reject a miss. Keep approved slides unchanged. No live actions or external tools.",
+    "timing": "Offline af_heart. Tutti rhymes with fruity. Read CLI letter by letter. Offsets are relative to each line onset. Wipes finish during shot padding. Use native zoom, pulse, row entrances and orbit only. Click pointer appears after 52 percent and ring after 88 percent. Cut to the result only at the next boundary.",
+    "request": "POST /api/bots creates Scout. PUT /api/bots/{id} → src/TuttiBot.Host/Features/Bots/BotEndpoints.cs → BotService.Edit → src/TuttiBot.Infrastructure/Data/SqliteBotStore.cs → bots change feed."
+  },
+  "sources": {
+    "issues": [
+      "docs/issues/258-verify-create-or-rename-a-bot.md"
+    ],
+    "ui": "src/tutti-bot-web/projects/app/src/app/features/bot-profile/bot-form/bot-form.html",
+    "architecture": [
+      "docs/architecture.md#2-inside-the-host",
+      "docs/architecture.md#5-data"
+    ],
+    "tests": [
+      "tests/e2e/journeys/bot-edit.spec.ts",
+      "tests/TuttiBot.Host.Tests/BotEditTests.cs"
+    ],
+    "code": "src/TuttiBot.Application/Bots/BotService.cs",
+    "candidateScreens": [
+      "docs/video/assets/screens/10-create-dialog.png",
+      "docs/video/assets/screens/10-profile-duplicate.png"
+    ]
+  },
+  "scriptMd": "# Create or rename a bot\n\n## Create or rename a bot\nScout needs a clearer name, but Finch is already taken.\nLet’s follow Scout from the start.\n\n## Start in Bots\nIn Bots, choose New bot and enter Scout as the name.\nFor Purpose, enter Watch synthetic prices.\n\n## Give the bot a purpose\nCheck both fields, then choose Create bot.\n\n## Find Scout\nScout appears with the default policy and limits.\nTo rename Scout, choose Set up.\n\n## Edit the profile\nFor this test, enter Finch in lower case in the Name field.\nPut a long draft in Standing instructions and choose Save.\n\n## Fix both fields\nChanging the capitals doesn’t make Finch a new name.\nThe agents file is also over eight thousand characters.\nShorten the instructions, enter Atlas and save again.\n\n## Retry the edit\nThis time the request failed, but the form kept your text.\nChoose Save again.\n\n## Confirm the new name\nThe heading now reads Atlas.\nThe next prompt uses the new instructions.\n\n## One bot, one identity\nThe profile sends the edit to the host with Scout’s identifier.\nThe host checks the fields before updating the same bot.\n\n## BotService.cs · Edit\nThe store updates the bot in the local database.\nThen the service tells listeners which bot changed.\n\n## Reload the profile\nReload and look for Atlas and the shorter instructions.\nThat confirms both changes survived.\n"
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "chapter": "Install on Windows",
+    "start": 0.0,
+    "out": 6.208333333333333,
+    "cues": [
+      [
+        0.7,
+        3.6226666666666665,
+        "Windows has restarted, but your bots are quiet."
+      ],
+      [
+        3.857666666666667,
+        5.607,
+        "First, sign in to Windows."
+      ]
+    ]
+  },
+  {
+    "chapter": "Preview the release",
+    "start": 6.208333333333333,
+    "out": 16.75,
+    "cues": [
+      [
+        6.645833333333333,
+        10.2085,
+        "Install Tutti and Node version twenty-two or later first."
+      ],
+      [
+        10.4435,
+        13.558166666666667,
+        "Unpack the Windows release and open PowerShell there."
+      ],
+      [
+        13.793166666666666,
+        16.139833333333332,
+        "Run the installer with the dry run switch."
+      ]
+    ]
+  },
+  {
+    "chapter": "Review the plan",
+    "start": 16.75,
+    "out": 29.208333333333332,
+    "cues": [
+      [
+        17.1875,
+        18.3395,
+        "Nothing changed."
+      ],
+      [
+        18.5745,
+        21.795833333333334,
+        "Check the folders, the Node path and the Tutti Bot task."
+      ],
+      [
+        22.030833333333334,
+        25.422833333333333,
+        "If a file is damaged, download a fresh release and retry."
+      ],
+      [
+        25.657833333333333,
+        28.60183333333333,
+        "To install, run the same command without the switch."
+      ]
+    ]
+  },
+  {
+    "chapter": "install.ps1 · The trigger",
+    "start": 29.208333333333332,
+    "out": 35.375,
+    "cues": [
+      [
+        29.645833333333332,
+        32.48316666666667,
+        "The installer creates a task for your Windows account."
+      ],
+      [
+        32.71816666666667,
+        34.76616666666666,
+        "It asks Windows to run it right away."
+      ]
+    ]
+  },
+  {
+    "chapter": "When the host starts",
+    "start": 35.375,
+    "out": 44.791666666666664,
+    "cues": [
+      [
+        35.8125,
+        39.033833333333334,
+        "If that first start fails, the files are still installed."
+      ],
+      [
+        39.26883333333333,
+        41.828833333333336,
+        "Windows runs that task each time you sign in."
+      ],
+      [
+        42.063833333333335,
+        44.17583333333334,
+        "The host serves the app on this computer."
+      ]
+    ]
+  },
+  {
+    "chapter": "Open the installed host",
+    "start": 44.791666666666664,
+    "out": 52.333333333333336,
+    "cues": [
+      [
+        45.229166666666664,
+        48.23716666666667,
+        "Use the open command printed by the installer."
+      ],
+      [
+        48.472166666666666,
+        51.6935,
+        "In setup, connect with your Tutti address and client token."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the local app",
+    "start": 52.333333333333336,
+    "out": 56.333333333333336,
+    "cues": [
+      [
+        52.770833333333336,
+        55.2455,
+        "Look for Connected, then choose Continue."
+      ]
+    ]
+  },
+  {
+    "chapter": "The next setup step",
+    "start": 56.333333333333336,
+    "out": 61.916666666666664,
+    "cues": [
+      [
+        56.770833333333336,
+        58.7975,
+        "Step two shows Agent profiles."
+      ],
+      [
+        59.0325,
+        61.29383333333333,
+        "That tells you the local app is responding."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check at sign-in",
+    "start": 61.916666666666664,
+    "out": 70.83333333333333,
+    "cues": [
+      [
+        62.354166666666664,
+        65.61816666666667,
+        "At your next Windows sign-in, run the open command again."
+      ],
+      [
+        65.85316666666667,
+        69.11716666666666,
+        "Check that the app opens without starting the host by hand."
+      ]
+    ]
+  }
+]

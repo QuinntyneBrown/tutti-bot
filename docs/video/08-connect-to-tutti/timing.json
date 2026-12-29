@@ -1,0 +1,177 @@
+[
+  {
+    "chapter": "Connect to Tutti",
+    "start": 0.0,
+    "out": 7.833333333333333,
+    "cues": [
+      [
+        0.7,
+        4.070666666666667,
+        "You can open Tutti Bot, but it still needs access to Tutti."
+      ],
+      [
+        4.305666666666666,
+        7.207,
+        "In Tutti’s settings, create a client for Tutti Bot."
+      ]
+    ]
+  },
+  {
+    "chapter": "Step one",
+    "start": 7.833333333333333,
+    "out": 13.041666666666666,
+    "cues": [
+      [
+        8.270833333333334,
+        10.980166666666667,
+        "Enter the Tutti address and paste the client token."
+      ],
+      [
+        11.215166666666667,
+        12.281833333333333,
+        "Choose Connect."
+      ]
+    ]
+  },
+  {
+    "chapter": "Verify the client",
+    "start": 13.041666666666666,
+    "out": 18.75,
+    "cues": [
+      [
+        13.479166666666666,
+        15.441833333333333,
+        "Tutti calls this one Test client."
+      ],
+      [
+        15.676833333333333,
+        18.108833333333333,
+        "Compare that name with the client you created."
+      ]
+    ]
+  },
+  {
+    "chapter": "Who checks the token?",
+    "start": 18.75,
+    "out": 25.458333333333332,
+    "cues": [
+      [
+        19.1875,
+        21.598166666666668,
+        "Setup sends the details to the local host."
+      ],
+      [
+        21.833166666666667,
+        24.841166666666666,
+        "The host checks the token with Tutti before saving it."
+      ]
+    ]
+  },
+  {
+    "chapter": "EngineConnection.cs · Storage",
+    "start": 25.458333333333332,
+    "out": 35.041666666666664,
+    "cues": [
+      [
+        25.895833333333332,
+        29.181166666666666,
+        "On Windows, the token goes into Credential Manager."
+      ],
+      [
+        29.416166666666665,
+        32.4455,
+        "The address and client name go into local settings."
+      ],
+      [
+        32.6805,
+        34.4085,
+        "What if you paste an old token?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Retry a refusal",
+    "start": 35.041666666666664,
+    "out": 45.458333333333336,
+    "cues": [
+      [
+        35.479166666666664,
+        37.97516666666667,
+        "If Tutti rejects the token, keep the address."
+      ],
+      [
+        38.210166666666666,
+        41.26083333333333,
+        "Create a new token, paste it and choose Connect again."
+      ],
+      [
+        41.49583333333333,
+        44.845166666666664,
+        "Once the name matches, continue through Agent profiles."
+      ]
+    ]
+  },
+  {
+    "chapter": "What leaves this computer",
+    "start": 45.458333333333336,
+    "out": 56.375,
+    "cues": [
+      [
+        45.895833333333336,
+        48.64783333333333,
+        "The database and vectors stay on your computer."
+      ],
+      [
+        48.88283333333333,
+        52.402833333333334,
+        "Your A I provider gets prompts, including recalled memories."
+      ],
+      [
+        52.63783333333333,
+        55.773833333333336,
+        "If you agree, tick the box about what leaves this computer."
+      ]
+    ]
+  },
+  {
+    "chapter": "Your data",
+    "start": 56.375,
+    "out": 60.375,
+    "cues": [
+      [
+        56.8125,
+        59.1165,
+        "With the box checked, choose Continue."
+      ]
+    ]
+  },
+  {
+    "chapter": "Step four",
+    "start": 60.375,
+    "out": 67.16666666666667,
+    "cues": [
+      [
+        60.8125,
+        62.775166666666664,
+        "You’re ready to set up your first bot."
+      ],
+      [
+        63.01016666666667,
+        66.53016666666667,
+        "Until you accept, messages wait and no job goes out."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the client",
+    "start": 67.16666666666667,
+    "out": 72.54166666666667,
+    "cues": [
+      [
+        67.60416666666667,
+        70.80416666666666,
+        "In Settings, check the client name and acknowledgement date."
+      ]
+    ]
+  }
+]
