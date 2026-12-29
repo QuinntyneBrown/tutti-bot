@@ -1,0 +1,131 @@
+[
+  {
+    "chapter": "Opening",
+    "start": 0.0,
+    "out": 5.541666666666667,
+    "cues": [
+      [
+        0.8,
+        3.36,
+        "You asked Scout for a price, then left the chat."
+      ],
+      [
+        3.55,
+        4.894,
+        "Where did the answer go?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Notice",
+    "start": 5.541666666666667,
+    "out": 13.166666666666666,
+    "cues": [
+      [
+        6.079166666666667,
+        8.831166666666666,
+        "On the Bots page, look for Job succeeded."
+      ],
+      [
+        9.021166666666666,
+        10.8985,
+        "Check that the notice names Scout."
+      ],
+      [
+        11.0885,
+        12.389833333333334,
+        "Choose Open chat."
+      ]
+    ]
+  },
+  {
+    "chapter": "Answer",
+    "start": 13.166666666666666,
+    "out": 20.041666666666668,
+    "cues": [
+      [
+        13.704166666666667,
+        16.328166666666668,
+        "There’s our original request to find a price."
+      ],
+      [
+        16.518166666666666,
+        19.39816666666667,
+        "Scout puts today’s price at ninety-nine euros."
+      ]
+    ]
+  },
+  {
+    "chapter": "Inside the host",
+    "start": 20.041666666666668,
+    "out": 33.083333333333336,
+    "cues": [
+      [
+        20.579166666666666,
+        23.117833333333333,
+        "Tutti reports that the research job has finished."
+      ],
+      [
+        23.307833333333335,
+        27.105166666666666,
+        "The host matches the job to a saved request by its ID."
+      ],
+      [
+        27.295166666666667,
+        30.345833333333335,
+        "That tells the host which bot the research belongs to."
+      ],
+      [
+        30.535833333333333,
+        32.4345,
+        "Scout’s reply goes into your chat."
+      ]
+    ]
+  },
+  {
+    "chapter": "Source",
+    "start": 33.083333333333336,
+    "out": 39.458333333333336,
+    "cues": [
+      [
+        33.62083333333333,
+        36.43683333333333,
+        "The dispatcher hands the request to its handler."
+      ],
+      [
+        36.62683333333333,
+        38.82416666666666,
+        "Then it records when the handler finished."
+      ]
+    ]
+  },
+  {
+    "chapter": "Recover",
+    "start": 39.458333333333336,
+    "out": 48.25,
+    "cues": [
+      [
+        39.99583333333333,
+        43.77183333333333,
+        "If the host was down, it checks unfinished jobs on restart."
+      ],
+      [
+        43.96183333333333,
+        47.5885,
+        "If the notice is gone, open Bots and choose Chat with Scout."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check",
+    "start": 48.25,
+    "out": 52.708333333333336,
+    "cues": [
+      [
+        48.7875,
+        50.9635,
+        "Match the price to the question you asked."
+      ]
+    ]
+  }
+]
