@@ -13,7 +13,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 05 | Install on macOS | [Watch](05-install-on-macos/05-install-on-macos.mp4) | [Outline](05-install-on-macos/README.md) |
 | 06 | Install on Windows | [Watch](06-install-on-windows/06-install-on-windows.mp4) | [Outline](06-install-on-windows/README.md) |
 | 07 | Sign in to Tutti Bot | [Watch](07-sign-in-to-tutti-bot/07-sign-in-to-tutti-bot.mp4) | [Outline](07-sign-in-to-tutti-bot/README.md) |
-| 08 | Connect to Tutti | — | — |
+| 08 | Connect to Tutti | [Watch](08-connect-to-tutti/08-connect-to-tutti.mp4) | [Outline](08-connect-to-tutti/README.md) |
 | 09 | Set up restricted agent profiles | — | — |
 | 10 | Create or rename a bot | — | — |
 | 11 | Give a bot direction | — | — |
