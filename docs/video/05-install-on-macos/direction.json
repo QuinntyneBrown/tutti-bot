@@ -1,0 +1,617 @@
+{
+  "id": "05",
+  "title": "Install on macOS",
+  "slug": "05-install-on-macos",
+  "disposition": "produce",
+  "rationale": "Missing on both audit and fetched main. Neither index link nor an episode folder exists. The installer is a shell script. Use the real Health navigation for verification without implying a Mac installation was performed.",
+  "approved": true,
+  "scriptMd": "# Install on macOS\n\n## Opening\nTired of starting Tutti Bot by hand on your Mac?\nYou can have it start when you sign in.\n\n## Preview\nYou’ll need Tutti and Node version twenty-two or later.\nOpen Terminal in the unpacked release folder.\nRun the installer with the dry run option first.\n\n## Preflight\nCheck the files, settings and launch agent in the preview.\nA dry run leaves your Mac unchanged.\nIf a prerequisite is missing, install it and preview again.\n\n## Source\nThe script gives the launch agent a name.\nIt keeps your data separate from the program.\nThat’s why an upgrade can keep your settings.\n\n## Install\nOnce the preview looks right, run the script without the flag.\nYou can do this from your own account.\n\n## Inside the host\nThe installer starts the host for you.\nAt each sign-in, the launch agent starts it again.\nThe host starts its helper process.\n\n## Open\nUse the open command printed by the installer.\nIt opens the web app in your browser.\n\n## Inspect\nIn the app, find Health in the sidebar.\nClick Health.\n\n## Services\nUnder Services, look for Database and Tutti engine.\nRead the status beside each one.\n\n## Check\nAfter your next sign-in, open Health and check again.\n",
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Install on|macOS",
+      "captions": false
+    },
+    {
+      "kind": "terminal",
+      "title": "In the unpacked Mac release",
+      "lines": [
+        "installer/install.sh --dry-run"
+      ]
+    },
+    {
+      "kind": "exchange",
+      "title": "Read the preview",
+      "lines": [
+        "Files · settings · agent",
+        "Nothing was changed.",
+        "Missing dependency → retry preview"
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "installer/macos/install.sh",
+      "lines": [
+        "label=to.tuttibot.host",
+        "install_dir=\"$HOME/Applications/TuttiBot\"",
+        "data_dir=\"$HOME/Library/Application Support/TuttiBot\""
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "Install for your account",
+      "lines": [
+        "installer/install.sh"
+      ]
+    },
+    {
+      "kind": "flow",
+      "title": "At sign-in",
+      "nodes": [
+        [
+          "macOS",
+          "User session"
+        ],
+        [
+          "LaunchAgent",
+          "Start host"
+        ],
+        [
+          "Host",
+          "Start sidecar"
+        ]
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "Open the web app",
+      "lines": [
+        "\"$HOME/Applications/TuttiBot/TuttiBot.Host\" open"
+      ]
+    },
+    {
+      "kind": "screen",
+      "title": "Check the running app",
+      "image": "mac-bots.png",
+      "focus": [
+        0.072,
+        0.73,
+        1.55
+      ],
+      "note": "Bots|Health",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Check both dependencies",
+      "image": "mac-services.png",
+      "focus": [
+        0.41,
+        0.36,
+        1.55
+      ],
+      "note": "Services|Database|Tutti engine",
+      "click": false
+    },
+    {
+      "kind": "end",
+      "title": "Check after sign-in"
+    }
+  ],
+  "capturePlan": {
+    "test": "tests/e2e/journeys/health.spec.ts",
+    "setup": "health screen shows dependencies, profiles, limits, reply timings and fits every viewport width. Start on the signed-in Bots fixture from tutti-bot-fixture.ts. This is the post-install app check only. All shell commands are display-only. Never install, start a service, or capture authentication.",
+    "method": "Use a capture-only copy of this journey with tools/video/capture.config.mjs, TuttiBot.TestHost, synthetic fixtures and the repository double. Take viewport PNGs at the specified assertions, 1920 by 1080 CSS at scale 1.5 before any width sweep. No chrome, links for sign-in, tokens or real accounts. Measure focus against actual PNGs, centering clicks on controls and placing result rings beside text. Inspect both crop endpoints.",
+    "screens": [
+      {
+        "shot": 8,
+        "image": "mac-bots.png",
+        "target": "page.getByRole(\"link\", { name: \"Health\" })",
+        "state": "Capture the synthetic signed-in Bots page with the main navigation visible immediately before the first Health click.",
+        "click": true
+      },
+      {
+        "shot": 9,
+        "image": "mac-services.png",
+        "target": "Services region, Tutti engine row",
+        "state": "After Health click, wait for Services, Database, Tutti engine and Checked text. Capture these rows before resizing. Do not infer Mac service status from the fixture.",
+        "click": false
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 4,
+        "path": "installer/macos/install.sh",
+        "startLine": 12,
+        "endLine": 14,
+        "context": "Per-user LaunchAgent label, program and data paths. The upgrade replaces program files separately."
+      }
+    ],
+    "references": "docs/setup.md installation, L2-056, architecture section 9, issue 248, scripts/install-macos.test.mjs dry run and missing prerequisite tests, InstallFileTests.cs, shell.spec.ts every area opens from the sidebar"
+  },
+  "segments": [
+    {
+      "id": "05-01-01",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 1,
+      "text": "Tired of starting Tutti Bot by hand on your Mac?",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational question or problem, let the need register. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show Install on|macOS. Bring the orbit up beside the Mac title.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-01-02",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 2,
+      "text": "You can have it start when you sign in.",
+      "emphasis": "when you sign in",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational question or problem, let the need register. Give when you sign in a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on Install on|macOS. Hold the lockup.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-02-01",
+      "chapter": "Preview",
+      "shot": 2,
+      "line": 1,
+      "text": "You’ll need Tutti and Node version twenty-two or later.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show In the unpacked Mac release. Reveal the preview command in Terminal.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "05-02-02",
+      "chapter": "Preview",
+      "shot": 2,
+      "line": 2,
+      "text": "Open Terminal in the unpacked release folder.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on In the unpacked Mac release. Hold on the relative installer path.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-02-03",
+      "chapter": "Preview",
+      "shot": 2,
+      "line": 3,
+      "text": "Run the installer with the dry run option first.",
+      "emphasis": "dry run",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Give dry run a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on In the unpacked Mac release. Keep the flag legible.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-03-01",
+      "chapter": "Preflight",
+      "shot": 3,
+      "line": 1,
+      "text": "Check the files, settings and launch agent in the preview.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 142,
+        "style": "Calm troubleshooting, give each option room. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show Read the preview. Reveal the preview checklist.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "05-03-02",
+      "chapter": "Preflight",
+      "shot": 3,
+      "line": 2,
+      "text": "A dry run leaves your Mac unchanged.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 142,
+        "style": "Calm troubleshooting, give each option room. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on Read the preview. Hold the unchanged status.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-03-03",
+      "chapter": "Preflight",
+      "shot": 3,
+      "line": 3,
+      "text": "If a prerequisite is missing, install it and preview again.",
+      "emphasis": "preview again",
+      "pacing": {
+        "wpm": 142,
+        "style": "Calm troubleshooting, give each option room. Give preview again a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on Read the preview. Hold on the missing dependency branch.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-04-01",
+      "chapter": "Source",
+      "shot": 4,
+      "line": 1,
+      "text": "The script gives the launch agent a name.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show installer/macos/install.sh. Keep source range 12–14 in the native row reveal. Start on the label assignment.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "05-04-02",
+      "chapter": "Source",
+      "shot": 4,
+      "line": 2,
+      "text": "It keeps your data separate from the program.",
+      "emphasis": "separate",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Give separate a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on installer/macos/install.sh. Keep source range 12–14 in the native row reveal. Hold both directory assignments together.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-04-03",
+      "chapter": "Source",
+      "shot": 4,
+      "line": 3,
+      "text": "That’s why an upgrade can keep your settings.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on installer/macos/install.sh. Keep source range 12–14 in the native row reveal. Keep data_dir legible.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-05-01",
+      "chapter": "Install",
+      "shot": 5,
+      "line": 1,
+      "text": "Once the preview looks right, run the script without the flag.",
+      "emphasis": "without the flag",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Give without the flag a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show Install for your account. Bring in the single install command.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "05-05-02",
+      "chapter": "Install",
+      "shot": 5,
+      "line": 2,
+      "text": "You can do this from your own account.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on Install for your account. Keep the command visible.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-06-01",
+      "chapter": "Inside the host",
+      "shot": 6,
+      "line": 1,
+      "text": "The installer starts the host for you.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Connect each step in a steady explanatory voice. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show At sign-in. Establish the user session.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "05-06-02",
+      "chapter": "Inside the host",
+      "shot": 6,
+      "line": 2,
+      "text": "At each sign-in, the launch agent starts it again.",
+      "emphasis": "each sign-in",
+      "pacing": {
+        "wpm": 148,
+        "style": "Connect each step in a steady explanatory voice. Give each sign-in a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on At sign-in. Follow the pulse to LaunchAgent.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-06-03",
+      "chapter": "Inside the host",
+      "shot": 6,
+      "line": 3,
+      "text": "The host starts its helper process.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Connect each step in a steady explanatory voice. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on At sign-in. Finish on the sidecar role.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-07-01",
+      "chapter": "Open",
+      "shot": 7,
+      "line": 1,
+      "text": "Use the open command printed by the installer.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show Open the web app. Reveal the default installed path.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "05-07-02",
+      "chapter": "Open",
+      "shot": 7,
+      "line": 2,
+      "text": "It opens the web app in your browser.",
+      "emphasis": "web app",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Give web app a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on Open the web app. Keep the final open argument visible.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-08-01",
+      "chapter": "Inspect",
+      "shot": 8,
+      "line": 1,
+      "text": "In the app, find Health in the sidebar.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show mac-bots.png. Keep the sidebar visible.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "05-08-02",
+      "chapter": "Inspect",
+      "shot": 8,
+      "line": 2,
+      "text": "Click Health.",
+      "emphasis": "Health",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Give Health a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 450
+      },
+      "visualCue": "At +0 ms from line onset, stay on mac-bots.png. Center the main navigation link. Use the native pointer arrival and click ring after 88% of this shot. Change state only at the next wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-09-01",
+      "chapter": "Services",
+      "shot": 9,
+      "line": 1,
+      "text": "Under Services, look for Database and Tutti engine.",
+      "emphasis": "Services",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Give Services a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show mac-services.png. Frame both dependency rows.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "05-09-02",
+      "chapter": "Services",
+      "shot": 9,
+      "line": 2,
+      "text": "Read the status beside each one.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on mac-services.png. Keep the status and check time visible.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "05-10-01",
+      "chapter": "Check",
+      "shot": 10,
+      "line": 1,
+      "text": "After your next sign-in, open Health and check again.",
+      "emphasis": "Health",
+      "pacing": {
+        "wpm": 137,
+        "style": "Warm falling cadence on the final check. Give Health a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, show Check after sign-in. Hold the closing ring on the check through the built-in fade.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    }
+  ]
+}

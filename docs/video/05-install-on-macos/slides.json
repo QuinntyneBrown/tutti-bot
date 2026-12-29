@@ -1,0 +1,92 @@
+[
+  {
+    "kind": "title",
+    "title": "Install on|macOS",
+    "captions": false
+  },
+  {
+    "kind": "terminal",
+    "title": "In the unpacked Mac release",
+    "lines": [
+      "installer/install.sh --dry-run"
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Read the preview",
+    "lines": [
+      "Files · settings · agent",
+      "Nothing was changed.",
+      "Missing dependency → retry preview"
+    ]
+  },
+  {
+    "kind": "terminal",
+    "title": "installer/macos/install.sh",
+    "lines": [
+      "label=to.tuttibot.host",
+      "install_dir=\"$HOME/Applications/TuttiBot\"",
+      "data_dir=\"$HOME/Library/Application Support/TuttiBot\""
+    ]
+  },
+  {
+    "kind": "terminal",
+    "title": "Install for your account",
+    "lines": [
+      "installer/install.sh"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "At sign-in",
+    "nodes": [
+      [
+        "macOS",
+        "User session"
+      ],
+      [
+        "LaunchAgent",
+        "Start host"
+      ],
+      [
+        "Host",
+        "Start sidecar"
+      ]
+    ]
+  },
+  {
+    "kind": "terminal",
+    "title": "Open the web app",
+    "lines": [
+      "\"$HOME/Applications/TuttiBot/TuttiBot.Host\" open"
+    ]
+  },
+  {
+    "kind": "screen",
+    "title": "Check the running app",
+    "image": "mac-bots.png",
+    "focus": [
+      0.03,
+      0.63,
+      1.55
+    ],
+    "note": "Bots|Health",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Check both dependencies",
+    "image": "mac-services.png",
+    "focus": [
+      0.23,
+      0.29,
+      1.55
+    ],
+    "note": "Services|Database|Tutti engine",
+    "click": false
+  },
+  {
+    "kind": "end",
+    "title": "Check after sign-in"
+  }
+]
