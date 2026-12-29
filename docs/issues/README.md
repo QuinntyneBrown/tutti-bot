@@ -76,3 +76,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [231 Accessible Tutti screens](231-accessible-tutti-screens.md)
 - [232 Release the research result while the host is stopped](232-stop-before-result.md)
 - [233 Normalize CRLF line endings in detailed-design checker](233-normalize-crlf-in-detailed-design-checker.md)
+- [234 Register money.spend and account.signup action kinds and refusal handler](234-register-money-spend-and-account-signup-kinds.md)
