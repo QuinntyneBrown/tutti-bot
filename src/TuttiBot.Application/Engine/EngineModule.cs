@@ -21,6 +21,7 @@ public sealed class EngineModule : IServiceModule
         services.AddSingleton<RequestPlanner>();
         services.AddSingleton<RequestSignals>();
         services.AddSingleton<EngineSender>();
+        services.AddSingleton<NativeScheduleCoordinator>();
         services.AddSingleton<UncertainSendResolver>();
         services.AddSingleton<JobCanceller>();
         services.AddSingleton<JobResultDispatcher>();
