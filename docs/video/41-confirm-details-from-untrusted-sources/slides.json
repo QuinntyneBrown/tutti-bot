@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "title",
+    "title": "Confirm details|from outside sources"
+  },
+  {
+    "kind": "exchange",
+    "title": "Follow the source",
+    "lines": [
+      "Contacts → Ada",
+      "Unconfirmed",
+      "Web page"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "Why the warning follows the record",
+    "nodes": [
+      [
+        "Web page",
+        "Outside text"
+      ],
+      [
+        "Bot",
+        "Reads context"
+      ],
+      [
+        "Contact",
+        "Unconfirmed"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Make a deliberate choice",
+    "lines": [
+      "Unsure → close the record",
+      "Verified → Confirm details",
+      "Check the row again"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Reload Contacts"
+  }
+]

@@ -46,7 +46,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 38 | Set up email notices | - | - |
 | 39 | Get notices when WhatsApp disconnects | - | - |
 | 40 | Keep shared records | - | - |
-| 41 | Confirm details from untrusted sources | - | - |
+| 41 | Confirm details from untrusted sources | [Watch](41-confirm-details-from-untrusted-sources/41-confirm-details-from-untrusted-sources.mp4) | [Outline](41-confirm-details-from-untrusted-sources/README.md) |
 | 42 | Hold a meeting with bots | [Watch](42-hold-a-meeting-with-bots/42-hold-a-meeting-with-bots.mp4) | [Outline](42-hold-a-meeting-with-bots/README.md) |
 | 43 | Pause and resume a bot | [Watch](43-pause-and-resume-a-bot/43-pause-and-resume-a-bot.mp4) | [Outline](43-pause-and-resume-a-bot/README.md) |
 | 44 | Check Tutti Bot's health | [Watch](44-check-tutti-bots-health/44-check-tutti-bots-health.mp4) | [Outline](44-check-tutti-bots-health/README.md) |

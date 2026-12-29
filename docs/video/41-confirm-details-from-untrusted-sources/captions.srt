@@ -1,0 +1,55 @@
+1
+00:00:00,700 --> 00:00:04,043
+You recognize Ada's name. Can you trust her new details?
+
+2
+00:00:04,938 --> 00:00:08,067
+In Contacts, find Ada and look for Unconfirmed.
+
+3
+00:00:08,217 --> 00:00:10,856
+Open her record. The source says Web page.
+
+4
+00:00:11,006 --> 00:00:13,815
+Compare the details with a source you already trust.
+
+5
+00:00:14,729 --> 00:00:17,901
+A bot can read outside text while working on a request.
+
+6
+00:00:18,051 --> 00:00:21,522
+The host marks that step as having seen untrusted content.
+
+7
+00:00:21,672 --> 00:00:24,908
+A contact written during that step inherits the warning.
+
+8
+00:00:25,058 --> 00:00:28,123
+Opening the record to read it leaves the warning in place.
+
+9
+00:00:29,021 --> 00:00:31,745
+If the address looks unfamiliar, close the record.
+
+10
+00:00:31,895 --> 00:00:34,598
+Once you have checked it, choose Confirm details.
+
+11
+00:00:34,748 --> 00:00:38,304
+The host uses the record identifier and its write time.
+
+12
+00:00:38,454 --> 00:00:41,882
+If the details changed, review the latest version first.
+
+13
+00:00:42,771 --> 00:00:45,175
+Reload the page and find Ada again.
+
+14
+00:00:45,325 --> 00:00:48,646
+Check that the contact remains and Unconfirmed is gone.
