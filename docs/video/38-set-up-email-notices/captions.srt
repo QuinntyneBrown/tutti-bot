@@ -1,0 +1,59 @@
+1
+00:00:00,700 --> 00:00:02,763
+How can you check where a notice will land?
+
+2
+00:00:04,438 --> 00:00:06,586
+Open Channels and find Email.
+
+3
+00:00:06,736 --> 00:00:10,121
+Use your mail provider's server, user name and password.
+
+4
+00:00:10,271 --> 00:00:13,848
+Send notices to is the address that receives the updates.
+
+5
+00:00:13,998 --> 00:00:16,296
+Check it carefully before choosing Email.
+
+6
+00:00:17,188 --> 00:00:18,845
+Choose Save email settings.
+
+7
+00:00:18,995 --> 00:00:22,082
+If the address is invalid, correct it and save again.
+
+8
+00:00:22,232 --> 00:00:24,038
+Look for Email settings saved.
+
+9
+00:00:24,188 --> 00:00:27,168
+The password field clears after a successful save.
+
+10
+00:00:28,062 --> 00:00:31,256
+Send test email makes a separate request to the host.
+
+11
+00:00:31,406 --> 00:00:34,044
+Here we illustrate it with a fake mail server.
+
+12
+00:00:34,194 --> 00:00:36,748
+If the server certificate fails validation,
+
+13
+00:00:36,898 --> 00:00:40,048
+check the server name with your provider before retrying.
+
+14
+00:00:40,938 --> 00:00:43,320
+A saved account is only the first check.
+
+15
+00:00:43,470 --> 00:00:46,493
+Verify that the test reached the intended inbox.

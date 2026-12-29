@@ -43,7 +43,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 35 | Set up WhatsApp | - | - |
 | 36 | Chat on WhatsApp | - | - |
 | 37 | Decide a request on WhatsApp | - | - |
-| 38 | Set up email notices | - | - |
+| 38 | Set up email notices | [Watch](38-set-up-email-notices/38-set-up-email-notices.mp4) | [Outline](38-set-up-email-notices/README.md) |
 | 39 | Get notices when WhatsApp disconnects | [Watch](39-get-notices-when-whatsapp-disconnects/39-get-notices-when-whatsapp-disconnects.mp4) | [Outline](39-get-notices-when-whatsapp-disconnects/README.md) |
 | 40 | Keep shared records | [Watch](40-keep-shared-records/40-keep-shared-records.mp4) | [Outline](40-keep-shared-records/README.md) |
 | 41 | Confirm details from untrusted sources | [Watch](41-confirm-details-from-untrusted-sources/41-confirm-details-from-untrusted-sources.mp4) | [Outline](41-confirm-details-from-untrusted-sources/README.md) |

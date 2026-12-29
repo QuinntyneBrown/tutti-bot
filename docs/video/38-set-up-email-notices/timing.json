@@ -1,0 +1,112 @@
+[
+  {
+    "chapter": "Set up email notices",
+    "start": 0.0,
+    "out": 4.0,
+    "cues": [
+      [
+        0.7,
+        2.7626666666666666,
+        "How can you check where a notice will land?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Choose the destination",
+    "start": 4.0,
+    "out": 16.75,
+    "cues": [
+      [
+        4.4375,
+        6.5855,
+        "Open Channels and find Email."
+      ],
+      [
+        6.7355,
+        10.120833333333334,
+        "Use your mail provider's server, user name and password."
+      ],
+      [
+        10.270833333333334,
+        13.848166666666666,
+        "Send notices to is the address that receives the updates."
+      ],
+      [
+        13.998166666666666,
+        16.2955,
+        "Check it carefully before choosing Email."
+      ]
+    ]
+  },
+  {
+    "chapter": "Save the settings",
+    "start": 16.75,
+    "out": 27.625,
+    "cues": [
+      [
+        17.1875,
+        18.844833333333334,
+        "Choose Save email settings."
+      ],
+      [
+        18.994833333333332,
+        22.0815,
+        "If the address is invalid, correct it and save again."
+      ],
+      [
+        22.2315,
+        24.038166666666665,
+        "Look for Email settings saved."
+      ],
+      [
+        24.188166666666667,
+        27.168166666666668,
+        "The password field clears after a successful save."
+      ]
+    ]
+  },
+  {
+    "chapter": "Test the saved account",
+    "start": 27.625,
+    "out": 40.5,
+    "cues": [
+      [
+        28.0625,
+        31.25583333333333,
+        "Send test email makes a separate request to the host."
+      ],
+      [
+        31.405833333333334,
+        34.0445,
+        "Here we illustrate it with a fake mail server."
+      ],
+      [
+        34.1945,
+        36.74783333333333,
+        "If the server certificate fails validation,"
+      ],
+      [
+        36.89783333333333,
+        40.0485,
+        "check the server name with your provider before retrying."
+      ]
+    ]
+  },
+  {
+    "chapter": "Confirm receipt",
+    "start": 40.5,
+    "out": 48.083333333333336,
+    "cues": [
+      [
+        40.9375,
+        43.320166666666665,
+        "A saved account is only the first check."
+      ],
+      [
+        43.470166666666664,
+        46.49283333333333,
+        "Verify that the test reached the intended inbox."
+      ]
+    ]
+  }
+]
