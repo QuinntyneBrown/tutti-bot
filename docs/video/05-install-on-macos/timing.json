@@ -1,0 +1,187 @@
+[
+  {
+    "chapter": "Opening",
+    "start": 0.0,
+    "out": 6.083333333333333,
+    "cues": [
+      [
+        0.8,
+        3.445333333333333,
+        "Tired of starting Tutti Bot by hand on your Mac?"
+      ],
+      [
+        3.6353333333333335,
+        5.427333333333333,
+        "You can have it start when you sign in."
+      ]
+    ]
+  },
+  {
+    "chapter": "Preview",
+    "start": 6.083333333333333,
+    "out": 16.791666666666668,
+    "cues": [
+      [
+        6.620833333333334,
+        9.7995,
+        "You’ll need Tutti and Node version twenty-two or later."
+      ],
+      [
+        9.9895,
+        12.9335,
+        "Open Terminal in the unpacked release folder."
+      ],
+      [
+        13.1235,
+        16.152833333333334,
+        "Run the installer with the dry run option first."
+      ]
+    ]
+  },
+  {
+    "chapter": "Preflight",
+    "start": 16.791666666666668,
+    "out": 27.25,
+    "cues": [
+      [
+        17.329166666666666,
+        20.6145,
+        "Check the files, settings and launch agent in the preview."
+      ],
+      [
+        20.8045,
+        22.9805,
+        "A dry run leaves your Mac unchanged."
+      ],
+      [
+        23.1705,
+        26.605166666666666,
+        "If a prerequisite is missing, install it and preview again."
+      ]
+    ]
+  },
+  {
+    "chapter": "Source",
+    "start": 27.25,
+    "out": 35.75,
+    "cues": [
+      [
+        27.7875,
+        30.1555,
+        "The script gives the launch agent a name."
+      ],
+      [
+        30.3455,
+        32.670833333333334,
+        "It keeps your data separate from the program."
+      ],
+      [
+        32.86083333333333,
+        35.100833333333334,
+        "That’s why an upgrade can keep your settings."
+      ]
+    ]
+  },
+  {
+    "chapter": "Install",
+    "start": 35.75,
+    "out": 42.375,
+    "cues": [
+      [
+        36.2875,
+        39.6155,
+        "Once the preview looks right, run the script without the flag."
+      ],
+      [
+        39.8055,
+        41.7255,
+        "You can do this from your own account."
+      ]
+    ]
+  },
+  {
+    "chapter": "Inside the host",
+    "start": 42.375,
+    "out": 50.666666666666664,
+    "cues": [
+      [
+        42.9125,
+        44.875166666666665,
+        "The installer starts the host for you."
+      ],
+      [
+        45.06516666666667,
+        47.817166666666665,
+        "At each sign-in, the launch agent starts it again."
+      ],
+      [
+        48.00716666666667,
+        50.033833333333334,
+        "The host starts its helper process."
+      ]
+    ]
+  },
+  {
+    "chapter": "Open",
+    "start": 50.666666666666664,
+    "out": 57.375,
+    "cues": [
+      [
+        51.204166666666666,
+        54.3615,
+        "Use the open command printed by the installer."
+      ],
+      [
+        54.5515,
+        56.74883333333333,
+        "It opens the web app in your browser."
+      ]
+    ]
+  },
+  {
+    "chapter": "Inspect",
+    "start": 57.375,
+    "out": 61.916666666666664,
+    "cues": [
+      [
+        57.9125,
+        60.003166666666665,
+        "In the app, find Health in the sidebar."
+      ],
+      [
+        60.19316666666667,
+        61.13183333333333,
+        "Click Health."
+      ]
+    ]
+  },
+  {
+    "chapter": "Services",
+    "start": 61.916666666666664,
+    "out": 68.375,
+    "cues": [
+      [
+        62.454166666666666,
+        65.6755,
+        "Under Services, look for Database and Tutti engine."
+      ],
+      [
+        65.8655,
+        67.74283333333334,
+        "Read the status beside each one."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check",
+    "start": 68.375,
+    "out": 73.70833333333333,
+    "cues": [
+      [
+        68.9125,
+        71.96316666666667,
+        "After your next sign-in, open Health and check again."
+      ]
+    ]
+  }
+]
