@@ -1,0 +1,10 @@
+[
+  {"kind":"title","title":"Give Tutti Bot|its own connection"},
+  {"kind":"terminal","title":"Create the client token","lines":["Clients & network > Clients","New client: Tutti Bot","Create token · shown once"]},
+  {"kind":"screen","title":"Connect and confirm","image":"connected-screen.png","focus":[0.66,0.24,1.55],"note":"Connected.|Test client is synthetic"},
+  {"kind":"flow","title":"Check before saving","nodes":[["Setup form","POST /api/settings/engine"],["Local host","IEngineClient"],["Tutti","GET /api/client"]]},
+  {"kind":"flow","title":"Accepted token opens work","nodes":[["OS credential store","Keep token"],["Local settings","Address + client name"],["Engine gate","Open + healthy"],["Sender + event feed","Resume + health"]]},
+  {"kind":"exchange","title":"A 401 stays recoverable","lines":["Client token field shows Tutti rejected this token","Correct the token and select Connect again","No failed token is stored"]},
+  {"kind":"exchange","title":"When Tutti is stopped","lines":["Tutti didn’t answer · nothing changed","Start Tutti, keep the entered address","Select Connect to check again"]},
+  {"kind":"end","title":"Check the client name and store"}
+]
