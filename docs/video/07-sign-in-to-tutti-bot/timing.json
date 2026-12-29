@@ -1,0 +1,223 @@
+[
+  {
+    "chapter": "The task",
+    "start": 0.0,
+    "out": 6.958333333333333,
+    "cues": [
+      [
+        0.7,
+        3.552,
+        "You came back to Tutti Bot and need your work again."
+      ],
+      [
+        3.702,
+        6.468666666666667,
+        "Sign in locally, then continue where you stopped."
+      ]
+    ]
+  },
+  {
+    "chapter": "Open your workspace",
+    "start": 6.958333333333333,
+    "out": 15.791666666666666,
+    "cues": [
+      [
+        7.395833333333333,
+        9.757166666666667,
+        "You want to return to Settings after a pause."
+      ],
+      [
+        9.907166666666667,
+        12.2685,
+        "In the main navigation, select Settings."
+      ],
+      [
+        12.4185,
+        15.3345,
+        "The page title confirms the screen you meant to reach."
+      ]
+    ]
+  },
+  {
+    "chapter": "Follow the recovery",
+    "start": 15.791666666666666,
+    "out": 30.375,
+    "cues": [
+      [
+        16.229166666666668,
+        21.171833333333332,
+        "A local API request gets a 401 after your session expires."
+      ],
+      [
+        21.321833333333334,
+        24.365833333333335,
+        "The app clears its old token and sends you to sign in."
+      ],
+      [
+        24.515833333333333,
+        27.495833333333334,
+        "It saves the safe local route in this browser tab."
+      ],
+      [
+        27.645833333333332,
+        29.921833333333332,
+        "The sign-in page says You were signed out."
+      ]
+    ]
+  },
+  {
+    "chapter": "Ask the host for a link",
+    "start": 30.375,
+    "out": 47.166666666666664,
+    "cues": [
+      [
+        30.8125,
+        33.9845,
+        "Run tutti-bot open in a terminal on this computer."
+      ],
+      [
+        34.1345,
+        37.3065,
+        "The command asks the running host through a same-user pipe."
+      ],
+      [
+        37.4565,
+        41.225833333333334,
+        "The host makes a random link that works once for 60 seconds."
+      ],
+      [
+        41.37583333333333,
+        44.12116666666667,
+        "Only a hash of that link code is kept in memory."
+      ],
+      [
+        44.271166666666666,
+        46.67516666666667,
+        "The command opens the link in your browser."
+      ]
+    ]
+  },
+  {
+    "chapter": "Start a new session",
+    "start": 47.166666666666664,
+    "out": 67.45833333333333,
+    "cues": [
+      [
+        47.604166666666664,
+        51.28816666666667,
+        "The host checks the code and removes it so it cannot be reused."
+      ],
+      [
+        51.43816666666667,
+        54.972833333333334,
+        "It stores session and token hashes in the local database."
+      ],
+      [
+        55.12283333333333,
+        59.40416666666667,
+        "The browser receives an HttpOnly, same-site session cookie."
+      ],
+      [
+        59.55416666666667,
+        63.152833333333334,
+        "The host redirects with a token in the URL fragment."
+      ],
+      [
+        63.30283333333333,
+        66.98683333333334,
+        "The app saves that token, then removes it from browser history."
+      ]
+    ]
+  },
+  {
+    "chapter": "Return to Settings",
+    "start": 67.45833333333333,
+    "out": 84.5,
+    "cues": [
+      [
+        67.89583333333333,
+        71.64383333333333,
+        "The API guard checks the cookie and the token header together."
+      ],
+      [
+        71.79383333333334,
+        75.41383333333333,
+        "Angular adds the token header to each API request."
+      ],
+      [
+        75.56383333333333,
+        78.30916666666667,
+        "The app takes the saved route from session storage."
+      ],
+      [
+        78.45916666666666,
+        80.9485,
+        "It replaces the sign-in address with Settings."
+      ],
+      [
+        81.0985,
+        84.03583333333333,
+        "The Settings heading is back, and its data can load."
+      ]
+    ]
+  },
+  {
+    "chapter": "Recover a stale link",
+    "start": 84.5,
+    "out": 102.66666666666667,
+    "cues": [
+      [
+        84.9375,
+        88.1735,
+        "A link that is more than 60 seconds old is rejected."
+      ],
+      [
+        88.3235,
+        91.79416666666667,
+        "A second use is rejected too; neither creates a session."
+      ],
+      [
+        91.94416666666666,
+        95.82016666666667,
+        "The page says That link has expired or That link has been used."
+      ],
+      [
+        95.97016666666667,
+        98.43816666666666,
+        "Run tutti-bot open again for a fresh link."
+      ],
+      [
+        98.58816666666667,
+        102.20816666666667,
+        "If the host is not running, the page explains how to retry."
+      ]
+    ]
+  },
+  {
+    "chapter": "Keep the boundary clear",
+    "start": 102.66666666666667,
+    "out": 119.25,
+    "cues": [
+      [
+        103.10416666666667,
+        107.04416666666667,
+        "The UI and API listen on this computer's loopback address."
+      ],
+      [
+        107.19416666666666,
+        110.40883333333333,
+        "Every API route needs both parts of the session."
+      ],
+      [
+        110.55883333333334,
+        114.2855,
+        "Unsafe return addresses are ignored and fall back to Bots."
+      ],
+      [
+        114.4355,
+        117.69283333333334,
+        "After 12 hours idle, sign in again to continue."
+      ]
+    ]
+  }
+]

@@ -1,0 +1,131 @@
+1
+00:00:00,700 --> 00:00:03,552
+You came back to Tutti Bot and need your work again.
+
+2
+00:00:03,702 --> 00:00:06,469
+Sign in locally, then continue where you stopped.
+
+3
+00:00:07,396 --> 00:00:09,757
+You want to return to Settings after a pause.
+
+4
+00:00:09,907 --> 00:00:12,268
+In the main navigation, select Settings.
+
+5
+00:00:12,418 --> 00:00:15,334
+The page title confirms the screen you meant to reach.
+
+6
+00:00:16,229 --> 00:00:21,172
+A local API request gets a 401 after your session expires.
+
+7
+00:00:21,322 --> 00:00:24,366
+The app clears its old token and sends you to sign in.
+
+8
+00:00:24,516 --> 00:00:27,496
+It saves the safe local route in this browser tab.
+
+9
+00:00:27,646 --> 00:00:29,922
+The sign-in page says You were signed out.
+
+10
+00:00:30,812 --> 00:00:33,984
+Run tutti-bot open in a terminal on this computer.
+
+11
+00:00:34,134 --> 00:00:37,306
+The command asks the running host through a same-user pipe.
+
+12
+00:00:37,456 --> 00:00:41,226
+The host makes a random link that works once for 60 seconds.
+
+13
+00:00:41,376 --> 00:00:44,121
+Only a hash of that link code is kept in memory.
+
+14
+00:00:44,271 --> 00:00:46,675
+The command opens the link in your browser.
+
+15
+00:00:47,604 --> 00:00:51,288
+The host checks the code and removes it so it cannot be reused.
+
+16
+00:00:51,438 --> 00:00:54,973
+It stores session and token hashes in the local database.
+
+17
+00:00:55,123 --> 00:00:59,404
+The browser receives an HttpOnly, same-site session cookie.
+
+18
+00:00:59,554 --> 00:01:03,153
+The host redirects with a token in the URL fragment.
+
+19
+00:01:03,303 --> 00:01:06,987
+The app saves that token, then removes it from browser history.
+
+20
+00:01:07,896 --> 00:01:11,644
+The API guard checks the cookie and the token header together.
+
+21
+00:01:11,794 --> 00:01:15,414
+Angular adds the token header to each API request.
+
+22
+00:01:15,564 --> 00:01:18,309
+The app takes the saved route from session storage.
+
+23
+00:01:18,459 --> 00:01:20,948
+It replaces the sign-in address with Settings.
+
+24
+00:01:21,098 --> 00:01:24,036
+The Settings heading is back, and its data can load.
+
+25
+00:01:24,938 --> 00:01:28,174
+A link that is more than 60 seconds old is rejected.
+
+26
+00:01:28,324 --> 00:01:31,794
+A second use is rejected too; neither creates a session.
+
+27
+00:01:31,944 --> 00:01:35,820
+The page says That link has expired or That link has been used.
+
+28
+00:01:35,970 --> 00:01:38,438
+Run tutti-bot open again for a fresh link.
+
+29
+00:01:38,588 --> 00:01:42,208
+If the host is not running, the page explains how to retry.
+
+30
+00:01:43,104 --> 00:01:47,044
+The UI and API listen on this computer's loopback address.
+
+31
+00:01:47,194 --> 00:01:50,409
+Every API route needs both parts of the session.
+
+32
+00:01:50,559 --> 00:01:54,286
+Unsafe return addresses are ignored and fall back to Bots.
+
+33
+00:01:54,436 --> 00:01:57,693
+After 12 hours idle, sign in again to continue.
