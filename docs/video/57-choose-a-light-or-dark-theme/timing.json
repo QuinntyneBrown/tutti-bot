@@ -1,0 +1,82 @@
+[
+  {
+    "chapter": "An unexpected change",
+    "start": 0.0,
+    "out": 5.625,
+    "cues": [
+      [
+        0.7,
+        3.2746666666666666,
+        "Your computer switches to dark mode at sunset."
+      ],
+      [
+        3.4246666666666665,
+        5.167333333333334,
+        "Should Tutti Bot change with it?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Follow the system",
+    "start": 5.625,
+    "out": 11.75,
+    "cues": [
+      [
+        6.0625,
+        8.551833333333333,
+        "Choose the system theme to follow your device."
+      ],
+      [
+        8.701833333333333,
+        11.2765,
+        "Change the device appearance to see the effect."
+      ]
+    ]
+  },
+  {
+    "chapter": "Keep one appearance",
+    "start": 11.75,
+    "out": 17.0,
+    "cues": [
+      [
+        12.1875,
+        14.1435,
+        "Choose Light for a bright background."
+      ],
+      [
+        14.2935,
+        16.526833333333332,
+        "Choose Dark to keep the darker appearance."
+      ]
+    ]
+  },
+  {
+    "chapter": "Test the choice",
+    "start": 17.0,
+    "out": 21.791666666666668,
+    "cues": [
+      [
+        17.4375,
+        19.18016666666667,
+        "Switch the device theme again."
+      ],
+      [
+        19.330166666666667,
+        21.3075,
+        "A fixed choice keeps its own appearance."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the outcome",
+    "start": 21.791666666666668,
+    "out": 26.291666666666668,
+    "cues": [
+      [
+        22.229166666666668,
+        24.739833333333333,
+        "Return to System to follow the device."
+      ]
+    ]
+  }
+]
