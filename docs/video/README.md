@@ -32,8 +32,8 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 24 | Be reminded of follow-ups | - | - |
 | 25 | Act on new files | - | - |
 | 26 | Set research times, folders and limits | - | - |
-| 27 | Follow and cancel jobs | - | - |
-| 28 | Correct a memory | - | - |
+| 27 | Follow and cancel jobs | [Watch](27-follow-and-cancel-jobs/27-follow-and-cancel-jobs.mp4) | [Outline](27-follow-and-cancel-jobs/README.md) |
+| 28 | Correct a memory | [Watch](28-correct-a-memory/28-correct-a-memory.mp4) | [Outline](28-correct-a-memory/README.md) |
 | 29 | Delete a memory | [Watch](29-delete-a-memory/29-delete-a-memory.mp4) | [Outline](29-delete-a-memory/README.md) |
 | 30 | Set what needs approval | [Watch](30-set-what-needs-approval/30-set-what-needs-approval.mp4) | [Outline](30-set-what-needs-approval/README.md) |
 | 31 | Review the action log | [Watch](31-review-the-action-log/31-review-the-action-log.mp4) | [Outline](31-review-the-action-log/README.md) |

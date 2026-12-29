@@ -1,0 +1,102 @@
+[
+  {
+    "chapter": "Follow and cancel jobs",
+    "start": 0.0,
+    "out": 4.708333333333333,
+    "cues": [
+      [
+        0.7,
+        4.256,
+        "Can you stop a running job without losing track of its files?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Find the running job",
+    "start": 4.708333333333333,
+    "out": 15.416666666666666,
+    "cues": [
+      [
+        5.145833333333333,
+        7.827166666666667,
+        "Open Jobs and select the running request."
+      ],
+      [
+        7.977166666666666,
+        11.831833333333334,
+        "Check its title and recent progress before choosing Cancel job."
+      ],
+      [
+        11.981833333333332,
+        14.961833333333333,
+        "Read the warning about anything already written to disk."
+      ]
+    ]
+  },
+  {
+    "chapter": "Choose what happens next",
+    "start": 15.416666666666666,
+    "out": 26.875,
+    "cues": [
+      [
+        15.854166666666666,
+        18.450166666666668,
+        "Choose Keep running if you still need the result."
+      ],
+      [
+        18.600166666666667,
+        21.4735,
+        "To stop the agent, confirm with Cancel job."
+      ],
+      [
+        21.6235,
+        23.664833333333334,
+        "Files already written stay on disk."
+      ],
+      [
+        23.814833333333333,
+        26.3895,
+        "Inspect them separately before starting over."
+      ]
+    ]
+  },
+  {
+    "chapter": "Wait for confirmation",
+    "start": 26.875,
+    "out": 35.958333333333336,
+    "cues": [
+      [
+        27.3125,
+        29.801833333333335,
+        "The app waits for Tutti to confirm the stop."
+      ],
+      [
+        29.951833333333333,
+        32.8465,
+        "A failed cancellation can leave the job running."
+      ],
+      [
+        32.9965,
+        35.50716666666667,
+        "Check its current status before trying again."
+      ]
+    ]
+  },
+  {
+    "chapter": "Verify the final state",
+    "start": 35.958333333333336,
+    "out": 43.208333333333336,
+    "cues": [
+      [
+        36.395833333333336,
+        39.11983333333333,
+        "Wait for Job cancelled and return to the list."
+      ],
+      [
+        39.26983333333333,
+        41.6525,
+        "Check that the same row now says Cancelled."
+      ]
+    ]
+  }
+]
