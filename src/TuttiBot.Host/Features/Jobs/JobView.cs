@@ -8,4 +8,12 @@ namespace TuttiBot.Host.Features.Jobs;
 /// <param name="Retried">It asked for the same again after an answer that could not be used.</param>
 /// <param name="Output">What the agent gave back. It is outside text.</param>
 public sealed record JobView(
-    JobRow Job, Guid? TuttiId, WakeOrigin? Origin, DateTimeOffset? WokenAt, int? TimeLimitSeconds, bool LocalOnly, bool Retried, string? Output);
+    JobRow Job,
+    Guid? TuttiId,
+    WakeOrigin? Origin,
+    DateTimeOffset? WokenAt,
+    int? TimeLimitSeconds,
+    bool LocalOnly,
+    bool Retried,
+    string? Output,
+    bool NeedsDecision = false);

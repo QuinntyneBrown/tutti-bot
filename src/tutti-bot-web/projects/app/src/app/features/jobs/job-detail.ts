@@ -14,4 +14,6 @@ export interface JobDetail {
   readonly retried: boolean;
   /** What the agent gave back. It is outside text. */
   readonly output: string | null;
+  /** True when the send has been Unknown for 7+ days with no matching job ID. */
+  readonly needsDecision: boolean;
 }

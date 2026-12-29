@@ -1,4 +1,12 @@
 // A job ID has no spaces to break at.
-.job-drawer__fact {
-  overflow-wrap: anywhere;
+.job-drawer {
+  &__fact {
+    overflow-wrap: anywhere;
+  }
+
+  &__decision {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: flex-end;
+  }
 }

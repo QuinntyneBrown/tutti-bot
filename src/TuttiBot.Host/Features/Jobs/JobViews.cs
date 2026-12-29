@@ -8,7 +8,7 @@ using TuttiBot.Domain.Engine;
 namespace TuttiBot.Host.Features.Jobs;
 
 /// <summary>Reads one job in full from saved state.</summary>
-public sealed class JobViews(IJobListStore jobs, IEngineRequestStore requests, IActionStore actions, IWakeStore wakes)
+public sealed class JobViews(IJobListStore jobs, IEngineRequestStore requests, IActionStore actions, IWakeStore wakes, TimeProvider clock)
 {
     private static readonly JsonSerializerOptions Readable =
         new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
@@ -24,9 +24,13 @@ public sealed class JobViews(IJobListStore jobs, IEngineRequestStore requests, I
         var wakeUpId = request.WakeUpId ?? (request.ActionId is { } action ? actions.Find(action)?.WakeUpId : null);
         var wake = wakeUpId is { } known ? wakes.Find(known) : null;
         var (limit, local) = Sent(request);
+        var needsDecision = request.State == RequestState.Unknown
+            && request.JobId is null
+            && request.FirstSentAt is { } first
+            && clock.GetUtcNow() - first >= TimeSpan.FromDays(7);
         return new(
             JobRow.Of(job), request.JobId, wake?.Origin, wake?.CreatedAt, limit, local, request is { Attempt: > 1 } or { RetryOf: not null },
-            Output(request.Result));
+            Output(request.Result), needsDecision);
     }
 
     /// <summary>What the job was sent with. A thinking job's body is erased with its answer, and it always has the same.</summary>

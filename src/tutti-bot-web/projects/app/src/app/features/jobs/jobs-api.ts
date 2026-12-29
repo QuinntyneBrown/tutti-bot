@@ -22,4 +22,14 @@ export class JobsApi {
   cancel(id: string) {
     return this.http.post(`/api/work/${encodeURIComponent(id)}/cancel`, null);
   }
+
+  /** Queues a fresh request for an uncertain send after owner confirmation. */
+  resend(id: string) {
+    return this.http.post<{ readonly id: string }>(`/api/work/${encodeURIComponent(id)}/resend`, null);
+  }
+
+  /** Cancels an uncertain send without resending it. */
+  abandon(id: string) {
+    return this.http.post(`/api/work/${encodeURIComponent(id)}/abandon`, null);
+  }
 }

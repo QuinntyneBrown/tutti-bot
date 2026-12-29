@@ -8,6 +8,7 @@ import {
   inject,
   input,
   output,
+  signal,
   viewChild,
 } from '@angular/core';
 import {
@@ -24,6 +25,7 @@ import {
   Skeleton,
   StatusLabel,
   StatusTrack,
+  ToastService,
 } from '@tutti/components';
 import { HostConnection } from '../../../core/events/host-connection';
 import { reloadOnChange } from '../../../shared/reload-on-change';
@@ -65,13 +67,16 @@ export class JobDrawer {
   /** Asks to cancel the job. */
   readonly cancel = output<Job>();
 
+  private readonly jobsApi = inject(JobsApi);
+  private readonly toasts = inject(ToastService);
   protected readonly connection = inject(HostConnection);
+  protected readonly deciding = signal(false);
   private readonly cancelButton = viewChild<unknown, ElementRef<HTMLElement>>('cancelButton', {
     read: ElementRef,
   });
   private readonly list = viewChild<unknown, ElementRef<HTMLElement>>('list', { read: ElementRef });
 
-  protected readonly resource = inject(JobsApi).one(() => this.id());
+  protected readonly resource = this.jobsApi.one(() => this.id());
   protected readonly detail = computed(() =>
     this.resource.hasValue() ? this.resource.value() : undefined,
   );
@@ -111,6 +116,40 @@ export class JobDrawer {
 
   protected ask(job: Job): void {
     if (!this.cancelling()) this.cancel.emit(job);
+  }
+
+  protected resend(): void {
+    const id = this.id();
+    if (!id || this.deciding()) return;
+    this.deciding.set(true);
+    this.jobsApi.resend(id).subscribe({
+      next: () => {
+        this.deciding.set(false);
+        this.toasts.show({ tone: 'success', title: 'Queued a new request', text: 'The old uncertain send was cancelled.' });
+        this.closed.emit();
+      },
+      error: () => {
+        this.deciding.set(false);
+        this.toasts.show({ tone: 'danger', title: 'Couldn’t resend', text: 'Nothing was changed. Try again.' });
+      },
+    });
+  }
+
+  protected abandon(): void {
+    const id = this.id();
+    if (!id || this.deciding()) return;
+    this.deciding.set(true);
+    this.jobsApi.abandon(id).subscribe({
+      next: () => {
+        this.deciding.set(false);
+        this.toasts.show({ title: 'Cancelled without sending', text: 'No new job was queued.' });
+        this.closed.emit();
+      },
+      error: () => {
+        this.deciding.set(false);
+        this.toasts.show({ tone: 'danger', title: 'Couldn’t cancel', text: 'Nothing was changed. Try again.' });
+      },
+    });
   }
 }
 

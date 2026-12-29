@@ -26,7 +26,7 @@
 | Be reminded of follow-ups | A due goal or record date wakes the right bot. | 3 d | 0% |
 | Act on new files | A new file in a watched folder wakes the bot. | 2 d | 0% |
 | Set research times, folders and limits | Choose when a bot looks and how much it may use. | 1 d | 0% |
-| Follow and cancel jobs | Watch job states and cancel an unwanted job. | 2 d | 0% |
+| Follow and cancel jobs | Watch job states and cancel an unwanted job. | 0.5 d | 100% |
 | Correct a memory | View what a bot remembers and fix wrong text. | 0.5 d | 100% |
 | Delete a memory | Erase a memory so the bot never recalls it again. | 0.25 d | 100% |
 | Set what needs approval | Choose run or ask by action and bot; set expiry. | 1 d | 0% |

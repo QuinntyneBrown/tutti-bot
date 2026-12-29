@@ -5,7 +5,27 @@
       <tutti-status-label [status]="detail.job.status" />
     </ng-container>
   }
-  @if (unfinished(); as job) {
+  @if (detail()?.needsDecision) {
+    <div tuttiDrawerFooter class="job-drawer__decision">
+      <button
+        tutti-button
+        variant="ghost"
+        [disabled]="deciding() || !connection.reachable()"
+        (click)="abandon()"
+      >
+        Do not send
+      </button>
+      <button
+        tutti-button
+        variant="primary"
+        [busy]="deciding()"
+        [disabled]="!connection.reachable()"
+        (click)="resend()"
+      >
+        Send again
+      </button>
+    </div>
+  } @else if (unfinished(); as job) {
     <button
       #cancelButton
       tuttiDrawerFooter
@@ -20,6 +40,12 @@
   }
   @if (detail(); as detail) {
     <tutti-status-track [status]="detail.job.status" />
+    @if (detail.needsDecision) {
+      <tutti-inline-message tone="warning" lead="Outcome unknown for over 7 days.">
+        Tutti may already have this job. Choose whether to send it again or cancel it without
+        sending.
+      </tutti-inline-message>
+    }
     @if (failure(); as failure) {
       <tutti-inline-message tone="danger" lead="Failed.">
         {{ failure }}
