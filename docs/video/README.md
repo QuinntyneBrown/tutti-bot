@@ -60,7 +60,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 52 | Resolve an uncertain job send | - | - |
 | 53 | Upgrade Tutti Bot | - | - |
 | 54 | Fix a failed start | - | - |
-| 55 | Delete a bot | - | - |
+| 55 | Delete a bot | [Watch](55-delete-a-bot/55-delete-a-bot.mp4) | [Outline](55-delete-a-bot/README.md) |
 | 56 | Handle an unavailable credential store | [Watch](56-handle-an-unavailable-credential-store/56-handle-an-unavailable-credential-store.mp4) | [Outline](56-handle-an-unavailable-credential-store/README.md) |
 | 57 | Choose a light or dark theme | [Watch](57-choose-a-light-or-dark-theme/57-choose-a-light-or-dark-theme.mp4) | [Outline](57-choose-a-light-or-dark-theme/README.md) |
 | 58 | Request spending or a sign-up | [Watch](58-request-spending-or-a-sign-up/58-request-spending-or-a-sign-up.mp4) | [Outline](58-request-spending-or-a-sign-up/README.md) |

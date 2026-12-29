@@ -1,0 +1,82 @@
+[
+  {
+    "chapter": "A finished project",
+    "start": 0.0,
+    "out": 6.5,
+    "cues": [
+      [
+        0.7,
+        3.530666666666667,
+        "Your project is over but the bot still has work."
+      ],
+      [
+        3.6806666666666668,
+        6.020666666666667,
+        "Decide whether you need its private history."
+      ]
+    ]
+  },
+  {
+    "chapter": "Before deleting",
+    "start": 6.5,
+    "out": 12.208333333333334,
+    "cues": [
+      [
+        6.9375,
+        9.490833333333333,
+        "Check the bot name and its unfinished work."
+      ],
+      [
+        9.640833333333333,
+        11.746166666666667,
+        "Pause the bot if you only need a break."
+      ]
+    ]
+  },
+  {
+    "chapter": "Delete the bot",
+    "start": 12.208333333333334,
+    "out": 17.5,
+    "cues": [
+      [
+        12.645833333333334,
+        14.623166666666666,
+        "Choose the bot you intend to remove."
+      ],
+      [
+        14.773166666666667,
+        17.049166666666668,
+        "Review the deletion before confirming."
+      ]
+    ]
+  },
+  {
+    "chapter": "What changes",
+    "start": 17.5,
+    "out": 23.5,
+    "cues": [
+      [
+        17.9375,
+        20.768166666666666,
+        "Deletion ends unfinished work for that bot."
+      ],
+      [
+        20.918166666666668,
+        23.044833333333333,
+        "Its private data is erased too."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the outcome",
+    "start": 23.5,
+    "out": 27.583333333333332,
+    "cues": [
+      [
+        23.9375,
+        26.0215,
+        "Check that the right bot disappeared."
+      ]
+    ]
+  }
+]
