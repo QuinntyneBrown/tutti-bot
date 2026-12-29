@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "title",
+    "title": "Approve|an action",
+    "captions": false
+  },
+  {
+    "kind": "screen",
+    "title": "The second renewal",
+    "image": "renewal-review.png",
+    "focus": [
+      0.53,
+      0.48,
+      1.35
+    ],
+    "note": "Second|£412.60",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "A different price",
+    "image": "renewal-changed.png",
+    "focus": [
+      0.52,
+      0.39,
+      1.45
+    ],
+    "note": "Nothing was done.|£431.10",
+    "click": false
+  },
+  {
+    "kind": "terminal",
+    "title": "src/TuttiBot.Application/Actions/ApprovalService.cs",
+    "lines": [
+      "else if (ContentDigest.Of(drafter.Content(action)) != request.Digest)",
+      "{",
+      "approvals.Supersede(request, drafter.Draft(action));"
+    ]
+  },
+  {
+    "kind": "screen",
+    "title": "Review the new amount",
+    "image": "renewal-recheck.png",
+    "focus": [
+      0.53,
+      0.48,
+      1.5
+    ],
+    "note": "New request|Approve and send",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "The waiting list",
+    "image": "renewal-clear.png",
+    "focus": [
+      0.3,
+      0.22,
+      1.35
+    ],
+    "note": "Nothing needs you",
+    "click": false
+  },
+  {
+    "kind": "end",
+    "title": "Check the body"
+  }
+]

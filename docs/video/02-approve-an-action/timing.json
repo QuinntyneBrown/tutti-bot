@@ -1,0 +1,126 @@
+[
+  {
+    "chapter": "Opening",
+    "start": 0.0,
+    "out": 5.625,
+    "cues": [
+      [
+        0.8,
+        2.656,
+        "Would you let a bot send this renewal?"
+      ],
+      [
+        2.846,
+        4.979333333333333,
+        "Let’s check the price in a test email."
+      ]
+    ]
+  },
+  {
+    "chapter": "Review",
+    "start": 5.625,
+    "out": 15.5,
+    "cues": [
+      [
+        6.1625,
+        9.021166666666666,
+        "Open Approvals and read the remaining request."
+      ],
+      [
+        9.211166666666667,
+        11.7285,
+        "Check the recipient, subject and body."
+      ],
+      [
+        11.9185,
+        14.713166666666666,
+        "The price looks right, so choose Approve and send."
+      ]
+    ]
+  },
+  {
+    "chapter": "Changed",
+    "start": 15.5,
+    "out": 21.958333333333332,
+    "cues": [
+      [
+        16.0375,
+        17.9575,
+        "Nothing went out for this request."
+      ],
+      [
+        18.1475,
+        21.304833333333335,
+        "While we read, the price rose by eighteen pounds fifty."
+      ]
+    ]
+  },
+  {
+    "chapter": "Source",
+    "start": 21.958333333333332,
+    "out": 29.5,
+    "cues": [
+      [
+        22.495833333333334,
+        26.3145,
+        "The host compares a fingerprint of the email with one it saved."
+      ],
+      [
+        26.5045,
+        28.8725,
+        "A mismatch replaces the old request."
+      ]
+    ]
+  },
+  {
+    "chapter": "Decide",
+    "start": 29.5,
+    "out": 38.291666666666664,
+    "cues": [
+      [
+        30.0375,
+        32.448166666666665,
+        "Read the new amount and check the rest again."
+      ],
+      [
+        32.63816666666666,
+        34.600833333333334,
+        "If it looks wrong, choose Decline."
+      ],
+      [
+        34.79083333333333,
+        37.5215,
+        "This time we agree, so click Approve and send."
+      ]
+    ]
+  },
+  {
+    "chapter": "Cleared",
+    "start": 38.291666666666664,
+    "out": 44.583333333333336,
+    "cues": [
+      [
+        38.829166666666666,
+        40.5145,
+        "The waiting list is empty."
+      ],
+      [
+        40.7045,
+        43.92583333333334,
+        "Our test recorded one send attempt at the new price."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check",
+    "start": 44.583333333333336,
+    "out": 49.625,
+    "cues": [
+      [
+        45.12083333333333,
+        47.87283333333333,
+        "Before you approve, check the amount in the body."
+      ]
+    ]
+  }
+]

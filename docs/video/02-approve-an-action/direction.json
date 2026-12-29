@@ -1,0 +1,439 @@
+{
+  "id": "02",
+  "title": "Approve an action",
+  "slug": "02-approve-an-action",
+  "disposition": "produce",
+  "rationale": "Missing on both audit and fetched main. Neither index link nor an episode folder exists. The second renewal demonstrates stale content protection followed by a successful decision.",
+  "approved": true,
+  "scriptMd": "# Approve an action\n\n## Opening\nWould you let a bot send this renewal?\nLet’s check the price in a test email.\n\n## Review\nOpen Approvals and read the remaining request.\nCheck the recipient, subject and body.\nThe price looks right, so choose Approve and send.\n\n## Changed\nNothing went out for this request.\nWhile we read, the price rose by eighteen pounds fifty.\n\n## Source\nThe host compares a fingerprint of the email with one it saved.\nA mismatch replaces the old request.\n\n## Decide\nRead the new amount and check the rest again.\nIf it looks wrong, choose Decline.\nThis time we agree, so click Approve and send.\n\n## Cleared\nThe waiting list is empty.\nOur test recorded one send attempt at the new price.\n\n## Check\nBefore you approve, check the amount in the body.\n",
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Approve|an action",
+      "captions": false
+    },
+    {
+      "kind": "screen",
+      "title": "The second renewal",
+      "image": "renewal-review.png",
+      "focus": [
+        0.79,
+        0.76,
+        1.35
+      ],
+      "note": "Second|£412.60",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "A different price",
+      "image": "renewal-changed.png",
+      "focus": [
+        0.59,
+        0.44,
+        1.45
+      ],
+      "note": "Nothing was done.|£431.10",
+      "click": false
+    },
+    {
+      "kind": "terminal",
+      "title": "src/TuttiBot.Application/Actions/ApprovalService.cs",
+      "lines": [
+        "else if (ContentDigest.Of(drafter.Content(action)) != request.Digest)",
+        "{",
+        "approvals.Supersede(request, drafter.Draft(action));"
+      ]
+    },
+    {
+      "kind": "screen",
+      "title": "Review the new amount",
+      "image": "renewal-recheck.png",
+      "focus": [
+        0.79,
+        0.76,
+        1.5
+      ],
+      "note": "New request|Approve and send",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "The waiting list",
+      "image": "renewal-clear.png",
+      "focus": [
+        0.52,
+        0.42,
+        1.35
+      ],
+      "note": "Nothing needs you",
+      "click": false
+    },
+    {
+      "kind": "end",
+      "title": "Check the body"
+    }
+  ],
+  "capturePlan": {
+    "test": "tests/e2e/journeys/approve.spec.ts",
+    "setup": "approving runs once and changed content shows the new request. Use FIRST and SECOND with the fake executor. Complete FIRST as tested. Restore 1920 by 1080 after expectUsableAtEveryWidth and before capturing SECOND. Never use mail transport.",
+    "method": "Use a capture-only copy of this journey with tools/video/capture.config.mjs, TuttiBot.TestHost, synthetic fixtures and the repository double. Take viewport PNGs at the specified assertions, 1920 by 1080 CSS at scale 1.5 before any width sweep. No chrome, links for sign-in, tokens or real accounts. Measure focus against actual PNGs, centering clicks on controls and placing result rings beside text. Inspect both crop endpoints.",
+    "screens": [
+      {
+        "shot": 2,
+        "image": "renewal-review.png",
+        "target": "approvals.approve in Chosen request",
+        "state": "With one waiting and Second selected, check Body contains £412.60. Frame the price and enabled Approve and send. Capture before the test changes the stored amount. Apply the test SQL change without refreshing the page, then use the tested double click as one decision.",
+        "click": true
+      },
+      {
+        "shot": 3,
+        "image": "renewal-changed.png",
+        "target": "approvals.notice and approvals.fact(\"Body\")",
+        "state": "Wait for Nothing was done. Body changed while you were reading. Check this new request. Assert £431.10 and executed length still one. Capture the notice and revised body.",
+        "click": false
+      },
+      {
+        "shot": 5,
+        "image": "renewal-recheck.png",
+        "target": "approvals.approve",
+        "state": "Same new request, wait for the new button to enable. Scroll the detail if needed to frame Body and the decision buttons before the final single click.",
+        "click": true
+      },
+      {
+        "shot": 6,
+        "image": "renewal-clear.png",
+        "target": "page.getByText(\"Nothing needs you\")",
+        "state": "After approvals.approve.click(), wait for empty state and check the second fake execution contains 431.10. No real delivery.",
+        "click": false
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 4,
+        "path": "src/TuttiBot.Application/Actions/ApprovalService.cs",
+        "startLine": 39,
+        "endLine": 41,
+        "context": "Approve checks the current content against the saved digest before it can run the action."
+      }
+    ],
+    "references": "ApprovalGateTests.cs, approval-words.ts, approval-detail.html, architecture section 7, issue 256"
+  },
+  "segments": [
+    {
+      "id": "02-01-01",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 1,
+      "text": "Would you let a bot send this renewal?",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational question or problem, let the need register. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show Approve|an action. Settle the title beside the orbit.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "02-01-02",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 2,
+      "text": "Let’s check the price in a test email.",
+      "emphasis": "price",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational question or problem, let the need register. Give price a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on Approve|an action. Keep the title clear.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "02-02-01",
+      "chapter": "Review",
+      "shot": 2,
+      "line": 1,
+      "text": "Open Approvals and read the remaining request.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show renewal-review.png. Start wide on Second.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "02-02-02",
+      "chapter": "Review",
+      "shot": 2,
+      "line": 2,
+      "text": "Check the recipient, subject and body.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on renewal-review.png. Keep the chosen request in frame.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "02-02-03",
+      "chapter": "Review",
+      "shot": 2,
+      "line": 3,
+      "text": "The price looks right, so choose Approve and send.",
+      "emphasis": "Approve and send",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Give Approve and send a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 450
+      },
+      "visualCue": "At +0 ms from line onset, stay on renewal-review.png. Focus the email action. Use the native pointer arrival and click ring after 88% of this shot. Change state only at the next wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "02-03-01",
+      "chapter": "Changed",
+      "shot": 3,
+      "line": 1,
+      "text": "Nothing went out for this request.",
+      "emphasis": "Nothing",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Give Nothing a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show renewal-changed.png. Frame the notice.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "02-03-02",
+      "chapter": "Changed",
+      "shot": 3,
+      "line": 2,
+      "text": "While we read, the price rose by eighteen pounds fifty.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on renewal-changed.png. Hold beside the revised Body amount.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "02-04-01",
+      "chapter": "Source",
+      "shot": 4,
+      "line": 1,
+      "text": "The host compares a fingerprint of the email with one it saved.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show src/TuttiBot.Application/Actions/ApprovalService.cs. Keep source range 39–41 in the native row reveal. Follow ContentDigest and request.Digest.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "02-04-02",
+      "chapter": "Source",
+      "shot": 4,
+      "line": 2,
+      "text": "A mismatch replaces the old request.",
+      "emphasis": "mismatch",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Give mismatch a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on src/TuttiBot.Application/Actions/ApprovalService.cs. Keep source range 39–41 in the native row reveal. Hold on Supersede.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "02-05-01",
+      "chapter": "Decide",
+      "shot": 5,
+      "line": 1,
+      "text": "Read the new amount and check the rest again.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show renewal-recheck.png. Keep Body in view during the zoom.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "02-05-02",
+      "chapter": "Decide",
+      "shot": 5,
+      "line": 2,
+      "text": "If it looks wrong, choose Decline.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on renewal-recheck.png. Keep both buttons visible.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "02-05-03",
+      "chapter": "Decide",
+      "shot": 5,
+      "line": 3,
+      "text": "This time we agree, so click Approve and send.",
+      "emphasis": "Approve and send",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Give Approve and send a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 450
+      },
+      "visualCue": "At +0 ms from line onset, stay on renewal-recheck.png. Center the enabled action. Use the native pointer arrival and click ring after 88% of this shot. Change state only at the next wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "02-06-01",
+      "chapter": "Cleared",
+      "shot": 6,
+      "line": 1,
+      "text": "The waiting list is empty.",
+      "emphasis": "empty",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Give empty a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show renewal-clear.png. Frame Nothing needs you.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "02-06-02",
+      "chapter": "Cleared",
+      "shot": 6,
+      "line": 2,
+      "text": "Our test recorded one send attempt at the new price.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on renewal-clear.png. Hold beside the empty state.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "02-07-01",
+      "chapter": "Check",
+      "shot": 7,
+      "line": 1,
+      "text": "Before you approve, check the amount in the body.",
+      "emphasis": "amount",
+      "pacing": {
+        "wpm": 137,
+        "style": "Warm falling cadence on the final check. Give amount a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, show Check the body. Hold the closing ring on the check through the built-in fade.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    }
+  ]
+}
