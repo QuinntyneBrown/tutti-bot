@@ -1,0 +1,107 @@
+[
+  {
+    "chapter": "Set what needs approval",
+    "start": 0.0,
+    "out": 4.125,
+    "cues": [
+      [
+        0.7,
+        3.6373333333333333,
+        "How do you make one bot ask before sending email?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Decide the scope",
+    "start": 4.125,
+    "out": 13.541666666666666,
+    "cues": [
+      [
+        4.5625,
+        7.137166666666666,
+        "Open the policy screen and check Applies to."
+      ],
+      [
+        7.287166666666667,
+        10.821833333333334,
+        "Choose Finch and find Send email among the outside actions."
+      ],
+      [
+        10.971833333333333,
+        13.055833333333334,
+        "Choose Ask, then Save policy."
+      ]
+    ]
+  },
+  {
+    "chapter": "How a proposal is checked",
+    "start": 13.541666666666666,
+    "out": 26.208333333333332,
+    "cues": [
+      [
+        13.979166666666666,
+        17.3645,
+        "When Finch proposes an email, the host checks his override."
+      ],
+      [
+        17.5145,
+        19.9185,
+        "Default follows the setting for all bots."
+      ],
+      [
+        20.0685,
+        22.685833333333335,
+        "An explicit Ask keeps that decision with you."
+      ],
+      [
+        22.835833333333333,
+        25.7305,
+        "A change applies to proposals made from now on."
+      ]
+    ]
+  },
+  {
+    "chapter": "Already waiting?",
+    "start": 26.208333333333332,
+    "out": 38.916666666666664,
+    "cues": [
+      [
+        26.645833333333332,
+        29.561833333333333,
+        "An older request may still be waiting in Approvals."
+      ],
+      [
+        29.711833333333335,
+        32.329166666666666,
+        "Review its content and expiry separately."
+      ],
+      [
+        32.479166666666664,
+        34.98983333333333,
+        "If you edited the wrong bot and haven't saved,"
+      ],
+      [
+        35.139833333333335,
+        38.43983333333333,
+        "choose Discard changes and select the intended bot."
+      ]
+    ]
+  },
+  {
+    "chapter": "Reopen the policy",
+    "start": 38.916666666666664,
+    "out": 45.583333333333336,
+    "cues": [
+      [
+        39.354166666666664,
+        41.37416666666667,
+        "Return to Finch under Applies to."
+      ],
+      [
+        41.524166666666666,
+        44.0135,
+        "Verify that Send email still says Ask."
+      ]
+    ]
+  }
+]

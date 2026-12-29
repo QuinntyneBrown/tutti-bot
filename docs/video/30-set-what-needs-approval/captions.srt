@@ -1,0 +1,55 @@
+1
+00:00:00,700 --> 00:00:03,637
+How do you make one bot ask before sending email?
+
+2
+00:00:04,562 --> 00:00:07,137
+Open the policy screen and check Applies to.
+
+3
+00:00:07,287 --> 00:00:10,822
+Choose Finch and find Send email among the outside actions.
+
+4
+00:00:10,972 --> 00:00:13,056
+Choose Ask, then Save policy.
+
+5
+00:00:13,979 --> 00:00:17,364
+When Finch proposes an email, the host checks his override.
+
+6
+00:00:17,514 --> 00:00:19,918
+Default follows the setting for all bots.
+
+7
+00:00:20,068 --> 00:00:22,686
+An explicit Ask keeps that decision with you.
+
+8
+00:00:22,836 --> 00:00:25,730
+A change applies to proposals made from now on.
+
+9
+00:00:26,646 --> 00:00:29,562
+An older request may still be waiting in Approvals.
+
+10
+00:00:29,712 --> 00:00:32,329
+Review its content and expiry separately.
+
+11
+00:00:32,479 --> 00:00:34,990
+If you edited the wrong bot and haven't saved,
+
+12
+00:00:35,140 --> 00:00:38,440
+choose Discard changes and select the intended bot.
+
+13
+00:00:39,354 --> 00:00:41,374
+Return to Finch under Applies to.
+
+14
+00:00:41,524 --> 00:00:44,014
+Verify that Send email still says Ask.

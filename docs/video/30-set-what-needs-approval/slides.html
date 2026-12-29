@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="How do you make one bot ask before sending email?"><img src="frames/00.jpg" alt="Set what needs|approval"></section>
+<section id="s1" data-part="1" data-cue="Open the policy screen and check Applies to."><img src="frames/01.jpg" alt="Decide the scope"></section>
+<section id="s2" data-part="2" data-cue="When Finch proposes an email, the host checks his override."><img src="frames/02.jpg" alt="How a proposal is checked"></section>
+<section id="s3" data-part="3" data-cue="An older request may still be waiting in Approvals."><img src="frames/03.jpg" alt="Already waiting?"></section>
+<section id="s4" data-part="4" data-cue="Return to Finch under Applies to."><img src="frames/04.jpg" alt="Reopen the policy"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>
