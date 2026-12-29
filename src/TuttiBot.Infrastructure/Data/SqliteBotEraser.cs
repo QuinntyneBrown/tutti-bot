@@ -56,9 +56,9 @@ public sealed class SqliteBotEraser(Database database, ChangeFeed changes, TimeP
                 "UPDATE actions SET state = 'Declined', ended_at = $now WHERE bot_id = $id AND state IN ('Proposed', 'Waiting')",
                 ("$id", botId), ("$now", now));
 
-            // Keep action_log entries with kind, times, policy result and outcome, but redact content and reason.
+            // Keep action_log entries with kind, times, policy result and outcome, with content and reason redacted (NULL).
             connection.Execute(
-                "UPDATE action_log SET content = '[redacted]', reason = '[redacted]', detail = NULL WHERE bot_id = $id",
+                "UPDATE action_log SET content = NULL, reason = NULL, detail = NULL WHERE bot_id = $id",
                 ("$id", botId));
 
             // Delete bot-owned private rows in dependency order, skipping any table renamed by a migration.

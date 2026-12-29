@@ -46,9 +46,13 @@ public sealed class BotDeleteTests : HostTest
         var contacts = await host.Client.GetFromJsonAsync<JsonElement>("/api/records/contacts");
         Assert.Contains(contacts.GetProperty("rows").EnumerateArray(), r => r.GetProperty("name").GetString() == "Shared Friend");
 
-        // Action log row kept with content and reason redacted.
+        // Action log row kept with content and reason redacted (NULL per ActionLogRow contract).
         var logRow = db.Query("SELECT kind, content, reason, outcome FROM action_log WHERE bot_id = $bot",
-            r => (r.GetString(0), r.GetString(1), r.GetString(2), r.GetString(3)), ("$bot", victim)).Single();
-        Assert.Equal(("message.owner", "[redacted]", "[redacted]", "Done"), logRow);
+            r => (r.GetString(0), r.IsDBNull(1) ? null : r.GetString(1), r.IsDBNull(2) ? null : r.GetString(2), r.GetString(3)), ("$bot", victim)).Single();
+        Assert.Equal(("message.owner", (string?)null, (string?)null, "Done"), logRow);
+        var logView = await host.Client.GetFromJsonAsync<JsonElement>("/api/log");
+        var entry = Assert.Single(logView.GetProperty("items").EnumerateArray());
+        Assert.Equal(JsonValueKind.Null, entry.GetProperty("title").ValueKind);
+        Assert.Equal(JsonValueKind.Null, entry.GetProperty("bot").ValueKind);
     }
 }

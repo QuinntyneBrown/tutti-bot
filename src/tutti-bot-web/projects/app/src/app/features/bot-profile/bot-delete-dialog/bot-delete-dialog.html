@@ -1,0 +1,28 @@
+<tutti-dialog [heading]="'Delete ' + bot().name + '?'" [open]="open()" [busy]="deleting()" (closed)="close()">
+  <div class="bot-delete">
+    @if (failed()) {
+      <tutti-inline-message tone="danger" lead="The bot wasn’t deleted.">
+        Nothing was changed. Try again.
+      </tutti-inline-message>
+    }
+    <p>
+      This permanently erases {{ bot().name }}’s chats, memories, goals, watchlist, research history
+      and private settings. Unfinished jobs are cancelled and open approvals are declined.
+    </p>
+    <p>
+      Shared records remain, and action log entries stay with their content and reason redacted.
+    </p>
+  </div>
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" [disabled]="deleting()" (click)="close()">Cancel</button>
+    <button
+      tutti-button
+      variant="danger"
+      [busy]="deleting()"
+      [disabled]="!connection.reachable()"
+      (click)="confirm()"
+    >
+      {{ deleting() ? 'Deleting…' : 'Delete bot' }}
+    </button>
+  </ng-container>
+</tutti-dialog>

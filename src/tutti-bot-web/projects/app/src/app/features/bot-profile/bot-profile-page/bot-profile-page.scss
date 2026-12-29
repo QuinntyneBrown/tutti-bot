@@ -1,3 +1,9 @@
 :host {
   display: block;
 }
+
+.bot-profile {
+  &__danger {
+    margin-block-start: var(--space-6);
+  }
+}
