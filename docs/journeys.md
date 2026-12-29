@@ -46,7 +46,7 @@
 | Check Tutti Bot's health | See what is down, when checked, and reply delays. | 5 d | 100% |
 | Have photos edited | The bot edits copies and reports if originals changed. | 2.5 d | 100% |
 | Approve a general job | Approve an open-ended Tutti job the bot proposes. | 2.5 d | 100% |
-| Use by keyboard or screen reader | Complete every task with visible focus and announced changes. | 3 d | 100% |
+| Use by keyboard or screen reader | Complete every task with visible focus and announced changes. | 3.5 d | 100% |
 | Use in a narrow or zoomed window | Every screen reflows without sideways scrolling or hidden controls. | 3 d | 100% |
 | Recover an expired sign-in | Get a new link after use, expiry or long idleness. | 1 d | 100% |
 | Replace a rejected Tutti token | Sending pauses until you enter a new token. | 1 d | 100% |

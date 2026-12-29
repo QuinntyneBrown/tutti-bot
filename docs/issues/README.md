@@ -94,3 +94,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [249 Add native schedules and workflows support behind IEngineClient](249-native-engine-schedules-and-workflows-client.md)
 - [250 Add native schedule and workflow coordinator with fallback parity](250-native-schedule-workflow-coordinator-parity.md)
 - [251 Verify OS theme following, toggle persistence, and brand lockup](251-theme-preference-persistence-and-brand-e2e.md)
+- [252 Verify keyboard navigation, focus management, and screen reader feedback](252-keyboard-and-screen-reader-accessibility-e2e.md)
