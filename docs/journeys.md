@@ -29,7 +29,7 @@
 | Follow and cancel jobs | Watch job states and cancel an unwanted job. | 0.5 d | 100% |
 | Correct a memory | View what a bot remembers and fix wrong text. | 0.5 d | 100% |
 | Delete a memory | Erase a memory so the bot never recalls it again. | 0.25 d | 100% |
-| Set what needs approval | Choose run or ask by action and bot; set expiry. | 1 d | 0% |
+| Set what needs approval | Choose run or ask by action and bot; set expiry. | 0.25 d | 100% |
 | Review the action log | Filter actions to see why each ran and its outcome. | 0.5 d | 100% |
 | Learn of an unusable model answer | One retry happens, then you are told and nothing runs. | 1 d | 0% |
 | Reach a usage limit | Learn why work stopped; held work resumes after midnight. | 1 d | 0% |
