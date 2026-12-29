@@ -30,7 +30,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 22 | Settle an unclear outcome | - | - |
 | 23 | Watch a price or item | - | - |
 | 24 | Be reminded of follow-ups | - | - |
-| 25 | Act on new files | - | - |
+| 25 | Act on new files | [Watch](25-act-on-new-files/25-act-on-new-files.mp4) | [Outline](25-act-on-new-files/README.md) |
 | 26 | Set research times, folders and limits | [Watch](26-set-research-times-folders-and-limits/26-set-research-times-folders-and-limits.mp4) | [Outline](26-set-research-times-folders-and-limits/README.md) |
 | 27 | Follow and cancel jobs | [Watch](27-follow-and-cancel-jobs/27-follow-and-cancel-jobs.mp4) | [Outline](27-follow-and-cancel-jobs/README.md) |
 | 28 | Correct a memory | [Watch](28-correct-a-memory/28-correct-a-memory.mp4) | [Outline](28-correct-a-memory/README.md) |

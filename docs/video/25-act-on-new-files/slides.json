@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "title",
+    "title": "Act on|new files"
+  },
+  {
+    "kind": "exchange",
+    "title": "Choose a folder",
+    "lines": [
+      "Set up → Schedule and limits",
+      "Folder path → Watch folder",
+      "Save"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "Wait for a stable file",
+    "nodes": [
+      [
+        "First look",
+        "Scan appears"
+      ],
+      [
+        "One second",
+        "Wait"
+      ],
+      [
+        "Second look",
+        "Compare"
+      ],
+      [
+        "Store",
+        "Mark seen"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "When a scan seems missing",
+    "lines": [
+      "Check the saved folder",
+      "Let the copy finish",
+      "Check for links outside the folder"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Check one arrival"
+  }
+]

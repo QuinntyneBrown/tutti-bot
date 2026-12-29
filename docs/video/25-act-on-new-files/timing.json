@@ -1,0 +1,102 @@
+[
+  {
+    "chapter": "Act on new files",
+    "start": 0.0,
+    "out": 4.458333333333333,
+    "cues": [
+      [
+        0.7,
+        4.0,
+        "What happens if a scan arrives while the bot is offline?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Choose a folder",
+    "start": 4.458333333333333,
+    "out": 14.291666666666666,
+    "cues": [
+      [
+        4.895833333333333,
+        7.9398333333333335,
+        "Choose Set up on the bot and open Schedule and limits."
+      ],
+      [
+        8.089833333333333,
+        10.493833333333333,
+        "Enter a folder path for incoming scans."
+      ],
+      [
+        10.643833333333333,
+        13.837166666666667,
+        "Choose Watch folder and Save. Check the saved list."
+      ]
+    ]
+  },
+  {
+    "chapter": "Wait for a stable file",
+    "start": 14.291666666666666,
+    "out": 26.833333333333332,
+    "cues": [
+      [
+        14.729166666666666,
+        17.2185,
+        "The host looks twice, one second apart."
+      ],
+      [
+        17.3685,
+        20.4125,
+        "A file still changing can wait for a later check."
+      ],
+      [
+        20.5625,
+        23.1585,
+        "Once the file settles, the bot can wake for it."
+      ],
+      [
+        23.3085,
+        26.373833333333334,
+        "The host records what it has seen to avoid repeats."
+      ]
+    ]
+  },
+  {
+    "chapter": "When a scan seems missing",
+    "start": 26.833333333333332,
+    "out": 38.291666666666664,
+    "cues": [
+      [
+        27.270833333333332,
+        30.570833333333333,
+        "Files added while the host was off can be found at startup."
+      ],
+      [
+        30.720833333333335,
+        34.10616666666667,
+        "A link pointing outside the folder is ignored and logged."
+      ],
+      [
+        34.256166666666665,
+        37.8335,
+        "Put the actual file inside the watched folder if appropriate."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check one arrival",
+    "start": 38.291666666666664,
+    "out": 45.5,
+    "cues": [
+      [
+        38.729166666666664,
+        41.6665,
+        "Try one harmless sample and let the copy finish."
+      ],
+      [
+        41.8165,
+        43.94316666666667,
+        "Check for a single wake-up for that file."
+      ]
+    ]
+  }
+]
