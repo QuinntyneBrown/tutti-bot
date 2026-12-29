@@ -10,7 +10,7 @@ Check that your data remains.
 - What disappears — The uninstaller removes the program files. On Windows it also removes the scheduled task.
 - What survives — Your saved data stays on the computer. Removing the app alone leaves that history intact.
 
-These synthetic examples use diagrams and captions. No live action is performed.
+These synthetic examples use narrated slides. No live action is performed.
 
 [Run sheet](run-sheet.md) · [Slides](slides.html) · [Transcript](script.md)
 
