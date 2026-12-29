@@ -59,7 +59,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 51 | Catch up after memory indexing fails | - | - |
 | 52 | Resolve an uncertain job send | - | - |
 | 53 | Upgrade Tutti Bot | - | - |
-| 54 | Fix a failed start | - | - |
+| 54 | Fix a failed start | [Watch](54-fix-a-failed-start/54-fix-a-failed-start.mp4) | [Outline](54-fix-a-failed-start/README.md) |
 | 55 | Delete a bot | [Watch](55-delete-a-bot/55-delete-a-bot.mp4) | [Outline](55-delete-a-bot/README.md) |
 | 56 | Handle an unavailable credential store | [Watch](56-handle-an-unavailable-credential-store/56-handle-an-unavailable-credential-store.mp4) | [Outline](56-handle-an-unavailable-credential-store/README.md) |
 | 57 | Choose a light or dark theme | [Watch](57-choose-a-light-or-dark-theme/57-choose-a-light-or-dark-theme.mp4) | [Outline](57-choose-a-light-or-dark-theme/README.md) |

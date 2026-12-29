@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "title",
+    "captions": false,
+    "title": "A failed start"
+  },
+  {
+    "kind": "exchange",
+    "title": "Another copy",
+    "lines": [
+      "The message may identify a running copy.",
+      "Use that copy instead of launching a second one."
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Port in use",
+    "lines": [
+      "Another program may already use the local port.",
+      "Identify that program before changing anything."
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Try again",
+    "lines": [
+      "Once the port is available, start Tutti Bot.",
+      "If it fails again, read the new reason."
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Check that only one copy is running"
+  }
+]
