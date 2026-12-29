@@ -1,46 +1,10 @@
 [
-  {
-    "kind": "title",
-    "title": "Send an|email"
-  },
-  {
-    "kind": "exchange",
-    "title": "Read the whole proposal",
-    "lines": [
-      "Approvals → Renewal",
-      "broker@shop.example",
-      "Check body and attached quote"
-    ]
-  },
-  {
-    "kind": "flow",
-    "title": "The approved copy",
-    "nodes": [
-      [
-        "Proposal",
-        "Save attachment"
-      ],
-      [
-        "Owner",
-        "Approve"
-      ],
-      [
-        "Host",
-        "Send saved copy"
-      ]
-    ]
-  },
-  {
-    "kind": "exchange",
-    "title": "Check the outcome",
-    "lines": [
-      "Failed → check connection",
-      "Outcome unclear → verify delivery",
-      "Review before retrying"
-    ]
-  },
-  {
-    "kind": "end",
-    "title": "Match the message"
-  }
+  {"kind":"title","title":"Send an|email"},
+  {"kind":"exchange","title":"Read the request","lines":["Approvals · renewal email","Bot · Why · Expires · To · Subject · Body","Attachments · Approve and send · Decline"]},
+  {"kind":"flow","title":"Proposal enters the host gate","nodes":[["BotRunner","email.send proposal"],["ActionGate","validate + policy"],["ApprovalService","Waiting request"]]},
+  {"kind":"flow","title":"Request, digest and live refresh","nodes":[["ApprovalEndpoints","GET /api/approvals"],["Host database","request + file copy"],["ChangeFeed","approvals event to page"]]},
+  {"kind":"terminal","title":"Approve the reviewed snapshot","lines":["POST /api/approvals/{id}/approve","{ digest: request.digest }","Recompute digest · Waiting to Running"]},
+  {"kind":"flow","title":"One host-side mail attempt","nodes":[["EmailSendHandler","approved snapshot"],["OutsideActions","record attempt once"],["SmtpMailSender","mail server"]]},
+  {"kind":"exchange","title":"Recover from a failure","lines":["Refused · not sent · fix Channels account","Unclear · check mailbox before retry","Try again · new request, review again"]},
+  {"kind":"end","title":"Check Action Log · email.send · Done"}
 ]
