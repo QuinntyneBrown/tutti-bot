@@ -1,0 +1,87 @@
+[
+  {
+    "kind": "title",
+    "title": "Install on|Windows",
+    "captions": false
+  },
+  {
+    "kind": "terminal",
+    "title": "Preview the release",
+    "lines": [
+      ".\\installer\\install.ps1 -DryRun"
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Review the plan",
+    "lines": [
+      "Program files and data folder",
+      "Node path",
+      "Task at sign-in · Tutti Bot"
+    ]
+  },
+  {
+    "kind": "terminal",
+    "title": "install.ps1 · The trigger",
+    "lines": [
+      "<LogonTrigger>",
+      "<Enabled>true</Enabled>",
+      "<UserId>$user</UserId>"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "When the host starts",
+    "nodes": [
+      [
+        "Windows",
+        "User signs in"
+      ],
+      [
+        "Task",
+        "Start host"
+      ],
+      [
+        "Host",
+        "Serve local app"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Open the installed host",
+    "lines": [
+      "Installer output · Open it with",
+      "Tutti address",
+      "Client token"
+    ]
+  },
+  {
+    "kind": "screen",
+    "title": "Check the local app",
+    "image": "windows-connected.png",
+    "focus": [
+      0.64,
+      0.57,
+      1.65
+    ],
+    "note": "Setup|Step one",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "The next setup step",
+    "image": "windows-profiles.png",
+    "focus": [
+      0.45,
+      0.23,
+      1.6
+    ],
+    "note": "Step two|Agent profiles",
+    "click": false
+  },
+  {
+    "kind": "end",
+    "title": "Check at sign-in"
+  }
+]
