@@ -83,3 +83,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [238 Add bot deletion dialog and verify redacted action log](238-add-bot-delete-dialog-and-redacted-log-e2e.md)
 - [239 Verify research-time containment gate and minimal research prompts](239-verify-research-time-containment-gate-and-minimal-prompt.md)
 - [240 Preserve current screen across expired sign-in recovery](240-preserve-current-screen-on-session-recovery.md)
+- [241 Add Settings UI to replace a rejected Tutti token](241-add-settings-replace-token-dialog.md)

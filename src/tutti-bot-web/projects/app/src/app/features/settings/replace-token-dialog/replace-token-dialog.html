@@ -1,0 +1,31 @@
+<tutti-dialog heading="Replace Tutti token" [open]="open()" [busy]="form().submitting()" (closed)="close()">
+  <div class="replace-token">
+    @if (failed()) {
+      <tutti-inline-message tone="danger" lead="The token wasn’t saved.">
+        Check that Tutti is running and try again.
+      </tutti-inline-message>
+    }
+    <p>Enter a new client token for {{ address() }}.</p>
+    <tutti-form-field
+      label="Client token"
+      help="Stored in your operating system’s credential store."
+      [error]="form.token().errors()[0]?.message ?? ''"
+    >
+      <tutti-text-field type="password" [formField]="form.token" autocomplete="off" />
+    </tutti-form-field>
+  </div>
+  <ng-container tuttiDialogFooter>
+    <button tutti-button variant="ghost" [disabled]="form().submitting()" (click)="close()">
+      Cancel
+    </button>
+    <button
+      tutti-button
+      variant="primary"
+      [busy]="form().submitting()"
+      [disabled]="!connection.reachable()"
+      (click)="save()"
+    >
+      {{ form().submitting() ? 'Checking…' : 'Save token' }}
+    </button>
+  </ng-container>
+</tutti-dialog>

@@ -23,6 +23,14 @@ export class SettingsApi {
     return httpResource<Profile[]>(() => '/api/settings/profiles');
   }
 
+  /** Checks a new Tutti client token and saves it when accepted. */
+  replaceEngineToken(address: string, token: string) {
+    return this.http.post<{ readonly address: string; readonly clientName: string }>(
+      '/api/settings/engine',
+      { address, token },
+    );
+  }
+
   /** Records the checks that held with a CLI. */
   recordContainment(cli: string, held: readonly string[]) {
     const checks = Object.fromEntries(held.map((check) => [check, true]));

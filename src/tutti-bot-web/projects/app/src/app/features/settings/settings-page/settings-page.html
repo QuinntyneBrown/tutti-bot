@@ -16,7 +16,26 @@
         <div tutti-fact term="Address" mono>{{ engine.address ?? 'None' }}</div>
         <div tutti-fact term="Token">Stored in {{ engine.tokenStore }}</div>
       </dl>
+      @if (engine.address) {
+        <ng-container tuttiCardFooter>
+          <button
+            tutti-button
+            [variant]="engine.state === 'TokenRejected' ? 'primary' : 'ghost'"
+            size="sm"
+            (click)="replacing.set(true)"
+          >
+            Replace token
+          </button>
+        </ng-container>
+      }
     </section>
+    @if (engine.address; as address) {
+      <app-replace-token-dialog
+        [address]="address"
+        [(open)]="replacing"
+        (replaced)="replaced()"
+      />
+    }
     <app-profile-panel [instructions]="shown.value.instructions" />
     <section tutti-card heading="Your data" [headingLevel]="2">
       <p>

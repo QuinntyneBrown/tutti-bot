@@ -7,6 +7,17 @@ public sealed class EngineStatusSource(EngineStatus engine, IEngineRequestStore 
 {
     public IEnumerable<SystemCondition> Read()
     {
+        if (engine.State == EngineState.TokenRejected)
+        {
+            yield return new(
+                "tutti",
+                ConditionTone.Danger,
+                "Tutti rejected the client token (401). Sending is paused until you replace it.",
+                "Replace token",
+                "/settings");
+            yield break;
+        }
+
         if (engine.State != EngineState.Unreachable)
         {
             yield break;
