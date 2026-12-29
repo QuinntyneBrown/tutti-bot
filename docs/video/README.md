@@ -41,7 +41,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 33 | Reach a usage limit | - | - |
 | 34 | Hear about a stalled job | - | - |
 | 35 | Set up WhatsApp | - | - |
-| 36 | Chat on WhatsApp | - | - |
+| 36 | Chat on WhatsApp | [Watch](36-chat-on-whatsapp/36-chat-on-whatsapp.mp4) | [Outline](36-chat-on-whatsapp/README.md) |
 | 37 | Decide a request on WhatsApp | [Watch](37-decide-a-request-on-whatsapp/37-decide-a-request-on-whatsapp.mp4) | [Outline](37-decide-a-request-on-whatsapp/README.md) |
 | 38 | Set up email notices | [Watch](38-set-up-email-notices/38-set-up-email-notices.mp4) | [Outline](38-set-up-email-notices/README.md) |
 | 39 | Get notices when WhatsApp disconnects | [Watch](39-get-notices-when-whatsapp-disconnects/39-get-notices-when-whatsapp-disconnects.mp4) | [Outline](39-get-notices-when-whatsapp-disconnects/README.md) |

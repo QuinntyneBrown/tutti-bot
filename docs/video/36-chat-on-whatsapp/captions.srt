@@ -1,0 +1,59 @@
+1
+00:00:00,700 --> 00:00:03,168
+Which bot will answer when you ask about your prints?
+
+2
+00:00:04,438 --> 00:00:07,140
+Suppose Finch handles your photo library.
+
+3
+00:00:07,290 --> 00:00:09,844
+In Settings choose Finch as the default bot.
+
+4
+00:00:09,994 --> 00:00:13,059
+Choose Save preferences and wait for Settings saved.
+
+5
+00:00:13,209 --> 00:00:16,210
+If saving fails, your selection stays on screen.
+
+6
+00:00:16,360 --> 00:00:19,319
+Retry the save before relying on the new choice.
+
+7
+00:00:20,229 --> 00:00:22,761
+With WhatsApp linked, send a direct message.
+
+8
+00:00:22,911 --> 00:00:24,739
+Ask how the prints are coming along.
+
+9
+00:00:24,889 --> 00:00:27,592
+The host checks the sender and routes it to Finch.
+
+10
+00:00:27,742 --> 00:00:30,359
+Group messages and other numbers are dropped.
+
+11
+00:00:31,271 --> 00:00:33,867
+In this example Finch says the prints are here.
+
+12
+00:00:34,017 --> 00:00:36,101
+Open Finch's chat in Tutti Bot.
+
+13
+00:00:36,251 --> 00:00:39,103
+Find your question and the answer marked WhatsApp.
+
+14
+00:00:40,021 --> 00:00:43,193
+If the answer is missing, check the connection in Channels.
+
+15
+00:00:43,343 --> 00:00:45,875
+Then check which bot is saved as the default.

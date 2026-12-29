@@ -1,0 +1,112 @@
+[
+  {
+    "chapter": "Chat on WhatsApp",
+    "start": 0.0,
+    "out": 4.0,
+    "cues": [
+      [
+        0.7,
+        3.168,
+        "Which bot will answer when you ask about your prints?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Choose Finch first",
+    "start": 4.0,
+    "out": 19.791666666666668,
+    "cues": [
+      [
+        4.4375,
+        7.1401666666666666,
+        "Suppose Finch handles your photo library."
+      ],
+      [
+        7.290166666666667,
+        9.8435,
+        "In Settings choose Finch as the default bot."
+      ],
+      [
+        9.9935,
+        13.058833333333334,
+        "Choose Save preferences and wait for Settings saved."
+      ],
+      [
+        13.208833333333333,
+        16.210166666666666,
+        "If saving fails, your selection stays on screen."
+      ],
+      [
+        16.360166666666668,
+        19.318833333333334,
+        "Retry the save before relying on the new choice."
+      ]
+    ]
+  },
+  {
+    "chapter": "A direct message",
+    "start": 19.791666666666668,
+    "out": 30.833333333333332,
+    "cues": [
+      [
+        20.229166666666668,
+        22.761166666666668,
+        "With WhatsApp linked, send a direct message."
+      ],
+      [
+        22.911166666666666,
+        24.739166666666666,
+        "Ask how the prints are coming along."
+      ],
+      [
+        24.889166666666668,
+        27.591833333333334,
+        "The host checks the sender and routes it to Finch."
+      ],
+      [
+        27.741833333333332,
+        30.359166666666667,
+        "Group messages and other numbers are dropped."
+      ]
+    ]
+  },
+  {
+    "chapter": "Compare the two conversations",
+    "start": 30.833333333333332,
+    "out": 39.583333333333336,
+    "cues": [
+      [
+        31.270833333333332,
+        33.86683333333333,
+        "In this example Finch says the prints are here."
+      ],
+      [
+        34.01683333333333,
+        36.100833333333334,
+        "Open Finch's chat in Tutti Bot."
+      ],
+      [
+        36.25083333333333,
+        39.102833333333336,
+        "Find your question and the answer marked WhatsApp."
+      ]
+    ]
+  },
+  {
+    "chapter": "Verify the route",
+    "start": 39.583333333333336,
+    "out": 47.458333333333336,
+    "cues": [
+      [
+        40.020833333333336,
+        43.19283333333333,
+        "If the answer is missing, check the connection in Channels."
+      ],
+      [
+        43.34283333333333,
+        45.874833333333335,
+        "Then check which bot is saved as the default."
+      ]
+    ]
+  }
+]
