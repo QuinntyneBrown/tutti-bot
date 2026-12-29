@@ -1,0 +1,194 @@
+[
+  {
+    "kind": "title",
+    "title": "Where did the|time go?",
+    "series": "ENGINEERING   /   TIMING STUDY"
+  },
+  {
+    "kind": "screen",
+    "title": "From handoff to publication",
+    "image": "tab-0.png",
+    "focus": [
+      0.183,
+      0.202,
+      1
+    ],
+    "source": "TIMING LAB   /   1 OF 9",
+    "note": "17 jobs|11m 57s median",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "How long did Tutti wait?",
+    "image": "tab-1.png",
+    "focus": [
+      0.297,
+      0.202,
+      1
+    ],
+    "source": "TIMING LAB   /   2 OF 9",
+    "note": "15 → 16|47 milliseconds",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "A first cut by 04:53",
+    "image": "tab-2.png",
+    "focus": [
+      0.4,
+      0.202,
+      1
+    ],
+    "source": "TIMING LAB   /   3 OF 9",
+    "note": "First render|then revision",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Two corrections, one push race",
+    "image": "tab-3.png",
+    "focus": [
+      0.513,
+      0.202,
+      1
+    ],
+    "source": "TIMING LAB   /   4 OF 9",
+    "note": "Script accuracy|Screenshot order",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Reveal the outcome at the right time",
+    "image": "expired-state.png",
+    "focus": [
+      0.65,
+      0.53,
+      1.3
+    ],
+    "source": "EPISODE 17   /   TEST UI",
+    "note": "Expired request|After the check"
+  },
+  {
+    "kind": "screen",
+    "title": "What did each run produce?",
+    "image": "tab-4.png",
+    "focus": [
+      0.626,
+      0.202,
+      1
+    ],
+    "source": "TIMING LAB   /   5 OF 9",
+    "note": "Three times|as many cues",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Replay the same inputs",
+    "image": "tab-5.png",
+    "focus": [
+      0.721,
+      0.202,
+      1
+    ],
+    "source": "TIMING LAB   /   6 OF 9",
+    "note": "Fresh speech|then cached",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "The template sets the pace",
+    "image": "tab-6.png",
+    "focus": [
+      0.818,
+      0.202,
+      1
+    ],
+    "source": "TIMING LAB   /   7 OF 9",
+    "note": "One predecessor|per film",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "A slot needs a ready job",
+    "image": "tab-7.png",
+    "focus": [
+      0.918,
+      0.202,
+      1
+    ],
+    "source": "TIMING LAB   /   8 OF 9",
+    "note": "Capacity alone|cannot help",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Three jobs hit a workspace conflict",
+    "image": "tab-8.png",
+    "focus": [
+      0.37,
+      0.66,
+      1
+    ],
+    "source": "TIMING LAB   /   9 OF 9",
+    "note": "01  ·  07  ·  13|Retried",
+    "click": false
+  },
+  {
+    "kind": "flow",
+    "title": "Approve the story before rendering",
+    "nodes": [
+      [
+        "Source pack",
+        "Code and tests"
+      ],
+      [
+        "Draft",
+        "Several stories"
+      ],
+      [
+        "Review",
+        "Check screen order"
+      ],
+      [
+        "Render",
+        "Reuse speech"
+      ]
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "Two workers, one publisher",
+    "nodes": [
+      [
+        "Isolate",
+        "One folder per job"
+      ],
+      [
+        "Render",
+        "Limit concurrency"
+      ],
+      [
+        "Verify",
+        "Decode and inspect"
+      ],
+      [
+        "Publish",
+        "One push per film"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Measure verified films per hour",
+    "lines": [
+      "Same script, machine and cache state",
+      "Time each stage and every retry",
+      "Check the story, sound and screen order"
+    ]
+  },
+  {
+    "kind": "end",
+    "series": "ENGINEERING   /   TIMING STUDY",
+    "title": "Keep the review. Cut repetition."
+  }
+]

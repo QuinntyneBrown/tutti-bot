@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Tutti Bot • Timing lab</title>
+<style>
+@font-face{font-family:Inter;src:url(../../mocks/assets/fonts/inter-latin-wght-normal.woff2)}
+@font-face{font-family:Jet;src:url(../../mocks/assets/fonts/jetbrains-mono-latin-500-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;padding:4vw 5vw;background:#15141a;color:#f6f3ee;font:2.4vw Inter, sans-serif}
+header,nav,.row,.bars{display:flex;align-items:center;justify-content:space-between}
+header,small,code,footer{font:1.65vw Jet,monospace;color:#cbc5ba}header strong{color:#f6f3ee}strong:before{content:"";display:inline-block;width:1vw;height:1vw;background:#e8432a;border-radius:100%;margin-right:1vw}
+nav{margin:2.8vw 0;border-bottom:2px solid #29272f}button{font:600 1.94vw Inter,sans-serif;padding:1.1vw .6vw;color:#cbc5ba;border:none;background:none;border-bottom:.3vw solid transparent;cursor:pointer}button:hover,button[aria-current=true]{color:#f6f3ee;border-color:#e8432a}
+h1{font-size:3.45vw;letter-spacing:-.12vw;margin:1vw 0 2vw}section{min-height:32vw}section[hidden]{display:none}
+.row{border-top:2px solid #29272f;height:5.1vw}b{font-weight:600}time{font:2vw Jet;color:#cbc5ba}em{color:#e8432a;font-style:normal}
+.bars{align-items:end;height:21vw;gap:1vw}.bars span{flex:1;text-align:center;font:1.55vw Jet;color:#cbc5ba}.bars i{display:block;background:#cbc5ba;margin-bottom:.8vw}.bars span:nth-last-child(-n+2) i{background:#e8432a}
+pre{margin:.55vw 0;padding:1.1vw;background:#0e0d12;line-height:1.14;border-left:.4vw solid #e8432a;white-space:pre-wrap}code{font-size:1.93vw;color:#f6f3ee}footer{border-top:2px solid #29272f;padding-top:1.25vw}
+</style>
+<header><strong>TUTTI BOT &nbsp; / &nbsp; TIMING LAB</strong>29 DEC 2026 &nbsp; • &nbsp; TORONTO</header>
+<nav aria-label="Evidence"></nav>
+<section data-name="Jobs"><h1>17 films · 11m 57s median</h1><div class="bars"></div><small>Successful job duration in minutes &nbsp; / &nbsp; episodes 01–17</small></section>
+<section data-name="Handoffs"><h1>How long until the next start?</h1>
+<div class="row">14 ordinary transitions<b>62 ms median</b></div>
+<div class="row">Longest ordinary gap<b>117 ms</b></div>
+<div class="row">15 finished <time>04:43:33.355</time></div>
+<div class="row">16 started <time>04:43:33.402</time></div>
+<div class="row">Difference<b>47 ms</b></div></section>
+<section data-name="Film 16"><h1>Approve changed content again</h1>
+<div class="row"><time>04:43:33</time>Job started</div>
+<div class="row"><time>04:44:55</time>Browser test reported</div>
+<div class="row"><time>04:48:39</time>Slide generation invoked</div>
+<div class="row"><time>04:53:17</time>First cut reported</div>
+<div class="row"><time>04:58:29</time>Finished after correction</div></section>
+<section data-name="Film 17"><h1>Find a request expired</h1>
+<div class="row"><time>05:07:17</time>First cut reported</div>
+<div class="row"><time>05:09:21</time>Screenshot revealed result early</div>
+<div class="row"><time>05:10:28</time>Revised cut reported</div>
+<div class="row"><time>05:12:56</time>Push rejected</div>
+<div class="row"><time>05:13:44</time>Publication confirmed by agent</div></section>
+<section data-name="Compare"><h1>Two different production runs</h1>
+<div class="row"><b>Median</b><b>01–17</b><b>25–45</b></div>
+<div class="row">Length <time>136.33 s</time><time>45.17 s</time></div>
+<div class="row">Shots <time>9</time><time>5</time></div>
+<div class="row">Cues <time>39</time><time>13</time></div>
+<div class="row">Still assets (PNG) <time>1</time><time>0</time></div></section>
+<section data-name="Replay"><h1>One film · three stopwatches</h1>
+<div class="row">16 · end-to-end job<b>895.65 s</b></div>
+<div class="row">Direct · fresh speech cache<b>159.03 s</b></div>
+<div class="row">Direct · reused speech<b>41.07 s</b></div>
+<div class="row">Output duration<b>121.125 s</b></div>
+<small>Direct runs start with the finished script and slides.</small></section>
+<section data-name="Code"><h1>WorkflowProgress.cs</h1><small>Tutti &nbsp; / &nbsp; 4a1b61ef &nbsp; / &nbsp; lines 173, 189</small>
+<pre><code>var initialStatus = card.After.Length == 0
+    ? "Queued" : "Blocked";
+
+    // … later in JobCreated.Draft
+    DependsOn = dependsOn,</code></pre></section>
+<section data-name="Worker"><h1>JobWorker.cs</h1><small>Tutti &nbsp; / &nbsp; 4a1b61ef &nbsp; / &nbsp; FillSlots</small>
+<pre><code>while (!Held &amp;&amp; current.Accepting &amp;&amp;
+    RunningCount + ClaimingCount &lt; current.Slots
+    &amp;&amp; agents.AnyInstalled)
+{
+    var next = PickNext(current);
+    if (next is null) return;</code></pre></section>
+<section data-name="Paths"><h1>Two incompatible instructions</h1>
+<small>JobWorker.cs &nbsp; / &nbsp; line 1065</small><pre><code>Your working directory is {workspace}.
+Work only inside it.</code></pre>
+<small>tutti-bot-journeys.workflow.json &nbsp; / &nbsp; job prompt</small><pre><code>Work in the dedicated local checkout
+C:/projects/tutti-bot-films, …</code></pre></section>
+<footer>Case study &nbsp; / &nbsp; Job timestamps and source excerpts &nbsp; / &nbsp; Use ← → to explore</footer>
+<script>
+const panels=[...document.querySelectorAll('section')],nav=document.querySelector('nav');
+let current=0;
+function show(i){current=(i+panels.length)%panels.length;panels.forEach((s,k)=>{s.hidden=k!==current;nav.children[k].setAttribute('aria-current',k===current)})}
+panels.forEach((p,i)=>{let b=document.createElement('button');b.textContent=p.dataset.name;b.onclick=()=>show(i);nav.append(b)});
+[249,717,786,728,376,603,865,1054,542,517,914,675,779,528,608,896,933].forEach((t,i)=>{let b=document.createElement('span');b.innerHTML=(t/60).toFixed(1)+'<i style="height:'+t/63+'vw"></i>'+String(i+1).padStart(2,'0');document.querySelector('.bars').append(b)});
+onkeydown=e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)};show(0)
+</script></html>

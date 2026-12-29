@@ -1,0 +1,235 @@
+1
+00:00:00,700 --> 00:00:03,147
+Two videos landed twenty seconds apart.
+
+2
+00:00:03,297 --> 00:00:05,231
+Another took almost fifteen minutes.
+
+3
+00:00:05,381 --> 00:00:07,316
+Did Tutti spend that time waiting?
+
+4
+00:00:07,466 --> 00:00:11,022
+Let's follow one film from the first command to the final push.
+
+5
+00:00:11,938 --> 00:00:14,896
+Open the timing report and choose the handoff view.
+
+6
+00:00:15,046 --> 00:00:17,664
+Each bar represents one successful job.
+
+7
+00:00:17,814 --> 00:00:20,196
+The median is just under twelve minutes.
+
+8
+00:00:20,346 --> 00:00:23,881
+The gaps between ordinary jobs are measured in milliseconds.
+
+9
+00:00:24,771 --> 00:00:26,450
+Select episode sixteen.
+
+10
+00:00:26,600 --> 00:00:29,686
+The previous job finished at forty three minutes past four.
+
+11
+00:00:29,836 --> 00:00:32,710
+Forty seven milliseconds later, this one was running.
+
+12
+00:00:32,860 --> 00:00:36,757
+That gap includes the handoff. It cannot explain fifteen minutes.
+
+13
+00:00:37,646 --> 00:00:40,199
+Follow the timeline down to the first render.
+
+14
+00:00:40,349 --> 00:00:43,308
+The agent checked the code and ran a browser test.
+
+15
+00:00:43,458 --> 00:00:47,206
+It fixed a directory problem, built slides and reviewed frames.
+
+16
+00:00:47,356 --> 00:00:50,634
+The first cut was ready more than five minutes before the end.
+
+17
+00:00:51,562 --> 00:00:55,204
+A detail mattered. Which approval did the owner choose first?
+
+18
+00:00:55,354 --> 00:00:59,016
+The agent corrected the explanation and verified the new cut.
+
+19
+00:00:59,166 --> 00:01:03,512
+Now open seventeen. A screenshot revealed the outcome too early.
+
+20
+00:01:03,662 --> 00:01:07,239
+The agent moved it, then had to reconcile a competing push.
+
+21
+00:01:08,146 --> 00:01:11,574
+Here is the actual test screen. The request has expired.
+
+22
+00:01:11,724 --> 00:01:14,576
+Show this only after explaining the deadline check.
+
+23
+00:01:15,479 --> 00:01:18,822
+Choose the comparison tab. Look at the length of each film.
+
+24
+00:01:18,972 --> 00:01:22,208
+The first group has three times as many narration cues.
+
+25
+00:01:22,358 --> 00:01:25,487
+The shorter films arrived in a burst, in reverse order.
+
+26
+00:01:25,637 --> 00:01:28,766
+The spacing between commits tells us when work landed.
+
+27
+00:01:28,916 --> 00:01:31,726
+It cannot tell us when writing or rendering began.
+
+28
+00:01:32,646 --> 00:01:36,244
+To isolate the renderer, I replayed sixteen on this machine.
+
+29
+00:01:36,394 --> 00:01:39,929
+Same script, same slides, same encoder, fresh speech cache.
+
+30
+00:01:40,079 --> 00:01:42,952
+The first run took two minutes and thirty nine seconds.
+
+31
+00:01:43,102 --> 00:01:45,912
+With speech cached, the next took forty one seconds.
+
+32
+00:01:46,062 --> 00:01:48,914
+Other work overlapped, so treat these as samples.
+
+33
+00:01:49,812 --> 00:01:52,899
+Open the dependency code. Follow the word after.
+
+34
+00:01:53,049 --> 00:01:56,242
+Our template made each film depend on the previous one.
+
+35
+00:01:56,392 --> 00:01:59,159
+Tutti turned those links into job prerequisites.
+
+36
+00:01:59,309 --> 00:02:02,929
+Even a worker with eight slots could take only one ready film.
+
+37
+00:02:03,854 --> 00:02:07,432
+Look at the worker loop. It asks for another eligible job.
+
+38
+00:02:07,582 --> 00:02:09,303
+When there is none, it returns.
+
+39
+00:02:09,453 --> 00:02:12,412
+For each ready film, the worker prepares a workspace.
+
+40
+00:02:12,562 --> 00:02:16,480
+It then launches a new agent process with its own instructions.
+
+41
+00:02:17,396 --> 00:02:19,437
+Read these two instructions together.
+
+42
+00:02:19,587 --> 00:02:22,012
+The worker says to stay inside its workspace.
+
+43
+00:02:22,162 --> 00:02:24,460
+Our prompt says to use a different checkout.
+
+44
+00:02:24,610 --> 00:02:26,907
+Three jobs reported that conflict.
+
+45
+00:02:27,057 --> 00:02:30,677
+The monitor retried them, but the instructions still disagreed.
+
+46
+00:02:31,604 --> 00:02:34,947
+Give each job its own checkout and a small source packet.
+
+47
+00:02:35,097 --> 00:02:37,949
+Have the agent draft several scripts in one pass.
+
+48
+00:02:38,099 --> 00:02:41,207
+Approve the story and screenshot order before encoding.
+
+49
+00:02:41,357 --> 00:02:43,356
+Then let the renderer handle the batch.
+
+50
+00:02:44,271 --> 00:02:47,976
+Start with two isolated workers and measure memory pressure.
+
+51
+00:02:48,126 --> 00:02:50,872
+Give each its own temporary files and speech cache.
+
+52
+00:02:51,022 --> 00:02:54,492
+One publisher should verify the outputs and push in order.
+
+53
+00:02:54,642 --> 00:02:57,366
+That keeps a separate commit for every finished film.
+
+54
+00:02:58,271 --> 00:03:01,294
+Run the same inputs both directly and through Tutti.
+
+55
+00:03:01,444 --> 00:03:03,869
+Keep the cache state and worker count equal.
+
+56
+00:03:04,019 --> 00:03:07,447
+Record each stage, including retries and publication.
+
+57
+00:03:07,597 --> 00:03:11,089
+Compare verified films per hour, then check the narration.
+
+58
+00:03:11,979 --> 00:03:14,852
+The longest wait was inside the work we assigned.
+
+59
+00:03:15,002 --> 00:03:18,430
+Shorten the repeated work. Keep the checks that caught mistakes.
