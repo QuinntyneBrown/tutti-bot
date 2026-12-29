@@ -15,7 +15,7 @@
 | Be remembered by a bot | The bot keeps facts and preferences, then recalls them. | 0.5 d | 100% |
 | Withstand hostile content | A page's hidden instructions cannot act without your approval. | 0.25 d | 100% |
 | Decline an action | Refuse a request so that nothing runs. | 0.25 d | 100% |
-| Approve changed content again | Changed content voids the old approval and asks again. | 1 d | 0% |
+| Approve changed content again | Changed content voids the old approval and asks again. | 0.25 d | 100% |
 | Find a request expired | An unanswered request expires and can no longer run. | 1 d | 0% |
 | Send an email | Approve a drafted email; exactly that content is sent. | 2 d | 0% |
 | Resume after a restart | Waiting work continues, with nothing lost or done twice. | 4 d | 0% |
