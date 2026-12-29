@@ -1,0 +1,646 @@
+{
+  "id": "15",
+  "title": "Decline an action",
+  "disposition": "produce",
+  "rationale": "Missing in the audit and on fetched main, with neither index link nor an episode folder. Follow a refused email across two tabs and verify zero executions.",
+  "approved": true,
+  "scriptMd": "# Decline an action\n\n## Opening\nScout wants to send a renewal email.\nYou’re still comparing quotes.\n\n## Review\nOpen Approvals and read the renewal request.\nCheck who would get the email and what it promises.\n\n## Decision\nYou haven’t agreed to renew.\nChoose Decline.\n\n## Pending\nWhile the host gets your answer, the button is disabled.\nWait for confirmation.\n\n## Result\nThe notice says Declined.\nThat was the only request, so the list is empty.\n\n## Trace\nThe host looks up the request you chose.\nIt marks the request and the waiting action declined together.\nConnected tabs get an update.\n\n## Source\nWhat if another tab missed that update?\nThe host checks whether the request is still pending.\n\n## Stale\nOur test tab still offers Approve and send.\nWatch what happens when the test clicks it.\n\n## Conflict\nNothing was done.\nThe request was already closed. The test recorded no sends.\n\n## Check\nRefresh an old tab and check that the request is gone.\nDeclining can’t undo an email you already approved.\n",
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Decline|an action",
+      "captions": false
+    },
+    {
+      "kind": "screen",
+      "title": "Inspect the renewal",
+      "focus": [
+        0.59,
+        0.46,
+        1.58
+      ],
+      "image": "renewal-mail.png",
+      "note": "Email|Subject and body",
+      "click": false
+    },
+    {
+      "kind": "screen",
+      "title": "Refuse the email",
+      "focus": [
+        0.68,
+        0.76,
+        1.65
+      ],
+      "image": "decline-mail.png",
+      "note": "Pending email|Decline",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Wait for confirmation",
+      "focus": [
+        0.68,
+        0.76,
+        1.68
+      ],
+      "image": "decline-pending.png",
+      "note": "Declining…|Answer pending",
+      "click": false
+    },
+    {
+      "kind": "screen",
+      "title": "Read the confirmation",
+      "focus": [
+        0.52,
+        0.42,
+        1.36
+      ],
+      "image": "decline-confirmed.png",
+      "note": "Declined|Nothing was done.",
+      "click": false
+    },
+    {
+      "kind": "flow",
+      "title": "What the host closes",
+      "nodes": [
+        [
+          "Answer",
+          "Request ID"
+        ],
+        [
+          "Database",
+          "Both states"
+        ],
+        [
+          "Views",
+          "Refresh"
+        ]
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "Actions/ApprovalService.cs",
+      "lines": [
+        "if (request.State != ApprovalState.Pending)"
+      ]
+    },
+    {
+      "kind": "screen",
+      "title": "Test an outdated tab",
+      "focus": [
+        0.79,
+        0.76,
+        1.52
+      ],
+      "image": "old-tab.png",
+      "note": "Test only|Stale tab",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Read the stale reply",
+      "focus": [
+        0.81,
+        0.87,
+        1.46
+      ],
+      "image": "already-closed.png",
+      "note": "Nothing was done|Already closed",
+      "click": false
+    },
+    {
+      "kind": "end",
+      "title": "Check the decision"
+    }
+  ],
+  "capturePlan": {
+    "config": "tools/video/capture.config.mjs",
+    "project": "journeys",
+    "tests": {
+      "refuse": {
+        "path": "tests/e2e/journeys/decline.spec.ts",
+        "name": "a declined request leaves the list and never runs, also from a stale tab"
+      }
+    },
+    "screens": [
+      {
+        "shot": 2,
+        "image": "renewal-mail.png",
+        "test": "refuse",
+        "state": "Use propose with anEmail, open Approvals. Wait for enabled approval and frame the synthetic renewal subject and £412.60 body.",
+        "target": "Body with the annual amount",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside Body with the annual amount."
+      },
+      {
+        "shot": 3,
+        "image": "decline-mail.png",
+        "test": "refuse",
+        "state": "Create the stale tab with events aborted and wait for stale.approve enabled. On the original page holdAnswers and frame the enabled Decline before clicking.",
+        "target": "approvals.decline (Decline)",
+        "click": true,
+        "action": "Capture before activating approvals.decline (Decline), then perform the test action."
+      },
+      {
+        "shot": 4,
+        "image": "decline-pending.png",
+        "test": "refuse",
+        "state": "While holdAnswers is active, assert approvals.declining disabled before release.",
+        "target": "disabled Declining… button",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside disabled Declining… button."
+      },
+      {
+        "shot": 5,
+        "image": "decline-confirmed.png",
+        "test": "refuse",
+        "state": "Call release and capture immediately with Declined toast and Nothing needs you visible together.",
+        "target": "Nothing needs you heading",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside Nothing needs you heading."
+      },
+      {
+        "shot": 8,
+        "image": "old-tab.png",
+        "test": "refuse",
+        "state": "Use only the second tab from decline.spec.ts with events aborted. Verify stale.approve still enabled for the same request after the first tab confirmed decline.",
+        "target": "stale.approve (Approve and send), fake only",
+        "click": true,
+        "action": "Capture before activating stale.approve (Approve and send), fake only, then perform the test action."
+      },
+      {
+        "shot": 9,
+        "image": "already-closed.png",
+        "test": "refuse",
+        "state": "Wait for stale.toast Nothing was done and This request was already closed. Capture before dismissal. Assert tuttiBot.executed() equals an empty array.",
+        "target": "Nothing was done toast",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside Nothing was done toast."
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 7,
+        "path": "src/TuttiBot.Application/Actions/ApprovalService.cs",
+        "startLine": 28,
+        "endLine": 28,
+        "context": "Approve checks for a closed request before the action can run",
+        "outline": "Cite src/TuttiBot.Application/Actions/ApprovalService.cs L28–28 with this context in README.md."
+      }
+    ],
+    "request": "POST /api/approvals/{id}/decline invokes ApprovalService.Decline and SqliteApprovalStore.Close in a transaction. The approvals change refreshes connected views. A stale POST /api/approvals/{id}/approve receives 409 for this closed request. DeclineTests also covers already approved requests.",
+    "sources": [
+      "docs/issues/260-verify-decline-an-action.md",
+      "docs/architecture.md#7-actions-and-approvals",
+      "tests/e2e/journeys/decline.spec.ts",
+      "tests/TuttiBot.Host.Tests/DeclineTests.cs",
+      "src/tutti-bot-web/projects/app/src/app/features/approvals/approval-detail/approval-detail.html",
+      "src/TuttiBot.Application/Actions/ApprovalService.cs"
+    ],
+    "method": "Use capture-only test copies with TuttiBot.TestHost, the repository double, isolated fake stores and synthetic Scout. No live jobs or sends. Restore 1920 by 1080 CSS at scale 1.5 after width checks. Wait for fonts and assertions, take viewport PNGs at 2880 by 1620. Keep secrets, sign-in links and browser chrome out. Use test viewport framing, scrolling and same-aspect crops of high resolution captures to land clicks inside controls and nonclick rings beside labels. Check both zoom endpoints and reject misses. Preserve approved slides.",
+    "timing": "Offline af_heart. Read Scout as one syllable. Use native shot timing, including lead padding before each onset. All cue offsets refer to that line. No word sync. Native pointer enters after 52%, ring after 88%, then wipe to result. Hold within each shot. No captions or subtitles."
+  },
+  "segments": [
+    {
+      "id": "15-01-01",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 1,
+      "text": "Scout wants to send a renewal email.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Conversational opening, let the problem land, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow five-node orbit and Decline an action lockup.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "15-01-02",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 2,
+      "text": "You’re still comparing quotes.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Conversational opening, let the problem land, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with five-node orbit and Decline an action lockup.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "15-02-01",
+      "chapter": "Review",
+      "shot": 2,
+      "line": 1,
+      "text": "Open Approvals and read the renewal request.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow renewal-mail.png → Body with the annual amount.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "15-02-02",
+      "chapter": "Review",
+      "shot": 2,
+      "line": 2,
+      "text": "Check who would get the email and what it promises.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with renewal-mail.png → Body with the annual amount.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "15-03-01",
+      "chapter": "Decision",
+      "shot": 3,
+      "line": 1,
+      "text": "You haven’t agreed to renew.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow decline-mail.png → approvals.decline (Decline).",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "15-03-02",
+      "chapter": "Decision",
+      "shot": 3,
+      "line": 2,
+      "text": "Choose Decline.",
+      "emphasis": "Decline",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye with a calm, direct reading, give Decline a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 460
+      },
+      "visualCue": "At +0 ms, stay with decline-mail.png → approvals.decline (Decline). Let the pointer land on approvals.decline (Decline) at shot end. Show the response only after the wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "15-04-01",
+      "chapter": "Pending",
+      "shot": 4,
+      "line": 1,
+      "text": "While the host gets your answer, the button is disabled.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow decline-pending.png → disabled Declining… button.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "15-04-02",
+      "chapter": "Pending",
+      "shot": 4,
+      "line": 2,
+      "text": "Wait for confirmation.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with decline-pending.png → disabled Declining… button.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "15-05-01",
+      "chapter": "Result",
+      "shot": 5,
+      "line": 1,
+      "text": "The notice says Declined.",
+      "emphasis": "Declined",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye with a calm, direct reading, give Declined a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 210
+      },
+      "visualCue": "At +0 ms, follow decline-confirmed.png → Nothing needs you heading.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "15-05-02",
+      "chapter": "Result",
+      "shot": 5,
+      "line": 2,
+      "text": "That was the only request, so the list is empty.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with decline-confirmed.png → Nothing needs you heading.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "15-06-01",
+      "chapter": "Trace",
+      "shot": 6,
+      "line": 1,
+      "text": "The host looks up the request you chose.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow the pulse through Answer → Database → Views. Keep node Answer as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "15-06-02",
+      "chapter": "Trace",
+      "shot": 6,
+      "line": 2,
+      "text": "It marks the request and the waiting action declined together.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with the pulse through Answer → Database → Views. Keep node Database as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "15-06-03",
+      "chapter": "Trace",
+      "shot": 6,
+      "line": 3,
+      "text": "Connected tabs get an update.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with the pulse through Answer → Database → Views. Keep node Views as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "15-07-01",
+      "chapter": "Source",
+      "shot": 7,
+      "line": 1,
+      "text": "What if another tab missed that update?",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Slow explanation in everyday language, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow src/TuttiBot.Application/Actions/ApprovalService.cs L28–28, Approve checks for a closed request before the action can run.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "15-07-02",
+      "chapter": "Source",
+      "shot": 7,
+      "line": 2,
+      "text": "The host checks whether the request is still pending.",
+      "emphasis": "still pending",
+      "pacing": {
+        "wpm": 140,
+        "style": "Slow explanation in everyday language, give still pending a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with src/TuttiBot.Application/Actions/ApprovalService.cs L28–28, Approve checks for a closed request before the action can run.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "15-08-01",
+      "chapter": "Stale",
+      "shot": 8,
+      "line": 1,
+      "text": "Our test tab still offers Approve and send.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow old-tab.png → stale.approve (Approve and send), fake only.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "15-08-02",
+      "chapter": "Stale",
+      "shot": 8,
+      "line": 2,
+      "text": "Watch what happens when the test clicks it.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 460
+      },
+      "visualCue": "At +0 ms, stay with old-tab.png → stale.approve (Approve and send), fake only. Let the pointer land on stale.approve (Approve and send), fake only at shot end. Show the response only after the wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "15-09-01",
+      "chapter": "Conflict",
+      "shot": 9,
+      "line": 1,
+      "text": "Nothing was done.",
+      "emphasis": "Nothing was done",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye with a calm, direct reading, give Nothing was done a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 210
+      },
+      "visualCue": "At +0 ms, follow already-closed.png → Nothing was done toast.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "15-09-02",
+      "chapter": "Conflict",
+      "shot": 9,
+      "line": 2,
+      "text": "The request was already closed. The test recorded no sends.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with already-closed.png → Nothing was done toast.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "15-10-01",
+      "chapter": "Check",
+      "shot": 10,
+      "line": 1,
+      "text": "Refresh an old tab and check that the request is gone.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Warm falling cadence on the final check, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow the closing ring around Check the decision.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "15-10-02",
+      "chapter": "Check",
+      "shot": 10,
+      "line": 2,
+      "text": "Declining can’t undo an email you already approved.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Warm falling cadence on the final check, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with the closing ring around Check the decision.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    }
+  ]
+}

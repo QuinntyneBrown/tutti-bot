@@ -1,0 +1,108 @@
+[
+  {
+    "kind": "title",
+    "title": "Decline|an action",
+    "captions": false
+  },
+  {
+    "kind": "screen",
+    "title": "Inspect the renewal",
+    "focus": [
+      0.55,
+      0.49,
+      1.58
+    ],
+    "image": "renewal-mail.png",
+    "note": "Email|Subject and body",
+    "click": false
+  },
+  {
+    "kind": "screen",
+    "title": "Refuse the email",
+    "focus": [
+      0.63,
+      0.74,
+      1.65
+    ],
+    "image": "decline-mail.png",
+    "note": "Pending email|Decline",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Wait for confirmation",
+    "focus": [
+      0.63,
+      0.74,
+      1.68
+    ],
+    "image": "decline-pending.png",
+    "note": "Declining…|Answer pending",
+    "click": false
+  },
+  {
+    "kind": "screen",
+    "title": "Read the confirmation",
+    "focus": [
+      0.88,
+      0.92,
+      1.36
+    ],
+    "image": "decline-confirmed.png",
+    "note": "Declined|Nothing was done.",
+    "click": false
+  },
+  {
+    "kind": "flow",
+    "title": "What the host closes",
+    "nodes": [
+      [
+        "Answer",
+        "Request ID"
+      ],
+      [
+        "Database",
+        "Both states"
+      ],
+      [
+        "Views",
+        "Refresh"
+      ]
+    ]
+  },
+  {
+    "kind": "terminal",
+    "title": "Actions/ApprovalService.cs",
+    "lines": [
+      "if (request.State != ApprovalState.Pending)"
+    ]
+  },
+  {
+    "kind": "screen",
+    "title": "Test an outdated tab",
+    "focus": [
+      0.69,
+      0.75,
+      1.52
+    ],
+    "image": "old-tab.png",
+    "note": "Test only|Stale tab",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Read the stale reply",
+    "focus": [
+      0.89,
+      0.92,
+      1.46
+    ],
+    "image": "already-closed.png",
+    "note": "Nothing was done|Already closed",
+    "click": false
+  },
+  {
+    "kind": "end",
+    "title": "Check the decision"
+  }
+]

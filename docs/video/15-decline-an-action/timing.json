@@ -1,0 +1,177 @@
+[
+  {
+    "chapter": "Opening",
+    "start": 0.0,
+    "out": 5.166666666666667,
+    "cues": [
+      [
+        0.76,
+        2.8933333333333335,
+        "Scout wants to send a renewal email."
+      ],
+      [
+        3.0533333333333332,
+        4.546666666666667,
+        "You’re still comparing quotes."
+      ]
+    ]
+  },
+  {
+    "chapter": "Review",
+    "start": 5.166666666666667,
+    "out": 11.875,
+    "cues": [
+      [
+        5.664166666666667,
+        8.352166666666667,
+        "Open Approvals and read the renewal request."
+      ],
+      [
+        8.512166666666667,
+        11.264166666666666,
+        "Check who would get the email and what it promises."
+      ]
+    ]
+  },
+  {
+    "chapter": "Decision",
+    "start": 11.875,
+    "out": 15.916666666666666,
+    "cues": [
+      [
+        12.3725,
+        13.823166666666667,
+        "You haven’t agreed to renew."
+      ],
+      [
+        13.983166666666667,
+        15.1565,
+        "Choose Decline."
+      ]
+    ]
+  },
+  {
+    "chapter": "Pending",
+    "start": 15.916666666666666,
+    "out": 21.541666666666668,
+    "cues": [
+      [
+        16.414166666666667,
+        19.358166666666666,
+        "While the host gets your answer, the button is disabled."
+      ],
+      [
+        19.518166666666666,
+        20.904833333333332,
+        "Wait for confirmation."
+      ]
+    ]
+  },
+  {
+    "chapter": "Result",
+    "start": 21.541666666666668,
+    "out": 27.166666666666668,
+    "cues": [
+      [
+        22.039166666666667,
+        23.5965,
+        "The notice says Declined."
+      ],
+      [
+        23.8065,
+        26.537166666666668,
+        "That was the only request, so the list is empty."
+      ]
+    ]
+  },
+  {
+    "chapter": "Trace",
+    "start": 27.166666666666668,
+    "out": 35.958333333333336,
+    "cues": [
+      [
+        27.664166666666667,
+        29.8615,
+        "The host looks up the request you chose."
+      ],
+      [
+        30.0215,
+        33.39216666666667,
+        "It marks the request and the waiting action declined together."
+      ],
+      [
+        33.552166666666665,
+        35.322833333333335,
+        "Connected tabs get an update."
+      ]
+    ]
+  },
+  {
+    "chapter": "Source",
+    "start": 35.958333333333336,
+    "out": 42.083333333333336,
+    "cues": [
+      [
+        36.45583333333333,
+        38.56783333333333,
+        "What if another tab missed that update?"
+      ],
+      [
+        38.727833333333336,
+        41.4585,
+        "The host checks whether the request is still pending."
+      ]
+    ]
+  },
+  {
+    "chapter": "Stale",
+    "start": 42.083333333333336,
+    "out": 48.166666666666664,
+    "cues": [
+      [
+        42.58083333333333,
+        44.9915,
+        "Our test tab still offers Approve and send."
+      ],
+      [
+        45.1515,
+        47.37016666666667,
+        "Watch what happens when the test clicks it."
+      ]
+    ]
+  },
+  {
+    "chapter": "Conflict",
+    "start": 48.166666666666664,
+    "out": 54.291666666666664,
+    "cues": [
+      [
+        48.66416666666667,
+        49.8375,
+        "Nothing was done."
+      ],
+      [
+        50.0475,
+        53.652833333333334,
+        "The request was already closed. The test recorded no sends."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check",
+    "start": 54.291666666666664,
+    "out": 63.208333333333336,
+    "cues": [
+      [
+        54.78916666666667,
+        58.1385,
+        "Refresh an old tab and check that the request is gone."
+      ],
+      [
+        58.2985,
+        61.4985,
+        "Declining can’t undo an email you already approved."
+      ]
+    ]
+  }
+]
