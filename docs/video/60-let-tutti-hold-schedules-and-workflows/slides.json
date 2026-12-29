@@ -1,0 +1,34 @@
+[
+  {
+    "kind": "title",
+    "title": "Who keeps|the schedule?"
+  },
+  {
+    "kind": "exchange",
+    "title": "Check the grant",
+    "lines": [
+      "The host checks two permissions.",
+      "One covers schedules. One covers workflows."
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "With permission",
+    "lines": [
+      "The coordinator can register work with Tutti.",
+      "The test double shows how this will work."
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Without permission",
+    "lines": [
+      "The host keeps track locally.",
+      "It skips the native write entirely."
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Check which client owns the schedule"
+  }
+]

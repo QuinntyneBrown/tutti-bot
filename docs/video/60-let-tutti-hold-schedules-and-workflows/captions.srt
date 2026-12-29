@@ -1,0 +1,35 @@
+1
+00:00:00,700 --> 00:00:03,040
+Your bot owes you a report every Monday.
+
+2
+00:00:03,190 --> 00:00:04,954
+Who keeps track of the next run?
+
+3
+00:00:05,854 --> 00:00:07,640
+The host checks two permissions.
+
+4
+00:00:07,790 --> 00:00:10,706
+One covers schedules. One covers workflows.
+
+5
+00:00:11,604 --> 00:00:14,179
+The coordinator can register work with Tutti.
+
+6
+00:00:14,329 --> 00:00:16,370
+The test double shows how this will work.
+
+7
+00:00:17,271 --> 00:00:19,035
+The host keeps track locally.
+
+8
+00:00:19,185 --> 00:00:21,141
+It skips the native write entirely.
+
+9
+00:00:22,062 --> 00:00:24,061
+Check which client owns the schedule.

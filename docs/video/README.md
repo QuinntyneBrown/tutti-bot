@@ -65,4 +65,4 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 57 | Choose a light or dark theme | - | - |
 | 58 | Request spending or a sign-up | - | - |
 | 59 | Uninstall Tutti Bot | - | - |
-| 60 | Let Tutti hold schedules and workflows | - | - |
+| 60 | Let Tutti hold schedules and workflows | [Watch](60-let-tutti-hold-schedules-and-workflows/60-let-tutti-hold-schedules-and-workflows.mp4) | [Outline](60-let-tutti-hold-schedules-and-workflows/README.md) |

@@ -1,0 +1,82 @@
+[
+  {
+    "chapter": "Morning research",
+    "start": 0.0,
+    "out": 5.416666666666667,
+    "cues": [
+      [
+        0.7,
+        3.04,
+        "Your bot owes you a report every Monday."
+      ],
+      [
+        3.19,
+        4.954,
+        "Who keeps track of the next run?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the grant",
+    "start": 5.416666666666667,
+    "out": 11.166666666666666,
+    "cues": [
+      [
+        5.854166666666667,
+        7.6395,
+        "The host checks two permissions."
+      ],
+      [
+        7.7895,
+        10.7055,
+        "One covers schedules. One covers workflows."
+      ]
+    ]
+  },
+  {
+    "chapter": "With permission",
+    "start": 11.166666666666666,
+    "out": 16.833333333333332,
+    "cues": [
+      [
+        11.604166666666666,
+        14.178833333333333,
+        "The coordinator can register work with Tutti."
+      ],
+      [
+        14.328833333333334,
+        16.370166666666666,
+        "The test double shows how this will work."
+      ]
+    ]
+  },
+  {
+    "chapter": "Without permission",
+    "start": 16.833333333333332,
+    "out": 21.625,
+    "cues": [
+      [
+        17.270833333333332,
+        19.034833333333335,
+        "The host keeps track locally."
+      ],
+      [
+        19.184833333333334,
+        21.140833333333333,
+        "It skips the native write entirely."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the outcome",
+    "start": 21.625,
+    "out": 25.625,
+    "cues": [
+      [
+        22.0625,
+        24.061166666666665,
+        "Check which client owns the schedule."
+      ]
+    ]
+  }
+]
