@@ -10,7 +10,7 @@ Check the outcome before assuming you paid.
 - After approval — The decision gives the bot permission. It still needs a way to make the purchase.
 - No available handler — Tutti Bot cannot complete this transaction. The same limit applies to signing up.
 
-These synthetic examples use diagrams and captions. No live action is performed.
+These synthetic examples use narrated slides. No live action is performed.
 
 [Run sheet](run-sheet.md) · [Slides](slides.html) · [Transcript](script.md)
 
