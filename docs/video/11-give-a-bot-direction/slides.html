@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="Your research bot keeps missing the weekly price check."><img src="frames/00.jpg" alt="Give a bot|direction"></section>
+<section id="s1" data-part="1" data-cue="Open Bots, choose Scout, then choose Set up."><img src="frames/01.jpg" alt="Start with a task"></section>
+<section id="s2" data-part="2" data-cue="Choose Goals, then Add goal."><img src="frames/02.jpg" alt="Save owner direction"></section>
+<section id="s3" data-part="3" data-cue="The profile form sends PUT /api/bots/{id} to the host."><img src="frames/03.jpg" alt="A dated progress note"></section>
+<section id="s4" data-part="4" data-cue="When Scout wakes, ContextBuilder gathers the owner’s instructions."><img src="frames/04.jpg" alt="Goal record path"></section>
+<section id="s5" data-part="5" data-cue="The Goals page shows active, paused and done totals."><img src="frames/05.jpg" alt="Build the wake-up prompt"></section>
+<section id="s6" data-part="6" data-cue="A title can be at most one hundred characters."><img src="frames/06.jpg" alt="A limit is recoverable"></section>
+<section id="s7" data-part="7" data-cue="A proposed goal change can wait for owner approval."><img src="frames/07.jpg" alt="Review proposed changes"></section>
+<section id="s8" data-part="8" data-cue="Return to Goals and confirm Renew the insurance is Active."><img src="frames/08.jpg" alt="Check the saved direction"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>

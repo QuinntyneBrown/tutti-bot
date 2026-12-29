@@ -16,7 +16,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 08 | Connect to Tutti | [Watch](08-connect-to-tutti/08-connect-to-tutti.mp4) | [Outline](08-connect-to-tutti/README.md) |
 | 09 | Set up restricted agent profiles | [Watch](09-set-up-restricted-agent-profiles/09-set-up-restricted-agent-profiles.mp4) | [Outline](09-set-up-restricted-agent-profiles/README.md) |
 | 10 | Create or rename a bot | [Watch](10-create-or-rename-a-bot/10-create-or-rename-a-bot.mp4) | [Outline](10-create-or-rename-a-bot/README.md) |
-| 11 | Give a bot direction | - | - |
+| 11 | Give a bot direction | [Watch](11-give-a-bot-direction/11-give-a-bot-direction.mp4) | [Outline](11-give-a-bot-direction/README.md) |
 | 12 | Get research at set times | - | - |
 | 13 | Be remembered by a bot | - | - |
 | 14 | Withstand hostile content | - | - |
