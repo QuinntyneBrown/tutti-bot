@@ -10,7 +10,7 @@ Use Python 3.12 with kokoro-onnx 0.6.1, NumPy, SoundFile, Pillow 12.1 and fontTo
 # Start at the root of your assigned checkout.
 python -c "import kokoro_onnx,numpy,soundfile,PIL,fontTools"
 if (!(Test-Path tools/video/.cache/lib/resvg_py)) {
-  python -m pip install --target tools/video/.cache/lib brotli==1.2.0 resvg-py==0.6.0
+  python -m pip install --only-binary=:all: --target tools/video/.cache/lib brotli==1.2.1 resvg-py==0.6.0
 }
 node --test tools/tests/tutti-double.test.mjs
 $proof = 'tools/video/.cache/00-proof'
