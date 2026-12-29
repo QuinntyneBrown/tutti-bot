@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="Does Scout need your help to get moving?"><img src="frames/00.jpg" alt="Check how|work is going"></section>
+<section id="s1" data-part="1" data-cue="Open Chat with Scout and look beside the heading."><img src="frames/01.jpg" alt="Scout’s chat"></section>
+<section id="s2" data-part="2" data-cue="The thinking job is queued."><img src="frames/02.jpg" alt="Two reasons to wait"></section>
+<section id="s3" data-part="3" data-cue="The button asks the host for a progress report."><img src="frames/03.jpg" alt="Where the list comes from"></section>
+<section id="s4" data-part="4" data-cue="The host checks whether it can reach Tutti."><img src="frames/04.jpg" alt="src/TuttiBot.Application/Chat/ProgressReport.cs"></section>
+<section id="s5" data-part="5" data-cue="If Tutti is stopped, look for a read time in the reply."><img src="frames/05.jpg" alt="How fresh is the list?"></section>
+<section id="s6" data-part="6" data-cue="Read the reason beside each job before you step in."><img src="frames/06.jpg" alt="Check the reason"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>
