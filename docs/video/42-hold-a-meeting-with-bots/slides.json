@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "title",
+    "title": "Hold a meeting|with bots"
+  },
+  {
+    "kind": "exchange",
+    "title": "Before anyone speaks",
+    "lines": [
+      "Meetings → Start meeting",
+      "Meeting title → Library visit",
+      "Choose two bots"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "One question, two turns",
+    "nodes": [
+      [
+        "Send",
+        "Which day works?"
+      ],
+      [
+        "Mira",
+        "First turn"
+      ],
+      [
+        "Finch",
+        "Second turn"
+      ],
+      [
+        "Transcript",
+        "Both replies"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "A missing reply",
+    "lines": [
+      "Check Participants",
+      "Look for a skipped turn",
+      "Review the reason"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "After End meeting",
+    "nodes": [
+      [
+        "Meeting",
+        "Finish"
+      ],
+      [
+        "Minutes",
+        "One record"
+      ],
+      [
+        "Memories",
+        "Per participant"
+      ]
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Reopen the meeting"
+  }
+]

@@ -1,0 +1,139 @@
+[
+  {
+    "chapter": "Hold a meeting with bots",
+    "start": 0.0,
+    "out": 4.75,
+    "cues": [
+      [
+        0.7,
+        4.277333333333333,
+        "How can two bots compare plans without mixing up their notes?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Before anyone speaks",
+    "start": 4.75,
+    "out": 19.291666666666668,
+    "cues": [
+      [
+        5.1875,
+        7.314166666666667,
+        "Open Meetings and choose Start meeting."
+      ],
+      [
+        7.464166666666666,
+        10.764166666666666,
+        "Name the meeting Library visit and select two bots."
+      ],
+      [
+        10.914166666666667,
+        12.784833333333333,
+        "Read the warning before you start."
+      ],
+      [
+        12.934833333333334,
+        16.1495,
+        "A bot can repeat a private detail in the conversation."
+      ],
+      [
+        16.2995,
+        18.810166666666667,
+        "Choose Cancel if the group should never hear it."
+      ]
+    ]
+  },
+  {
+    "chapter": "One question, two turns",
+    "start": 19.291666666666668,
+    "out": 32.666666666666664,
+    "cues": [
+      [
+        19.729166666666668,
+        22.901166666666665,
+        "Start the meeting and ask which day works. Choose Send."
+      ],
+      [
+        23.051166666666667,
+        25.6045,
+        "The host adds your question to the transcript."
+      ],
+      [
+        25.7545,
+        29.161166666666666,
+        "Mira gets her own context and the shared conversation."
+      ],
+      [
+        29.311166666666665,
+        32.1845,
+        "Finch can read what Mira said when his turn comes."
+      ]
+    ]
+  },
+  {
+    "chapter": "A missing reply",
+    "start": 32.666666666666664,
+    "out": 41.875,
+    "cues": [
+      [
+        33.104166666666664,
+        35.16683333333334,
+        "Suppose Finch has reached his limit."
+      ],
+      [
+        35.316833333333335,
+        38.48883333333333,
+        "Check why his turn was skipped before assuming he agrees."
+      ],
+      [
+        38.63883333333333,
+        41.384166666666665,
+        "Leave the decision open if his input matters."
+      ]
+    ]
+  },
+  {
+    "chapter": "After End meeting",
+    "start": 41.875,
+    "out": 51.666666666666664,
+    "cues": [
+      [
+        42.3125,
+        44.0125,
+        "Choose End meeting when you're done."
+      ],
+      [
+        44.1625,
+        46.1825,
+        "The host prepares one set of minutes."
+      ],
+      [
+        46.3325,
+        49.14183333333333,
+        "Each participant also gets its own memories."
+      ],
+      [
+        49.29183333333334,
+        51.20516666666666,
+        "Other bots can read the minutes too."
+      ]
+    ]
+  },
+  {
+    "chapter": "Reopen the meeting",
+    "start": 51.666666666666664,
+    "out": 59.166666666666664,
+    "cues": [
+      [
+        52.104166666666664,
+        54.99883333333333,
+        "Return to Meetings and open Library visit."
+      ],
+      [
+        55.148833333333336,
+        57.5955,
+        "Check the date and participants in the minutes."
+      ]
+    ]
+  }
+]
