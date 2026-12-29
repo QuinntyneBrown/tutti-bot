@@ -20,7 +20,7 @@
 | Send an email | Approve a drafted email; exactly that content is sent. | 0.25 d | 100% |
 | Resume after a restart | Waiting work continues, with nothing lost or done twice. | 0.25 d | 100% |
 | Ride out a Tutti outage | Hear Tutti stopped; kept work is sent once it returns. | 0.25 d | 100% |
-| Restore a signed-out or limited agent | See Tutti's reason; proactive work pauses, then resumes. | 1 d | 0% |
+| Restore a signed-out or limited agent | See Tutti's reason; proactive work pauses, then resumes. | 0.25 d | 100% |
 | Settle an unclear outcome | After a doubtful send, choose whether to try again. | 0.25 d | 100% |
 | Watch a price or item | Add an item and see dated prices with sources. | 3 d | 0% |
 | Be reminded of follow-ups | A due goal or record date wakes the right bot. | 3 d | 0% |
