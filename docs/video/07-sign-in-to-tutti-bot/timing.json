@@ -1,0 +1,175 @@
+[
+  {
+    "chapter": "Sign in to Tutti Bot",
+    "start": 0.0,
+    "out": 6.625,
+    "cues": [
+      [
+        0.7,
+        3.473333333333333,
+        "You signed in, then closed the tab by mistake."
+      ],
+      [
+        3.7083333333333335,
+        6.012333333333333,
+        "What happens if you use the same link again?"
+      ]
+    ]
+  },
+  {
+    "chapter": "An old link",
+    "start": 6.625,
+    "out": 14.625,
+    "cues": [
+      [
+        7.0625,
+        8.513166666666667,
+        "That link has been used."
+      ],
+      [
+        8.748166666666666,
+        12.054833333333333,
+        "Even an unused link expires after sixty seconds."
+      ],
+      [
+        12.289833333333334,
+        14.017833333333334,
+        "Run the open command shown here."
+      ]
+    ]
+  },
+  {
+    "chapter": "A fresh link",
+    "start": 14.625,
+    "out": 23.333333333333332,
+    "cues": [
+      [
+        15.0625,
+        17.515833333333333,
+        "The command asks the running host for a new link."
+      ],
+      [
+        17.750833333333333,
+        20.0335,
+        "It uses a pipe restricted to your account."
+      ],
+      [
+        20.2685,
+        22.7005,
+        "Your browser opens the link automatically."
+      ]
+    ]
+  },
+  {
+    "chapter": "SignInLinks.cs · Redemption",
+    "start": 23.333333333333332,
+    "out": 31.375,
+    "cues": [
+      [
+        23.770833333333332,
+        26.864166666666666,
+        "The host removes the link’s hash as it checks the code."
+      ],
+      [
+        27.099166666666665,
+        28.677833333333332,
+        "That stops a second use."
+      ],
+      [
+        28.91283333333333,
+        30.7475,
+        "A valid code starts a session."
+      ]
+    ]
+  },
+  {
+    "chapter": "Try a protected screen",
+    "start": 31.375,
+    "out": 40.958333333333336,
+    "cues": [
+      [
+        31.8125,
+        35.0765,
+        "The browser now has a session cookie and a separate token."
+      ],
+      [
+        35.3115,
+        38.3835,
+        "The local host checks both on protected requests."
+      ],
+      [
+        38.6185,
+        40.2185,
+        "From Bots, choose Settings."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check access",
+    "start": 40.958333333333336,
+    "out": 47.916666666666664,
+    "cues": [
+      [
+        41.395833333333336,
+        43.78516666666667,
+        "Settings opens with your connection details."
+      ],
+      [
+        44.02016666666667,
+        47.284166666666664,
+        "On a fresh installation, sign-in leads to setup first."
+      ]
+    ]
+  },
+  {
+    "chapter": "A session ends",
+    "start": 47.916666666666664,
+    "out": 56.75,
+    "cues": [
+      [
+        48.354166666666664,
+        50.892833333333336,
+        "After twelve idle hours, your session ends."
+      ],
+      [
+        51.127833333333335,
+        52.7065,
+        "Run the open command again."
+      ],
+      [
+        52.9415,
+        56.1415,
+        "Use the fresh link in the same tab to resume your work."
+      ]
+    ]
+  },
+  {
+    "chapter": "Resume your work",
+    "start": 56.75,
+    "out": 60.75,
+    "cues": [
+      [
+        57.1875,
+        58.6595,
+        "Here we’re back in Settings."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the sidebar",
+    "start": 60.75,
+    "out": 67.54166666666667,
+    "cues": [
+      [
+        61.1875,
+        63.150166666666664,
+        "Choose another screen from the sidebar."
+      ],
+      [
+        63.38516666666667,
+        65.8385,
+        "Check that its heading matches the link you picked."
+      ]
+    ]
+  }
+]
