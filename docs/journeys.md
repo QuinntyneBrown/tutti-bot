@@ -9,7 +9,7 @@
 | Sign in to Tutti Bot | Open a single-use link and reach every screen. | 0.25 d | 100% |
 | Connect to Tutti | Enter Tutti's token and accept where your data goes. | 0.5 d | 100% |
 | Set up restricted agent profiles | Configure both Tutti profiles and record the containment check. | 2 d | 100% |
-| Create or rename a bot | Name a bot, say what it is for, rename later. | 1 d | 0% |
+| Create or rename a bot | Name a bot, say what it is for, rename later. | 0.25 d | 100% |
 | Give a bot direction | Set its standing instructions and goals for later work. | 3.5 d | 0% |
 | Get research at set times | At chosen times, the bot reads the web and reports. | 0.25 d | 100% |
 | Be remembered by a bot | The bot keeps facts and preferences, then recalls them. | 0.5 d | 100% |
