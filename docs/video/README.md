@@ -23,7 +23,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 15 | Decline an action | [Watch](15-decline-an-action/15-decline-an-action.mp4) | [Outline](15-decline-an-action/README.md) |
 | 16 | Approve changed content again | [Watch](16-approve-changed-content-again/16-approve-changed-content-again.mp4) | [Outline](16-approve-changed-content-again/README.md) |
 | 17 | Find a request expired | [Watch](17-find-a-request-expired/17-find-a-request-expired.mp4) | [Outline](17-find-a-request-expired/README.md) |
-| 18 | Send an email | - | - |
+| 18 | Send an email | [Watch](18-send-an-email/18-send-an-email.mp4) | [Outline](18-send-an-email/README.md) |
 | 19 | Resume after a restart | [Watch](19-resume-after-a-restart/19-resume-after-a-restart.mp4) | [Outline](19-resume-after-a-restart/README.md) |
 | 20 | Ride out a Tutti outage | [Watch](20-ride-out-a-tutti-outage/20-ride-out-a-tutti-outage.mp4) | [Outline](20-ride-out-a-tutti-outage/README.md) |
 | 21 | Restore a signed-out or limited agent | [Watch](21-restore-a-signed-out-or-limited-agent/21-restore-a-signed-out-or-limited-agent.mp4) | [Outline](21-restore-a-signed-out-or-limited-agent/README.md) |

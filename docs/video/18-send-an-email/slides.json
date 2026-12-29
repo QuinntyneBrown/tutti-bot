@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "title",
+    "title": "Send an|email"
+  },
+  {
+    "kind": "exchange",
+    "title": "Read the whole proposal",
+    "lines": [
+      "Approvals → Renewal",
+      "broker@shop.example",
+      "Check body and attached quote"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "The approved copy",
+    "nodes": [
+      [
+        "Proposal",
+        "Save attachment"
+      ],
+      [
+        "Owner",
+        "Approve"
+      ],
+      [
+        "Host",
+        "Send saved copy"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Check the outcome",
+    "lines": [
+      "Failed → check connection",
+      "Outcome unclear → verify delivery",
+      "Review before retrying"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Match the message"
+  }
+]
