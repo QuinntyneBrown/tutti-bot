@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "title",
+    "title": "Keep shared|records"
+  },
+  {
+    "kind": "exchange",
+    "title": "Give yourself a search clue",
+    "lines": [
+      "Contacts → New contact",
+      "Name → Ada",
+      "Note → Teacher"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "Find Ada by her note",
+    "nodes": [
+      [
+        "Search contacts",
+        "Teacher"
+      ],
+      [
+        "Records API",
+        "Contacts"
+      ],
+      [
+        "Results",
+        "Ada"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Correct a mistaken name",
+    "lines": [
+      "Ada → Edit",
+      "Name → Grace",
+      "Save"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Repeat the search"
+  }
+]

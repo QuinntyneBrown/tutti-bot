@@ -1,0 +1,102 @@
+[
+  {
+    "chapter": "Keep shared records",
+    "start": 0.0,
+    "out": 4.041666666666667,
+    "cues": [
+      [
+        0.7,
+        3.5733333333333333,
+        "How do you find a teacher again if you forget her name?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Give yourself a search clue",
+    "start": 4.041666666666667,
+    "out": 13.041666666666666,
+    "cues": [
+      [
+        4.479166666666667,
+        6.477833333333334,
+        "In Contacts choose New contact."
+      ],
+      [
+        6.627833333333333,
+        9.437166666666666,
+        "Enter Ada under Name and Teacher under Note."
+      ],
+      [
+        9.587166666666667,
+        12.567166666666667,
+        "Add a follow-up date if you need one, then choose Save."
+      ]
+    ]
+  },
+  {
+    "chapter": "Find Ada by her note",
+    "start": 13.041666666666666,
+    "out": 22.916666666666668,
+    "cues": [
+      [
+        13.479166666666666,
+        15.541833333333333,
+        "Type Teacher into Search contacts."
+      ],
+      [
+        15.691833333333333,
+        18.885166666666667,
+        "The host looks up matching contacts in the record store."
+      ],
+      [
+        19.035166666666665,
+        22.463166666666666,
+        "Open Ada's row and check the source and follow-up date."
+      ]
+    ]
+  },
+  {
+    "chapter": "Correct a mistaken name",
+    "start": 22.916666666666668,
+    "out": 34.916666666666664,
+    "cues": [
+      [
+        23.354166666666668,
+        25.672833333333333,
+        "Suppose the teacher was Grace all along."
+      ],
+      [
+        25.82283333333333,
+        28.376166666666666,
+        "Check that you have the right person before editing."
+      ],
+      [
+        28.526166666666665,
+        30.86616666666667,
+        "Choose Edit, correct the name, and save."
+      ],
+      [
+        31.016166666666667,
+        34.44416666666667,
+        "Creating another contact would leave the mistake in place."
+      ]
+    ]
+  },
+  {
+    "chapter": "Repeat the search",
+    "start": 34.916666666666664,
+    "out": 42.708333333333336,
+    "cues": [
+      [
+        35.354166666666664,
+        37.8435,
+        "Search for Teacher again and open Grace."
+      ],
+      [
+        37.9935,
+        41.14416666666666,
+        "Check that the note and follow-up date still belong to her."
+      ]
+    ]
+  }
+]

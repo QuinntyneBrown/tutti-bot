@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="How do you find a teacher again if you forget her name?"><img src="frames/00.jpg" alt="Keep shared|records"></section>
+<section id="s1" data-part="1" data-cue="In Contacts choose New contact."><img src="frames/01.jpg" alt="Give yourself a search clue"></section>
+<section id="s2" data-part="2" data-cue="Type Teacher into Search contacts."><img src="frames/02.jpg" alt="Find Ada by her note"></section>
+<section id="s3" data-part="3" data-cue="Suppose the teacher was Grace all along."><img src="frames/03.jpg" alt="Correct a mistaken name"></section>
+<section id="s4" data-part="4" data-cue="Search for Teacher again and open Grace."><img src="frames/04.jpg" alt="Repeat the search"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>
