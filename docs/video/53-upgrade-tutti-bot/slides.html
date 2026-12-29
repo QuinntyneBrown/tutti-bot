@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="A newer version is ready."><img src="frames/00.jpg" alt="Upgrade|Tutti Bot"></section>
+<section id="s1" data-part="1" data-cue="Pick a saved setting you can recognize."><img src="frames/01.jpg" alt="Before the upgrade"></section>
+<section id="s2" data-part="2" data-cue="Use the upgrade path for your installation."><img src="frames/02.jpg" alt="Run the upgrade"></section>
+<section id="s3" data-part="3" data-cue="Open the conversation you chose earlier."><img src="frames/03.jpg" alt="Check the result"></section>
+<section id="s4" data-part="4" data-cue="Compare the saved setting with your original."><img src="frames/04.jpg" alt="Compare the saved setting with your original"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>

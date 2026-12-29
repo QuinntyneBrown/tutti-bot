@@ -1,0 +1,82 @@
+[
+  {
+    "chapter": "Keeping your history",
+    "start": 0.0,
+    "out": 5.125,
+    "cues": [
+      [
+        0.7,
+        2.2506666666666666,
+        "A newer version is ready."
+      ],
+      [
+        2.4006666666666665,
+        4.655333333333333,
+        "You want to keep your settings and your data."
+      ]
+    ]
+  },
+  {
+    "chapter": "Before the upgrade",
+    "start": 5.125,
+    "out": 11.208333333333334,
+    "cues": [
+      [
+        5.5625,
+        7.817166666666667,
+        "Pick a saved setting you can recognize."
+      ],
+      [
+        7.9671666666666665,
+        10.733833333333333,
+        "Choose an existing conversation to check later."
+      ]
+    ]
+  },
+  {
+    "chapter": "Run the upgrade",
+    "start": 11.208333333333334,
+    "out": 18.0,
+    "cues": [
+      [
+        11.645833333333334,
+        14.0925,
+        "Use the upgrade path for your installation."
+      ],
+      [
+        14.2425,
+        17.521166666666666,
+        "The upgrade keeps your settings and migrates the database."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the result",
+    "start": 18.0,
+    "out": 24.5,
+    "cues": [
+      [
+        18.4375,
+        20.7135,
+        "Open the conversation you chose earlier."
+      ],
+      [
+        20.8635,
+        24.0355,
+        "If anything is missing, stop before removing data."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the outcome",
+    "start": 24.5,
+    "out": 28.833333333333332,
+    "cues": [
+      [
+        24.9375,
+        27.256166666666665,
+        "Compare the saved setting with your original."
+      ]
+    ]
+  }
+]
