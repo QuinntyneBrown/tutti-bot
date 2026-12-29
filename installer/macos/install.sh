@@ -1,9 +1,10 @@
 #!/bin/bash
 # Installs Tutti Bot from its release package for the current user, without sudo. A LaunchAgent starts it at
-# sign-in. Run it again to replace the program; the data folder stays.
+# sign-in. Run it again or with --upgrade to replace the program; the data folder stays. Use --uninstall to
+# remove the LaunchAgent and program files while keeping data, or add --remove-data to delete data as well.
 #
-#   installer/install.sh [--dry-run] [--install-dir <folder>] [--data-dir <folder>] [--tutti <file or folder>]
-#                        [--launch-agents <folder>] [--launchctl <command>]
+#   installer/install.sh [--dry-run] [--upgrade | --uninstall [--remove-data]] [--install-dir <folder>]
+#                        [--data-dir <folder>] [--tutti <file or folder>] [--launch-agents <folder>] [--launchctl <command>]
 #
 # macOS has bash 3.2, so nothing newer is used.
 set -euo pipefail
@@ -15,6 +16,9 @@ agents="$HOME/Library/LaunchAgents"
 launchctl=launchctl
 tutti=
 dry_run=
+upgrade=
+uninstall=
+remove_data=
 
 fail() {
   echo "$1 Nothing was changed." >&2
@@ -24,6 +28,9 @@ fail() {
 while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run) dry_run=yes; shift; continue ;;
+    --upgrade) upgrade=yes; shift; continue ;;
+    --uninstall) uninstall=yes; shift; continue ;;
+    --remove-data) remove_data=yes; shift; continue ;;
     --install-dir|--data-dir|--tutti|--launch-agents|--launchctl) [ -n "${2:-}" ] || fail "$1 needs a value." ;;
     *) fail "Unknown option $1." ;;
   esac
@@ -37,9 +44,55 @@ while [ $# -gt 0 ]; do
   shift 2
 done
 
+if [ -n "$remove_data" ] && [ -z "$uninstall" ]; then
+  fail "--remove-data can only be used with --uninstall."
+fi
+if [ -n "$upgrade" ] && [ -n "$uninstall" ]; then
+  fail "Cannot use --upgrade and --uninstall together."
+fi
+
 for folder in "$install_dir" "$data_dir" "$agents"; do
   case "$folder" in /*) ;; *) fail "$folder is not a full path." ;; esac
 done
+
+case "$data_dir/" in "$install_dir"/*) fail "The data folder cannot be inside the program folder, which an update replaces." ;; esac
+if [ -e "$install_dir" ] && [ ! -e "$install_dir/install.json" ]; then
+  fail "$install_dir holds something else than Tutti Bot."
+fi
+
+plist="$agents/$label.plist"
+domain="gui/$(id -u)"
+
+if [ -n "$uninstall" ]; then
+  if [ -n "$dry_run" ]; then
+    echo "Dry run. Tutti Bot would be uninstalled for this user, without sudo:"
+    echo "  agent    $label in $domain (unloaded)"
+    [ -e "$plist" ] && echo "  file     $plist (removed)"
+    [ -e "$install_dir" ] && echo "  folder   $install_dir (removed)"
+    if [ -n "$remove_data" ] && [ -e "$data_dir" ]; then
+      echo "  folder   $data_dir (removed)"
+    else
+      echo "  folder   $data_dir (kept)"
+    fi
+    echo "Nothing was changed."
+    exit 0
+  fi
+
+  "$launchctl" bootout "$domain/$label" >/dev/null 2>&1 || true
+  rm -f "$plist"
+  [ -e "$install_dir" ] && rm -rf "$install_dir"
+  if [ -n "$remove_data" ] && [ -e "$data_dir" ]; then
+    rm -rf "$data_dir"
+    echo "Tutti Bot and its data have been removed."
+  else
+    echo "Tutti Bot has been removed. Your data remains in $data_dir."
+  fi
+  exit 0
+fi
+
+if [ -n "$upgrade" ] && [ ! -e "$install_dir/install.json" ]; then
+  fail "Tutti Bot is not installed in $install_dir."
+fi
 
 # 1. Everything is checked before the first change.
 command -v node >/dev/null || fail "Node.js 22 or later is missing. Install it from https://nodejs.org."
@@ -51,10 +104,6 @@ tutti=${tutti:-$agents/to.tutti.node.plist}
 
 here=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
 package=$(cd "$here/.." && pwd)
-case "$data_dir/" in "$install_dir"/*) fail "The data folder cannot be inside the program folder, which an update replaces." ;; esac
-if [ -e "$install_dir" ] && [ ! -e "$install_dir/install.json" ]; then
-  fail "$install_dir holds something else than Tutti Bot."
-fi
 [ "$package" != "$install_dir" ] || fail "Run the installer of the unpacked release package, not the installed one."
 "$node" -e '
   const { createHash } = require("node:crypto");
@@ -76,11 +125,12 @@ fi
   }
 ' "$package" || fail "Get the release package again."
 
-plist="$agents/$label.plist"
-domain="gui/$(id -u)"
-
 if [ -n "$dry_run" ]; then
-  echo "Dry run. Tutti Bot would be installed for this user, without sudo:"
+  if [ -n "$upgrade" ]; then
+    echo "Dry run. Tutti Bot would be upgraded for this user, without sudo (data and settings are kept):"
+  else
+    echo "Dry run. Tutti Bot would be installed for this user, without sudo:"
+  fi
   "$node" -e '
     const [package, folder] = process.argv.slice(1);
     const { files } = JSON.parse(require("node:fs").readFileSync(`${package}/manifest.json`, "utf8"));

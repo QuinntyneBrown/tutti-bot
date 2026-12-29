@@ -90,3 +90,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [245 Add Jobs UI controls to resolve uncertain sends](245-add-jobs-ui-uncertain-send-controls.md)
 - [246 Surface unavailable credential store failures without plaintext leaks](246-surface-unavailable-credential-store.md)
 - [247 Add upgrade and uninstall options to Windows installer](247-windows-installer-upgrade-and-uninstall.md)
+- [248 Add upgrade and uninstall options to macOS installer](248-macos-installer-upgrade-and-uninstall.md)

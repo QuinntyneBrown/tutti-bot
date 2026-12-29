@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { chmod, mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { chmod, mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -106,4 +106,64 @@ test('anything missing or unexpected is named before the first change', { skip }
   await refused(['--quiet'], undefined, /Unknown option --quiet/);
   await write(join(mac.unpacked, 'TuttiBot.Host'), 'changed');
   await refused([], undefined, /TuttiBot\.Host is damaged/);
+});
+
+// Traces to: L2-056
+test('upgrade replaces program files while keeping data and settings', { skip }, async (t) => {
+  const mac = await setUp(t);
+
+  const missing = mac.run(['--upgrade']);
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /not installed/i);
+  assert.match(missing.stderr, /Nothing was changed/);
+
+  assert.equal(mac.run().status, 0);
+  await write(join(mac.data, 'tutti-bot.db'), 'db-v1');
+  await write(join(mac.data, 'settings.json'), '{"theme":"dark"}');
+  await write(join(mac.unpacked, 'TuttiBot.Host'), 'upgraded host');
+  await seal(mac.unpacked, 'osx-arm64');
+
+  const dry = mac.run(['--upgrade', '--dry-run']);
+  assert.equal(dry.status, 0, dry.stderr);
+  assert.match(dry.stdout, /upgrade/i);
+  assert.equal(await readFile(join(mac.program, 'TuttiBot.Host'), 'utf8'), 'host');
+
+  const upgraded = mac.run(['--upgrade']);
+  assert.equal(upgraded.status, 0, upgraded.stderr);
+  assert.equal(await readFile(join(mac.program, 'TuttiBot.Host'), 'utf8'), 'upgraded host');
+  assert.equal(await readFile(join(mac.data, 'tutti-bot.db'), 'utf8'), 'db-v1');
+  assert.equal(await readFile(join(mac.data, 'settings.json'), 'utf8'), '{"theme":"dark"}');
+});
+
+// Traces to: L2-056
+test('uninstall removes agent and program files while keeping data unless remove-data is set', { skip }, async (t) => {
+  const mac = await setUp(t);
+  const plist = join(mac.agents, 'to.tuttibot.host.plist');
+
+  const bad = mac.run(['--remove-data']);
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /--remove-data.*--uninstall/i);
+  assert.match(bad.stderr, /Nothing was changed/);
+
+  assert.equal(mac.run().status, 0);
+  await write(join(mac.data, 'tutti-bot.db'), 'keep-me');
+
+  const dry = mac.run(['--uninstall', '--dry-run']);
+  assert.equal(dry.status, 0, dry.stderr);
+  assert.match(dry.stdout, /Dry run/i);
+  assert.ok(await stat(mac.program));
+  assert.equal(await readFile(join(mac.data, 'tutti-bot.db'), 'utf8'), 'keep-me');
+
+  const removed = mac.run(['--uninstall']);
+  assert.equal(removed.status, 0, removed.stderr);
+  assert.ok((await mac.calls()).includes(`bootout gui/${uid}/to.tuttibot.host`));
+  assert.equal(await stat(plist).catch(() => null), null);
+  assert.equal(await stat(mac.program).catch(() => null), null);
+  assert.equal(await readFile(join(mac.data, 'tutti-bot.db'), 'utf8'), 'keep-me');
+
+  assert.equal(mac.run().status, 0);
+  const purged = mac.run(['--uninstall', '--remove-data']);
+  assert.equal(purged.status, 0, purged.stderr);
+  assert.equal(await stat(mac.program).catch(() => null), null);
+  assert.equal(await stat(mac.data).catch(() => null), null);
 });
