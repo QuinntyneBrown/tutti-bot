@@ -49,7 +49,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 41 | Confirm details from untrusted sources | - | - |
 | 42 | Hold a meeting with bots | - | - |
 | 43 | Pause and resume a bot | - | - |
-| 44 | Check Tutti Bot's health | - | - |
+| 44 | Check Tutti Bot's health | [Watch](44-check-tutti-bots-health/44-check-tutti-bots-health.mp4) | [Outline](44-check-tutti-bots-health/README.md) |
 | 45 | Have photos edited | [Watch](45-have-photos-edited/45-have-photos-edited.mp4) | [Outline](45-have-photos-edited/README.md) |
 | 46 | Approve a general job | - | - |
 | 47 | Use by keyboard or screen reader | - | - |

@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="Your bot has gone quiet. Is the engine still answering?"><img src="frames/00.jpg" alt="Check Tutti Bot’s|health"></section>
+<section id="s1" data-part="1" data-cue="Open Health and find Services."><img src="frames/01.jpg" alt="Start with the last check"></section>
+<section id="s2" data-part="2" data-cue="The health screen asks the host for a snapshot."><img src="frames/02.jpg" alt="Where the numbers come from"></section>
+<section id="s3" data-part="3" data-cue="With no bots, the totals can both be zero."><img src="frames/03.jpg" alt="Two different signals"></section>
+<section id="s4" data-part="4" data-cue="In this example one job is waiting for Tutti."><img src="frames/04.jpg" alt="When the engine stops"></section>
+<section id="s5" data-part="5" data-cue="Once Tutti answers, check that the banner clears."><img src="frames/05.jpg" alt="Verify recovery"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>

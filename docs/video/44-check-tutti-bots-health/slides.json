@@ -1,0 +1,54 @@
+[
+  {
+    "kind": "title",
+    "title": "Check Tutti Bot’s|health"
+  },
+  {
+    "kind": "exchange",
+    "title": "Start with the last check",
+    "lines": [
+      "Health → Services",
+      "Tutti engine",
+      "Checked"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "Where the numbers come from",
+    "nodes": [
+      [
+        "Health",
+        "GET"
+      ],
+      [
+        "Host",
+        "api • health"
+      ],
+      [
+        "Bots",
+        "Sum daily calls"
+      ]
+    ]
+  },
+  {
+    "kind": "terminal",
+    "title": "Two different signals",
+    "lines": [
+      "Daily limits    0 / 0 calls today",
+      "Reply timings   Unmeasured."
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "When the engine stops",
+    "lines": [
+      "Tutti is stopped.",
+      "1 job is kept unsent and will be sent once.",
+      "Open health"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Verify recovery"
+  }
+]

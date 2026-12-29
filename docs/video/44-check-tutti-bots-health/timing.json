@@ -1,0 +1,124 @@
+[
+  {
+    "chapter": "Check Tutti Bot’s health",
+    "start": 0.0,
+    "out": 4.5,
+    "cues": [
+      [
+        0.7,
+        4.021333333333334,
+        "Your bot has gone quiet. Is the engine still answering?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Start with the last check",
+    "start": 4.5,
+    "out": 14.125,
+    "cues": [
+      [
+        4.9375,
+        6.8935,
+        "Open Health and find Services."
+      ],
+      [
+        7.0435,
+        9.916833333333333,
+        "Read the Tutti engine status and when it was checked."
+      ],
+      [
+        10.066833333333333,
+        13.6655,
+        "A working database alone cannot tell you if jobs can run."
+      ]
+    ]
+  },
+  {
+    "chapter": "Where the numbers come from",
+    "start": 14.125,
+    "out": 26.166666666666668,
+    "cues": [
+      [
+        14.5625,
+        17.0945,
+        "The health screen asks the host for a snapshot."
+      ],
+      [
+        17.2445,
+        20.2245,
+        "The host adds up today's calls across all your bots."
+      ],
+      [
+        20.3745,
+        22.543833333333332,
+        "It also adds their daily allowances."
+      ],
+      [
+        22.693833333333334,
+        25.695166666666665,
+        "Check an individual bot before changing its limit."
+      ]
+    ]
+  },
+  {
+    "chapter": "Two different signals",
+    "start": 26.166666666666668,
+    "out": 35.958333333333336,
+    "cues": [
+      [
+        26.604166666666668,
+        29.3495,
+        "With no bots, the totals can both be zero."
+      ],
+      [
+        29.4995,
+        32.30883333333333,
+        "Unmeasured means you have no timing sample yet."
+      ],
+      [
+        32.45883333333333,
+        35.502833333333335,
+        "It would be a mistake to read that as an instant reply."
+      ]
+    ]
+  },
+  {
+    "chapter": "When the engine stops",
+    "start": 35.958333333333336,
+    "out": 45.416666666666664,
+    "cues": [
+      [
+        36.395833333333336,
+        39.33316666666666,
+        "In this example one job is waiting for Tutti."
+      ],
+      [
+        39.48316666666667,
+        41.3325,
+        "Choose Open health on the banner."
+      ],
+      [
+        41.4825,
+        44.93183333333333,
+        "Leave the saved request alone while the engine recovers."
+      ]
+    ]
+  },
+  {
+    "chapter": "Verify recovery",
+    "start": 45.416666666666664,
+    "out": 53.291666666666664,
+    "cues": [
+      [
+        45.854166666666664,
+        48.68483333333333,
+        "Once Tutti answers, check that the banner clears."
+      ],
+      [
+        48.834833333333336,
+        51.7295,
+        "Look in Jobs for a single copy of your request."
+      ]
+    ]
+  }
+]
