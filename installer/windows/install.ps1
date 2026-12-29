@@ -2,7 +2,8 @@
 .SYNOPSIS
 Installs Tutti Bot from its release package for the current user, without elevation.
 .DESCRIPTION
-A scheduled task starts it at sign-in. Run it again to replace the program; the data folder stays.
+A scheduled task starts it at sign-in. Run it again or with -Upgrade to replace the program; the data folder stays.
+Use -Uninstall to remove the task and program files while keeping data, or add -RemoveData to delete data as well.
 
   powershell -ExecutionPolicy Bypass -File installer\install.ps1 -DryRun
 
@@ -10,6 +11,9 @@ It runs in the PowerShell 5.1 of Windows, so nothing newer is used.
 #>
 param(
     [switch]$DryRun,
+    [switch]$Upgrade,
+    [switch]$Uninstall,
+    [switch]$RemoveData,
     [string]$InstallDir,
     [string]$DataDir,
     [string]$TuttiPath,
@@ -91,6 +95,56 @@ if (-not $DataDir) { $DataDir = Join-Path $env:LOCALAPPDATA 'TuttiBot' }
 $InstallDir = Get-FullPath $InstallDir
 $DataDir = Get-FullPath $DataDir
 
+if ($RemoveData -and -not $Uninstall) {
+    Stop-Install '-RemoveData can only be used with -Uninstall.'
+}
+if ($Upgrade -and $Uninstall) {
+    Stop-Install 'Cannot use -Upgrade and -Uninstall together.'
+}
+
+$separator = [IO.Path]::DirectorySeparatorChar
+if ("$DataDir$separator".StartsWith("$InstallDir$separator", [StringComparison]::OrdinalIgnoreCase)) {
+    Stop-Install 'The data folder cannot be inside the program folder, which an update replaces.'
+}
+if ((Test-Path -LiteralPath $InstallDir) -and -not (Test-Path -LiteralPath (Join-Path $InstallDir 'install.json'))) {
+    Stop-Install "$InstallDir holds something else than Tutti Bot."
+}
+
+if ($Uninstall) {
+    if ($DryRun) {
+        Write-Output 'Dry run. Tutti Bot would be uninstalled for this user, without elevation:'
+        Write-Output "  task     $task (stopped and deleted)"
+        if (Test-Path -LiteralPath $InstallDir) { Write-Output "  folder   $InstallDir (removed)" }
+        if ($RemoveData -and (Test-Path -LiteralPath $DataDir)) {
+            Write-Output "  folder   $DataDir (removed)"
+        } else {
+            Write-Output "  folder   $DataDir (kept)"
+        }
+        Write-Output 'Nothing was changed.'
+        exit 0
+    }
+
+    Invoke-Scheduler @('/End', '/TN', $task) | Out-Null
+    Invoke-Scheduler @('/Delete', '/TN', $task, '/F') | Out-Null
+    if (Test-Path -LiteralPath $InstallDir) {
+        for ($try = 1; ; $try++) {
+            try { Remove-Item -LiteralPath $InstallDir -Recurse -Force; break }
+            catch { if ($try -ge 20) { throw }; Start-Sleep -Milliseconds 500 }
+        }
+    }
+    if ($RemoveData -and (Test-Path -LiteralPath $DataDir)) {
+        Remove-Item -LiteralPath $DataDir -Recurse -Force
+        Write-Output 'Tutti Bot and its data have been removed.'
+    } else {
+        Write-Output "Tutti Bot has been removed. Your data remains in $DataDir."
+    }
+    exit 0
+}
+
+if ($Upgrade -and -not (Test-Path -LiteralPath (Join-Path $InstallDir 'install.json'))) {
+    Stop-Install "Tutti Bot is not installed in $InstallDir."
+}
+
 $node = Get-Command node -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $node) { Stop-Install 'Node.js 22 or later is missing. Install it from https://nodejs.org.' }
 $version = & $node.Source --version
@@ -102,14 +156,6 @@ if ($TuttiPath) {
     if (-not (Test-Path -LiteralPath $TuttiPath)) { Stop-Install "Tutti is missing: there is no $TuttiPath." }
 } elseif (-not (Invoke-Scheduler @('/Query', '/TN', $tuttiTask))) {
     Stop-Install "Tutti is missing: there is no task '$tuttiTask'. Install Tutti first, or name it with -TuttiPath."
-}
-
-$separator = [IO.Path]::DirectorySeparatorChar
-if ("$DataDir$separator".StartsWith("$InstallDir$separator", [StringComparison]::OrdinalIgnoreCase)) {
-    Stop-Install 'The data folder cannot be inside the program folder, which an update replaces.'
-}
-if ((Test-Path -LiteralPath $InstallDir) -and -not (Test-Path -LiteralPath (Join-Path $InstallDir 'install.json'))) {
-    Stop-Install "$InstallDir holds something else than Tutti Bot."
 }
 
 $package = Split-Path -Parent $PSScriptRoot
@@ -131,7 +177,11 @@ foreach ($found in Get-ChildItem -LiteralPath $package -Recurse -File -Force) {
 }
 
 if ($DryRun) {
-    Write-Output 'Dry run. Tutti Bot would be installed for this user, without elevation:'
+    if ($Upgrade) {
+        Write-Output 'Dry run. Tutti Bot would be upgraded for this user, without elevation (data and settings are kept):'
+    } else {
+        Write-Output 'Dry run. Tutti Bot would be installed for this user, without elevation:'
+    }
     foreach ($file in $manifest.files) { Write-Output "  file     $(Join-Path $InstallDir $file.path)" }
     Write-Output "  file     $(Join-Path $InstallDir 'manifest.json')"
     Write-Output "  file     $(Join-Path $InstallDir 'install.json')"

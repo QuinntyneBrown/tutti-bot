@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, readdir, realpath, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, realpath, rm, stat } from 'node:fs/promises';
 import { tmpdir, userInfo } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -117,4 +117,66 @@ test('anything missing or unexpected is named before the first change', { skip }
   await refused(/Tutti is missing: there is no task 'Tutti Node'/);
   await write(join(windows.unpacked, 'TuttiBot.Host.exe'), 'changed');
   await refused(/TuttiBot\.Host\.exe is damaged/, ['-TuttiPath', windows.home]);
+});
+
+// Traces to: L2-055
+test('upgrade replaces program files while keeping data and settings', { skip }, async (t) => {
+  const windows = await setUp(t);
+
+  const missing = windows.run(['-Upgrade']);
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /not installed/i);
+  assert.match(missing.stderr, /Nothing was changed/);
+
+  assert.equal(windows.run().status, 0);
+  await write(join(windows.data, 'tutti-bot.db'), 'db-v1');
+  await write(join(windows.data, 'settings.json'), '{"theme":"dark"}');
+  await write(join(windows.unpacked, 'TuttiBot.Host.exe'), 'upgraded host');
+  await seal(windows.unpacked, 'win-x64');
+
+  const dry = windows.run(['-Upgrade', '-DryRun']);
+  assert.equal(dry.status, 0, dry.stderr);
+  assert.match(dry.stdout, /upgrade/i);
+  assert.match(dry.stdout, /data.*kept|keep.*data/i);
+  assert.equal(await readFile(join(windows.program, 'TuttiBot.Host.exe'), 'utf8'), 'host');
+
+  const upgraded = windows.run(['-Upgrade']);
+  assert.equal(upgraded.status, 0, upgraded.stderr);
+  assert.equal(await readFile(join(windows.program, 'TuttiBot.Host.exe'), 'utf8'), 'upgraded host');
+  assert.equal(await readFile(join(windows.data, 'tutti-bot.db'), 'utf8'), 'db-v1');
+  assert.equal(await readFile(join(windows.data, 'settings.json'), 'utf8'), '{"theme":"dark"}');
+});
+
+// Traces to: L2-055
+test('uninstall removes task and program files while keeping data unless RemoveData is set', { skip }, async (t) => {
+  const windows = await setUp(t);
+
+  const bad = windows.run(['-RemoveData']);
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /-RemoveData.*-Uninstall/i);
+  assert.match(bad.stderr, /Nothing was changed/);
+
+  assert.equal(windows.run().status, 0);
+  await write(join(windows.data, 'tutti-bot.db'), 'keep-me');
+
+  const dry = windows.run(['-Uninstall', '-DryRun']);
+  assert.equal(dry.status, 0, dry.stderr);
+  assert.match(dry.stdout, /Dry run/i);
+  assert.ok((await everything(windows.program)).includes('TuttiBot.Host.exe'));
+  assert.equal(await readFile(join(windows.data, 'tutti-bot.db'), 'utf8'), 'keep-me');
+
+  const removed = windows.run(['-Uninstall']);
+  assert.equal(removed.status, 0, removed.stderr);
+  const calls = await windows.calls();
+  assert.ok(calls.includes('/End|/TN|Tutti Bot'), calls.join('\n'));
+  assert.ok(calls.includes('/Delete|/TN|Tutti Bot|/F'), calls.join('\n'));
+  assert.equal(await stat(windows.program).catch(() => null), null);
+  assert.equal(await readFile(join(windows.data, 'tutti-bot.db'), 'utf8'), 'keep-me');
+
+  // Reinstall and uninstall with -RemoveData
+  assert.equal(windows.run().status, 0);
+  const purged = windows.run(['-Uninstall', '-RemoveData']);
+  assert.equal(purged.status, 0, purged.stderr);
+  assert.equal(await stat(windows.program).catch(() => null), null);
+  assert.equal(await stat(windows.data).catch(() => null), null);
 });

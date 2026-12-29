@@ -5,7 +5,7 @@
 | Check how work is going | Ask "How's it going?" and see where each job stands. | 1.5 d | 0% |
 | Get a job's result | A finished job wakes the bot, which reports back. | 0.25 d | 100% |
 | Install on macOS | Preview and install; Tutti Bot then starts at sign-in. | 2 d | 0% |
-| Install on Windows | Preview and install; Tutti Bot then starts at sign-in. | 1 d | 0% |
+| Install on Windows | Preview and install; Tutti Bot then starts at sign-in. | 0.5 d | 100% |
 | Sign in to Tutti Bot | Open a single-use link and reach every screen. | 0.25 d | 100% |
 | Connect to Tutti | Enter Tutti's token and accept where your data goes. | 0.5 d | 100% |
 | Set up restricted agent profiles | Configure both Tutti profiles and record the containment check. | 2 d | 100% |
