@@ -107,3 +107,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [262 Verify find a request expired journey end to end](262-verify-find-a-request-expired.md)
 - [263 Verify send an email journey end to end](263-verify-send-an-email.md)
 - [264 Verify resume after a restart journey end to end](264-verify-resume-after-a-restart.md)
+- [265 Verify ride out a Tutti outage journey end to end](265-verify-ride-out-a-tutti-outage.md)
