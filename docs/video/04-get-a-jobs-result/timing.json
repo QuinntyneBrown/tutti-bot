@@ -1,0 +1,284 @@
+[
+  {
+    "chapter": "The work is finished",
+    "start": 0.0,
+    "out": 7.666666666666667,
+    "cues": [
+      [
+        0.7,
+        3.6586666666666665,
+        "Your research job has finished, but where is its answer?"
+      ],
+      [
+        3.808666666666667,
+        7.215333333333334,
+        "Follow one synthetic request from Tutti back to your chat."
+      ]
+    ]
+  },
+  {
+    "chapter": "Open the Jobs list",
+    "start": 7.666666666666667,
+    "out": 19.625,
+    "cues": [
+      [
+        8.104166666666666,
+        10.358833333333333,
+        "Open Jobs in the app navigation."
+      ],
+      [
+        10.508833333333333,
+        12.720833333333333,
+        "Choose Done to see work that has ended."
+      ],
+      [
+        12.870833333333334,
+        16.042833333333334,
+        "Find Research: What does it cost? and open that row."
+      ],
+      [
+        16.192833333333333,
+        19.1515,
+        "Check the Succeeded status and the job details."
+      ]
+    ]
+  },
+  {
+    "chapter": "Get the answer in chat",
+    "start": 19.625,
+    "out": 34.916666666666664,
+    "cues": [
+      [
+        20.0625,
+        23.789166666666667,
+        "After handling the result, a Job succeeded notice appears."
+      ],
+      [
+        23.939166666666665,
+        27.3245,
+        "Choose Open chat in that notice to see the owner's answer."
+      ],
+      [
+        27.4745,
+        31.329166666666666,
+        "In this synthetic example, it says It costs 99 EUR today."
+      ],
+      [
+        31.479166666666668,
+        34.45916666666667,
+        "The reply returns to the chat that started the research."
+      ]
+    ]
+  },
+  {
+    "chapter": "Trace the completion",
+    "start": 34.916666666666664,
+    "out": 51.083333333333336,
+    "cues": [
+      [
+        35.354166666666664,
+        39.42216666666667,
+        "The bot host sent the research request to Tutti's jobs API."
+      ],
+      [
+        39.57216666666667,
+        43.554833333333335,
+        "Tutti gave the request a job ID and later reported its result."
+      ],
+      [
+        43.70483333333333,
+        47.02616666666667,
+        "An event stream or signed callback can report that ending."
+      ],
+      [
+        47.17616666666667,
+        50.6255,
+        "The host also reads unfinished jobs when it starts again."
+      ]
+    ]
+  },
+  {
+    "chapter": "Save, handle, and wake once",
+    "start": 51.083333333333336,
+    "out": 64.75,
+    "cues": [
+      [
+        51.520833333333336,
+        55.3755,
+        "JobUpdates saves the ended state and result in SQLite."
+      ],
+      [
+        55.5255,
+        58.654833333333336,
+        "The dispatcher hands the result to its research handler."
+      ],
+      [
+        58.804833333333335,
+        61.40083333333333,
+        "After handling, it marks the request handled."
+      ],
+      [
+        61.55083333333334,
+        64.27483333333333,
+        "Then it raises a job-ended check for the bot."
+      ]
+    ]
+  },
+  {
+    "chapter": "The bot writes back",
+    "start": 64.75,
+    "out": 80.70833333333333,
+    "cues": [
+      [
+        65.1875,
+        68.46616666666667,
+        "The check saves one wake-up before signaling WakeQueue."
+      ],
+      [
+        68.61616666666667,
+        72.3215,
+        "BotRunner reads the result and asks the model what to tell you."
+      ],
+      [
+        72.4715,
+        76.11283333333333,
+        "ActionGate checks the proposed reply, then the host posts it."
+      ],
+      [
+        76.26283333333333,
+        80.2455,
+        "The chat shows the answer and the job notice offers Open chat."
+      ]
+    ]
+  },
+  {
+    "chapter": "If the host was stopped",
+    "start": 80.70833333333333,
+    "out": 96.95833333333333,
+    "cues": [
+      [
+        81.14583333333333,
+        84.3605,
+        "Suppose Tutti finishes while the local host is stopped."
+      ],
+      [
+        84.5105,
+        88.1305,
+        "The result stays with the job at Tutti until the host returns."
+      ],
+      [
+        88.2805,
+        92.0925,
+        "On start, the follower reads the unfinished job and its result."
+      ],
+      [
+        92.2425,
+        96.48116666666667,
+        "Saved handling and wake-up stages let the reply continue once."
+      ]
+    ]
+  },
+  {
+    "chapter": "If the answer cannot be used",
+    "start": 96.95833333333333,
+    "out": 112.41666666666667,
+    "cues": [
+      [
+        97.39583333333333,
+        101.07983333333334,
+        "If a job fails, the bot reports Tutti's reason in your chat."
+      ],
+      [
+        101.22983333333333,
+        104.72183333333334,
+        "A succeeded answer that fails its schema gets one retry."
+      ],
+      [
+        104.87183333333333,
+        108.29983333333334,
+        "If the retry also fails, no proposed action runs."
+      ],
+      [
+        108.44983333333333,
+        111.96316666666667,
+        "The host reports the failure instead of inventing a result."
+      ]
+    ]
+  },
+  {
+    "chapter": "If the details drawer fails",
+    "start": 112.41666666666667,
+    "out": 126.83333333333333,
+    "cues": [
+      [
+        112.85416666666667,
+        116.90083333333334,
+        "If a job detail request fails, the drawer says it did not load."
+      ],
+      [
+        117.05083333333333,
+        119.02816666666666,
+        "It also says nothing was changed."
+      ],
+      [
+        119.17816666666667,
+        121.9235,
+        "Choose Try again after the host is available."
+      ],
+      [
+        122.0735,
+        126.35483333333333,
+        "For a failed job, read its reason; a retry is not automatic here."
+      ]
+    ]
+  },
+  {
+    "chapter": "Know what the Jobs page keeps",
+    "start": 126.83333333333333,
+    "out": 142.54166666666666,
+    "cues": [
+      [
+        127.27083333333333,
+        130.84816666666666,
+        "Open the Done tab and inspect the job's status and timing."
+      ],
+      [
+        130.99816666666666,
+        134.27683333333334,
+        "The host may already have used and erased the raw answer."
+      ],
+      [
+        134.42683333333332,
+        137.55616666666666,
+        "Read the bot's reply in chat for the handled result."
+      ],
+      [
+        137.70616666666666,
+        142.07283333333334,
+        "Research content from outside is marked untrusted in that reply."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check before asking again",
+    "start": 142.54166666666666,
+    "out": 156.41666666666666,
+    "cues": [
+      [
+        142.97916666666666,
+        146.6845,
+        "Match the research title, Succeeded status, and chat reply."
+      ],
+      [
+        146.8345,
+        150.56116666666668,
+        "If the host restarted, check that the answer appears only once."
+      ],
+      [
+        150.71116666666666,
+        154.8645,
+        "This walkthrough uses synthetic data and the repository test double."
+      ]
+    ]
+  }
+]

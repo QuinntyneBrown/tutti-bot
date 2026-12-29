@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="Your research job has finished, but where is its answer?"><img src="frames/00.jpg" alt="Get a job&#x27;s|result"></section>
+<section id="s1" data-part="1" data-cue="Open Jobs in the app navigation."><img src="frames/01.jpg" alt="Open the ended research job"></section>
+<section id="s2" data-part="2" data-cue="After handling the result, a Job succeeded notice appears."><img src="frames/02.jpg" alt="Open the reply in chat"></section>
+<section id="s3" data-part="3" data-cue="The bot host sent the research request to Tutti&#x27;s jobs API."><img src="frames/03.jpg" alt="Tutti reports the ending"></section>
+<section id="s4" data-part="4" data-cue="JobUpdates saves the ended state and result in SQLite."><img src="frames/04.jpg" alt="Save it, then handle it"></section>
+<section id="s5" data-part="5" data-cue="The check saves one wake-up before signaling WakeQueue."><img src="frames/05.jpg" alt="Wake the bot once"></section>
+<section id="s6" data-part="6" data-cue="Suppose Tutti finishes while the local host is stopped."><img src="frames/06.jpg" alt="Host stopped? Resume from saved state"></section>
+<section id="s7" data-part="7" data-cue="If a job fails, the bot reports Tutti&#x27;s reason in your chat."><img src="frames/07.jpg" alt="A bad result does not become an answer"></section>
+<section id="s8" data-part="8" data-cue="If a job detail request fails, the drawer says it did not load."><img src="frames/08.jpg" alt="When the detail request fails"></section>
+<section id="s9" data-part="9" data-cue="Open the Done tab and inspect the job&#x27;s status and timing."><img src="frames/09.jpg" alt="The raw result may be consumed"></section>
+<section id="s10" data-part="10" data-cue="Match the research title, Succeeded status, and chat reply."><img src="frames/10.jpg" alt="Match the job, status, and reply."></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>

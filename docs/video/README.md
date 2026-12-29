@@ -9,7 +9,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 01 | Ask a bot for work | [Watch](01-ask-a-bot-for-work/01-ask-a-bot-for-work.mp4) | [Outline](01-ask-a-bot-for-work/README.md) |
 | 02 | Approve an action | [Watch](02-approve-an-action/02-approve-an-action.mp4) | [Outline](02-approve-an-action/README.md) |
 | 03 | Check how work is going | [Watch](03-check-how-work-is-going/03-check-how-work-is-going.mp4) | [Outline](03-check-how-work-is-going/README.md) |
-| 04 | Get a job's result | - | - |
+| 04 | Get a job's result | [Watch](04-get-a-jobs-result/04-get-a-jobs-result.mp4) | [Outline](04-get-a-jobs-result/README.md) |
 | 05 | Install on macOS | - | - |
 | 06 | Install on Windows | - | - |
 | 07 | Sign in to Tutti Bot | - | - |
