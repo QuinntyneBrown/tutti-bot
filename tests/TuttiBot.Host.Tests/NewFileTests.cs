@@ -93,10 +93,19 @@ public sealed class NewFileTests : HostTest, IDisposable
         var outside = Directory.CreateDirectory(Path.Combine(RealPath.Of(place.Path)!, "Private")).FullName;
         await File.WriteAllTextAsync(Path.Combine(outside, "diary.txt"), "Synthetic");
 
-        File.CreateSymbolicLink(Path.Combine(School, "diary.txt"), Path.Combine(outside, "diary.txt"));
-        Directory.CreateSymbolicLink(Path.Combine(School, "All"), outside);
-        File.CreateSymbolicLink(Path.Combine(School, "same.txt"), Path.Combine(School, "old.txt"));
-        await Poll.UntilAsync(() => Seen(host) == 3);
+        if (TestLinks.SupportsFileSymlinks())
+        {
+            File.CreateSymbolicLink(Path.Combine(School, "diary.txt"), Path.Combine(outside, "diary.txt"));
+            Directory.CreateSymbolicLink(Path.Combine(School, "All"), outside);
+            File.CreateSymbolicLink(Path.Combine(School, "same.txt"), Path.Combine(School, "old.txt"));
+            await Poll.UntilAsync(() => Seen(host) == 3);
+        }
+        else
+        {
+            TestLinks.DirectoryLink(Path.Combine(School, "All"), outside);
+            TestLinks.DirectoryLink(Path.Combine(School, "AlsoOutside"), outside);
+            await Poll.UntilAsync(() => Seen(host) == 3);
+        }
         host.Clock.Advance(TimeSpan.FromMinutes(6));
         await Task.Delay(1500);
 

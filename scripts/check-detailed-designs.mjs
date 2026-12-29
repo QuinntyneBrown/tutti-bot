@@ -10,7 +10,7 @@ const designs = join(root, 'docs/detailed-designs');
 const problems = [];
 
 const requirements = new Map();
-for (const block of readFileSync(join(root, 'docs/specs/L2.md'), 'utf8').split(/\n(?=## L2-)/)) {
+for (const block of readFileSync(join(root, 'docs/specs/L2.md'), 'utf8').replace(/\r\n/g, '\n').split(/\n(?=## L2-)/)) {
   const id = /^## (L2-\d+):/.exec(block)?.[1];
   if (!id) continue;
   const [head, criteria] = block.split('**Acceptance Criteria:**');
@@ -37,7 +37,7 @@ for (const file of files) {
     continue;
   }
   if (!file.endsWith('.md')) continue;
-  const text = readFileSync(file, 'utf8');
+  const text = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 
   for (const [, target] of text.matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)) {
     if (!/^[a-z]+:/.test(target) && !existsSync(join(dirname(file), target))) problems.push(`${name}: broken link ${target}`);

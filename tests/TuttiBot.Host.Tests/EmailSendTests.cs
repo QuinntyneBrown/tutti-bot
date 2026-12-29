@@ -72,7 +72,7 @@ public sealed class EmailSendTests : HostTest
         {
             "outside" => secret,
             "up" => Path.Combine(Path.GetDirectoryName(watched)!, "..", "synthetic-secret.txt"),
-            "link" => File.CreateSymbolicLink(Path.Combine(Path.GetDirectoryName(watched)!, "link.txt"), secret).FullName,
+            "link" => TestLinks.FileLink(Path.Combine(Path.GetDirectoryName(watched)!, "link.txt"), secret),
             _ => watched,
         };
         if (attached == "large")
@@ -140,7 +140,7 @@ public sealed class EmailSendTests : HostTest
     private static async Task ApproveAsync(RunningHost host, JsonElement request) => (await host.Client.PostAsJsonAsync(
         $"/api/approvals/{request.GetProperty("id").GetGuid()}/approve", new { digest = request.GetProperty("digest").GetString() })).EnsureSuccessStatusCode();
 
-    private static string State(RunningHost host) => Rows(host, "SELECT state FROM actions ORDER BY rowid DESC LIMIT 1").Single();
+    private static string State(RunningHost host) => Rows(host, "SELECT state FROM actions WHERE kind = 'email.send' ORDER BY rowid DESC LIMIT 1").Single();
 
     private static List<string> Rows(RunningHost host, string sql) =>
         host.App.Services.GetRequiredService<Database>().Query(sql, row => row.GetString(0));

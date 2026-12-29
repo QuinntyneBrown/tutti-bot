@@ -21,7 +21,7 @@ public sealed class FolderSettingsTests : HostTest, IDisposable
         var bot = await host.CreateBotAsync();
         var (school, file) = (Directory.CreateDirectory(Path.Combine(Place, "School")).FullName, Path.Combine(Place, "note.txt"));
         await File.WriteAllTextAsync(file, "A synthetic note");
-        var link = Directory.CreateSymbolicLink(Path.Combine(Place, "Link"), school).FullName;
+        var link = TestLinks.DirectoryLink(Path.Combine(Place, "Link"), school);
         Assert.Equal(HttpStatusCode.OK, (await SaveAsync(host, bot, school)).StatusCode);
 
         var refusals = new Dictionary<string, string>
