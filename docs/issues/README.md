@@ -85,3 +85,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [240 Preserve current screen across expired sign-in recovery](240-preserve-current-screen-on-session-recovery.md)
 - [241 Add Settings UI to replace a rejected Tutti token](241-add-settings-replace-token-dialog.md)
 - [242 Implement backend deferred memory indexing catch-up and status reporting](242-backend-deferred-memory-indexing.md)
+- [243 Surface delayed indexing count and incomplete recall in UI](243-surface-delayed-indexing-in-ui.md)

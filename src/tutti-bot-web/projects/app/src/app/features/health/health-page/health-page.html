@@ -33,6 +33,20 @@
           {{ status.whatsapp.state }}
         </tutti-inline-status>
       </div>
+      <div tutti-fact term="Memory indexing">
+        <tutti-inline-status [tone]="status.embedding.available ? 'success' : 'warning'">
+          {{ status.embedding.available ? 'Available' : 'Delayed' }}
+        </tutti-inline-status>
+        @if (!status.embedding.available) {
+          <p>
+            {{ status.embedding.pendingCount }}
+            {{ status.embedding.pendingCount === 1 ? 'item' : 'items' }} waiting to be indexed.
+            @if (status.embedding.problem) {
+              {{ status.embedding.problem }}
+            }
+          </p>
+        }
+      </div>
     </dl>
   }
 </section>

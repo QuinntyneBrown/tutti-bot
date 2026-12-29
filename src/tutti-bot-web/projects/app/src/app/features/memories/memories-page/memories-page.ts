@@ -1,3 +1,4 @@
+import { httpResource } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -29,6 +30,7 @@ import { type LoadState } from '../../../shared/load-state';
 import { pageCount, pageRange } from '../../../shared/page-listing';
 import { reloadOnChange } from '../../../shared/reload-on-change';
 import { shortDay } from '../../../shared/short-day';
+import { type HealthResponse } from '../../health/health-response';
 import { BotsApi } from '../../bots/bots-api';
 import { CorrectMemoryDialog } from '../correct-memory-dialog/correct-memory-dialog';
 import { DeleteMemoryDialog } from '../delete-memory-dialog/delete-memory-dialog';
@@ -70,6 +72,12 @@ export class MemoriesPage {
   readonly botId = input.required<string>();
 
   private readonly bot = inject(BotsApi).one(() => this.botId());
+  private readonly health = httpResource<HealthResponse>(() => '/api/health');
+  protected readonly indexingDelayed = computed(() =>
+    this.health.hasValue() && !this.health.value().embedding.available
+      ? this.health.value().embedding
+      : null,
+  );
   protected readonly botName = computed(() =>
     this.bot.hasValue() ? this.bot.value().name : 'the bot',
   );
@@ -111,6 +119,7 @@ export class MemoriesPage {
   constructor() {
     reloadOnChange(this.bot, () => this.connection.revision('bots'));
     reloadOnChange(this.memories, () => this.connection.revision('memories'));
+    reloadOnChange(this.health, () => this.connection.revision('health'));
   }
 
   protected turn(page: number): void {

@@ -101,6 +101,11 @@ export class TuttiBot {
     await this.tutti('script', [{ output: { actions, more: false } }]);
   }
 
+  /** Toggles the fake embedding model and triggers deferred catch-up when enabled. */
+  async setEmbedding(available: boolean): Promise<void> {
+    await this.control('embedding', { available });
+  }
+
   /** Moves the host's clock. */
   async passTime(seconds: number): Promise<void> {
     await this.control('clock', { seconds });

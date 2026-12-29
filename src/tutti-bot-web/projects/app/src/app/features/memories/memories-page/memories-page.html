@@ -6,6 +6,14 @@
   <app-bot-picker section="memories" [botId]="botId()" />
 </header>
 
+@if (indexingDelayed(); as delayed) {
+  <tutti-inline-message tone="warning" lead="Recall is incomplete.">
+    Memory indexing is delayed ({{ delayed.pendingCount }}
+    {{ delayed.pendingCount === 1 ? 'item' : 'items' }} waiting). Corrections are saved and will be
+    indexed when the model returns.
+  </tutti-inline-message>
+}
+
 @let shown = state();
 @switch (shown.kind) {
   @case ('content') {
