@@ -1,0 +1,402 @@
+[
+  {
+    "chapter": "Two clocks",
+    "start": 0.0,
+    "out": 11.5,
+    "cues": [
+      [
+        0.7,
+        3.1466666666666665,
+        "Two videos landed twenty seconds apart."
+      ],
+      [
+        3.296666666666667,
+        5.231333333333334,
+        "Another took almost fifteen minutes."
+      ],
+      [
+        5.381333333333333,
+        7.316,
+        "Did Tutti spend that time waiting?"
+      ],
+      [
+        7.466,
+        11.022,
+        "Let's follow one film from the first command to the final push."
+      ]
+    ]
+  },
+  {
+    "chapter": "The sample",
+    "start": 11.5,
+    "out": 24.333333333333332,
+    "cues": [
+      [
+        11.9375,
+        14.896166666666666,
+        "Open the timing report and choose the handoff view."
+      ],
+      [
+        15.046166666666666,
+        17.6635,
+        "Each bar represents one successful job."
+      ],
+      [
+        17.8135,
+        20.196166666666667,
+        "The median is just under twelve minutes."
+      ],
+      [
+        20.346166666666665,
+        23.88083333333333,
+        "The gaps between ordinary jobs are measured in milliseconds."
+      ]
+    ]
+  },
+  {
+    "chapter": "Handoffs",
+    "start": 24.333333333333332,
+    "out": 37.208333333333336,
+    "cues": [
+      [
+        24.770833333333332,
+        26.4495,
+        "Select episode sixteen."
+      ],
+      [
+        26.5995,
+        29.686166666666665,
+        "The previous job finished at forty three minutes past four."
+      ],
+      [
+        29.836166666666667,
+        32.7095,
+        "Forty seven milliseconds later, this one was running."
+      ],
+      [
+        32.8595,
+        36.75683333333333,
+        "That gap includes the handoff. It cannot explain fifteen minutes."
+      ]
+    ]
+  },
+  {
+    "chapter": "The first cut",
+    "start": 37.208333333333336,
+    "out": 51.125,
+    "cues": [
+      [
+        37.645833333333336,
+        40.19916666666666,
+        "Follow the timeline down to the first render."
+      ],
+      [
+        40.34916666666667,
+        43.307833333333335,
+        "The agent checked the code and ran a browser test."
+      ],
+      [
+        43.45783333333333,
+        47.20583333333333,
+        "It fixed a directory problem, built slides and reviewed frames."
+      ],
+      [
+        47.35583333333334,
+        50.6345,
+        "The first cut was ready more than five minutes before the end."
+      ]
+    ]
+  },
+  {
+    "chapter": "A second pass",
+    "start": 51.125,
+    "out": 67.70833333333333,
+    "cues": [
+      [
+        51.5625,
+        55.203833333333336,
+        "A detail mattered. Which approval did the owner choose first?"
+      ],
+      [
+        55.353833333333334,
+        59.0165,
+        "The agent corrected the explanation and verified the new cut."
+      ],
+      [
+        59.1665,
+        63.511833333333335,
+        "Now open seventeen. A screenshot revealed the outcome too early."
+      ],
+      [
+        63.661833333333334,
+        67.23916666666666,
+        "The agent moved it, then had to reconcile a competing push."
+      ]
+    ]
+  },
+  {
+    "chapter": "Timing the reveal",
+    "start": 67.70833333333333,
+    "out": 75.04166666666667,
+    "cues": [
+      [
+        68.14583333333333,
+        71.57383333333334,
+        "Here is the actual test screen. The request has expired."
+      ],
+      [
+        71.72383333333333,
+        74.57583333333334,
+        "Show this only after explaining the deadline check."
+      ]
+    ]
+  },
+  {
+    "chapter": "Different films",
+    "start": 75.04166666666667,
+    "out": 92.20833333333333,
+    "cues": [
+      [
+        75.47916666666667,
+        78.82183333333333,
+        "Choose the comparison tab. Look at the length of each film."
+      ],
+      [
+        78.97183333333334,
+        82.20783333333334,
+        "The first group has three times as many narration cues."
+      ],
+      [
+        82.35783333333333,
+        85.48716666666667,
+        "The shorter films arrived in a burst, in reverse order."
+      ],
+      [
+        85.63716666666667,
+        88.7665,
+        "The spacing between commits tells us when work landed."
+      ],
+      [
+        88.9165,
+        91.72583333333333,
+        "It cannot tell us when writing or rendering began."
+      ]
+    ]
+  },
+  {
+    "chapter": "Controlled replay",
+    "start": 92.20833333333333,
+    "out": 109.375,
+    "cues": [
+      [
+        92.64583333333333,
+        96.2445,
+        "To isolate the renderer, I replayed sixteen on this machine."
+      ],
+      [
+        96.3945,
+        99.92916666666666,
+        "Same script, same slides, same encoder, fresh speech cache."
+      ],
+      [
+        100.07916666666667,
+        102.9525,
+        "The first run took two minutes and thirty nine seconds."
+      ],
+      [
+        103.1025,
+        105.91183333333333,
+        "With speech cached, the next took forty one seconds."
+      ],
+      [
+        106.06183333333334,
+        108.91383333333333,
+        "Other work overlapped, so treat these as samples."
+      ]
+    ]
+  },
+  {
+    "chapter": "Dependency graph",
+    "start": 109.375,
+    "out": 123.41666666666667,
+    "cues": [
+      [
+        109.8125,
+        112.89916666666667,
+        "Open the dependency code. Follow the word after."
+      ],
+      [
+        113.04916666666666,
+        116.2425,
+        "Our template made each film depend on the previous one."
+      ],
+      [
+        116.3925,
+        119.15916666666666,
+        "Tutti turned those links into job prerequisites."
+      ],
+      [
+        119.30916666666667,
+        122.92916666666666,
+        "Even a worker with eight slots could take only one ready film."
+      ]
+    ]
+  },
+  {
+    "chapter": "Worker",
+    "start": 123.41666666666667,
+    "out": 136.95833333333334,
+    "cues": [
+      [
+        123.85416666666667,
+        127.4315,
+        "Look at the worker loop. It asks for another eligible job."
+      ],
+      [
+        127.5815,
+        129.30283333333333,
+        "When there is none, it returns."
+      ],
+      [
+        129.45283333333333,
+        132.4115,
+        "For each ready film, the worker prepares a workspace."
+      ],
+      [
+        132.5615,
+        136.48016666666666,
+        "It then launches a new agent process with its own instructions."
+      ]
+    ]
+  },
+  {
+    "chapter": "Workspace",
+    "start": 136.95833333333334,
+    "out": 151.16666666666666,
+    "cues": [
+      [
+        137.39583333333334,
+        139.43716666666666,
+        "Read these two instructions together."
+      ],
+      [
+        139.58716666666666,
+        142.0125,
+        "The worker says to stay inside its workspace."
+      ],
+      [
+        142.1625,
+        144.45983333333334,
+        "Our prompt says to use a different checkout."
+      ],
+      [
+        144.60983333333334,
+        146.90716666666665,
+        "Three jobs reported that conflict."
+      ],
+      [
+        147.05716666666666,
+        150.67716666666666,
+        "The monitor retried them, but the instructions still disagreed."
+      ]
+    ]
+  },
+  {
+    "chapter": "Batch design",
+    "start": 151.16666666666666,
+    "out": 163.83333333333334,
+    "cues": [
+      [
+        151.60416666666666,
+        154.94683333333333,
+        "Give each job its own checkout and a small source packet."
+      ],
+      [
+        155.09683333333334,
+        157.94883333333334,
+        "Have the agent draft several scripts in one pass."
+      ],
+      [
+        158.09883333333335,
+        161.20683333333332,
+        "Approve the story and screenshot order before encoding."
+      ],
+      [
+        161.35683333333333,
+        163.3555,
+        "Then let the renderer handle the batch."
+      ]
+    ]
+  },
+  {
+    "chapter": "Publishing",
+    "start": 163.83333333333334,
+    "out": 177.83333333333334,
+    "cues": [
+      [
+        164.27083333333334,
+        167.97616666666667,
+        "Start with two isolated workers and measure memory pressure."
+      ],
+      [
+        168.12616666666668,
+        170.8715,
+        "Give each its own temporary files and speech cache."
+      ],
+      [
+        171.0215,
+        174.49216666666666,
+        "One publisher should verify the outputs and push in order."
+      ],
+      [
+        174.64216666666667,
+        177.36616666666666,
+        "That keeps a separate commit for every finished film."
+      ]
+    ]
+  },
+  {
+    "chapter": "Measure the change",
+    "start": 177.83333333333334,
+    "out": 191.54166666666666,
+    "cues": [
+      [
+        178.27083333333334,
+        181.2935,
+        "Run the same inputs both directly and through Tutti."
+      ],
+      [
+        181.4435,
+        183.86883333333333,
+        "Keep the cache state and worker count equal."
+      ],
+      [
+        184.01883333333333,
+        187.44683333333333,
+        "Record each stage, including retries and publication."
+      ],
+      [
+        187.59683333333334,
+        191.08883333333333,
+        "Compare verified films per hour, then check the narration."
+      ]
+    ]
+  },
+  {
+    "chapter": "Takeaway",
+    "start": 191.54166666666666,
+    "out": 200.0,
+    "cues": [
+      [
+        191.97916666666666,
+        194.8525,
+        "The longest wait was inside the work we assigned."
+      ],
+      [
+        195.0025,
+        198.4305,
+        "Shorten the repeated work. Keep the checks that caught mistakes."
+      ]
+    ]
+  }
+]

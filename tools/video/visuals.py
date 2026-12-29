@@ -108,7 +108,7 @@ def frame(scene, number, index, t, p, caption, screen):
     if kind == 'title':
         orbit(d,1560,526,round(312+180*(1-enter)+35*p),t)
         brand(im,118,160,450,ease(1.5*t))
-        label(d,120,380,'JOURNEY   /   '+number+'   /   60',28,muted,0)
+        label(d,120,380,scene.get('series','JOURNEY   /   '+number+'   /   60'),28,muted,0)
         for i, line in enumerate(title.split('|')):
             u = ease((t-.18-i*.13)*1.9)
             if u:
@@ -118,7 +118,7 @@ def frame(scene, number, index, t, p, caption, screen):
         orbit(d,960,465,round(655-110*p),1)
         brand(im,580,299,760,enter)
         label(d,960,590+40*(1-enter),title,72,width=960,anchor='mm')
-        label(d,960,730,'JOURNEY   /   '+number,28,muted,0,anchor='mm')
+        label(d,960,730,scene.get('series','JOURNEY   /   '+number),28,muted,0,anchor='mm')
     else:
         brand(im,106,66,268)
         label(d,1808,90,number+'   /   '+scene['chapter'].upper(),27,muted,0,1150,'rm')
@@ -137,9 +137,16 @@ def frame(scene, number, index, t, p, caption, screen):
             im.paste(crop,(108,318))
             d.rounded_rectangle((106,316,1166,914),12,outline=rule,width=4)
             cx,cy = 108+(x*w-l)*1056/a,318+(y*h-top)*594/b
-            if p > .35:
+            if scene.get('click'):
+                u = ease((p-.58)*3)
+                mx, my = cx+180*(1-u), cy+112*(1-u)
+                if p>.52:
+                    d.polygon([(mx,my),(mx+9,my+40),(mx+17,my+29),(mx+28,my+45),(mx+36,my+40),(mx+25,my+24),(mx+39,my+23)],paper,night,3)
+                if p>.88:
+                    d.circle((cx,cy),12+(p-.88)*260,outline=red,width=5)
+            elif p > .35:
                 d.circle((cx,cy),16+14*math.sin(5*p)**2,outline=red,width=4)
-            label(d,1240,490,'SYNTHETIC VIEW',26,muted,0)
+            label(d,1240,490,scene.get('source','SYNTHETIC VIEW'),26,muted,0)
             for i,line in enumerate(scene['note'].split('|')):
                 label(d,1240,575+76*i,line,58,width=560)
         elif kind == 'flow':

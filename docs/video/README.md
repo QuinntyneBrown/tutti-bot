@@ -2,7 +2,7 @@
 
 The series follows [the journey table](../journeys.md) in order. Each published row links to the film and its production notes. A dash marks an episode awaiting delivery.
 
-[Production guide](PRODUCTION.md)
+[Production guide](PRODUCTION.md) · [Engineering special — where the fifteen minutes went](61-tutti-timing/README.md) · [Watch the analysis](61-tutti-timing/61-tutti-timing.mp4)
 
 | No. | Journey | Film | Notes |
 |---:|---|---|---|
