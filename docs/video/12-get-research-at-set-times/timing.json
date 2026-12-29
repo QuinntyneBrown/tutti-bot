@@ -1,0 +1,207 @@
+[
+  {
+    "chapter": "Introduction",
+    "start": 0.0,
+    "out": 4.875,
+    "cues": [
+      [
+        0.7,
+        4.384,
+        "A quiet schedule turns a date on the clock into useful work."
+      ]
+    ]
+  },
+  {
+    "chapter": "Start with the question",
+    "start": 4.875,
+    "out": 12.25,
+    "cues": [
+      [
+        5.3125,
+        8.7405,
+        "Scout should check public price changes at eight each morning."
+      ],
+      [
+        8.8905,
+        11.785166666666667,
+        "A quiet bot needs a scheduled change to wake it."
+      ]
+    ]
+  },
+  {
+    "chapter": "Open the schedule",
+    "start": 12.25,
+    "out": 20.916666666666668,
+    "cues": [
+      [
+        12.6875,
+        14.920833333333333,
+        "From Bots, choose Scout, then Set up."
+      ],
+      [
+        15.070833333333333,
+        16.706833333333332,
+        "Choose Schedule and limits."
+      ],
+      [
+        16.856833333333334,
+        20.4555,
+        "The Research times card uses the computer’s local time."
+      ]
+    ]
+  },
+  {
+    "chapter": "Add a daily time",
+    "start": 20.916666666666668,
+    "out": 32.583333333333336,
+    "cues": [
+      [
+        21.354166666666668,
+        25.016833333333334,
+        "Under New research time, enter 08:00."
+      ],
+      [
+        25.166833333333333,
+        27.122833333333332,
+        "Choose Add time, then choose Save."
+      ],
+      [
+        27.272833333333335,
+        32.13016666666667,
+        "The row shows 08:00 and Every day after the save succeeds."
+      ]
+    ]
+  },
+  {
+    "chapter": "Follow the save through the host",
+    "start": 32.583333333333336,
+    "out": 45.0,
+    "cues": [
+      [
+        33.020833333333336,
+        36.2355,
+        "The page sends PUT to the bot’s research-times endpoint."
+      ],
+      [
+        36.3855,
+        40.6455,
+        "The endpoint checks the bot and parses each time as HH:mm."
+      ],
+      [
+        40.7955,
+        44.522166666666664,
+        "SQLite replaces that bot’s saved times in a transaction."
+      ]
+    ]
+  },
+  {
+    "chapter": "Let the clock raise one wake-up",
+    "start": 45.0,
+    "out": 60.75,
+    "cues": [
+      [
+        45.4375,
+        49.22816666666667,
+        "ResearchScheduler checks active bots every fifteen seconds."
+      ],
+      [
+        49.378166666666665,
+        53.6595,
+        "ResearchTimeCheck compares local due times with its saved marker."
+      ],
+      [
+        53.8095,
+        56.5975,
+        "CheckRunner saves the wake-up and marker together."
+      ],
+      [
+        56.7475,
+        60.28216666666667,
+        "If three times passed while stopped, one wake-up covers them."
+      ]
+    ]
+  },
+  {
+    "chapter": "See the report",
+    "start": 60.75,
+    "out": 72.58333333333333,
+    "cues": [
+      [
+        61.1875,
+        65.1275,
+        "BotRunner builds a prompt; the model may propose research.run."
+      ],
+      [
+        65.2775,
+        68.3215,
+        "The host sends a restricted research job to Tutti."
+      ],
+      [
+        68.4715,
+        72.11283333333333,
+        "When the job ends, the result wakes Scout to report in chat."
+      ]
+    ]
+  },
+  {
+    "chapter": "Know the safety boundary",
+    "start": 72.58333333333333,
+    "out": 84.41666666666667,
+    "cues": [
+      [
+        73.02083333333333,
+        76.85416666666667,
+        "Research is not sent until the owner records the profile check."
+      ],
+      [
+        77.00416666666666,
+        79.85616666666667,
+        "Web content stays marked as untrusted data."
+      ],
+      [
+        80.00616666666667,
+        83.94616666666667,
+        "The configured research profile still needs an owner check in Tutti."
+      ]
+    ]
+  },
+  {
+    "chapter": "Recover a rejected save",
+    "start": 84.41666666666667,
+    "out": 95.91666666666667,
+    "cues": [
+      [
+        84.85416666666667,
+        87.42883333333333,
+        "If Save fails, the old times still apply."
+      ],
+      [
+        87.57883333333334,
+        91.3695,
+        "The draft stays on screen; choose Save again after reconnecting."
+      ],
+      [
+        91.5195,
+        95.43816666666666,
+        "If the time is already listed, remove it or enter a different time."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the outcome",
+    "start": 95.91666666666667,
+    "out": 105.375,
+    "cues": [
+      [
+        96.35416666666667,
+        100.20883333333333,
+        "Reopen Schedule and limits and confirm the saved row remains."
+      ],
+      [
+        100.35883333333334,
+        103.80816666666666,
+        "After the scheduled run, look for Scout’s report in chat."
+      ]
+    ]
+  }
+]
