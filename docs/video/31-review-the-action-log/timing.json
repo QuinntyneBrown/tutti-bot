@@ -1,0 +1,102 @@
+[
+  {
+    "chapter": "Review the action log",
+    "start": 0.0,
+    "out": 4.083333333333333,
+    "cues": [
+      [
+        0.7,
+        3.616,
+        "Did Finch actually finish the email you approved?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Narrow the list",
+    "start": 4.083333333333333,
+    "out": 14.708333333333334,
+    "cues": [
+      [
+        4.520833333333333,
+        7.3515,
+        "Open the action log. Choose Finch under Bot."
+      ],
+      [
+        7.5015,
+        10.972166666666666,
+        "Select the email action under Kind and Done under Outcome."
+      ],
+      [
+        11.122166666666667,
+        14.2515,
+        "Compare the time and subject before opening a result."
+      ]
+    ]
+  },
+  {
+    "chapter": "Read the row",
+    "start": 14.708333333333334,
+    "out": 26.75,
+    "cues": [
+      [
+        15.145833333333334,
+        18.595166666666668,
+        "The log request brings back matching actions in pages."
+      ],
+      [
+        18.745166666666666,
+        20.765166666666666,
+        "Ask tells you which policy applied."
+      ],
+      [
+        20.915166666666668,
+        23.0205,
+        "Done tells you how the action ended."
+      ],
+      [
+        23.1705,
+        26.299833333333332,
+        "Neither field tells you whether anyone read the email."
+      ]
+    ]
+  },
+  {
+    "chapter": "No matches?",
+    "start": 26.75,
+    "out": 36.833333333333336,
+    "cues": [
+      [
+        27.1875,
+        30.4235,
+        "A filter for failed email can return an empty list."
+      ],
+      [
+        30.5735,
+        33.25483333333333,
+        "Choose Clear filters to see the wider history."
+      ],
+      [
+        33.404833333333336,
+        36.342166666666664,
+        "Use Next page if the time you need is further back."
+      ]
+    ]
+  },
+  {
+    "chapter": "Match the action",
+    "start": 36.833333333333336,
+    "out": 44.458333333333336,
+    "cues": [
+      [
+        37.270833333333336,
+        40.1655,
+        "Before repeating a send, check the exact entry."
+      ],
+      [
+        40.3155,
+        42.890166666666666,
+        "Match the bot, subject, time and outcome."
+      ]
+    ]
+  }
+]

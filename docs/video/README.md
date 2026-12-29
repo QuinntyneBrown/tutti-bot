@@ -36,7 +36,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 28 | Correct a memory | - | - |
 | 29 | Delete a memory | - | - |
 | 30 | Set what needs approval | - | - |
-| 31 | Review the action log | - | - |
+| 31 | Review the action log | [Watch](31-review-the-action-log/31-review-the-action-log.mp4) | [Outline](31-review-the-action-log/README.md) |
 | 32 | Learn of an unusable model answer | [Watch](32-learn-of-an-unusable-model-answer/32-learn-of-an-unusable-model-answer.mp4) | [Outline](32-learn-of-an-unusable-model-answer/README.md) |
 | 33 | Reach a usage limit | [Watch](33-reach-a-usage-limit/33-reach-a-usage-limit.mp4) | [Outline](33-reach-a-usage-limit/README.md) |
 | 34 | Hear about a stalled job | [Watch](34-hear-about-a-stalled-job/34-hear-about-a-stalled-job.mp4) | [Outline](34-hear-about-a-stalled-job/README.md) |

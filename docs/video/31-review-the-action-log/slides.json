@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "title",
+    "title": "Review the|action log"
+  },
+  {
+    "kind": "exchange",
+    "title": "Narrow the list",
+    "lines": [
+      "Bot → Finch",
+      "Kind → email.send",
+      "Outcome → Done"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "Read the row",
+    "nodes": [
+      [
+        "Finch",
+        "Bot"
+      ],
+      [
+        "Ask",
+        "Policy"
+      ],
+      [
+        "Done",
+        "Outcome"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "No matches?",
+    "lines": [
+      "Check Outcome",
+      "Clear filters",
+      "Next page"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Match the action"
+  }
+]
