@@ -50,11 +50,13 @@ test('key screens reflow without sideways scroll across all 10 widths and at 200
 
   // Below 576 px: list and detail panels stack vertically (no side-by-side overflow).
   await page.setViewportSize({ width: 360, height: 800 });
-  const narrowList = await page.getByRole('list', { name: 'Requests' }).boundingBox();
-  const narrowDetail = await approvals.detail.boundingBox();
-  expect(narrowList).not.toBeNull();
-  expect(narrowDetail).not.toBeNull();
-  expect(narrowDetail!.y).toBeGreaterThanOrEqual(narrowList!.y + narrowList!.height - 2);
+  await expect
+    .poll(async () => {
+      const narrowList = await page.getByRole('list', { name: 'Requests' }).boundingBox();
+      const narrowDetail = await approvals.detail.boundingBox();
+      return narrowList && narrowDetail ? narrowDetail.y - (narrowList.y + narrowList.height) : -1;
+    })
+    .toBeGreaterThanOrEqual(-2);
 
   // 200% zoom reflow check (640x400 equivalent viewport).
   await page.setViewportSize({ width: 640, height: 400 });

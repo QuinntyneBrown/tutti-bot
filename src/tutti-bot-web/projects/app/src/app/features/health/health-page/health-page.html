@@ -19,6 +19,7 @@
     <dl tutti-description-list>
       <div tutti-fact term="Database">
         <tutti-inline-status tone="success">Schema v{{ status.database.schema }}</tutti-inline-status>
+        <p>Checked {{ status.database.checkedAt }}</p>
       </div>
       <div tutti-fact term="Tutti engine">
         <tutti-inline-status [tone]="status.engine.state === 'Connected' ? 'success' : 'warning'">
@@ -32,6 +33,7 @@
         <tutti-inline-status [tone]="status.whatsapp.state === 'Connected' ? 'success' : 'neutral'">
           {{ status.whatsapp.state }}
         </tutti-inline-status>
+        <p>Checked {{ status.whatsapp.checkedAt }}</p>
       </div>
       <div tutti-fact term="Memory indexing">
         <tutti-inline-status [tone]="status.embedding.available ? 'success' : 'warning'">
@@ -46,6 +48,27 @@
             }
           </p>
         }
+        <p>Checked {{ status.embedding.checkedAt }}</p>
+      </div>
+      <div tutti-fact term="Restricted profiles">
+        <tutti-inline-status [tone]="status.profiles.containmentPassed ? 'success' : 'warning'">
+          {{ status.profiles.containmentPassed ? 'Containment checked' : 'Check needed' }}
+        </tutti-inline-status>
+        <p>
+          {{ status.profiles.thinkProfile }} and {{ status.profiles.researchProfile }}.
+          @if (status.profiles.checkedAt) {
+            Checked {{ status.profiles.checkedAt }} ({{ status.profiles.checkedCli }}).
+          }
+        </p>
+      </div>
+      <div tutti-fact term="Daily limits">
+        <tutti-inline-status [tone]="status.limits.botCount === 0 || status.limits.callsUsedToday < status.limits.dailyCallCap ? 'success' : 'warning'">
+          {{ status.limits.callsUsedToday }} / {{ status.limits.dailyCallCap }} calls today
+        </tutti-inline-status>
+        <p>
+          Across {{ status.limits.botCount }} {{ status.limits.botCount === 1 ? 'bot' : 'bots' }}.
+          Checked {{ status.limits.checkedAt }}
+        </p>
       </div>
     </dl>
   }
