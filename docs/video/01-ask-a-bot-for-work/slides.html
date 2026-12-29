@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="You have a question worth checking."><img src="frames/00.jpg" alt="Ask a bot|for work"></section>
+<section id="s1" data-part="1" data-cue="Open Bots. Choose New bot. Enter Scout and a purpose."><img src="frames/01.jpg" alt="Create Scout, then chat"></section>
+<section id="s2" data-part="2" data-cue="ChatPage sends text to ChatApi, then POST /api/bots/id/messages."><img src="frames/02.jpg" alt="Persist before waking"></section>
+<section id="s3" data-part="3" data-cue="The runner follows the saved wake-up. Scout&#x27;s answer is stored."><img src="frames/03.jpg" alt="A reply returns to chat"></section>
+<section id="s4" data-part="4" data-cue="If a Send request errors, the UI says: Not sent."><img src="frames/04.jpg" alt="The send failed"></section>
+<section id="s5" data-part="5" data-cue="A message is saved, but no reply follows while Scout is paused."><img src="frames/05.jpg" alt="Paused means held"></section>
+<section id="s6" data-part="6" data-cue="Find your question and Scout&#x27;s reply in Chat with Scout."><img src="frames/06.jpg" alt="Check both messages after restart"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>

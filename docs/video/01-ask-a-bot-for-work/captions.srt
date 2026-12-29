@@ -1,0 +1,87 @@
+1
+00:00:00,700 --> 00:00:02,485
+You have a question worth checking.
+
+2
+00:00:02,635 --> 00:00:04,613
+You want a bot to take it from chat.
+
+3
+00:00:05,521 --> 00:00:09,098
+Open Bots. Choose New bot. Enter Scout and a purpose.
+
+4
+00:00:09,248 --> 00:00:11,631
+Choose Create bot, then Chat with Scout.
+
+5
+00:00:11,781 --> 00:00:15,017
+In Message to Scout, type: Is the test camera cheaper?
+
+6
+00:00:15,167 --> 00:00:18,318
+Choose Send. Your message appears in the conversation.
+
+7
+00:00:19,229 --> 00:00:26,390
+ChatPage sends text to ChatApi, then POST /api/bots/id/messages.
+
+8
+00:00:26,540 --> 00:00:29,094
+ChatEndpoints passes it to ReceiveMessage.
+
+9
+00:00:29,244 --> 00:00:33,482
+SqliteChatStore writes message and wake-up in one transaction.
+
+10
+00:00:33,632 --> 00:00:37,316
+After commit, WakeQueue signals BotRunner to start the bot.
+
+11
+00:00:38,229 --> 00:00:41,998
+The runner follows the saved wake-up. Scout's answer is stored.
+
+12
+00:00:42,148 --> 00:00:45,598
+A messages event refreshes the chat without reloading.
+
+13
+00:00:45,748 --> 00:00:48,578
+The conversation remains after a host restart.
+
+14
+00:00:49,479 --> 00:00:52,587
+If a Send request errors, the UI says: Not sent.
+
+15
+00:00:52,737 --> 00:00:56,528
+Your text returns to the composer, with newer typing after it.
+
+16
+00:00:56,678 --> 00:00:59,210
+Choose Send again after the host responds.
+
+17
+00:00:59,360 --> 00:01:02,084
+When the host is offline, Send is disabled.
+
+18
+00:01:02,979 --> 00:01:06,770
+A message is saved, but no reply follows while Scout is paused.
+
+19
+00:01:06,920 --> 00:01:10,753
+The chat explains why. Open Bots and choose Resume Scout.
+
+20
+00:01:10,903 --> 00:01:14,502
+The conversation stays; resuming lets Scout continue later.
+
+21
+00:01:15,396 --> 00:01:18,738
+Find your question and Scout's reply in Chat with Scout.
+
+22
+00:01:18,888 --> 00:01:22,743
+Reload the page or restart the host; both messages remain.
