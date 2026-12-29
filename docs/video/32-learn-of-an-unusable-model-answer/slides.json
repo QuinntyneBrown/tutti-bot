@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "title",
+    "title": "An unusable|model answer"
+  },
+  {
+    "kind": "exchange",
+    "title": "What chat tells you",
+    "lines": [
+      "I take my tea without sugar",
+      "I couldn’t get a usable answer for that.",
+      "The job in Tutti shows why."
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "One automatic retry",
+    "nodes": [
+      [
+        "Answer",
+        "Check form"
+      ],
+      [
+        "Retry",
+        "Check again"
+      ],
+      [
+        "Chat",
+        "Report failure"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Learning can fail separately",
+    "lines": [
+      "Original messages kept",
+      "Learning unfinished",
+      "Later attempt"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Check what survived"
+  }
+]
