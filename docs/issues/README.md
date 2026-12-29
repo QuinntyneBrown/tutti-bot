@@ -86,3 +86,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [241 Add Settings UI to replace a rejected Tutti token](241-add-settings-replace-token-dialog.md)
 - [242 Implement backend deferred memory indexing catch-up and status reporting](242-backend-deferred-memory-indexing.md)
 - [243 Surface delayed indexing count and incomplete recall in UI](243-surface-delayed-indexing-in-ui.md)
+- [244 Add uncertain job send reconciliation and owner resolution endpoints](244-uncertain-job-send-resolution-endpoints.md)

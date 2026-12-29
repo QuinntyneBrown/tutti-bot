@@ -31,6 +31,10 @@ public sealed class JobEndpoints : IEndpointModule
             CancelOutcome.NotKnownYet => Unavailable("It isn’t known yet whether Tutti has it. Try again once Tutti answers."),
             _ => Unavailable("Tutti didn’t answer, so it goes on. Try again."),
         });
+        routes.MapPost("/api/work/{id:guid}/resend", (Guid id, UncertainSendResolver resolver) =>
+            resolver.Resend(id) is { } next ? Results.Accepted($"/api/work/{next}", new { id = next }) : Results.NotFound());
+        routes.MapPost("/api/work/{id:guid}/abandon", (Guid id, UncertainSendResolver resolver) =>
+            resolver.Abandon(id) ? Results.NoContent() : Results.NotFound());
     }
 
     private static IResult Unavailable(string why) => Results.Problem(why, statusCode: StatusCodes.Status503ServiceUnavailable);

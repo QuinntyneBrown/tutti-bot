@@ -51,7 +51,7 @@
 | Recover an expired sign-in | Get a new link after use, expiry or long idleness. | 1 d | 100% |
 | Replace a rejected Tutti token | Sending pauses until you enter a new token. | 1 d | 100% |
 | Catch up after memory indexing fails | Messages are kept and indexed when the model returns. | 3 d | 100% |
-| Resolve an uncertain job send | Decide whether to resend a job Tutti may already have. | 2 d | 100% |
+| Resolve an uncertain job send | Decide whether to resend a job Tutti may already have. | 2.5 d | 100% |
 | Upgrade Tutti Bot | Keep data; a failed database change leaves it intact. | 2 d | 100% |
 | Fix a failed start | Learn the port is taken or a copy already runs. | 1.1 d | 100% |
 | Delete a bot | Erase its private data and end its unfinished work. | 3 d | 100% |
