@@ -57,7 +57,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 49 | Recover an expired sign-in | - | - |
 | 50 | Replace a rejected Tutti token | - | - |
 | 51 | Catch up after memory indexing fails | - | - |
-| 52 | Resolve an uncertain job send | - | - |
+| 52 | Resolve an uncertain job send | [Watch](52-resolve-an-uncertain-job-send/52-resolve-an-uncertain-job-send.mp4) | [Outline](52-resolve-an-uncertain-job-send/README.md) |
 | 53 | Upgrade Tutti Bot | [Watch](53-upgrade-tutti-bot/53-upgrade-tutti-bot.mp4) | [Outline](53-upgrade-tutti-bot/README.md) |
 | 54 | Fix a failed start | [Watch](54-fix-a-failed-start/54-fix-a-failed-start.mp4) | [Outline](54-fix-a-failed-start/README.md) |
 | 55 | Delete a bot | [Watch](55-delete-a-bot/55-delete-a-bot.mp4) | [Outline](55-delete-a-bot/README.md) |
