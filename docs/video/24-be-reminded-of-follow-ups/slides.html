@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="How do you remember to call Ada next month?"><img src="frames/00.jpg" alt="Remember a|follow-up"></section>
+<section id="s1" data-part="1" data-cue="Choose New contact in Contacts and enter Ada&#x27;s name."><img src="frames/01.jpg" alt="Give the contact a date"></section>
+<section id="s2" data-part="2" data-cue="The host checks the local date against due records."><img src="frames/02.jpg" alt="When the date arrives"></section>
+<section id="s3" data-part="3" data-cue="Suppose Ada asks you to call a week later."><img src="frames/03.jpg" alt="When the call moves"></section>
+<section id="s4" data-part="4" data-cue="Return to Contacts and find Ada."><img src="frames/04.jpg" alt="Check the date on the row"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>

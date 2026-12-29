@@ -29,7 +29,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 21 | Restore a signed-out or limited agent | - | - |
 | 22 | Settle an unclear outcome | - | - |
 | 23 | Watch a price or item | - | - |
-| 24 | Be reminded of follow-ups | - | - |
+| 24 | Be reminded of follow-ups | [Watch](24-be-reminded-of-follow-ups/24-be-reminded-of-follow-ups.mp4) | [Outline](24-be-reminded-of-follow-ups/README.md) |
 | 25 | Act on new files | [Watch](25-act-on-new-files/25-act-on-new-files.mp4) | [Outline](25-act-on-new-files/README.md) |
 | 26 | Set research times, folders and limits | [Watch](26-set-research-times-folders-and-limits/26-set-research-times-folders-and-limits.mp4) | [Outline](26-set-research-times-folders-and-limits/README.md) |
 | 27 | Follow and cancel jobs | [Watch](27-follow-and-cancel-jobs/27-follow-and-cancel-jobs.mp4) | [Outline](27-follow-and-cancel-jobs/README.md) |

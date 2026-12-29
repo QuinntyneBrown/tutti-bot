@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "title",
+    "title": "Remember a|follow-up"
+  },
+  {
+    "kind": "exchange",
+    "title": "Give the contact a date",
+    "lines": [
+      "Contacts → New contact",
+      "Note → Call about the class",
+      "Follow-up date (optional)"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "When the date arrives",
+    "nodes": [
+      [
+        "Local date",
+        "Check due dates"
+      ],
+      [
+        "Bot",
+        "Find records"
+      ],
+      [
+        "Marker",
+        "Remember date"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "When the call moves",
+    "lines": [
+      "Open Ada → Edit",
+      "Choose the new date",
+      "Save"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Check the date on the row"
+  }
+]
