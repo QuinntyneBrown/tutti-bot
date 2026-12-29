@@ -1,0 +1,253 @@
+[
+  {
+    "chapter": "A saved answer, right in chat",
+    "start": 0.0,
+    "out": 7.208333333333333,
+    "cues": [
+      [
+        0.7,
+        3.36,
+        "One job is waiting, and you need its status."
+      ],
+      [
+        3.51,
+        6.746,
+        "This quick check reads the state Tutti Bot already saved."
+      ]
+    ]
+  },
+  {
+    "chapter": "A quick check in chat",
+    "start": 7.208333333333333,
+    "out": 25.583333333333332,
+    "cues": [
+      [
+        7.645833333333333,
+        10.433833333333334,
+        "The report is ready, but one job is waiting."
+      ],
+      [
+        10.583833333333333,
+        13.457166666666666,
+        "You want its status, not another round of guesses."
+      ],
+      [
+        13.607166666666666,
+        16.309833333333334,
+        "Open Bots, choose Mira, and open her chat."
+      ],
+      [
+        16.459833333333332,
+        19.1625,
+        "Click How’s it going? above the conversation."
+      ],
+      [
+        19.3125,
+        21.759166666666665,
+        "Or type “How’s it going?” and click Send."
+      ],
+      [
+        21.909166666666668,
+        25.123833333333334,
+        "Both routes ask the host for a saved progress report."
+      ]
+    ]
+  },
+  {
+    "chapter": "Read the answer",
+    "start": 25.583333333333332,
+    "out": 45.083333333333336,
+    "cues": [
+      [
+        26.020833333333332,
+        28.318166666666666,
+        "Here, research is running for two minutes."
+      ],
+      [
+        28.468166666666665,
+        31.384166666666665,
+        "The quote comparison is queued for a free computer."
+      ],
+      [
+        31.534166666666668,
+        34.68483333333333,
+        "The renewal email is blocked, waiting for your approval."
+      ],
+      [
+        34.834833333333336,
+        38.13483333333333,
+        "The record update succeeded, and photo editing failed."
+      ],
+      [
+        38.28483333333333,
+        41.67016666666667,
+        "Each row pairs a title and detail with a status label."
+      ],
+      [
+        41.820166666666665,
+        44.60816666666667,
+        "Those example names and outcomes are synthetic."
+      ]
+    ]
+  },
+  {
+    "chapter": "Follow the request",
+    "start": 45.083333333333336,
+    "out": 69.91666666666667,
+    "cues": [
+      [
+        45.520833333333336,
+        49.780833333333334,
+        "The button calls ChatApi, which posts to the bot’s progress route."
+      ],
+      [
+        49.93083333333333,
+        53.55083333333334,
+        "ProgressEndpoints checks the bot and calls ProgressReport."
+      ],
+      [
+        53.700833333333335,
+        57.278166666666664,
+        "ProgressReport reads saved actions and engine requests."
+      ],
+      [
+        57.42816666666667,
+        61.1975,
+        "SqliteProgressStore supplies their latest saved states."
+      ],
+      [
+        61.3475,
+        65.39416666666666,
+        "The host saves the answer as a chat message and publishes a change."
+      ],
+      [
+        65.54416666666667,
+        69.46283333333334,
+        "The chat shows the list; no model call or Tutti job is added."
+      ]
+    ]
+  },
+  {
+    "chapter": "Know what the snapshot covers",
+    "start": 69.91666666666667,
+    "out": 95.5,
+    "cues": [
+      [
+        70.35416666666667,
+        73.1635,
+        "Waiting actions show that approval is needed."
+      ],
+      [
+        73.3135,
+        75.86683333333333,
+        "Queued work can include Tutti’s waiting reason."
+      ],
+      [
+        76.01683333333334,
+        79.38083333333333,
+        "Running work shows elapsed time as of the latest read."
+      ],
+      [
+        79.53083333333333,
+        83.04416666666667,
+        "Completed and failed actions keep their recorded outcome."
+      ],
+      [
+        83.19416666666666,
+        85.89683333333333,
+        "Unfinished work stays listed until it ends."
+      ],
+      [
+        86.04683333333334,
+        88.7495,
+        "Finished items can appear for twenty-four hours."
+      ],
+      [
+        88.8995,
+        91.77283333333334,
+        "The host includes at most twenty items in one answer."
+      ],
+      [
+        91.92283333333333,
+        95.03083333333333,
+        "It is a snapshot, not a live-updating job monitor."
+      ]
+    ]
+  },
+  {
+    "chapter": "When Tutti is stopped",
+    "start": 95.5,
+    "out": 110.79166666666667,
+    "cues": [
+      [
+        95.9375,
+        99.1735,
+        "The local host can still answer from the states it saved."
+      ],
+      [
+        99.3235,
+        102.9435,
+        "The list says Tutti isn’t answering and gives its last-read time."
+      ],
+      [
+        103.0935,
+        106.9695,
+        "Running time ends at that read, so it cannot overstate progress."
+      ],
+      [
+        107.1195,
+        110.31283333333333,
+        "When Tutti returns, ask again to read current states."
+      ]
+    ]
+  },
+  {
+    "chapter": "Retry a failed read",
+    "start": 110.79166666666667,
+    "out": 123.66666666666667,
+    "cues": [
+      [
+        111.22916666666667,
+        114.2945,
+        "If the local progress request fails, the page says:"
+      ],
+      [
+        114.4445,
+        116.6565,
+        "The progress wasn’t read. Try again."
+      ],
+      [
+        116.8065,
+        120.12783333333333,
+        "Click How’s it going? once more after the host responds."
+      ],
+      [
+        120.27783333333333,
+        123.21516666666666,
+        "The answer is saved only when that request succeeds."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check before you follow up",
+    "start": 123.66666666666667,
+    "out": 136.33333333333334,
+    "cues": [
+      [
+        124.10416666666667,
+        127.5535,
+        "Use title, state and reason to choose what needs attention."
+      ],
+      [
+        127.7035,
+        131.1315,
+        "Remember that the report is capped and may be a few moments old."
+      ],
+      [
+        131.2815,
+        134.7735,
+        "This walkthrough uses synthetic work and the Tutti test double."
+      ]
+    ]
+  }
+]

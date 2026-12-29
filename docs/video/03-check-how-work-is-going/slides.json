@@ -1,0 +1,10 @@
+[
+  {"kind":"title","title":"Check how|work is going"},
+  {"kind":"terminal","title":"Ask in the bot chat","lines":["Open Bots · choose Mira · open chat","Click How’s it going?","Or type How’s it going? · click Send"]},
+  {"kind":"screen","title":"Read the saved work states","image":"chat-progress.png","focus":[0.67,0.61,1.12],"note":"Synthetic chat view|Status and detail|Approval still needs you"},
+  {"kind":"flow","title":"The host answers from saved state","nodes":[["ChatPage","How’s it going?"],["ChatApi","POST /api/bots/{id}/progress"],["ProgressReport","Actions + requests"],["SQLite","Saved states"]]},
+  {"kind":"exchange","title":"A snapshot with a clear limit","lines":["Unfinished · kept until they end","Finished · may appear for 24 hours","Maximum · 20 items per answer"]},
+  {"kind":"exchange","title":"Tutti stopped · local state remains","lines":["Use the saved job and action states","Tutti isn’t answering · last read at 14:05","Ask again after Tutti returns"]},
+  {"kind":"exchange","title":"The progress request failed","lines":["The progress wasn’t read. Try again.","Wait for the host to respond","Click How’s it going? again"]},
+  {"kind":"end","title":"Check the state. Then choose your next step."}
+]
