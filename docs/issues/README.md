@@ -105,3 +105,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [260 Verify decline an action journey end to end](260-verify-decline-an-action.md)
 - [261 Verify approve changed content again journey end to end](261-verify-approve-changed-content-again.md)
 - [262 Verify find a request expired journey end to end](262-verify-find-a-request-expired.md)
+- [263 Verify send an email journey end to end](263-verify-send-an-email.md)
