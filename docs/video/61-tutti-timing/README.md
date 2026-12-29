@@ -87,7 +87,7 @@ For a causal comparison, pin the source, tool versions, voice and inputs. Run th
 
 ## Reproduce and inspect
 
-From the repository root, follow [the production guide](../PRODUCTION.md). Use a clean, disposable checkout for the replay. The [timing report](report.html) works offline. The [capture test](capture.mjs) opens that local file in Chromium and clicks each tab. The film draws the cursor over captured states. The expired screen is the original [journey 17 test image](../17-find-a-request-expired/expired-state.png). Code excerpts are shortened and wrapped for the screen.
+From the repository root, follow [the production guide](../PRODUCTION.md). Use a clean, disposable checkout with the original episode inputs restored from commit 95ecb80 for the replay. The [timing report](report.html) works offline. The [capture test](capture.mjs) opens that local file in Chromium and clicks each tab. The film draws the cursor over captured states. The expired screen is the original [journey 17 test image](expired-state.png). Code excerpts are shortened and wrapped for the screen.
 
 ~~~powershell
 $episode = 'docs/video/61-tutti-timing'

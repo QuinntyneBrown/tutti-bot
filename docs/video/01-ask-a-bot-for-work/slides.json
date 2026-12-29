@@ -1,9 +1,0 @@
-[
-  {"kind":"title","title":"Ask a bot|for work"},
-  {"kind":"flow","title":"Create Scout, then chat","nodes":[["Bots · New bot","Name and purpose"],["Chat with Scout","Message to Scout"],["Send","Is the test camera cheaper?"]]},
-  {"kind":"flow","title":"Persist before waking","nodes":[["ChatPage","ChatApi · POST message"],["ReceiveMessage","SQLite transaction"],["Message + wake-up","WakeQueue · BotRunner"]]},
-  {"kind":"exchange","title":"A reply returns to chat","lines":["Scout · scripted reply","Saved as a message","messages event · chat refreshes"]},
-  {"kind":"exchange","title":"The send failed","lines":["Not sent.","Text returns to composer","After host responds · choose Send"]},
-  {"kind":"exchange","title":"Paused means held","lines":["Message is saved","No reply while paused","Bots · Resume Scout"]},
-  {"kind":"end","title":"Check both messages after restart"}
-]
