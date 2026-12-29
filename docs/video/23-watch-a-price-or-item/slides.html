@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="Can Scout keep an eye on a jacket for sixty pounds?"><img src="frames/00.jpg" alt="Watch a price|or item"></section>
+<section id="s1" data-part="1" data-cue="Open Watchlist and choose Add item."><img src="frames/01.jpg" alt="Identify the right item"></section>
+<section id="s2" data-part="2" data-cue="Choose pounds and set the target to sixty."><img src="frames/02.jpg" alt="Set the target"></section>
+<section id="s3" data-part="3" data-cue="If adding fails, your entries remain available to retry."><img src="frames/03.jpg" alt="Confirm the saved watch"></section>
+<section id="s4" data-part="4" data-cue="When a price comes in, check the product again."><img src="frames/04.jpg" alt="Compare like for like"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>
