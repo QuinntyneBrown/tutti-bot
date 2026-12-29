@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="Has the price of that camera dropped?"><img src="frames/00.jpg" alt="Ask a bot|for work"></section>
+<section id="s1" data-part="1" data-cue="Under Bots, choose Chat with Scout."><img src="frames/01.jpg" alt="A question for Scout"></section>
+<section id="s2" data-part="2" data-cue="Here’s our question, followed by Scout’s reply."><img src="frames/02.jpg" alt="Back in the same chat"></section>
+<section id="s3" data-part="3" data-cue="The host saves the message and a wake-up together."><img src="frames/03.jpg" alt="src/TuttiBot.Application/Chat/ReceiveMessage.cs"></section>
+<section id="s4" data-part="4" data-cue="Scout’s turn starts with that saved question."><img src="frames/04.jpg" alt="One question, one job"></section>
+<section id="s5" data-part="5" data-cue="If you see Not sent, your draft stays in the box."><img src="frames/05.jpg" alt="When a send fails"></section>
+<section id="s6" data-part="6" data-cue="Reload the chat and check for one question and one reply."><img src="frames/06.jpg" alt="One saved exchange"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>

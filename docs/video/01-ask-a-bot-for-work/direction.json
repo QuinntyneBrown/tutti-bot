@@ -1,0 +1,428 @@
+{
+  "id": "01",
+  "title": "Ask a bot for work",
+  "slug": "01-ask-a-bot-for-work",
+  "disposition": "produce",
+  "rationale": "Missing on both audit and fetched main. Neither index link nor an episode folder exists. Use the scripted camera question to distinguish a working reply path from a verified price.",
+  "approved": true,
+  "scriptMd": "# Ask a bot for work\n\n## Opening\nHas the price of that camera dropped?\nLet’s ask Scout to check.\n\n## Compose\nUnder Bots, choose Chat with Scout.\nIn Message to Scout, ask if the test camera is cheaper.\nClick Send.\n\n## Reply\nHere’s our question, followed by Scout’s reply.\nOur test bot echoes the question to show it got through.\n\n## Source\nThe host saves the message and a wake-up together.\nThis line queues the wake-up for Scout.\n\n## Inside the host\nScout’s turn starts with that saved question.\nThe host asks Tutti to run one local thinking job.\nThe reply goes back into the same conversation.\n\n## Retry\nIf you see Not sent, your draft stays in the box.\nCheck the text, then click Send again.\n\n## Check\nReload the chat and check for one question and one reply.\n",
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Ask a bot|for work",
+      "captions": false
+    },
+    {
+      "kind": "screen",
+      "title": "A question for Scout",
+      "image": "camera-draft.png",
+      "focus": [
+        0.78,
+        0.89,
+        1.55
+      ],
+      "note": "Message to Scout|Send",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Back in the same chat",
+      "image": "camera-reply.png",
+      "focus": [
+        0.45,
+        0.42,
+        1.4
+      ],
+      "note": "Your question|Scout’s reply",
+      "click": false
+    },
+    {
+      "kind": "terminal",
+      "title": "src/TuttiBot.Application/Chat/ReceiveMessage.cs",
+      "lines": [
+        "if (wakeUp is not null)",
+        "{",
+        "queue.Enqueue(wakeUp);"
+      ]
+    },
+    {
+      "kind": "flow",
+      "title": "One question, one job",
+      "nodes": [
+        [
+          "Wake queue",
+          "Scout"
+        ],
+        [
+          "Tutti",
+          "Thinking job"
+        ],
+        [
+          "Chat",
+          "Saved reply"
+        ]
+      ]
+    },
+    {
+      "kind": "exchange",
+      "title": "When a send fails",
+      "lines": [
+        "Not sent.",
+        "Draft retained",
+        "Send"
+      ]
+    },
+    {
+      "kind": "end",
+      "title": "One saved exchange"
+    }
+  ],
+  "capturePlan": {
+    "test": "tests/e2e/journeys/thread.spec.ts",
+    "setup": "a message wakes the bot, which answers, and the chat survives a host restart. Create aBot, open Chat with Scout. Expand the first chat.send into its existing fill and click steps.",
+    "method": "Use a capture-only copy of this journey with tools/video/capture.config.mjs, TuttiBot.TestHost, synthetic fixtures and the repository double. Take viewport PNGs at the specified assertions, 1920 by 1080 CSS at scale 1.5 before any width sweep. No chrome, links for sign-in, tokens or real accounts. Measure focus against actual PNGs, centering clicks on controls and placing result rings beside text. Inspect both crop endpoints.",
+    "screens": [
+      {
+        "shot": 2,
+        "image": "camera-draft.png",
+        "target": "chat.sendButton",
+        "state": "Fill chat.composer with Is the test camera cheaper? Wait for Send enabled, capture before clicking.",
+        "click": true
+      },
+      {
+        "shot": 3,
+        "image": "camera-reply.png",
+        "target": "chat.message for the scripted answer",
+        "state": "After chat.sendButton.click(), assert both the question and Scripted reply to: Is the test camera cheaper? visible before stopHost().",
+        "click": false
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 4,
+        "path": "src/TuttiBot.Application/Chat/ReceiveMessage.cs",
+        "startLine": 44,
+        "endLine": 46,
+        "context": "Handle, downstream of the messages endpoint, after the chat store accepts the message."
+      }
+    ],
+    "references": "ThreadTests.cs, chat-send.spec.ts, ChatEndpoints.cs POST messages, architecture sections 2–4, issue 237"
+  },
+  "segments": [
+    {
+      "id": "01-01-01",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 1,
+      "text": "Has the price of that camera dropped?",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational question or problem, let the need register. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show Ask a bot|for work. Let the orbit settle beside the question title.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "01-01-02",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 2,
+      "text": "Let’s ask Scout to check.",
+      "emphasis": "Scout",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational question or problem, let the need register. Give Scout a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on Ask a bot|for work. Keep the lockup and title in view.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "01-02-01",
+      "chapter": "Compose",
+      "shot": 2,
+      "line": 1,
+      "text": "Under Bots, choose Chat with Scout.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show camera-draft.png. Keep the chat heading in the opening wide view.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "01-02-02",
+      "chapter": "Compose",
+      "shot": 2,
+      "line": 2,
+      "text": "In Message to Scout, ask if the test camera is cheaper.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on camera-draft.png. Follow the zoom toward the filled composer.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "01-02-03",
+      "chapter": "Compose",
+      "shot": 2,
+      "line": 3,
+      "text": "Click Send.",
+      "emphasis": "Send",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Give Send a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 450
+      },
+      "visualCue": "At +0 ms from line onset, stay on camera-draft.png. Land on the enabled button. Use the native pointer arrival and click ring after 88% of this shot. Change state only at the next wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "01-03-01",
+      "chapter": "Reply",
+      "shot": 3,
+      "line": 1,
+      "text": "Here’s our question, followed by Scout’s reply.",
+      "emphasis": "Scout’s reply",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Give Scout’s reply a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show camera-reply.png. Frame the two messages together.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "01-03-02",
+      "chapter": "Reply",
+      "shot": 3,
+      "line": 2,
+      "text": "Our test bot echoes the question to show it got through.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on camera-reply.png. Keep the ring beside the scripted reply.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "01-04-01",
+      "chapter": "Source",
+      "shot": 4,
+      "line": 1,
+      "text": "The host saves the message and a wake-up together.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show src/TuttiBot.Application/Chat/ReceiveMessage.cs. Keep source range 44–46 in the native row reveal. Trace the guard on the saved wake-up.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "01-04-02",
+      "chapter": "Source",
+      "shot": 4,
+      "line": 2,
+      "text": "This line queues the wake-up for Scout.",
+      "emphasis": "queues",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Give queues a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on src/TuttiBot.Application/Chat/ReceiveMessage.cs. Keep source range 44–46 in the native row reveal. Hold on Enqueue.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "01-05-01",
+      "chapter": "Inside the host",
+      "shot": 5,
+      "line": 1,
+      "text": "Scout’s turn starts with that saved question.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Connect each step in a steady explanatory voice. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show One question, one job. Follow the pulse from Wake queue.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "01-05-02",
+      "chapter": "Inside the host",
+      "shot": 5,
+      "line": 2,
+      "text": "The host asks Tutti to run one local thinking job.",
+      "emphasis": "one local thinking job",
+      "pacing": {
+        "wpm": 148,
+        "style": "Connect each step in a steady explanatory voice. Give one local thinking job a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on One question, one job. Track the middle job node.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "01-05-03",
+      "chapter": "Inside the host",
+      "shot": 5,
+      "line": 3,
+      "text": "The reply goes back into the same conversation.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Connect each step in a steady explanatory voice. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on One question, one job. Let the pulse finish at Chat.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "01-06-01",
+      "chapter": "Retry",
+      "shot": 6,
+      "line": 1,
+      "text": "If you see Not sent, your draft stays in the box.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 142,
+        "style": "Calm troubleshooting, give each option room. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show When a send fails. Bring in the failed send and retained draft.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "01-06-02",
+      "chapter": "Retry",
+      "shot": 6,
+      "line": 2,
+      "text": "Check the text, then click Send again.",
+      "emphasis": "Send again",
+      "pacing": {
+        "wpm": 142,
+        "style": "Calm troubleshooting, give each option room. Give Send again a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on When a send fails. Hold the last row for the retry.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "01-07-01",
+      "chapter": "Check",
+      "shot": 7,
+      "line": 1,
+      "text": "Reload the chat and check for one question and one reply.",
+      "emphasis": "one reply",
+      "pacing": {
+        "wpm": 137,
+        "style": "Warm falling cadence on the final check. Give one reply a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, show One saved exchange. Hold the closing ring on the check through the built-in fade.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    }
+  ]
+}
