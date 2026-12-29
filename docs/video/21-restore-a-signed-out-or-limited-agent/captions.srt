@@ -1,0 +1,55 @@
+1
+00:00:00,700 --> 00:00:04,469
+Your messages are saved, but proactive work has stopped. Why?
+
+2
+00:00:05,396 --> 00:00:07,928
+Start with the banner and read the agent name.
+
+3
+00:00:08,078 --> 00:00:11,548
+In this example Claude Code is signed out on this computer.
+
+4
+00:00:11,698 --> 00:00:14,550
+Sign back in to the named agent on that machine.
+
+5
+00:00:14,700 --> 00:00:16,635
+Keep credentials out of bot chat.
+
+6
+00:00:17,562 --> 00:00:20,862
+While the agent is unavailable, the host keeps your input.
+
+7
+00:00:21,012 --> 00:00:24,611
+It pauses proactive jobs until the agent can work again.
+
+8
+00:00:24,761 --> 00:00:28,146
+Leave the saved message in place while you restore access.
+
+9
+00:00:29,062 --> 00:00:32,341
+A usage limit can give an exact reset time instead.
+
+10
+00:00:32,491 --> 00:00:34,383
+Here it says five in the afternoon.
+
+11
+00:00:34,533 --> 00:00:37,342
+Signing in again won't move that time forward.
+
+12
+00:00:37,492 --> 00:00:40,387
+Wait for the reset before investigating a delay.
+
+13
+00:00:41,312 --> 00:00:44,186
+Return to the conversation when the warning clears.
+
+14
+00:00:44,336 --> 00:00:47,038
+Check the saved message before asking again.

@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "title",
+    "title": "Restore a|paused agent"
+  },
+  {
+    "kind": "exchange",
+    "title": "Read the agent name",
+    "lines": [
+      "Tutti says the agent is signed out",
+      "Proactive work is paused",
+      "Your messages are saved"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "What happens to the message",
+    "nodes": [
+      [
+        "Chat",
+        "Save input"
+      ],
+      [
+        "Host",
+        "Hold work"
+      ],
+      [
+        "Agent",
+        "Recover"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "A different reason to wait",
+    "lines": [
+      "Usage limit reached",
+      "Resets at 17:00",
+      "Proactive work resumes then"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Check the original chat"
+  }
+]
