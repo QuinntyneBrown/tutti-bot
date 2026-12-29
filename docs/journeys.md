@@ -56,7 +56,7 @@
 | Fix a failed start | Learn the port is taken or a copy already runs. | 1.1 d | 100% |
 | Delete a bot | Erase its private data and end its unfinished work. | 3 d | 100% |
 | Handle an unavailable credential store | The affected feature stops with a reason; no secret leaks. | 1.25 d | 100% |
-| Choose a light or dark theme | Follow the system theme or keep your own choice. | 3 d | 100% |
+| Choose a light or dark theme | Follow the system theme or keep your own choice. | 3.25 d | 100% |
 | Request spending or a sign-up | Approve it, then learn nothing can carry it out. | 1.25 d | 100% |
 | Uninstall Tutti Bot | Remove the program, keeping your data unless asked otherwise. | 2 d | 100% |
 | Let Tutti hold schedules and workflows | Grant Tutti's permission; bots behave as before (full release). | 3 d | 100% |
