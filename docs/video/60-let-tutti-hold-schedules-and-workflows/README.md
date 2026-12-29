@@ -10,7 +10,7 @@ Check which client owns the schedule.
 - With permission — The coordinator can register work with Tutti. The test double shows how this will work.
 - Without permission — The host keeps track locally. It skips the native write entirely.
 
-These synthetic examples use diagrams and captions. No live action is performed.
+These synthetic examples use narrated slides. No live action is performed.
 
 [Run sheet](run-sheet.md) · [Slides](slides.html) · [Transcript](script.md)
 

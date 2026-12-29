@@ -63,13 +63,15 @@ def capture(folder,s):
 
 
 def fingerprint(folder):
-    paths = ['script.md','slides.json','timing.json','captions.srt','thumbnail.jpg',
+    paths = ['script.md','slides.json','timing.json','thumbnail.jpg',
              'slides.html','run-sheet.md',folder.name+'.mp4',folder.name+'.mp3']
     for i, scene in enumerate(json.loads((folder/'slides.json').read_text('utf8'))):
         paths.append(f'frames/{i:02}.jpg')
         if scene['kind']=='screen':
             paths.append(scene['image'])
     result = {}
+    if (folder/'captions.srt').exists():
+        paths.append('captions.srt')
     for path in paths:
         if Path(path).suffix in {'.md','.json','.srt','.html'}:
             result[path] = hashlib.sha256((folder/path).read_text('utf8').encode()).hexdigest()
@@ -134,7 +136,11 @@ def build(folder,mode,voice):
     wav = work/'voice.wav'
     sf.write(wav,voiceover*(.84/np.max(abs(voiceover))),RATE)
     (folder/'timing.json').write_text(json.dumps(sheet,indent=2,ensure_ascii=False)+'\n','utf8')
-    (folder/'captions.srt').write_text('\n'.join(subs),'utf8')
+    captions = scenes[0].get('captions', True)
+    if not captions:
+        (folder/'captions.srt').unlink(missing_ok=True)
+    else:
+        (folder/'captions.srt').write_text('\n'.join(subs),'utf8')
     rows = ['| In | Out | Chapter | Visual |','|---|---|---|---|']
     slides = folder/'frames'
     slides.mkdir(exist_ok=True)
@@ -167,7 +173,7 @@ if(document.getElementById('s'+n))location.hash='s'+n}
             for j in range(count):
                 t = j/FPS
                 caption = next((line for a,b,line in row['cues'] if a<=row['start']+t<b),'')
-                im = frame(s,number,i,t,j/count,caption,row['screen'])
+                im = frame(s,number,i,t,j/count,caption if captions else '',row['screen'])
                 process.stdin.write(im.tobytes())
     require(process.returncode==0,'Encoder failed')
     require(tmp.stat().st_size<95*1024**2,'Size limit')
