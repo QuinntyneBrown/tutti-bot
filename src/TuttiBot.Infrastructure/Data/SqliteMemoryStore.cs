@@ -186,6 +186,19 @@ public sealed class SqliteMemoryStore(Database database) : IMemoryStore
                 + "WHERE id = $id AND bot_id = $bot", values);
         });
 
+    public IReadOnlyList<UnindexedMemory> Unindexed(int limit = 100) => database.Query(
+        "SELECT id, bot_id, text FROM memories WHERE vector IS NULL ORDER BY rowid LIMIT $limit",
+        r => new UnindexedMemory(r.Id(0), r.Id(1), r.GetString(2)),
+        ("$limit", limit));
+
+    public void SetVector(Guid memoryId, Guid botId, float[] vector, string model) => database.Execute(
+        "UPDATE memories SET vector = $vector, model = $model WHERE id = $id AND bot_id = $bot AND vector IS NULL",
+        ("$id", memoryId), ("$bot", botId), ("$vector", Bytes(vector)), ("$model", model));
+
+    public int PendingIndexingCount() =>
+        database.Query("SELECT COUNT(*) FROM memories WHERE vector IS NULL", r => r.GetInt32(0))[0]
+        + database.Query("SELECT COUNT(*) FROM messages WHERE meeting_id IS NULL AND extracted = 0", r => r.GetInt32(0))[0];
+
     public IReadOnlyList<Guid>? Delete(BotScope scope, Guid memoryId)
     {
         var withdrawn = database.InTransaction(connection =>

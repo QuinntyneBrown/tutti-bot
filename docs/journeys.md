@@ -12,7 +12,7 @@
 | Create or rename a bot | Name a bot, say what it is for, rename later. | 1 d | 0% |
 | Give a bot direction | Set its standing instructions and goals for later work. | 3.5 d | 0% |
 | Get research at set times | At chosen times, the bot reads the web and reports. | 0.25 d | 100% |
-| Be remembered by a bot | The bot keeps facts and preferences, then recalls them. | 5 d | 0% |
+| Be remembered by a bot | The bot keeps facts and preferences, then recalls them. | 0.5 d | 100% |
 | Withstand hostile content | A page's hidden instructions cannot act without your approval. | 0.25 d | 100% |
 | Decline an action | Refuse a request so that nothing runs. | 0.5 d | 0% |
 | Approve changed content again | Changed content voids the old approval and asks again. | 1 d | 0% |

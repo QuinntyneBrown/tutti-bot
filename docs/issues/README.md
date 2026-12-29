@@ -84,3 +84,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [239 Verify research-time containment gate and minimal research prompts](239-verify-research-time-containment-gate-and-minimal-prompt.md)
 - [240 Preserve current screen across expired sign-in recovery](240-preserve-current-screen-on-session-recovery.md)
 - [241 Add Settings UI to replace a rejected Tutti token](241-add-settings-replace-token-dialog.md)
+- [242 Implement backend deferred memory indexing catch-up and status reporting](242-backend-deferred-memory-indexing.md)

@@ -59,6 +59,15 @@ public interface IMemoryStore
     /// <summary>Saves the owner's text with its vector, if there is one, and keeps the old text as an earlier version.</summary>
     void Correct(BotScope scope, Guid memoryId, string text, float[]? vector, string? model, DateTimeOffset now);
 
+    /// <summary>Memories saved without a vector while the embedding model was unavailable (L2-064).</summary>
+    IReadOnlyList<UnindexedMemory> Unindexed(int limit = 100);
+
+    /// <summary>Writes the embedding vector for a memory saved while the model was unavailable.</summary>
+    void SetVector(Guid memoryId, Guid botId, float[] vector, string model);
+
+    /// <summary>Count of memories missing a vector plus messages not yet extracted.</summary>
+    int PendingIndexingCount();
+
     /// <summary>
     /// Erases the memory with its vector and earlier texts, suppresses its source messages, and withdraws the requests
     /// in progress whose prompt holds any of it, in one transaction.
