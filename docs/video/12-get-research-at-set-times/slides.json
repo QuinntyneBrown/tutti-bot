@@ -1,0 +1,106 @@
+[
+  {
+    "kind": "title",
+    "title": "Get research|at set times",
+    "captions": false
+  },
+  {
+    "kind": "screen",
+    "title": "Set a local time",
+    "focus": [
+      0.73,
+      0.81,
+      1.65
+    ],
+    "image": "local-time.png",
+    "note": "New research time|Local time",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Make it daily",
+    "focus": [
+      0.18,
+      0.72,
+      1.75
+    ],
+    "image": "every-day.png",
+    "note": "Every day|Unsaved",
+    "click": false
+  },
+  {
+    "kind": "screen",
+    "title": "Save the schedule",
+    "focus": [
+      0.73,
+      0.86,
+      1.4
+    ],
+    "image": "schedule-save.png",
+    "note": "Schedule and limits|Save",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Verify the time",
+    "focus": [
+      0.47,
+      0.72,
+      1.8
+    ],
+    "image": "time-retained.png",
+    "note": "Research times|Every day",
+    "click": false
+  },
+  {
+    "kind": "flow",
+    "title": "When the clock reaches the time",
+    "nodes": [
+      [
+        "Host",
+        "Saved times"
+      ],
+      [
+        "Scheduler",
+        "Wake Scout"
+      ],
+      [
+        "Scout",
+        "Consider research"
+      ]
+    ]
+  },
+  {
+    "kind": "terminal",
+    "title": "Research/ResearchSchedule.cs",
+    "lines": [
+      ".Select(due => (DateTime?)due.Local)",
+      ".Max();"
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Before web research",
+    "lines": [
+      "Settings · Agent profiles",
+      "Record check…",
+      "Four manual checks"
+    ]
+  },
+  {
+    "kind": "screen",
+    "title": "Look in Scout’s chat",
+    "focus": [
+      0.2,
+      0.13,
+      1.68
+    ],
+    "image": "price-report.png",
+    "note": "Test report|£398.00",
+    "click": false
+  },
+  {
+    "kind": "end",
+    "title": "Check time and chat"
+  }
+]

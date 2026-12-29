@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="Prices can fall even when nothing changes on your computer."><img src="frames/00.jpg" alt="Get research|at set times"></section>
+<section id="s1" data-part="1" data-cue="In Set up, open Schedule and limits."><img src="frames/01.jpg" alt="Set a local time"></section>
+<section id="s2" data-part="2" data-cue="Every day appears beside the time."><img src="frames/02.jpg" alt="Make it daily"></section>
+<section id="s3" data-part="3" data-cue="Check the list for unwanted times."><img src="frames/03.jpg" alt="Save the schedule"></section>
+<section id="s4" data-part="4" data-cue="Reload and check that the time is still there."><img src="frames/04.jpg" alt="Verify the time"></section>
+<section id="s5" data-part="5" data-cue="The host stores the schedule for Scout."><img src="frames/05.jpg" alt="When the clock reaches the time"></section>
+<section id="s6" data-part="6" data-cue="What if Scout missed several checks?"><img src="frames/06.jpg" alt="Research/ResearchSchedule.cs"></section>
+<section id="s7" data-part="7" data-cue="Without a recorded check, the host blocks web research."><img src="frames/07.jpg" alt="Before web research"></section>
+<section id="s8" data-part="8" data-cue="Here’s a sample report in Scout’s chat."><img src="frames/08.jpg" alt="Look in Scout’s chat"></section>
+<section id="s9" data-part="9" data-cue="Check the saved time first, then look in chat for news."><img src="frames/09.jpg" alt="Check time and chat"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>

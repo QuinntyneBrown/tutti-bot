@@ -1,0 +1,187 @@
+[
+  {
+    "chapter": "Opening",
+    "start": 0.0,
+    "out": 6.5,
+    "cues": [
+      [
+        0.76,
+        4.152,
+        "Prices can fall even when nothing changes on your computer."
+      ],
+      [
+        4.312,
+        5.8693333333333335,
+        "Give Scout a time to check."
+      ]
+    ]
+  },
+  {
+    "chapter": "Schedule",
+    "start": 6.5,
+    "out": 14.291666666666666,
+    "cues": [
+      [
+        6.9975,
+        9.280166666666666,
+        "In Set up, open Schedule and limits."
+      ],
+      [
+        9.440166666666666,
+        12.0855,
+        "Enter a local time under New research time."
+      ],
+      [
+        12.2455,
+        13.504166666666666,
+        "Choose Add time."
+      ]
+    ]
+  },
+  {
+    "chapter": "List",
+    "start": 14.291666666666666,
+    "out": 19.208333333333332,
+    "cues": [
+      [
+        14.789166666666667,
+        16.751833333333334,
+        "Every day appears beside the time."
+      ],
+      [
+        16.961833333333335,
+        18.6045,
+        "The change still needs saving."
+      ]
+    ]
+  },
+  {
+    "chapter": "Commit",
+    "start": 19.208333333333332,
+    "out": 23.791666666666668,
+    "cues": [
+      [
+        19.705833333333334,
+        21.647166666666667,
+        "Check the list for unwanted times."
+      ],
+      [
+        21.807166666666667,
+        23.02316666666667,
+        "Then choose Save."
+      ]
+    ]
+  },
+  {
+    "chapter": "Reload",
+    "start": 23.791666666666668,
+    "out": 27.791666666666668,
+    "cues": [
+      [
+        24.289166666666667,
+        26.4865,
+        "Reload and check that the time is still there."
+      ]
+    ]
+  },
+  {
+    "chapter": "Trace",
+    "start": 27.791666666666668,
+    "out": 40.25,
+    "cues": [
+      [
+        28.289166666666667,
+        30.4225,
+        "The host stores the schedule for Scout."
+      ],
+      [
+        30.5825,
+        32.843833333333336,
+        "At the scheduled time, Scout wakes up."
+      ],
+      [
+        33.00383333333333,
+        35.947833333333335,
+        "Scout can request web research if a goal needs news."
+      ],
+      [
+        36.10783333333333,
+        39.649166666666666,
+        "A restricted job can read pages and return findings."
+      ]
+    ]
+  },
+  {
+    "chapter": "Source",
+    "start": 40.25,
+    "out": 47.833333333333336,
+    "cues": [
+      [
+        40.7475,
+        42.6035,
+        "What if Scout missed several checks?"
+      ],
+      [
+        42.7635,
+        45.08883333333333,
+        "The scheduler takes the latest missed time."
+      ],
+      [
+        45.298833333333334,
+        47.1975,
+        "One wake covers the earlier ones."
+      ]
+    ]
+  },
+  {
+    "chapter": "Protection",
+    "start": 47.833333333333336,
+    "out": 58.75,
+    "cues": [
+      [
+        48.33083333333333,
+        51.4455,
+        "Without a recorded check, the host blocks web research."
+      ],
+      [
+        51.6055,
+        55.1255,
+        "In Settings, find Agent profiles and choose Record check."
+      ],
+      [
+        55.2855,
+        58.14416666666666,
+        "Record a pass only if all four checks succeed."
+      ]
+    ]
+  },
+  {
+    "chapter": "Report",
+    "start": 58.75,
+    "out": 64.91666666666667,
+    "cues": [
+      [
+        59.2475,
+        61.466166666666666,
+        "Here’s a sample report in Scout’s chat."
+      ],
+      [
+        61.62616666666667,
+        64.31416666666667,
+        "The test price is three hundred and ninety-eight pounds."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check",
+    "start": 64.91666666666667,
+    "out": 70.33333333333333,
+    "cues": [
+      [
+        65.41416666666667,
+        68.59283333333333,
+        "Check the saved time first, then look in chat for news."
+      ]
+    ]
+  }
+]

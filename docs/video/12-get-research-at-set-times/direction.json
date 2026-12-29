@@ -1,0 +1,681 @@
+{
+  "id": "12",
+  "title": "Get research at set times",
+  "disposition": "produce",
+  "rationale": "Missing in the audit and on fetched main, with neither index link nor an episode folder. Distinguish a daily wake from conditional web research and a scripted report.",
+  "approved": true,
+  "scriptMd": "# Get research at set times\n\n## Opening\nPrices can fall even when nothing changes on your computer.\nGive Scout a time to check.\n\n## Schedule\nIn Set up, open Schedule and limits.\nEnter a local time under New research time.\nChoose Add time.\n\n## List\nEvery day appears beside the time.\nThe change still needs saving.\n\n## Commit\nCheck the list for unwanted times.\nThen choose Save.\n\n## Reload\nReload and check that the time is still there.\n\n## Trace\nThe host stores the schedule for Scout.\nAt the scheduled time, Scout wakes up.\nScout can request web research if a goal needs news.\nA restricted job can read pages and return findings.\n\n## Source\nWhat if Scout missed several checks?\nThe scheduler takes the latest missed time.\nOne wake covers the earlier ones.\n\n## Protection\nWithout a recorded check, the host blocks web research.\nIn Settings, find Agent profiles and choose Record check.\nRecord a pass only if all four checks succeed.\n\n## Report\nHere’s a sample report in Scout’s chat.\nThe test price is three hundred and ninety-eight pounds.\n\n## Check\nCheck the saved time first, then look in chat for news.\n",
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Get research|at set times",
+      "captions": false
+    },
+    {
+      "kind": "screen",
+      "title": "Set a local time",
+      "focus": [
+        0.73,
+        0.67,
+        1.65
+      ],
+      "image": "local-time.png",
+      "note": "New research time|Local time",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Make it daily",
+      "focus": [
+        0.41,
+        0.54,
+        1.75
+      ],
+      "image": "every-day.png",
+      "note": "Every day|Unsaved",
+      "click": false
+    },
+    {
+      "kind": "screen",
+      "title": "Save the schedule",
+      "focus": [
+        0.73,
+        0.86,
+        1.4
+      ],
+      "image": "schedule-save.png",
+      "note": "Schedule and limits|Save",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Verify the time",
+      "focus": [
+        0.39,
+        0.44,
+        1.8
+      ],
+      "image": "time-retained.png",
+      "note": "Research times|Every day",
+      "click": false
+    },
+    {
+      "kind": "flow",
+      "title": "When the clock reaches the time",
+      "nodes": [
+        [
+          "Host",
+          "Saved times"
+        ],
+        [
+          "Scheduler",
+          "Wake Scout"
+        ],
+        [
+          "Scout",
+          "Consider research"
+        ]
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "Research/ResearchSchedule.cs",
+      "lines": [
+        ".Select(due => (DateTime?)due.Local)",
+        ".Max();"
+      ]
+    },
+    {
+      "kind": "exchange",
+      "title": "Before web research",
+      "lines": [
+        "Settings · Agent profiles",
+        "Record check…",
+        "Four manual checks"
+      ]
+    },
+    {
+      "kind": "screen",
+      "title": "Look in Scout’s chat",
+      "focus": [
+        0.43,
+        0.62,
+        1.68
+      ],
+      "image": "price-report.png",
+      "note": "Test report|£398.00",
+      "click": false
+    },
+    {
+      "kind": "end",
+      "title": "Check time and chat"
+    }
+  ],
+  "capturePlan": {
+    "config": "tools/video/capture.config.mjs",
+    "project": "journeys",
+    "tests": {
+      "daily": {
+        "path": "tests/e2e/journeys/research-times.spec.ts",
+        "name": "a bot looks for news at a research time and reports in the chat"
+      },
+      "edit": {
+        "path": "tests/e2e/journeys/research-times.spec.ts",
+        "name": "research times are added, refused, discarded and kept when saving fails"
+      }
+    },
+    "screens": [
+      {
+        "shot": 2,
+        "image": "local-time.png",
+        "test": "daily",
+        "state": "Open Scout via limits.open and wait for noTimes. Inside addResearchTime after newTime.fill(at), use the fixture time one hour ahead on its UTC clock. Keep this exact value through reload.",
+        "target": "limits.addTime (Add time)",
+        "click": true,
+        "action": "Capture before activating limits.addTime (Add time), then perform the test action."
+      },
+      {
+        "shot": 3,
+        "image": "every-day.png",
+        "test": "daily",
+        "state": "Immediately after addResearchTime, assert the new row contains at and Every day, before saving.",
+        "target": "Every day beside the new time",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside Every day beside the new time."
+      },
+      {
+        "shot": 4,
+        "image": "schedule-save.png",
+        "test": "daily",
+        "state": "Same unsaved list, scroll to enabled Save before limits.save.click.",
+        "target": "limits.save (Save)",
+        "click": true,
+        "action": "Capture before activating limits.save (Save), then perform the test action."
+      },
+      {
+        "shot": 5,
+        "image": "time-retained.png",
+        "test": "daily",
+        "state": "Wait for Limits saved, reload and scroll to the single matching limits.times row before scripting the report.",
+        "target": "persisted local time",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside persisted local time."
+      },
+      {
+        "shot": 9,
+        "image": "price-report.png",
+        "test": "daily",
+        "state": "Use the scripted message.owner output, advance 3700 seconds, open Scout via bots.chatLink and wait for chat.messages with The price fell to £398.00. No web lookup is scripted.",
+        "target": "£398.00 in the bot message",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside £398.00 in the bot message."
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 7,
+        "path": "src/TuttiBot.Application/Research/ResearchSchedule.cs",
+        "startLine": 18,
+        "endLine": 19,
+        "context": "Due selects the newest eligible local time after the last marker",
+        "outline": "Cite src/TuttiBot.Application/Research/ResearchSchedule.cs L18–19 with this context in README.md."
+      }
+    ],
+    "request": "PUT /api/bots/{botId}/research-times replaces local times. ResearchTimeCheck consults ResearchSchedule.Due and records a marker with the change. A thinking job can propose research.run. The daily fixture scripts message.owner directly. See ResearchTimesTests for blocked research.",
+    "sources": [
+      "docs/issues/193-platform-fixtures.md",
+      "docs/architecture.md#3-the-wake-cycle",
+      "tests/e2e/journeys/research-times.spec.ts",
+      "tests/TuttiBot.Host.Tests/ResearchTimesTests.cs",
+      "src/tutti-bot-web/projects/app/src/app/features/limits/research-times/research-times.html",
+      "src/TuttiBot.Application/Research/ResearchTimeCheck.cs"
+    ],
+    "method": "Use capture-only test copies with TuttiBot.TestHost, the repository double, isolated fake stores and synthetic Scout. No live jobs or sends. Restore 1920 by 1080 CSS at scale 1.5 after width checks. Wait for fonts and assertions, take viewport PNGs at 2880 by 1620. Keep secrets, sign-in links and browser chrome out. Use test viewport framing, scrolling and same-aspect crops of high resolution captures to land clicks inside controls and nonclick rings beside labels. Check both zoom endpoints and reject misses. Preserve approved slides.",
+    "timing": "Offline af_heart. Read Scout as one syllable. Use native shot timing, including lead padding before each onset. All cue offsets refer to that line. No word sync. Native pointer enters after 52%, ring after 88%, then wipe to result. Hold within each shot. No captions or subtitles."
+  },
+  "segments": [
+    {
+      "id": "12-01-01",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 1,
+      "text": "Prices can fall even when nothing changes on your computer.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Conversational opening, let the problem land, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow five-node orbit and Get research at set times lockup.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-01-02",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 2,
+      "text": "Give Scout a time to check.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Conversational opening, let the problem land, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with five-node orbit and Get research at set times lockup.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-02-01",
+      "chapter": "Schedule",
+      "shot": 2,
+      "line": 1,
+      "text": "In Set up, open Schedule and limits.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow local-time.png → limits.addTime (Add time).",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "12-02-02",
+      "chapter": "Schedule",
+      "shot": 2,
+      "line": 2,
+      "text": "Enter a local time under New research time.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with local-time.png → limits.addTime (Add time).",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-02-03",
+      "chapter": "Schedule",
+      "shot": 2,
+      "line": 3,
+      "text": "Choose Add time.",
+      "emphasis": "Add time",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye with a calm, direct reading, give Add time a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 460
+      },
+      "visualCue": "At +0 ms, stay with local-time.png → limits.addTime (Add time). Let the pointer land on limits.addTime (Add time) at shot end. Show the response only after the wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-03-01",
+      "chapter": "List",
+      "shot": 3,
+      "line": 1,
+      "text": "Every day appears beside the time.",
+      "emphasis": "Every day",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye with a calm, direct reading, give Every day a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 210
+      },
+      "visualCue": "At +0 ms, follow every-day.png → Every day beside the new time.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "12-03-02",
+      "chapter": "List",
+      "shot": 3,
+      "line": 2,
+      "text": "The change still needs saving.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with every-day.png → Every day beside the new time.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-04-01",
+      "chapter": "Commit",
+      "shot": 4,
+      "line": 1,
+      "text": "Check the list for unwanted times.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow schedule-save.png → limits.save (Save).",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "12-04-02",
+      "chapter": "Commit",
+      "shot": 4,
+      "line": 2,
+      "text": "Then choose Save.",
+      "emphasis": "Save",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye with a calm, direct reading, give Save a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 460
+      },
+      "visualCue": "At +0 ms, stay with schedule-save.png → limits.save (Save). Let the pointer land on limits.save (Save) at shot end. Show the response only after the wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-05-01",
+      "chapter": "Reload",
+      "shot": 5,
+      "line": 1,
+      "text": "Reload and check that the time is still there.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, follow time-retained.png → persisted local time.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "12-06-01",
+      "chapter": "Trace",
+      "shot": 6,
+      "line": 1,
+      "text": "The host stores the schedule for Scout.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow the pulse through Host → Scheduler → Scout. Keep node Host as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "12-06-02",
+      "chapter": "Trace",
+      "shot": 6,
+      "line": 2,
+      "text": "At the scheduled time, Scout wakes up.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with the pulse through Host → Scheduler → Scout. Keep node Scheduler as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-06-03",
+      "chapter": "Trace",
+      "shot": 6,
+      "line": 3,
+      "text": "Scout can request web research if a goal needs news.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with the pulse through Host → Scheduler → Scout. Keep node Scout as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-06-04",
+      "chapter": "Trace",
+      "shot": 6,
+      "line": 4,
+      "text": "A restricted job can read pages and return findings.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with the pulse through Host → Scheduler → Scout. Keep node Scout as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-07-01",
+      "chapter": "Source",
+      "shot": 7,
+      "line": 1,
+      "text": "What if Scout missed several checks?",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Slow explanation in everyday language, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow src/TuttiBot.Application/Research/ResearchSchedule.cs L18–19, Due selects the newest eligible local time after the last marker.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "12-07-02",
+      "chapter": "Source",
+      "shot": 7,
+      "line": 2,
+      "text": "The scheduler takes the latest missed time.",
+      "emphasis": "latest missed time",
+      "pacing": {
+        "wpm": 140,
+        "style": "Slow explanation in everyday language, give latest missed time a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 210
+      },
+      "visualCue": "At +0 ms, stay with src/TuttiBot.Application/Research/ResearchSchedule.cs L18–19, Due selects the newest eligible local time after the last marker.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-07-03",
+      "chapter": "Source",
+      "shot": 7,
+      "line": 3,
+      "text": "One wake covers the earlier ones.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Slow explanation in everyday language, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with src/TuttiBot.Application/Research/ResearchSchedule.cs L18–19, Due selects the newest eligible local time after the last marker.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-08-01",
+      "chapter": "Protection",
+      "shot": 8,
+      "line": 1,
+      "text": "Without a recorded check, the host blocks web research.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Measured comparison with room to read, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow the staggered Before web research rows in order, Settings · Agent profiles / Record check… / Four manual checks.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "12-08-02",
+      "chapter": "Protection",
+      "shot": 8,
+      "line": 2,
+      "text": "In Settings, find Agent profiles and choose Record check.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Measured comparison with room to read, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with the staggered Before web research rows in order, Settings · Agent profiles / Record check… / Four manual checks.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-08-03",
+      "chapter": "Protection",
+      "shot": 8,
+      "line": 3,
+      "text": "Record a pass only if all four checks succeed.",
+      "emphasis": "all four checks",
+      "pacing": {
+        "wpm": 140,
+        "style": "Measured comparison with room to read, give all four checks a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with the staggered Before web research rows in order, Settings · Agent profiles / Record check… / Four manual checks.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-09-01",
+      "chapter": "Report",
+      "shot": 9,
+      "line": 1,
+      "text": "Here’s a sample report in Scout’s chat.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow price-report.png → £398.00 in the bot message.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "12-09-02",
+      "chapter": "Report",
+      "shot": 9,
+      "line": 2,
+      "text": "The test price is three hundred and ninety-eight pounds.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with price-report.png → £398.00 in the bot message.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "12-10-01",
+      "chapter": "Check",
+      "shot": 10,
+      "line": 1,
+      "text": "Check the saved time first, then look in chat for news.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Warm falling cadence on the final check, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, follow the closing ring around Check time and chat.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    }
+  ]
+}
