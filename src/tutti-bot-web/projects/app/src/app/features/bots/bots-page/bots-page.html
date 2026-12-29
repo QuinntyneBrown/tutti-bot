@@ -39,6 +39,16 @@
           </tutti-inline-status>
           <p class="bots__purpose">{{ bot.purpose }}</p>
           <ng-container tuttiCardFooter>
+            <button
+              tutti-button
+              variant="ghost"
+              size="sm"
+              [attr.aria-label]="(bot.status === 'Paused' ? 'Resume ' : 'Pause ') + bot.name"
+              [disabled]="!connection.reachable() || busyBotId() === bot.id"
+              (click)="togglePause(bot)"
+            >
+              {{ bot.status === 'Paused' ? 'Resume' : 'Pause' }}
+            </button>
             <a tutti-button variant="ghost" size="sm" [routerLink]="['/bots', bot.id, 'profile']">
               Set up
             </a>

@@ -113,4 +113,22 @@ describe('BotsPage', () => {
     await answer([SCOUT]);
     expect(page.textContent).toContain('Scout');
   });
+
+  it('pauses an active bot and resumes a paused bot', async () => {
+    await answer([SCOUT]);
+    button('Pause').click();
+    await settle();
+    server.expectOne({ method: 'POST', url: '/api/bots/b1/pause' }).flush({ ...SCOUT, status: 'Paused' });
+    await settle();
+    await answer([{ ...SCOUT, status: 'Paused' }]);
+
+    expect(page.textContent).toContain('Paused');
+    button('Resume').click();
+    await settle();
+    server.expectOne({ method: 'POST', url: '/api/bots/b1/resume' }).flush(SCOUT);
+    await settle();
+    await answer([SCOUT]);
+
+    expect(page.textContent).toContain('Active');
+  });
 });

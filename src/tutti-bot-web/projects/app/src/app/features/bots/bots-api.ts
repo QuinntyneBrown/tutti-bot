@@ -19,4 +19,16 @@ export class BotsApi {
   create(bot: NewBot): Observable<Bot> {
     return this.http.post<Bot>('/api/bots', bot);
   }
+
+  pause(botId: string): Observable<Bot> {
+    return this.http.post<Bot>(`/api/bots/${encodeURIComponent(botId)}/pause`, {});
+  }
+
+  resume(botId: string): Observable<Bot> {
+    return this.http.post<Bot>(`/api/bots/${encodeURIComponent(botId)}/resume`, {});
+  }
+
+  remove(botId: string): Observable<void> {
+    return this.http.delete<void>(`/api/bots/${encodeURIComponent(botId)}`);
+  }
 }

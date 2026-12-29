@@ -37,10 +37,12 @@ import { BotsApi } from '../bots-api';
 export class BotsPage {
   private readonly router = inject(Router);
   private readonly toasts = inject(ToastService);
+  private readonly api = inject(BotsApi);
   protected readonly connection = inject(HostConnection);
-  protected readonly bots = inject(BotsApi).list();
+  protected readonly bots = this.api.list();
   protected readonly state = loadState(this.bots);
   protected readonly creating = signal(false);
+  protected readonly busyBotId = signal<string | null>(null);
   protected readonly summary = computed(() => {
     if (!this.bots.hasValue()) return '';
     const bots = this.bots.value();
@@ -60,6 +62,26 @@ export class BotsPage {
       text: 'Default policy and limits applied.',
       action: 'Add goals',
       onAction: () => void this.router.navigate(['/bots', bot.id, 'goals']),
+    });
+  }
+
+  protected togglePause(bot: Bot): void {
+    if (this.busyBotId() === bot.id) return;
+    this.busyBotId.set(bot.id);
+    const request = bot.status === 'Paused' ? this.api.resume(bot.id) : this.api.pause(bot.id);
+    request.subscribe({
+      next: () => {
+        this.busyBotId.set(null);
+        this.bots.reload();
+      },
+      error: () => {
+        this.busyBotId.set(null);
+        this.toasts.show({
+          tone: 'danger',
+          title: `Couldn’t update ${bot.name}`,
+          text: 'Nothing was changed. Try again.',
+        });
+      },
     });
   }
 }
