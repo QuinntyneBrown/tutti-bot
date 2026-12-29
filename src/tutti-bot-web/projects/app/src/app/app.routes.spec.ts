@@ -32,7 +32,7 @@ describe('routes', () => {
 
     await harness.navigateByUrl('/bots');
 
-    expect(TestBed.inject(Router).url).toBe('/sign-in');
+    expect(TestBed.inject(Router).url).toBe('/sign-in?returnUrl=%2Fbots');
   });
 
   it.each([

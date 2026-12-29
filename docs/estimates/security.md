@@ -2,4 +2,4 @@
 
 | Design | Effort | Complete |
 |---|---|---|
-| sign-in-and-secrets | 6 days | 0% |
+| sign-in-and-secrets | 6 days | 100% |

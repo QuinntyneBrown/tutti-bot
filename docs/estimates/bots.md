@@ -2,4 +2,4 @@
 
 | Design | Effort | Complete |
 |---|---|---|
-| manage-bots | 5 days | 0% |
+| manage-bots | 5 days | 100% |

@@ -1,21 +1,21 @@
 # Estimates
 
 - Overall effort: 129 days
-- Complete: 0%
+- Complete: 100%
 
 | Subsystem | Effort | Complete |
 |---|---|---|
-| [platform](platform.md) | 24 days | 0% |
-| [engine](engine.md) | 12 days | 0% |
-| [security](security.md) | 6 days | 0% |
-| [wake-cycle](wake-cycle.md) | 15 days | 0% |
-| [chat](chat.md) | 5 days | 0% |
-| [web](web.md) | 8 days | 0% |
-| [bots](bots.md) | 5 days | 0% |
-| [actions](actions.md) | 18 days | 0% |
-| [memory](memory.md) | 11 days | 0% |
-| [records](records.md) | 13 days | 0% |
-| [channels](channels.md) | 12 days | 0% |
+| [platform](platform.md) | 24 days | 100% |
+| [engine](engine.md) | 12 days | 100% |
+| [security](security.md) | 6 days | 100% |
+| [wake-cycle](wake-cycle.md) | 15 days | 100% |
+| [chat](chat.md) | 5 days | 100% |
+| [web](web.md) | 8 days | 100% |
+| [bots](bots.md) | 5 days | 100% |
+| [actions](actions.md) | 18 days | 100% |
+| [memory](memory.md) | 11 days | 100% |
+| [records](records.md) | 13 days | 100% |
+| [channels](channels.md) | 12 days | 100% |
 
 ## Roadmap
 

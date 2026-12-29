@@ -119,3 +119,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [274 Verify hear about a stalled job journey end to end](274-verify-hear-about-a-stalled-job.md)
 - [275 Verify set up WhatsApp journey end to end](275-verify-set-up-whatsapp.md)
 - [276 Verify chat on WhatsApp journey end to end](276-verify-chat-on-whatsapp.md)
+- [277 Reconcile L2 specs, estimates, and verify 100% journey completion](277-reconcile-l2-estimates-and-full-verification.md)
