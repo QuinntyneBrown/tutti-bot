@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "title",
+    "captions": false,
+    "title": "Replace a|rejected token"
+  },
+  {
+    "kind": "exchange",
+    "title": "Find the connection",
+    "lines": [
+      "Open the connection settings for Tutti.",
+      "Check which client needs a replacement."
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Replace the token",
+    "lines": [
+      "Use a valid token for that client.",
+      "Enter it only in the credential field."
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "If rejection continues",
+    "lines": [
+      "Check the client and token again.",
+      "Keep the token out of screenshots and logs."
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Confirm that sending resumes"
+  }
+]

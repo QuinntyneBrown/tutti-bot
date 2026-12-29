@@ -1,0 +1,82 @@
+[
+  {
+    "chapter": "A paused connection",
+    "start": 0.0,
+    "out": 6.416666666666667,
+    "cues": [
+      [
+        0.7,
+        3.0613333333333332,
+        "Tutti rejected the saved client token."
+      ],
+      [
+        3.211333333333333,
+        5.935333333333333,
+        "Sending pauses until the connection is fixed."
+      ]
+    ]
+  },
+  {
+    "chapter": "Find the connection",
+    "start": 6.416666666666667,
+    "out": 11.666666666666666,
+    "cues": [
+      [
+        6.854166666666667,
+        8.980833333333333,
+        "Open the connection settings for Tutti."
+      ],
+      [
+        9.130833333333333,
+        11.214833333333333,
+        "Check which client needs a replacement."
+      ]
+    ]
+  },
+  {
+    "chapter": "Replace the token",
+    "start": 11.666666666666666,
+    "out": 17.333333333333332,
+    "cues": [
+      [
+        12.104166666666666,
+        14.294833333333333,
+        "Use a valid token for that client."
+      ],
+      [
+        14.444833333333333,
+        16.848833333333335,
+        "Enter it only in the credential field."
+      ]
+    ]
+  },
+  {
+    "chapter": "If rejection continues",
+    "start": 17.333333333333332,
+    "out": 22.875,
+    "cues": [
+      [
+        17.770833333333332,
+        19.79083333333333,
+        "Check the client and token again."
+      ],
+      [
+        19.940833333333334,
+        22.3875,
+        "Keep the token out of screenshots and logs."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the outcome",
+    "start": 22.875,
+    "out": 26.875,
+    "cues": [
+      [
+        23.3125,
+        25.0765,
+        "Confirm that sending resumes."
+      ]
+    ]
+  }
+]
