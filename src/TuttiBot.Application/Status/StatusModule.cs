@@ -10,5 +10,6 @@ public sealed class StatusModule : IServiceModule
         services.AddSingleton<IStatusSource, ProfileCondition>();
         services.AddSingleton<IStatusSource, EngineStatusSource>();
         services.AddSingleton<IStatusSource, AgentStatusSource>();
+        services.AddSingleton<IStatusSource, SecretStoreStatusSource>();
     }
 }

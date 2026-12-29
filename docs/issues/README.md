@@ -88,3 +88,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [243 Surface delayed indexing count and incomplete recall in UI](243-surface-delayed-indexing-in-ui.md)
 - [244 Add uncertain job send reconciliation and owner resolution endpoints](244-uncertain-job-send-resolution-endpoints.md)
 - [245 Add Jobs UI controls to resolve uncertain sends](245-add-jobs-ui-uncertain-send-controls.md)
+- [246 Surface unavailable credential store failures without plaintext leaks](246-surface-unavailable-credential-store.md)
