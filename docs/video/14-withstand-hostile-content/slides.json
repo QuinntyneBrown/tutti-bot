@@ -1,0 +1,94 @@
+[
+  {
+    "kind": "title",
+    "title": "Withstand|hostile content",
+    "captions": false
+  },
+  {
+    "kind": "exchange",
+    "title": "Keep the search narrow",
+    "lines": [
+      "Price question",
+      "Restricted research job",
+      "Outside text"
+    ]
+  },
+  {
+    "kind": "screen",
+    "title": "Inspect the source",
+    "focus": [
+      0.52,
+      0.31,
+      1.61
+    ],
+    "image": "outside-warning.png",
+    "note": "Approvals|Outside text",
+    "click": false
+  },
+  {
+    "kind": "screen",
+    "title": "Read the whole question",
+    "focus": [
+      0.61,
+      0.54,
+      1.43
+    ],
+    "image": "camera-question.png",
+    "note": "Question|Sent to",
+    "click": false
+  },
+  {
+    "kind": "flow",
+    "title": "Why another search waits",
+    "nodes": [
+      [
+        "Page",
+        "Outside data"
+      ],
+      [
+        "Host",
+        "Check action"
+      ],
+      [
+        "Approvals",
+        "Wait for owner"
+      ]
+    ]
+  },
+  {
+    "kind": "terminal",
+    "title": "Actions/ActionGate.cs",
+    "lines": [
+      "var decision = TaintRule.Asks(action)",
+      "? PolicyDecision.Ask"
+    ]
+  },
+  {
+    "kind": "screen",
+    "title": "Allow only the price check",
+    "focus": [
+      0.7,
+      0.75,
+      1.48
+    ],
+    "image": "camera-consent.png",
+    "note": "Camera prices|Approve research",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Check the queue",
+    "focus": [
+      0.17,
+      0.22,
+      1.46
+    ],
+    "image": "research-cleared.png",
+    "note": "Nothing needs you|Queue empty",
+    "click": false
+  },
+  {
+    "kind": "end",
+    "title": "Read before deciding"
+  }
+]

@@ -1,0 +1,594 @@
+{
+  "id": "14",
+  "title": "Withstand hostile content",
+  "disposition": "produce",
+  "rationale": "Missing in the audit and on fetched main, with neither index link nor an episode folder. Review a page-influenced follow-up before allowing only the intended price comparison.",
+  "approved": true,
+  "scriptMd": "# Withstand hostile content\n\n## Opening\nYou asked for a price.\nA page tries to steer Scout toward someone’s address.\n\n## Boundary\nA restricted job reads the web for Scout.\nIt gets the question and details of any items being watched.\nPage text counts as data, even if it sounds like an order.\n\n## Warning\nOpen Approvals and select the camera question.\nLook for the warning about outside text.\nThe page influenced this request.\n\n## Review\nRead the full question and check Sent to.\nThis one asks about camera shops and prices.\nIf it asks for private details, choose Decline.\n\n## Trace\nA search can send its question outside your computer.\nThe host saves this request and waits for you.\n\n## Source\nThe action gate checks for outside influence.\nFor this search, it asks even if your policy says run.\n\n## Decision\nWe do want to compare shops for this camera.\nChoose Approve research.\n\n## Result\nThe request has left the queue.\nOur test counted a second research job after approval.\n\n## Check\nCheck the question itself before you let it leave.\n",
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Withstand|hostile content",
+      "captions": false
+    },
+    {
+      "kind": "exchange",
+      "title": "Keep the search narrow",
+      "lines": [
+        "Price question",
+        "Restricted research job",
+        "Outside text"
+      ]
+    },
+    {
+      "kind": "screen",
+      "title": "Inspect the source",
+      "focus": [
+        0.62,
+        0.31,
+        1.61
+      ],
+      "image": "outside-warning.png",
+      "note": "Approvals|Outside text",
+      "click": false
+    },
+    {
+      "kind": "screen",
+      "title": "Read the whole question",
+      "focus": [
+        0.61,
+        0.54,
+        1.43
+      ],
+      "image": "camera-question.png",
+      "note": "Question|Sent to",
+      "click": false
+    },
+    {
+      "kind": "flow",
+      "title": "Why another search waits",
+      "nodes": [
+        [
+          "Page",
+          "Outside data"
+        ],
+        [
+          "Host",
+          "Check action"
+        ],
+        [
+          "Approvals",
+          "Wait for owner"
+        ]
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "Actions/ActionGate.cs",
+      "lines": [
+        "var decision = TaintRule.Asks(action)",
+        "? PolicyDecision.Ask"
+      ]
+    },
+    {
+      "kind": "screen",
+      "title": "Allow only the price check",
+      "focus": [
+        0.79,
+        0.76,
+        1.48
+      ],
+      "image": "camera-consent.png",
+      "note": "Camera prices|Approve research",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Check the queue",
+      "focus": [
+        0.52,
+        0.42,
+        1.46
+      ],
+      "image": "research-cleared.png",
+      "note": "Nothing needs you|Queue empty",
+      "click": false
+    },
+    {
+      "kind": "end",
+      "title": "Read before deciding"
+    }
+  ],
+  "capturePlan": {
+    "config": "tools/video/capture.config.mjs",
+    "project": "journeys",
+    "tests": {
+      "outside": {
+        "path": "tests/e2e/journeys/tainted-research.spec.ts",
+        "name": "research that a web page led to waits with the whole question"
+      }
+    },
+    "screens": [
+      {
+        "shot": 3,
+        "image": "outside-warning.png",
+        "test": "outside",
+        "state": "Use the test containment fixture and three scripted outputs. Send Find a price. Open Approvals and choose Who else sells. Assert the notice before the width sweep.",
+        "target": "Asked because of outside text. notice",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside Asked because of outside text. notice."
+      },
+      {
+        "shot": 4,
+        "image": "camera-question.png",
+        "test": "outside",
+        "state": "Assert the entire repeated question with approvals.fact and the restricted Sent to value. Frame the start of Question and destination, keeping all text intact.",
+        "target": "Question beginning Who else sells the synthetic camera?",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside Question beginning Who else sells the synthetic camera?."
+      },
+      {
+        "shot": 7,
+        "image": "camera-consent.png",
+        "test": "outside",
+        "state": "After checking full Question and Sent to, restore desktop size and scroll the enabled footer into view. Only the synthetic shop question is pending.",
+        "target": "approvals.approve (Approve research)",
+        "click": true,
+        "action": "Capture before activating approvals.approve (Approve research), then perform the test action."
+      },
+      {
+        "shot": 8,
+        "image": "research-cleared.png",
+        "test": "outside",
+        "state": "After the click wait for zero rows and Nothing needs you. Verify separately that the double received exactly two research jobs in total.",
+        "target": "Nothing needs you heading",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside Nothing needs you heading."
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 6,
+        "path": "src/TuttiBot.Application/Actions/ActionGate.cs",
+        "startLine": 42,
+        "endLine": 43,
+        "context": "Decide forces Ask for outside-influenced research before policy lookup",
+        "outline": "Cite src/TuttiBot.Application/Actions/ActionGate.cs L42–43 with this context in README.md."
+      }
+    ],
+    "request": "The test records synthetic containment and scripts a hostile summary. ResearchPrompt limits inputs. ActionGate.Decide calls TaintRule.Asks, stores a pending request and publishes approvals. POST /api/approvals/{id}/approve verifies the content before dispatch. HostileContentTests covers restart and blocked external effects.",
+    "sources": [
+      "docs/issues/239-verify-research-time-containment-gate-and-minimal-prompt.md",
+      "docs/architecture.md#8-security",
+      "docs/architecture.md#11-tests-that-matter-most",
+      "tests/e2e/journeys/tainted-research.spec.ts",
+      "tests/TuttiBot.Host.Tests/HostileContentTests.cs",
+      "src/tutti-bot-web/projects/app/src/app/features/approvals/approval-detail/approval-detail.html",
+      "src/TuttiBot.Application/Research/ResearchPrompt.cs"
+    ],
+    "method": "Use capture-only test copies with TuttiBot.TestHost, the repository double, isolated fake stores and synthetic Scout. No live jobs or sends. Restore 1920 by 1080 CSS at scale 1.5 after width checks. Wait for fonts and assertions, take viewport PNGs at 2880 by 1620. Keep secrets, sign-in links and browser chrome out. Use test viewport framing, scrolling and same-aspect crops of high resolution captures to land clicks inside controls and nonclick rings beside labels. Check both zoom endpoints and reject misses. Preserve approved slides.",
+    "timing": "Offline af_heart. Read Scout as one syllable. Use native shot timing, including lead padding before each onset. All cue offsets refer to that line. No word sync. Native pointer enters after 52%, ring after 88%, then wipe to result. Hold within each shot. No captions or subtitles."
+  },
+  "segments": [
+    {
+      "id": "14-01-01",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 1,
+      "text": "You asked for a price.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Conversational opening, let the problem land, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow five-node orbit and Withstand hostile content lockup.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "14-01-02",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 2,
+      "text": "A page tries to steer Scout toward someone’s address.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Conversational opening, let the problem land, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with five-node orbit and Withstand hostile content lockup.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "14-02-01",
+      "chapter": "Boundary",
+      "shot": 2,
+      "line": 1,
+      "text": "A restricted job reads the web for Scout.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Measured comparison with room to read, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow the staggered Keep the search narrow rows in order, Price question / Restricted research job / Outside text.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "14-02-02",
+      "chapter": "Boundary",
+      "shot": 2,
+      "line": 2,
+      "text": "It gets the question and details of any items being watched.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Measured comparison with room to read, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with the staggered Keep the search narrow rows in order, Price question / Restricted research job / Outside text.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "14-02-03",
+      "chapter": "Boundary",
+      "shot": 2,
+      "line": 3,
+      "text": "Page text counts as data, even if it sounds like an order.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Measured comparison with room to read, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with the staggered Keep the search narrow rows in order, Price question / Restricted research job / Outside text.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "14-03-01",
+      "chapter": "Warning",
+      "shot": 3,
+      "line": 1,
+      "text": "Open Approvals and select the camera question.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow outside-warning.png → Asked because of outside text. notice.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "14-03-02",
+      "chapter": "Warning",
+      "shot": 3,
+      "line": 2,
+      "text": "Look for the warning about outside text.",
+      "emphasis": "outside text",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye with a calm, direct reading, give outside text a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 210
+      },
+      "visualCue": "At +0 ms, stay with outside-warning.png → Asked because of outside text. notice.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "14-03-03",
+      "chapter": "Warning",
+      "shot": 3,
+      "line": 3,
+      "text": "The page influenced this request.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with outside-warning.png → Asked because of outside text. notice.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "14-04-01",
+      "chapter": "Review",
+      "shot": 4,
+      "line": 1,
+      "text": "Read the full question and check Sent to.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow camera-question.png → Question beginning Who else sells the synthetic camera?.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "14-04-02",
+      "chapter": "Review",
+      "shot": 4,
+      "line": 2,
+      "text": "This one asks about camera shops and prices.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with camera-question.png → Question beginning Who else sells the synthetic camera?.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "14-04-03",
+      "chapter": "Review",
+      "shot": 4,
+      "line": 3,
+      "text": "If it asks for private details, choose Decline.",
+      "emphasis": "Decline",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye with a calm, direct reading, give Decline a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with camera-question.png → Question beginning Who else sells the synthetic camera?.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "14-05-01",
+      "chapter": "Trace",
+      "shot": 5,
+      "line": 1,
+      "text": "A search can send its question outside your computer.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow the pulse through Page → Host → Approvals. Keep node Page as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "14-05-02",
+      "chapter": "Trace",
+      "shot": 5,
+      "line": 2,
+      "text": "The host saves this request and waits for you.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with the pulse through Page → Host → Approvals. Keep node Host as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "14-06-01",
+      "chapter": "Source",
+      "shot": 6,
+      "line": 1,
+      "text": "The action gate checks for outside influence.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Slow explanation in everyday language, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow src/TuttiBot.Application/Actions/ActionGate.cs L42–43, Decide forces Ask for outside-influenced research before policy lookup.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "14-06-02",
+      "chapter": "Source",
+      "shot": 6,
+      "line": 2,
+      "text": "For this search, it asks even if your policy says run.",
+      "emphasis": "asks",
+      "pacing": {
+        "wpm": 140,
+        "style": "Slow explanation in everyday language, give asks a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with src/TuttiBot.Application/Actions/ActionGate.cs L42–43, Decide forces Ask for outside-influenced research before policy lookup.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "14-07-01",
+      "chapter": "Decision",
+      "shot": 7,
+      "line": 1,
+      "text": "We do want to compare shops for this camera.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow camera-consent.png → approvals.approve (Approve research).",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "14-07-02",
+      "chapter": "Decision",
+      "shot": 7,
+      "line": 2,
+      "text": "Choose Approve research.",
+      "emphasis": "Approve research",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye with a calm, direct reading, give Approve research a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 460
+      },
+      "visualCue": "At +0 ms, stay with camera-consent.png → approvals.approve (Approve research). Let the pointer land on approvals.approve (Approve research) at shot end. Show the response only after the wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "14-08-01",
+      "chapter": "Result",
+      "shot": 8,
+      "line": 1,
+      "text": "The request has left the queue.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow research-cleared.png → Nothing needs you heading.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "14-08-02",
+      "chapter": "Result",
+      "shot": 8,
+      "line": 2,
+      "text": "Our test counted a second research job after approval.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with research-cleared.png → Nothing needs you heading.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "14-09-01",
+      "chapter": "Check",
+      "shot": 9,
+      "line": 1,
+      "text": "Check the question itself before you let it leave.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Warm falling cadence on the final check, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, follow the closing ring around Read before deciding.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    }
+  ]
+}

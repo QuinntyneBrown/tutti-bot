@@ -1,0 +1,165 @@
+[
+  {
+    "chapter": "Opening",
+    "start": 0.0,
+    "out": 5.75,
+    "cues": [
+      [
+        0.76,
+        2.04,
+        "You asked for a price."
+      ],
+      [
+        2.2,
+        5.1226666666666665,
+        "A page tries to steer Scout toward someone’s address."
+      ]
+    ]
+  },
+  {
+    "chapter": "Boundary",
+    "start": 5.75,
+    "out": 16.791666666666668,
+    "cues": [
+      [
+        6.2475,
+        8.850166666666667,
+        "A restricted job reads the web for Scout."
+      ],
+      [
+        9.010166666666667,
+        12.466166666666666,
+        "It gets the question and details of any items being watched."
+      ],
+      [
+        12.626166666666666,
+        16.188833333333335,
+        "Page text counts as data, even if it sounds like an order."
+      ]
+    ]
+  },
+  {
+    "chapter": "Warning",
+    "start": 16.791666666666668,
+    "out": 25.0,
+    "cues": [
+      [
+        17.289166666666667,
+        19.9985,
+        "Open Approvals and select the camera question."
+      ],
+      [
+        20.1585,
+        22.313166666666667,
+        "Look for the warning about outside text."
+      ],
+      [
+        22.52316666666667,
+        24.379166666666666,
+        "The page influenced this request."
+      ]
+    ]
+  },
+  {
+    "chapter": "Review",
+    "start": 25.0,
+    "out": 34.208333333333336,
+    "cues": [
+      [
+        25.4975,
+        27.8015,
+        "Read the full question and check Sent to."
+      ],
+      [
+        27.9615,
+        30.478833333333334,
+        "This one asks about camera shops and prices."
+      ],
+      [
+        30.638833333333334,
+        33.604166666666664,
+        "If it asks for private details, choose Decline."
+      ]
+    ]
+  },
+  {
+    "chapter": "Trace",
+    "start": 34.208333333333336,
+    "out": 41.041666666666664,
+    "cues": [
+      [
+        34.70583333333333,
+        37.7565,
+        "A search can send its question outside your computer."
+      ],
+      [
+        37.9165,
+        40.43383333333333,
+        "The host saves this request and waits for you."
+      ]
+    ]
+  },
+  {
+    "chapter": "Source",
+    "start": 41.041666666666664,
+    "out": 48.083333333333336,
+    "cues": [
+      [
+        41.53916666666667,
+        44.07783333333333,
+        "The action gate checks for outside influence."
+      ],
+      [
+        44.237833333333334,
+        47.4805,
+        "For this search, it asks even if your policy says run."
+      ]
+    ]
+  },
+  {
+    "chapter": "Decision",
+    "start": 48.083333333333336,
+    "out": 53.291666666666664,
+    "cues": [
+      [
+        48.58083333333333,
+        50.82083333333333,
+        "We do want to compare shops for this camera."
+      ],
+      [
+        50.98083333333334,
+        52.51683333333333,
+        "Choose Approve research."
+      ]
+    ]
+  },
+  {
+    "chapter": "Result",
+    "start": 53.291666666666664,
+    "out": 59.5,
+    "cues": [
+      [
+        53.78916666666667,
+        55.36783333333333,
+        "The request has left the queue."
+      ],
+      [
+        55.527833333333334,
+        58.87716666666667,
+        "Our test counted a second research job after approval."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check",
+    "start": 59.5,
+    "out": 64.41666666666667,
+    "cues": [
+      [
+        59.9975,
+        62.706833333333336,
+        "Check the question itself before you let it leave."
+      ]
+    ]
+  }
+]
