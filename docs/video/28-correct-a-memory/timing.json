@@ -1,0 +1,102 @@
+[
+  {
+    "chapter": "Correct a memory",
+    "start": 0.0,
+    "out": 5.0,
+    "cues": [
+      [
+        0.7,
+        4.533333333333333,
+        "Ana now parks behind the bakery. Why does the bot say harbour?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Find the old detail",
+    "start": 5.0,
+    "out": 15.5,
+    "cues": [
+      [
+        5.4375,
+        8.844166666666666,
+        "Open Memories and choose the bot that has the old address."
+      ],
+      [
+        8.994166666666667,
+        11.696833333333334,
+        "Find the exact sentence, then choose Correct."
+      ],
+      [
+        11.846833333333333,
+        15.040166666666666,
+        "Read the whole sentence in the dialog before editing."
+      ]
+    ]
+  },
+  {
+    "chapter": "Replace the sentence",
+    "start": 15.5,
+    "out": 28.25,
+    "cues": [
+      [
+        15.9375,
+        19.3655,
+        "Enter the full replacement. Ana parks behind the bakery."
+      ],
+      [
+        19.5155,
+        20.980833333333333,
+        "Choose Save correction."
+      ],
+      [
+        21.13083333333333,
+        24.260166666666667,
+        "The host updates the selected memory for that bot."
+      ],
+      [
+        24.410166666666665,
+        27.7955,
+        "A blank entry is refused. Use Delete for removal."
+      ]
+    ]
+  },
+  {
+    "chapter": "If saving fails",
+    "start": 28.25,
+    "out": 36.5,
+    "cues": [
+      [
+        28.6875,
+        31.454166666666666,
+        "A failed save leaves the old statement in place."
+      ],
+      [
+        31.604166666666668,
+        34.17883333333333,
+        "Check your replacement text before trying again."
+      ],
+      [
+        34.328833333333336,
+        36.02883333333333,
+        "Wait for Memory corrected."
+      ]
+    ]
+  },
+  {
+    "chapter": "Look for Corrected by you",
+    "start": 36.5,
+    "out": 43.75,
+    "cues": [
+      [
+        36.9375,
+        39.746833333333335,
+        "Find the new sentence beside Corrected by you."
+      ],
+      [
+        39.89683333333333,
+        42.19416666666667,
+        "Check that the bakery replaced the harbour."
+      ]
+    ]
+  }
+]

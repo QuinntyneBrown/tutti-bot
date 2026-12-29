@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "title",
+    "title": "Correct a|memory"
+  },
+  {
+    "kind": "exchange",
+    "title": "Find the old detail",
+    "lines": [
+      "Memories → Bot",
+      "Ana parks at the harbour.",
+      "Correct"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "Replace the sentence",
+    "nodes": [
+      [
+        "Memory",
+        "Edit text"
+      ],
+      [
+        "Save correction",
+        "Send update"
+      ],
+      [
+        "Host",
+        "Check bot and ID"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "If saving fails",
+    "lines": [
+      "Not saved. The memory is unchanged. Try again.",
+      "Check the text",
+      "Save correction"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Look for Corrected by you"
+  }
+]
