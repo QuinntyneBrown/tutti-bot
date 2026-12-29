@@ -117,3 +117,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [272 Verify learn of an unusable model answer journey end to end](272-verify-learn-of-an-unusable-model-answer.md)
 - [273 Verify reach a usage limit journey end to end](273-verify-reach-a-usage-limit.md)
 - [274 Verify hear about a stalled job journey end to end](274-verify-hear-about-a-stalled-job.md)
+- [275 Verify set up WhatsApp journey end to end](275-verify-set-up-whatsapp.md)
