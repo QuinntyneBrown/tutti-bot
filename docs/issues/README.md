@@ -114,3 +114,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [269 Verify act on new files journey end to end](269-verify-act-on-new-files.md)
 - [270 Verify set research times, folders and limits journey end to end](270-verify-set-research-times-folders-and-limits.md)
 - [271 Verify set what needs approval journey end to end](271-verify-set-what-needs-approval.md)
+- [272 Verify learn of an unusable model answer journey end to end](272-verify-learn-of-an-unusable-model-answer.md)
