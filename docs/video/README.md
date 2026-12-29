@@ -1,0 +1,68 @@
+# Tutti Bot journey films
+
+The series follows [the journey table](../journeys.md) in order. Each published row links to the film and its production notes. A dash marks an episode awaiting delivery.
+
+[Production guide](PRODUCTION.md)
+
+| No. | Journey | Film | Notes |
+|---:|---|---|---|
+| 01 | Ask a bot for work | - | - |
+| 02 | Approve an action | - | - |
+| 03 | Check how work is going | - | - |
+| 04 | Get a job's result | - | - |
+| 05 | Install on macOS | - | - |
+| 06 | Install on Windows | - | - |
+| 07 | Sign in to Tutti Bot | - | - |
+| 08 | Connect to Tutti | - | - |
+| 09 | Set up restricted agent profiles | - | - |
+| 10 | Create or rename a bot | - | - |
+| 11 | Give a bot direction | - | - |
+| 12 | Get research at set times | - | - |
+| 13 | Be remembered by a bot | - | - |
+| 14 | Withstand hostile content | - | - |
+| 15 | Decline an action | - | - |
+| 16 | Approve changed content again | - | - |
+| 17 | Find a request expired | - | - |
+| 18 | Send an email | - | - |
+| 19 | Resume after a restart | - | - |
+| 20 | Ride out a Tutti outage | - | - |
+| 21 | Restore a signed-out or limited agent | - | - |
+| 22 | Settle an unclear outcome | - | - |
+| 23 | Watch a price or item | - | - |
+| 24 | Be reminded of follow-ups | - | - |
+| 25 | Act on new files | - | - |
+| 26 | Set research times, folders and limits | - | - |
+| 27 | Follow and cancel jobs | - | - |
+| 28 | Correct a memory | - | - |
+| 29 | Delete a memory | - | - |
+| 30 | Set what needs approval | - | - |
+| 31 | Review the action log | - | - |
+| 32 | Learn of an unusable model answer | - | - |
+| 33 | Reach a usage limit | - | - |
+| 34 | Hear about a stalled job | - | - |
+| 35 | Set up WhatsApp | - | - |
+| 36 | Chat on WhatsApp | - | - |
+| 37 | Decide a request on WhatsApp | - | - |
+| 38 | Set up email notices | - | - |
+| 39 | Get notices when WhatsApp disconnects | - | - |
+| 40 | Keep shared records | - | - |
+| 41 | Confirm details from untrusted sources | - | - |
+| 42 | Hold a meeting with bots | - | - |
+| 43 | Pause and resume a bot | - | - |
+| 44 | Check Tutti Bot's health | - | - |
+| 45 | Have photos edited | - | - |
+| 46 | Approve a general job | - | - |
+| 47 | Use by keyboard or screen reader | - | - |
+| 48 | Use in a narrow or zoomed window | - | - |
+| 49 | Recover an expired sign-in | - | - |
+| 50 | Replace a rejected Tutti token | - | - |
+| 51 | Catch up after memory indexing fails | - | - |
+| 52 | Resolve an uncertain job send | - | - |
+| 53 | Upgrade Tutti Bot | - | - |
+| 54 | Fix a failed start | - | - |
+| 55 | Delete a bot | - | - |
+| 56 | Handle an unavailable credential store | - | - |
+| 57 | Choose a light or dark theme | - | - |
+| 58 | Request spending or a sign-up | - | - |
+| 59 | Uninstall Tutti Bot | - | - |
+| 60 | Let Tutti hold schedules and workflows | - | - |

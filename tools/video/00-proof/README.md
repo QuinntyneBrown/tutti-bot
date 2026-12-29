@@ -1,0 +1,1 @@
+Disposable proof for an owner tracing a report. Show handoff, synthetic Jobs rows, retry and closing advice. See docs/architecture.md sections 4 and 10 and tools/tests/tutti-double.test.mjs. Generate run-sheet.md for exact timings.

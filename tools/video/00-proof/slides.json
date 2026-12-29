@@ -1,0 +1,7 @@
+[
+  {"kind":"title","title":"Follow|the work"},
+  {"kind":"flow","title":"One request, one job","nodes":[["Bot host","Send work"],["POST /api/jobs","Create a job"],["Tutti","Return the ID"]]},
+  {"kind":"jobs","title":"Find the report","lines":["Compare venue prices","Prepare the report"],"focus":[0.70,0.70,1.12],"note":"Look for|Succeeded"},
+  {"kind":"exchange","title":"When Tutti stops","lines":["Keep the pending action","Tell the owner","Retry with the same key"]},
+  {"kind":"end","title":"Check before retrying"}
+]
