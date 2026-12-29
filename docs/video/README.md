@@ -39,7 +39,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 31 | Review the action log | - | - |
 | 32 | Learn of an unusable model answer | - | - |
 | 33 | Reach a usage limit | - | - |
-| 34 | Hear about a stalled job | - | - |
+| 34 | Hear about a stalled job | [Watch](34-hear-about-a-stalled-job/34-hear-about-a-stalled-job.mp4) | [Outline](34-hear-about-a-stalled-job/README.md) |
 | 35 | Set up WhatsApp | [Watch](35-set-up-whatsapp/35-set-up-whatsapp.mp4) | [Outline](35-set-up-whatsapp/README.md) |
 | 36 | Chat on WhatsApp | [Watch](36-chat-on-whatsapp/36-chat-on-whatsapp.mp4) | [Outline](36-chat-on-whatsapp/README.md) |
 | 37 | Decide a request on WhatsApp | [Watch](37-decide-a-request-on-whatsapp/37-decide-a-request-on-whatsapp.mp4) | [Outline](37-decide-a-request-on-whatsapp/README.md) |
