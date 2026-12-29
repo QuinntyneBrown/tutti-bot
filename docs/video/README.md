@@ -52,7 +52,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 44 | Check Tutti Bot's health | [Watch](44-check-tutti-bots-health/44-check-tutti-bots-health.mp4) | [Outline](44-check-tutti-bots-health/README.md) |
 | 45 | Have photos edited | [Watch](45-have-photos-edited/45-have-photos-edited.mp4) | [Outline](45-have-photos-edited/README.md) |
 | 46 | Approve a general job | - | - |
-| 47 | Use by keyboard or screen reader | - | - |
+| 47 | Use by keyboard or screen reader | [Watch](47-use-by-keyboard-or-screen-reader/47-use-by-keyboard-or-screen-reader.mp4) | [Outline](47-use-by-keyboard-or-screen-reader/README.md) |
 | 48 | Use in a narrow or zoomed window | [Watch](48-use-in-a-narrow-or-zoomed-window/48-use-in-a-narrow-or-zoomed-window.mp4) | [Outline](48-use-in-a-narrow-or-zoomed-window/README.md) |
 | 49 | Recover an expired sign-in | [Watch](49-recover-an-expired-sign-in/49-recover-an-expired-sign-in.mp4) | [Outline](49-recover-an-expired-sign-in/README.md) |
 | 50 | Replace a rejected Tutti token | [Watch](50-replace-a-rejected-tutti-token/50-replace-a-rejected-tutti-token.mp4) | [Outline](50-replace-a-rejected-tutti-token/README.md) |

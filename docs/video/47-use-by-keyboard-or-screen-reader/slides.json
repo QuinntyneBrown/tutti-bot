@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "title",
+    "captions": false,
+    "title": "Keyboard and|screen reader"
+  },
+  {
+    "kind": "exchange",
+    "title": "Move through controls",
+    "lines": [
+      "Press Tab to move forward.",
+      "Hold Shift and press Tab to go back."
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Review before acting",
+    "lines": [
+      "Listen for the control name and its purpose.",
+      "Read the full request before choosing an action."
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Listen for the result",
+    "lines": [
+      "After a change, listen for the announcement.",
+      "Check where the keyboard focus moved."
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Find the next control by keyboard"
+  }
+]
