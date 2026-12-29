@@ -25,7 +25,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 17 | Find a request expired | [Watch](17-find-a-request-expired/17-find-a-request-expired.mp4) | [Outline](17-find-a-request-expired/README.md) |
 | 18 | Send an email | - | - |
 | 19 | Resume after a restart | - | - |
-| 20 | Ride out a Tutti outage | - | - |
+| 20 | Ride out a Tutti outage | [Watch](20-ride-out-a-tutti-outage/20-ride-out-a-tutti-outage.mp4) | [Outline](20-ride-out-a-tutti-outage/README.md) |
 | 21 | Restore a signed-out or limited agent | [Watch](21-restore-a-signed-out-or-limited-agent/21-restore-a-signed-out-or-limited-agent.mp4) | [Outline](21-restore-a-signed-out-or-limited-agent/README.md) |
 | 22 | Settle an unclear outcome | [Watch](22-settle-an-unclear-outcome/22-settle-an-unclear-outcome.mp4) | [Outline](22-settle-an-unclear-outcome/README.md) |
 | 23 | Watch a price or item | [Watch](23-watch-a-price-or-item/23-watch-a-price-or-item.mp4) | [Outline](23-watch-a-price-or-item/README.md) |

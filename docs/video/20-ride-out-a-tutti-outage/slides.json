@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "title",
+    "title": "Ride out a|Tutti outage"
+  },
+  {
+    "kind": "exchange",
+    "title": "Read the banner",
+    "lines": [
+      "Tutti is stopped.",
+      "1 job is kept unsent and will be sent once.",
+      "Open health"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "The saved request",
+    "nodes": [
+      [
+        "Host",
+        "Keep request"
+      ],
+      [
+        "Retry",
+        "Wait longer"
+      ],
+      [
+        "Tutti",
+        "Create job"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Follow the same warning",
+    "lines": [
+      "Bots",
+      "Approvals",
+      "Jobs"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Count the jobs"
+  }
+]
