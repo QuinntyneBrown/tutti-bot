@@ -98,3 +98,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [253 Verify responsive reflow across all widths, zoom, and reduced motion](253-responsive-reflow-zoom-and-reduced-motion-e2e.md)
 - [254 Show profiles and limits on Health screen and verify health E2E](254-complete-health-screen-profiles-and-limits.md)
 - [255 Expand performance suite to cover all ADR 0011 targets](255-adr-0011-performance-benchmark-suite.md)
+- [256 Verify approve an action journey end to end](256-verify-approve-an-action.md)

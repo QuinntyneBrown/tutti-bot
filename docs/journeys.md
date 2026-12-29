@@ -1,7 +1,7 @@
 | Name | Description | Effort | Completion % |
 |---|---|---|---|
 | Ask a bot for work | Send a message; the bot replies and starts Tutti jobs. | 0.5 d | 100% |
-| Approve an action | Read a request's exact content, then approve it. | 4.5 d | 0% |
+| Approve an action | Read a request's exact content, then approve it. | 0.25 d | 100% |
 | Check how work is going | Ask "How's it going?" and see where each job stands. | 1.5 d | 0% |
 | Get a job's result | A finished job wakes the bot, which reports back. | 0.25 d | 100% |
 | Install on macOS | Preview and install; Tutti Bot then starts at sign-in. | 0.5 d | 100% |
