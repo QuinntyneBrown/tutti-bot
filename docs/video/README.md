@@ -7,7 +7,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | No. | Journey | Film | Notes |
 |---:|---|---|---|
 | 01 | Ask a bot for work | [Watch](01-ask-a-bot-for-work/01-ask-a-bot-for-work.mp4) | [Outline](01-ask-a-bot-for-work/README.md) |
-| 02 | Approve an action | - | - |
+| 02 | Approve an action | [Watch](02-approve-an-action/02-approve-an-action.mp4) | [Outline](02-approve-an-action/README.md) |
 | 03 | Check how work is going | - | - |
 | 04 | Get a job's result | - | - |
 | 05 | Install on macOS | - | - |

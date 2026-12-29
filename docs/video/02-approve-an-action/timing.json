@@ -1,0 +1,253 @@
+[
+  {
+    "chapter": "Read before you approve",
+    "start": 0.0,
+    "out": 9.583333333333334,
+    "cues": [
+      [
+        0.7,
+        3.104,
+        "A bot has prepared an email for your review."
+      ],
+      [
+        3.254,
+        6.148666666666666,
+        "The recipient and amount look plausible at a glance."
+      ],
+      [
+        6.298666666666667,
+        9.129333333333333,
+        "You need to see the whole message before it can be sent."
+      ]
+    ]
+  },
+  {
+    "chapter": "Open the waiting request",
+    "start": 9.583333333333334,
+    "out": 26.041666666666668,
+    "cues": [
+      [
+        10.020833333333334,
+        11.8915,
+        "In Tutti Bot, choose Approvals."
+      ],
+      [
+        12.0415,
+        14.7015,
+        "Choose the renewal request in the Requests list."
+      ],
+      [
+        14.8515,
+        18.6635,
+        "Read Scout, the reason, the expiry and every content field."
+      ],
+      [
+        18.8135,
+        22.070833333333333,
+        "The synthetic subject is long, so check its full text."
+      ],
+      [
+        22.220833333333335,
+        25.584833333333332,
+        "The body quotes four hundred twelve pounds and sixty pence."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the exact action",
+    "start": 26.041666666666668,
+    "out": 41.541666666666664,
+    "cues": [
+      [
+        26.479166666666668,
+        30.675166666666666,
+        "The request is an email send, with one recipient and one subject."
+      ],
+      [
+        30.825166666666668,
+        34.125166666666665,
+        "Read the complete body, including its final signature."
+      ],
+      [
+        34.275166666666664,
+        37.9805,
+        "Choose Approve and send only if those exact details are right."
+      ],
+      [
+        38.1305,
+        41.089166666666664,
+        "Choose Decline if you do not want this email sent."
+      ]
+    ]
+  },
+  {
+    "chapter": "Follow the approval path",
+    "start": 41.541666666666664,
+    "out": 61.708333333333336,
+    "cues": [
+      [
+        41.979166666666664,
+        47.2205,
+        "ApprovalsPage reads GET /api/approvals through ApprovalsApi."
+      ],
+      [
+        47.3705,
+        50.457166666666666,
+        "The host returns the request and its saved content."
+      ],
+      [
+        50.607166666666664,
+        54.29116666666667,
+        "The answer posts its request ID and digest to the host."
+      ],
+      [
+        54.44116666666667,
+        58.423833333333334,
+        "SQLite keeps the request, action state and content snapshot."
+      ],
+      [
+        58.57383333333333,
+        61.25516666666667,
+        "An approvals change event refreshes the screen."
+      ]
+    ]
+  },
+  {
+    "chapter": "Match before running",
+    "start": 61.708333333333336,
+    "out": 78.875,
+    "cues": [
+      [
+        62.145833333333336,
+        65.2325,
+        "The host recomputes a digest from the current action."
+      ],
+      [
+        65.3825,
+        68.31983333333334,
+        "It checks the content still matches what Scout showed you."
+      ],
+      [
+        68.46983333333333,
+        71.27916666666667,
+        "A matching answer moves Waiting to Running once."
+      ],
+      [
+        71.42916666666666,
+        75.24116666666667,
+        "ActionGate passes the approved snapshot to the email handler."
+      ],
+      [
+        75.39116666666666,
+        78.41383333333333,
+        "A second click cannot run that action a second time."
+      ]
+    ]
+  },
+  {
+    "chapter": "Recover changed content",
+    "start": 78.875,
+    "out": 98.58333333333333,
+    "cues": [
+      [
+        79.3125,
+        82.18583333333333,
+        "The saved body first says four hundred twelve pounds."
+      ],
+      [
+        82.33583333333333,
+        85.5505,
+        "It now says four hundred thirty one pounds and ten pence."
+      ],
+      [
+        85.7005,
+        89.04316666666666,
+        "Your old approval no longer matches, so nothing is sent."
+      ],
+      [
+        89.19316666666667,
+        91.27716666666667,
+        "The notice says: Nothing was done."
+      ],
+      [
+        91.42716666666666,
+        93.4685,
+        "Body changed while you were reading."
+      ],
+      [
+        93.6185,
+        95.04116666666667,
+        "Check this new request."
+      ],
+      [
+        95.19116666666666,
+        98.10716666666667,
+        "Read the new amount, then decide on the new request."
+      ]
+    ]
+  },
+  {
+    "chapter": "Retry a failed answer",
+    "start": 98.58333333333333,
+    "out": 115.83333333333333,
+    "cues": [
+      [
+        99.02083333333333,
+        102.7475,
+        "If the approval request itself fails, the request stays waiting."
+      ],
+      [
+        102.8975,
+        105.34416666666667,
+        "The notice says: Your answer wasn’t saved."
+      ],
+      [
+        105.49416666666667,
+        107.9835,
+        "The request is still waiting. Try again."
+      ],
+      [
+        108.1335,
+        111.32683333333334,
+        "After the host responds, choose Approve and send again."
+      ],
+      [
+        111.47683333333333,
+        115.35283333333334,
+        "The action is not run until the host accepts the matching answer."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the outcome",
+    "start": 115.83333333333333,
+    "out": 134.95833333333334,
+    "cues": [
+      [
+        116.27083333333333,
+        119.27216666666666,
+        "The page shows an Approved toast after acceptance."
+      ],
+      [
+        119.42216666666667,
+        121.3995,
+        "The request leaves the waiting list."
+      ],
+      [
+        121.5495,
+        124.95616666666666,
+        "The action log records its decision and final outcome."
+      ],
+      [
+        125.10616666666667,
+        129.3235,
+        "This example uses synthetic email content and the Tutti test double."
+      ],
+      [
+        129.4735,
+        133.37083333333334,
+        "It does not send a real email or measure a live mail service."
+      ]
+    ]
+  }
+]

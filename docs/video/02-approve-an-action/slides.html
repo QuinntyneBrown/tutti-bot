@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="A bot has prepared an email for your review."><img src="frames/00.jpg" alt="Approve|an action"></section>
+<section id="s1" data-part="1" data-cue="In Tutti Bot, choose Approvals."><img src="frames/01.jpg" alt="A message ready to send"></section>
+<section id="s2" data-part="2" data-cue="The request is an email send, with one recipient and one subject."><img src="frames/02.jpg" alt="Open and inspect the request"></section>
+<section id="s3" data-part="3" data-cue="ApprovalsPage reads GET /api/approvals through ApprovalsApi."><img src="frames/03.jpg" alt="From request to refresh"></section>
+<section id="s4" data-part="4" data-cue="The host recomputes a digest from the current action."><img src="frames/04.jpg" alt="Match, then run once"></section>
+<section id="s5" data-part="5" data-cue="The saved body first says four hundred twelve pounds."><img src="frames/05.jpg" alt="Changed body · old answer refused"></section>
+<section id="s6" data-part="6" data-cue="If the approval request itself fails, the request stays waiting."><img src="frames/06.jpg" alt="Answer request failed"></section>
+<section id="s7" data-part="7" data-cue="The page shows an Approved toast after acceptance."><img src="frames/07.jpg" alt="Read the whole request. Then decide."></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>

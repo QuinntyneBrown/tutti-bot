@@ -1,0 +1,155 @@
+1
+00:00:00,700 --> 00:00:03,104
+A bot has prepared an email for your review.
+
+2
+00:00:03,254 --> 00:00:06,149
+The recipient and amount look plausible at a glance.
+
+3
+00:00:06,299 --> 00:00:09,129
+You need to see the whole message before it can be sent.
+
+4
+00:00:10,021 --> 00:00:11,892
+In Tutti Bot, choose Approvals.
+
+5
+00:00:12,042 --> 00:00:14,702
+Choose the renewal request in the Requests list.
+
+6
+00:00:14,852 --> 00:00:18,664
+Read Scout, the reason, the expiry and every content field.
+
+7
+00:00:18,814 --> 00:00:22,071
+The synthetic subject is long, so check its full text.
+
+8
+00:00:22,221 --> 00:00:25,585
+The body quotes four hundred twelve pounds and sixty pence.
+
+9
+00:00:26,479 --> 00:00:30,675
+The request is an email send, with one recipient and one subject.
+
+10
+00:00:30,825 --> 00:00:34,125
+Read the complete body, including its final signature.
+
+11
+00:00:34,275 --> 00:00:37,980
+Choose Approve and send only if those exact details are right.
+
+12
+00:00:38,130 --> 00:00:41,089
+Choose Decline if you do not want this email sent.
+
+13
+00:00:41,979 --> 00:00:47,220
+ApprovalsPage reads GET /api/approvals through ApprovalsApi.
+
+14
+00:00:47,370 --> 00:00:50,457
+The host returns the request and its saved content.
+
+15
+00:00:50,607 --> 00:00:54,291
+The answer posts its request ID and digest to the host.
+
+16
+00:00:54,441 --> 00:00:58,424
+SQLite keeps the request, action state and content snapshot.
+
+17
+00:00:58,574 --> 00:01:01,255
+An approvals change event refreshes the screen.
+
+18
+00:01:02,146 --> 00:01:05,232
+The host recomputes a digest from the current action.
+
+19
+00:01:05,382 --> 00:01:08,320
+It checks the content still matches what Scout showed you.
+
+20
+00:01:08,470 --> 00:01:11,279
+A matching answer moves Waiting to Running once.
+
+21
+00:01:11,429 --> 00:01:15,241
+ActionGate passes the approved snapshot to the email handler.
+
+22
+00:01:15,391 --> 00:01:18,414
+A second click cannot run that action a second time.
+
+23
+00:01:19,312 --> 00:01:22,186
+The saved body first says four hundred twelve pounds.
+
+24
+00:01:22,336 --> 00:01:25,550
+It now says four hundred thirty one pounds and ten pence.
+
+25
+00:01:25,700 --> 00:01:29,043
+Your old approval no longer matches, so nothing is sent.
+
+26
+00:01:29,193 --> 00:01:31,277
+The notice says: Nothing was done.
+
+27
+00:01:31,427 --> 00:01:33,468
+Body changed while you were reading.
+
+28
+00:01:33,618 --> 00:01:35,041
+Check this new request.
+
+29
+00:01:35,191 --> 00:01:38,107
+Read the new amount, then decide on the new request.
+
+30
+00:01:39,021 --> 00:01:42,748
+If the approval request itself fails, the request stays waiting.
+
+31
+00:01:42,898 --> 00:01:45,344
+The notice says: Your answer wasn’t saved.
+
+32
+00:01:45,494 --> 00:01:47,984
+The request is still waiting. Try again.
+
+33
+00:01:48,134 --> 00:01:51,327
+After the host responds, choose Approve and send again.
+
+34
+00:01:51,477 --> 00:01:55,353
+The action is not run until the host accepts the matching answer.
+
+35
+00:01:56,271 --> 00:01:59,272
+The page shows an Approved toast after acceptance.
+
+36
+00:01:59,422 --> 00:02:01,400
+The request leaves the waiting list.
+
+37
+00:02:01,550 --> 00:02:04,956
+The action log records its decision and final outcome.
+
+38
+00:02:05,106 --> 00:02:09,324
+This example uses synthetic email content and the Tutti test double.
+
+39
+00:02:09,474 --> 00:02:13,371
+It does not send a real email or measure a live mail service.
