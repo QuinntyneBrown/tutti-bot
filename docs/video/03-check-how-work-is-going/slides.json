@@ -1,0 +1,69 @@
+[
+  {
+    "kind": "title",
+    "title": "Check how|work is going",
+    "captions": false
+  },
+  {
+    "kind": "screen",
+    "title": "Scout’s chat",
+    "image": "progress-ask.png",
+    "focus": [
+      0.71,
+      0.07,
+      1.65
+    ],
+    "note": "Chat with Scout|How’s it going?",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Two reasons to wait",
+    "image": "progress-list.png",
+    "focus": [
+      0.4,
+      0.34,
+      1.6
+    ],
+    "note": "Queued|Blocked",
+    "click": false
+  },
+  {
+    "kind": "flow",
+    "title": "Where the list comes from",
+    "nodes": [
+      [
+        "Chat",
+        "Progress request"
+      ],
+      [
+        "Host",
+        "Saved jobs and actions"
+      ],
+      [
+        "Chat",
+        "Progress list"
+      ]
+    ]
+  },
+  {
+    "kind": "terminal",
+    "title": "src/TuttiBot.Application/Chat/ProgressReport.cs",
+    "lines": [
+      "var readAt = stopped ? engine.ReadAt : null;"
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "How fresh is the list?",
+    "lines": [
+      "Tutti is stopped",
+      "Read time",
+      "How’s it going?"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Check the reason"
+  }
+]

@@ -1,0 +1,426 @@
+{
+  "id": "03",
+  "title": "Check how work is going",
+  "slug": "03-check-how-work-is-going",
+  "disposition": "produce",
+  "rationale": "Missing on both audit and fetched main. Neither index link nor an episode folder exists. The two-row fixture shows the difference between a capacity wait and an owner decision.",
+  "approved": true,
+  "scriptMd": "# Check how work is going\n\n## Opening\nDoes Scout need your help to get moving?\n\n## Ask\nOpen Chat with Scout and look beside the heading.\nClick How’s it going?\n\n## Read\nThe thinking job is queued.\nIt needs a free slot on this computer.\nThe renewal email is blocked.\nThat one needs your approval.\n\n## Inside the host\nThe button asks the host for a progress report.\nThe host reads saved jobs and actions for Scout.\nIt can answer without calling a model.\n\n## Source\nThe host checks whether it can reach Tutti.\nIf it can’t, it looks up the last successful check.\n\n## Refresh\nIf Tutti is stopped, look for a read time in the reply.\nAsk again once Tutti is back.\n\n## Check\nRead the reason beside each job before you step in.\n",
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Check how|work is going",
+      "captions": false
+    },
+    {
+      "kind": "screen",
+      "title": "Scout’s chat",
+      "image": "progress-ask.png",
+      "focus": [
+        0.78,
+        0.13,
+        1.65
+      ],
+      "note": "Chat with Scout|How’s it going?",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Two reasons to wait",
+      "image": "progress-list.png",
+      "focus": [
+        0.56,
+        0.59,
+        1.6
+      ],
+      "note": "Queued|Blocked",
+      "click": false
+    },
+    {
+      "kind": "flow",
+      "title": "Where the list comes from",
+      "nodes": [
+        [
+          "Chat",
+          "Progress request"
+        ],
+        [
+          "Host",
+          "Saved jobs and actions"
+        ],
+        [
+          "Chat",
+          "Progress list"
+        ]
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "src/TuttiBot.Application/Chat/ProgressReport.cs",
+      "lines": [
+        "var readAt = stopped ? engine.ReadAt : null;"
+      ]
+    },
+    {
+      "kind": "exchange",
+      "title": "How fresh is the list?",
+      "lines": [
+        "Tutti is stopped",
+        "Read time",
+        "How’s it going?"
+      ]
+    },
+    {
+      "kind": "end",
+      "title": "Check the reason"
+    }
+  ],
+  "capturePlan": {
+    "test": "tests/e2e/journeys/progress.spec.ts",
+    "setup": "asking how it is going lists each job with its state, also with Tutti stopped. Keep the Renewal proposal, Email the broker, no-computer wait and Anything else? In a capture variant replace only the first progress question with chat.progressButton.click() from the second test. Keep the list and source assertions.",
+    "method": "Use a capture-only copy of this journey with tools/video/capture.config.mjs, TuttiBot.TestHost, synthetic fixtures and the repository double. Take viewport PNGs at the specified assertions, 1920 by 1080 CSS at scale 1.5 before any width sweep. No chrome, links for sign-in, tokens or real accounts. Measure focus against actual PNGs, centering clicks on controls and placing result rings beside text. Inspect both crop endpoints.",
+    "screens": [
+      {
+        "shot": 2,
+        "image": "progress-ask.png",
+        "target": "chat.progressButton",
+        "state": "After chat.pending is visible, before the progress query, frame How’s it going? in the header with no progress list yet.",
+        "click": true
+      },
+      {
+        "shot": 3,
+        "image": "progress-list.png",
+        "target": "chat.progress list items",
+        "state": "After click, wait for one Job progress list with Queued above Blocked and the saved-state source. Capture before viewport checks and before stopping the double.",
+        "click": false
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 5,
+        "path": "src/TuttiBot.Application/Chat/ProgressReport.cs",
+        "startLine": 23,
+        "endLine": 23,
+        "context": "ProgressReport.Answer, engine availability and read time for a saved snapshot."
+      }
+    ],
+    "references": "ProgressTests.cs, ProgressEndpoints.cs, chat-page.html, progress-list.html, architecture section 4, issue 257"
+  },
+  "segments": [
+    {
+      "id": "03-01-01",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 1,
+      "text": "Does Scout need your help to get moving?",
+      "emphasis": "your help",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational question or problem, let the need register. Give your help a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, show Check how|work is going. Let the orbit resolve beside the title.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "03-02-01",
+      "chapter": "Ask",
+      "shot": 2,
+      "line": 1,
+      "text": "Open Chat with Scout and look beside the heading.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show progress-ask.png. Keep the header visible.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "03-02-02",
+      "chapter": "Ask",
+      "shot": 2,
+      "line": 2,
+      "text": "Click How’s it going?",
+      "emphasis": "How’s it going",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Give How’s it going a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 450
+      },
+      "visualCue": "At +0 ms from line onset, stay on progress-ask.png. Target the gauge button. Use the native pointer arrival and click ring after 88% of this shot. Change state only at the next wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "03-03-01",
+      "chapter": "Read",
+      "shot": 3,
+      "line": 1,
+      "text": "The thinking job is queued.",
+      "emphasis": "queued",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Give queued a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show progress-list.png. Frame the first row and its reason.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "03-03-02",
+      "chapter": "Read",
+      "shot": 3,
+      "line": 2,
+      "text": "It needs a free slot on this computer.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on progress-list.png. Keep the first detail visible.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "03-03-03",
+      "chapter": "Read",
+      "shot": 3,
+      "line": 3,
+      "text": "The renewal email is blocked.",
+      "emphasis": "blocked",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Give blocked a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on progress-list.png. Hold both rows with the ring beside Blocked.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "03-03-04",
+      "chapter": "Read",
+      "shot": 3,
+      "line": 4,
+      "text": "That one needs your approval.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on progress-list.png. Keep the second detail legible.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "03-04-01",
+      "chapter": "Inside the host",
+      "shot": 4,
+      "line": 1,
+      "text": "The button asks the host for a progress report.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Connect each step in a steady explanatory voice. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show Where the list comes from. Track the request from Chat.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "03-04-02",
+      "chapter": "Inside the host",
+      "shot": 4,
+      "line": 2,
+      "text": "The host reads saved jobs and actions for Scout.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Connect each step in a steady explanatory voice. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on Where the list comes from. Follow the center node.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "03-04-03",
+      "chapter": "Inside the host",
+      "shot": 4,
+      "line": 3,
+      "text": "It can answer without calling a model.",
+      "emphasis": "without calling a model",
+      "pacing": {
+        "wpm": 148,
+        "style": "Connect each step in a steady explanatory voice. Give without calling a model a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on Where the list comes from. Finish at the progress list.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "03-05-01",
+      "chapter": "Source",
+      "shot": 5,
+      "line": 1,
+      "text": "The host checks whether it can reach Tutti.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show src/TuttiBot.Application/Chat/ProgressReport.cs. Keep source range 23–23 in the native row reveal. Track the stopped condition.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "03-05-02",
+      "chapter": "Source",
+      "shot": 5,
+      "line": 2,
+      "text": "If it can’t, it looks up the last successful check.",
+      "emphasis": "last successful check",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Give last successful check a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on src/TuttiBot.Application/Chat/ProgressReport.cs. Keep source range 23–23 in the native row reveal. Settle on engine.ReadAt.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "03-06-01",
+      "chapter": "Refresh",
+      "shot": 6,
+      "line": 1,
+      "text": "If Tutti is stopped, look for a read time in the reply.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 142,
+        "style": "Calm troubleshooting, give each option room. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show How fresh is the list?. Reveal the stopped state and read time.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "03-06-02",
+      "chapter": "Refresh",
+      "shot": 6,
+      "line": 2,
+      "text": "Ask again once Tutti is back.",
+      "emphasis": "Ask again",
+      "pacing": {
+        "wpm": 142,
+        "style": "Calm troubleshooting, give each option room. Give Ask again a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on How fresh is the list?. Hold the refresh option.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "03-07-01",
+      "chapter": "Check",
+      "shot": 7,
+      "line": 1,
+      "text": "Read the reason beside each job before you step in.",
+      "emphasis": "reason",
+      "pacing": {
+        "wpm": 137,
+        "style": "Warm falling cadence on the final check. Give reason a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, show Check the reason. Hold the closing ring on the check through the built-in fade.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    }
+  ]
+}

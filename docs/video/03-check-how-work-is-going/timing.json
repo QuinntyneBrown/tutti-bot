@@ -1,0 +1,126 @@
+[
+  {
+    "chapter": "Opening",
+    "start": 0.0,
+    "out": 4.0,
+    "cues": [
+      [
+        0.8,
+        2.784,
+        "Does Scout need your help to get moving?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Ask",
+    "start": 4.0,
+    "out": 9.625,
+    "cues": [
+      [
+        4.5375,
+        7.374833333333333,
+        "Open Chat with Scout and look beside the heading."
+      ],
+      [
+        7.5648333333333335,
+        8.844833333333334,
+        "Click How’s it going?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Read",
+    "start": 9.625,
+    "out": 18.625,
+    "cues": [
+      [
+        10.1625,
+        11.8265,
+        "The thinking job is queued."
+      ],
+      [
+        12.0165,
+        14.1285,
+        "It needs a free slot on this computer."
+      ],
+      [
+        14.3185,
+        16.1105,
+        "The renewal email is blocked."
+      ],
+      [
+        16.3005,
+        17.9645,
+        "That one needs your approval."
+      ]
+    ]
+  },
+  {
+    "chapter": "Inside the host",
+    "start": 18.625,
+    "out": 27.625,
+    "cues": [
+      [
+        19.1625,
+        21.7225,
+        "The button asks the host for a progress report."
+      ],
+      [
+        21.9125,
+        24.749833333333335,
+        "The host reads saved jobs and actions for Scout."
+      ],
+      [
+        24.939833333333333,
+        26.987833333333334,
+        "It can answer without calling a model."
+      ]
+    ]
+  },
+  {
+    "chapter": "Source",
+    "start": 27.625,
+    "out": 33.875,
+    "cues": [
+      [
+        28.1625,
+        30.231833333333334,
+        "The host checks whether it can reach Tutti."
+      ],
+      [
+        30.421833333333332,
+        33.2165,
+        "If it can’t, it looks up the last successful check."
+      ]
+    ]
+  },
+  {
+    "chapter": "Refresh",
+    "start": 33.875,
+    "out": 40.166666666666664,
+    "cues": [
+      [
+        34.4125,
+        37.569833333333335,
+        "If Tutti is stopped, look for a read time in the reply."
+      ],
+      [
+        37.75983333333333,
+        39.509166666666665,
+        "Ask again once Tutti is back."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check",
+    "start": 40.166666666666664,
+    "out": 45.708333333333336,
+    "cues": [
+      [
+        40.704166666666666,
+        43.94683333333333,
+        "Read the reason beside each job before you step in."
+      ]
+    ]
+  }
+]
