@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "title",
+    "title": "Set up|WhatsApp"
+  },
+  {
+    "kind": "exchange",
+    "title": "Start on a private screen",
+    "lines": [
+      "Channels → WhatsApp",
+      "Your WhatsApp number",
+      "Show pairing code"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "Link the device",
+    "nodes": [
+      [
+        "Host",
+        "Start pairing"
+      ],
+      [
+        "Helper",
+        "Show QR code"
+      ],
+      [
+        "Phone",
+        "Scan"
+      ],
+      [
+        "Channels",
+        "Connected"
+      ]
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "If you run out of time",
+    "lines": [
+      "The code expired. Nothing was linked.",
+      "Show a new code",
+      "Waiting for your phone"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Check the number"
+  }
+]

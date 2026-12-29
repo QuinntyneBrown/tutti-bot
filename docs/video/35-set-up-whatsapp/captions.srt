@@ -1,0 +1,55 @@
+1
+00:00:00,700 --> 00:00:03,552
+How do you link your phone without sharing a pairing code?
+
+2
+00:00:04,479 --> 00:00:06,691
+Open Channels and look for WhatsApp.
+
+3
+00:00:06,841 --> 00:00:08,904
+Enter your number with its country code.
+
+4
+00:00:09,054 --> 00:00:11,671
+If the number is rejected, check the prefix.
+
+5
+00:00:11,821 --> 00:00:14,844
+Choose Show pairing code on a screen only you can see.
+
+6
+00:00:15,771 --> 00:00:18,068
+The host asks the helper to begin pairing.
+
+7
+00:00:18,218 --> 00:00:21,390
+While the app waits, open Linked devices on your phone.
+
+8
+00:00:21,540 --> 00:00:24,520
+Choose Link a device and scan the code on your screen.
+
+9
+00:00:24,670 --> 00:00:27,224
+This example leaves out the actual code.
+
+10
+00:00:28,146 --> 00:00:30,635
+An expired code leaves the phone unlinked.
+
+11
+00:00:30,785 --> 00:00:33,637
+Choose Show a new code when you have your phone ready.
+
+12
+00:00:33,787 --> 00:00:35,402
+Scan only the fresh code.
+
+13
+00:00:36,312 --> 00:00:38,610
+Look for Connected in the WhatsApp panel.
+
+14
+00:00:38,760 --> 00:00:40,822
+Compare the displayed number with your own.
