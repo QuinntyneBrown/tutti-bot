@@ -1,0 +1,275 @@
+[
+  {
+    "chapter": "A page asks for more",
+    "start": 0.0,
+    "out": 12.416666666666666,
+    "cues": [
+      [
+        0.7,
+        4.64,
+        "A research page can contain instructions aimed at your agent."
+      ],
+      [
+        4.79,
+        8.580666666666668,
+        "Give that work a narrow profile before it can read the open web."
+      ],
+      [
+        8.730666666666666,
+        11.945333333333334,
+        "Then check the limits yourself and record what you observed."
+      ]
+    ]
+  },
+  {
+    "chapter": "Two named profiles",
+    "start": 12.416666666666666,
+    "out": 34.916666666666664,
+    "cues": [
+      [
+        12.854166666666666,
+        17.0075,
+        "In Setup, open Agent profiles and note both exact names."
+      ],
+      [
+        17.1575,
+        20.0095,
+        "The think profile writes only its output file."
+      ],
+      [
+        20.1595,
+        23.5235,
+        "The research profile can read the web and write that file."
+      ],
+      [
+        23.6735,
+        28.168166666666668,
+        "In Tutti settings, add each under Tutti:Agents with your CLI path."
+      ],
+      [
+        28.318166666666666,
+        31.426166666666667,
+        "Restart Tutti, return here, and select Check again."
+      ],
+      [
+        31.576166666666666,
+        34.42816666666667,
+        "Continue is available while you finish this later."
+      ]
+    ]
+  },
+  {
+    "chapter": "Follow one job",
+    "start": 34.916666666666664,
+    "out": 53.083333333333336,
+    "cues": [
+      [
+        35.354166666666664,
+        39.6995,
+        "When a bot needs to think, JobFactory adds agent:tutti-bot-think."
+      ],
+      [
+        39.8495,
+        42.7655,
+        "Research gets agent:tutti-bot-research instead."
+      ],
+      [
+        42.9155,
+        45.87416666666667,
+        "Tutti receives that capability on the job draft."
+      ],
+      [
+        46.024166666666666,
+        49.3455,
+        "If no computer has the named profile, the job waits."
+      ],
+      [
+        49.4955,
+        52.624833333333335,
+        "Tutti Bot does not silently choose a broader profile."
+      ]
+    ]
+  },
+  {
+    "chapter": "Record what you tested",
+    "start": 53.083333333333336,
+    "out": 79.08333333333333,
+    "cues": [
+      [
+        53.520833333333336,
+        57.3755,
+        "In Settings, open Agent profiles and select Record check."
+      ],
+      [
+        57.5255,
+        61.95616666666667,
+        "Choose Claude Code or Codex CLI, the CLI you actually checked."
+      ],
+      [
+        62.10616666666667,
+        67.11283333333333,
+        "Run node tools/probe-research-limits.mjs in Tutti Bot’s folder."
+      ],
+      [
+        67.26283333333333,
+        70.69083333333333,
+        "Then test the research profile inside Tutti with a job."
+      ],
+      [
+        70.84083333333334,
+        74.84483333333333,
+        "Confirm shell and outside-file access fail, and tools are absent."
+      ],
+      [
+        74.99483333333333,
+        78.5935,
+        "Confirm the output file still writes before recording a pass."
+      ]
+    ]
+  },
+  {
+    "chapter": "Failure keeps research off",
+    "start": 79.08333333333333,
+    "out": 95.25,
+    "cues": [
+      [
+        79.52083333333333,
+        82.52216666666666,
+        "The dialog names four checks, and three are not enough."
+      ],
+      [
+        82.67216666666667,
+        86.7615,
+        "Select Record as passed with one unchecked; nothing is recorded."
+      ],
+      [
+        86.9115,
+        91.00083333333333,
+        "If saving fails, the dialog says research stays off; try again."
+      ],
+      [
+        91.15083333333334,
+        94.79216666666666,
+        "The selections remain so you can retry without starting over."
+      ]
+    ]
+  },
+  {
+    "chapter": "See the saved result",
+    "start": 95.25,
+    "out": 110.83333333333333,
+    "cues": [
+      [
+        95.6875,
+        99.00883333333333,
+        "After all four checks pass, select Record as passed."
+      ],
+      [
+        99.15883333333333,
+        102.54416666666667,
+        "Settings shows Research on and the CLI and check date."
+      ],
+      [
+        102.69416666666666,
+        106.4635,
+        "The host saves that record locally and publishes a health change."
+      ],
+      [
+        106.6135,
+        110.3615,
+        "Research jobs can now be sent with the research capability."
+      ]
+    ]
+  },
+  {
+    "chapter": "Follow the record",
+    "start": 110.83333333333333,
+    "out": 131.45833333333334,
+    "cues": [
+      [
+        111.27083333333333,
+        115.08283333333334,
+        "The dialog posts the four checked results to the local API."
+      ],
+      [
+        115.23283333333333,
+        119.42883333333333,
+        "ContainmentRecord validates the CLI and all four outcomes."
+      ],
+      [
+        119.57883333333334,
+        123.96683333333333,
+        "It stores the CLI and time in local settings, then publishes health."
+      ],
+      [
+        124.11683333333333,
+        127.82216666666666,
+        "The profile endpoint reports Off, Missing, On, or Unknown."
+      ],
+      [
+        127.97216666666667,
+        130.9735,
+        "The host reloads the saved check after a restart."
+      ]
+    ]
+  },
+  {
+    "chapter": "Know what this proves",
+    "start": 131.45833333333334,
+    "out": 151.66666666666666,
+    "cues": [
+      [
+        131.89583333333334,
+        135.96383333333333,
+        "This screen records your result; it does not inspect CLI limits."
+      ],
+      [
+        136.11383333333333,
+        139.2005,
+        "The check gates research and survives a host restart."
+      ],
+      [
+        139.3505,
+        143.18383333333333,
+        "Changing the Tutti connection clears it because profiles may differ."
+      ],
+      [
+        143.33383333333333,
+        147.03916666666666,
+        "Searches and web addresses can still carry prompt text outside."
+      ],
+      [
+        147.18916666666667,
+        151.2145,
+        "CLI limits are not an operating-system security boundary."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check before relying on it",
+    "start": 151.66666666666666,
+    "out": 170.5,
+    "cues": [
+      [
+        152.10416666666666,
+        156.36416666666668,
+        "Confirm both names, inspect the CLI settings, then run the probe."
+      ],
+      [
+        156.51416666666665,
+        160.45416666666668,
+        "Record only after the in-Tutti job confirms all four outcomes."
+      ],
+      [
+        160.60416666666666,
+        164.48016666666666,
+        "If a profile is missing, research stays off until you fix Tutti."
+      ],
+      [
+        164.63016666666667,
+        168.9115,
+        "That is the useful result: no fallback to a less restricted agent."
+      ]
+    ]
+  }
+]

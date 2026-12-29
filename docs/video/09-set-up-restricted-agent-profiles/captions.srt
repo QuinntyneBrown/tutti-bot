@@ -1,0 +1,167 @@
+1
+00:00:00,700 --> 00:00:04,640
+A research page can contain instructions aimed at your agent.
+
+2
+00:00:04,790 --> 00:00:08,581
+Give that work a narrow profile before it can read the open web.
+
+3
+00:00:08,731 --> 00:00:11,945
+Then check the limits yourself and record what you observed.
+
+4
+00:00:12,854 --> 00:00:17,008
+In Setup, open Agent profiles and note both exact names.
+
+5
+00:00:17,158 --> 00:00:20,010
+The think profile writes only its output file.
+
+6
+00:00:20,160 --> 00:00:23,524
+The research profile can read the web and write that file.
+
+7
+00:00:23,674 --> 00:00:28,168
+In Tutti settings, add each under Tutti:Agents with your CLI path.
+
+8
+00:00:28,318 --> 00:00:31,426
+Restart Tutti, return here, and select Check again.
+
+9
+00:00:31,576 --> 00:00:34,428
+Continue is available while you finish this later.
+
+10
+00:00:35,354 --> 00:00:39,700
+When a bot needs to think, JobFactory adds agent:tutti-bot-think.
+
+11
+00:00:39,850 --> 00:00:42,766
+Research gets agent:tutti-bot-research instead.
+
+12
+00:00:42,916 --> 00:00:45,874
+Tutti receives that capability on the job draft.
+
+13
+00:00:46,024 --> 00:00:49,346
+If no computer has the named profile, the job waits.
+
+14
+00:00:49,496 --> 00:00:52,625
+Tutti Bot does not silently choose a broader profile.
+
+15
+00:00:53,521 --> 00:00:57,376
+In Settings, open Agent profiles and select Record check.
+
+16
+00:00:57,526 --> 00:01:01,956
+Choose Claude Code or Codex CLI, the CLI you actually checked.
+
+17
+00:01:02,106 --> 00:01:07,113
+Run node tools/probe-research-limits.mjs in Tutti Bot’s folder.
+
+18
+00:01:07,263 --> 00:01:10,691
+Then test the research profile inside Tutti with a job.
+
+19
+00:01:10,841 --> 00:01:14,845
+Confirm shell and outside-file access fail, and tools are absent.
+
+20
+00:01:14,995 --> 00:01:18,594
+Confirm the output file still writes before recording a pass.
+
+21
+00:01:19,521 --> 00:01:22,522
+The dialog names four checks, and three are not enough.
+
+22
+00:01:22,672 --> 00:01:26,762
+Select Record as passed with one unchecked; nothing is recorded.
+
+23
+00:01:26,912 --> 00:01:31,001
+If saving fails, the dialog says research stays off; try again.
+
+24
+00:01:31,151 --> 00:01:34,792
+The selections remain so you can retry without starting over.
+
+25
+00:01:35,688 --> 00:01:39,009
+After all four checks pass, select Record as passed.
+
+26
+00:01:39,159 --> 00:01:42,544
+Settings shows Research on and the CLI and check date.
+
+27
+00:01:42,694 --> 00:01:46,464
+The host saves that record locally and publishes a health change.
+
+28
+00:01:46,614 --> 00:01:50,362
+Research jobs can now be sent with the research capability.
+
+29
+00:01:51,271 --> 00:01:55,083
+The dialog posts the four checked results to the local API.
+
+30
+00:01:55,233 --> 00:01:59,429
+ContainmentRecord validates the CLI and all four outcomes.
+
+31
+00:01:59,579 --> 00:02:03,967
+It stores the CLI and time in local settings, then publishes health.
+
+32
+00:02:04,117 --> 00:02:07,822
+The profile endpoint reports Off, Missing, On, or Unknown.
+
+33
+00:02:07,972 --> 00:02:10,974
+The host reloads the saved check after a restart.
+
+34
+00:02:11,896 --> 00:02:15,964
+This screen records your result; it does not inspect CLI limits.
+
+35
+00:02:16,114 --> 00:02:19,200
+The check gates research and survives a host restart.
+
+36
+00:02:19,350 --> 00:02:23,184
+Changing the Tutti connection clears it because profiles may differ.
+
+37
+00:02:23,334 --> 00:02:27,039
+Searches and web addresses can still carry prompt text outside.
+
+38
+00:02:27,189 --> 00:02:31,214
+CLI limits are not an operating-system security boundary.
+
+39
+00:02:32,104 --> 00:02:36,364
+Confirm both names, inspect the CLI settings, then run the probe.
+
+40
+00:02:36,514 --> 00:02:40,454
+Record only after the in-Tutti job confirms all four outcomes.
+
+41
+00:02:40,604 --> 00:02:44,480
+If a profile is missing, research stays off until you fix Tutti.
+
+42
+00:02:44,630 --> 00:02:48,912
+That is the useful result: no fallback to a less restricted agent.

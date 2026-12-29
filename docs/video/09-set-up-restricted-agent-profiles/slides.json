@@ -1,0 +1,11 @@
+[
+  {"kind":"title","title":"Set up restricted|agent profiles"},
+  {"kind":"terminal","title":"Create both in Tutti","lines":["Tutti:Agents","tutti-bot-think · output file only","tutti-bot-research · web + output file"]},
+  {"kind":"flow","title":"Capability follows the job","nodes":[["JobFactory","Choose purpose"],["Job draft","requiredCapabilities"],["Tutti","Find named profile"],["No match","Wait · no fallback"]]},
+  {"kind":"terminal","title":"Test before recording","lines":["Settings > Agent profiles","Record check… · Claude Code or Codex CLI","node tools/probe-research-limits.mjs"]},
+  {"kind":"exchange","title":"Incomplete or failed stays off","lines":["Three checks · Nothing was recorded","Save fails · Research stays off","Selections remain · try again"]},
+  {"kind":"screen","title":"Research is on","image":"containment-recorded.png","focus":[0.72,0.86,1.55],"note":"Codex CLI + check date|Research on"},
+  {"kind":"flow","title":"Record, store, publish","nodes":[["Settings dialog","POST /api/settings/containment"],["ContainmentRecord","Validate four checks"],["Local settings","CLI + checked time"],["ChangeFeed","Publish health"]]},
+  {"kind":"exchange","title":"What the check can prove","lines":["Owner records observed results","Prompt text can still leave in a search","CLI limits are not an OS boundary"]},
+  {"kind":"end","title":"Test the profile before research"}
+]
