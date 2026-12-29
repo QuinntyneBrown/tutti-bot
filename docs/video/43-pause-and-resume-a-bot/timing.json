@@ -1,0 +1,112 @@
+[
+  {
+    "chapter": "Pause and resume a bot",
+    "start": 0.0,
+    "out": 4.0,
+    "cues": [
+      [
+        0.7,
+        3.530666666666667,
+        "Can you leave a message for a bot while it takes a break?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Pause one bot",
+    "start": 4.0,
+    "out": 12.333333333333334,
+    "cues": [
+      [
+        4.4375,
+        6.542833333333333,
+        "Open Bots and find Mira's card."
+      ],
+      [
+        6.692833333333334,
+        9.480833333333333,
+        "Check that it says Active, then choose Pause Mira."
+      ],
+      [
+        9.630833333333333,
+        11.842833333333333,
+        "Wait for Paused before you leave the page."
+      ]
+    ]
+  },
+  {
+    "chapter": "What happens in chat?",
+    "start": 12.333333333333334,
+    "out": 24.583333333333332,
+    "cues": [
+      [
+        12.770833333333334,
+        15.366833333333334,
+        "Open Mira's chat and send a short message."
+      ],
+      [
+        15.516833333333333,
+        18.624833333333335,
+        "The explanation under the conversation says it's saved."
+      ],
+      [
+        18.774833333333333,
+        21.1575,
+        "You won't get a reply while Mira is paused."
+      ],
+      [
+        21.3075,
+        24.0955,
+        "Sending it again would just add another message."
+      ]
+    ]
+  },
+  {
+    "chapter": "Several missed checks",
+    "start": 24.583333333333332,
+    "out": 39.5,
+    "cues": [
+      [
+        25.020833333333332,
+        27.7235,
+        "Imagine the same timer comes due three times."
+      ],
+      [
+        27.8735,
+        30.320166666666665,
+        "The host holds the work while Mira is paused."
+      ],
+      [
+        30.470166666666668,
+        33.0235,
+        "On resume it groups missed work by origin."
+      ],
+      [
+        33.1735,
+        36.00416666666667,
+        "Three ticks from that timer need only one check."
+      ],
+      [
+        36.15416666666667,
+        39.048833333333334,
+        "A different kind of change can still get its own turn."
+      ]
+    ]
+  },
+  {
+    "chapter": "Look for Active",
+    "start": 39.5,
+    "out": 47.416666666666664,
+    "cues": [
+      [
+        39.9375,
+        42.3415,
+        "Go back to Bots and choose Resume Mira."
+      ],
+      [
+        42.4915,
+        45.83416666666667,
+        "Check for Active on the same card before sending more."
+      ]
+    ]
+  }
+]
