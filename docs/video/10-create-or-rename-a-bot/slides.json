@@ -1,0 +1,119 @@
+[
+  {
+    "kind": "title",
+    "title": "Create or|rename a bot",
+    "captions": false
+  },
+  {
+    "kind": "exchange",
+    "title": "Start in Bots",
+    "lines": [
+      "New bot",
+      "Name · Scout",
+      "Purpose · Watch synthetic prices"
+    ]
+  },
+  {
+    "kind": "screen",
+    "title": "Give the bot a purpose",
+    "image": "new-scout.png",
+    "focus": [
+      0.61,
+      0.66,
+      1.78
+    ],
+    "note": "Scout|Watch synthetic prices",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Find Scout",
+    "image": "scout-listed.png",
+    "focus": [
+      0.75,
+      0.39,
+      1.55
+    ],
+    "note": "Scout|Set up",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Edit the profile",
+    "image": "scout-profile.png",
+    "focus": [
+      0.36,
+      0.31,
+      1.49
+    ],
+    "note": "Name and purpose|Agents file",
+    "click": false
+  },
+  {
+    "kind": "screen",
+    "title": "Fix both fields",
+    "image": "duplicate-name.png",
+    "focus": [
+      0.35,
+      0.36,
+      1.68
+    ],
+    "note": "Name taken|8,000 character limit",
+    "click": false
+  },
+  {
+    "kind": "screen",
+    "title": "Retry the edit",
+    "image": "atlas-retry.png",
+    "focus": [
+      0.73,
+      0.85,
+      1.47
+    ],
+    "note": "Not saved|Text retained",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Confirm the new name",
+    "image": "atlas-saved.png",
+    "focus": [
+      0.24,
+      0.15,
+      1.65
+    ],
+    "note": "Atlas|Saved",
+    "click": false
+  },
+  {
+    "kind": "flow",
+    "title": "One bot, one identity",
+    "nodes": [
+      [
+        "Profile",
+        "Send edit"
+      ],
+      [
+        "Host",
+        "Validate fields"
+      ],
+      [
+        "Bot store",
+        "Update by ID"
+      ]
+    ]
+  },
+  {
+    "kind": "terminal",
+    "title": "BotService.cs · Edit",
+    "lines": [
+      "bots.Update(edited);",
+      "changes.Publish(\"bots\", id);",
+      "return edited;"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Reload the profile"
+  }
+]
