@@ -50,7 +50,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 42 | Hold a meeting with bots | - | - |
 | 43 | Pause and resume a bot | - | - |
 | 44 | Check Tutti Bot's health | - | - |
-| 45 | Have photos edited | - | - |
+| 45 | Have photos edited | [Watch](45-have-photos-edited/45-have-photos-edited.mp4) | [Outline](45-have-photos-edited/README.md) |
 | 46 | Approve a general job | - | - |
 | 47 | Use by keyboard or screen reader | - | - |
 | 48 | Use in a narrow or zoomed window | - | - |
