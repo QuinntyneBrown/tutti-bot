@@ -1,0 +1,82 @@
+[
+  {
+    "chapter": "An old link",
+    "start": 0.0,
+    "out": 5.416666666666667,
+    "cues": [
+      [
+        0.7,
+        2.6986666666666665,
+        "You reopen yesterday’s sign in link."
+      ],
+      [
+        2.8486666666666665,
+        4.932666666666667,
+        "The browser refuses to let you in."
+      ]
+    ]
+  },
+  {
+    "chapter": "Why it fails",
+    "start": 5.416666666666667,
+    "out": 10.833333333333334,
+    "cues": [
+      [
+        5.854166666666667,
+        7.404833333333333,
+        "The link may have expired."
+      ],
+      [
+        7.554833333333334,
+        10.342833333333333,
+        "A link you already used cannot be used again."
+      ]
+    ]
+  },
+  {
+    "chapter": "Start fresh",
+    "start": 10.833333333333334,
+    "out": 16.375,
+    "cues": [
+      [
+        11.270833333333334,
+        13.3335,
+        "Get a new sign in link from Tutti Bot."
+      ],
+      [
+        13.4835,
+        15.8875,
+        "Open that link once and keep it private."
+      ]
+    ]
+  },
+  {
+    "chapter": "After a long break",
+    "start": 16.375,
+    "out": 21.583333333333332,
+    "cues": [
+      [
+        16.8125,
+        18.811166666666665,
+        "An idle session can expire too."
+      ],
+      [
+        18.961166666666667,
+        21.109166666666667,
+        "Use a fresh link to regain access."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the outcome",
+    "start": 21.583333333333332,
+    "out": 25.583333333333332,
+    "cues": [
+      [
+        22.020833333333332,
+        23.8915,
+        "Check that your bot list opens."
+      ]
+    ]
+  }
+]
