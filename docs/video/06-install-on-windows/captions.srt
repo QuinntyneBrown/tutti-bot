@@ -1,0 +1,179 @@
+1
+00:00:00,700 --> 00:00:02,485
+You have a Windows release folder.
+
+2
+00:00:02,635 --> 00:00:04,271
+What will the install change?
+
+3
+00:00:04,421 --> 00:00:06,804
+Preview it first with the dry-run switch.
+
+4
+00:00:06,954 --> 00:00:10,489
+This demo uses synthetic files and temporary folders.
+
+5
+00:00:10,639 --> 00:00:13,469
+No live Tutti task or user data is touched.
+
+6
+00:00:14,396 --> 00:00:18,165
+From the unpacked release, run the shown PowerShell preview command.
+
+7
+00:00:18,315 --> 00:00:23,343
+The installer checks Node.js 22 or later and finds Tutti's task.
+
+8
+00:00:23,493 --> 00:00:27,476
+It checks manifest.json and every listed file digest.
+
+9
+00:00:27,626 --> 00:00:31,907
+The output lists program files, data, Node and the Tutti Bot task.
+
+10
+00:00:32,057 --> 00:00:34,226
+The last line says Nothing was changed.
+
+11
+00:00:35,146 --> 00:00:39,299
+PowerShell checks that data is outside the replaced program folder.
+
+12
+00:00:39,449 --> 00:00:43,261
+It names missing Node, missing Tutti, or a damaged release file.
+
+13
+00:00:43,411 --> 00:00:47,287
+Each preflight failure exits before the scheduler changes anything.
+
+14
+00:00:47,437 --> 00:00:51,441
+Get a clean package or install the prerequisite, then preview again.
+
+15
+00:00:52,354 --> 00:00:56,380
+After reviewing the preview, rerun the same command without -DryRun.
+
+16
+00:00:56,530 --> 00:01:00,491
+The script copies the complete package into a new staging folder.
+
+17
+00:01:00,641 --> 00:01:05,029
+It writes install.json with the Node executable path it checked.
+
+18
+00:01:05,179 --> 00:01:08,970
+Only then does it stop the old task and swap program folders.
+
+19
+00:01:09,896 --> 00:01:13,558
+Task Scheduler gets a task named Tutti Bot for this user.
+
+20
+00:01:13,708 --> 00:01:17,755
+Its trigger is Logon, with InteractiveToken and LeastPrivilege.
+
+21
+00:01:17,905 --> 00:01:22,400
+It runs TuttiBot.Host.exe run --hidden with the separate data path.
+
+22
+00:01:22,550 --> 00:01:27,215
+At sign-in, the host serves the local UI and API from that data.
+
+23
+00:01:27,365 --> 00:01:31,028
+The task restarts the host after failure, without elevation.
+
+24
+00:01:31,938 --> 00:01:35,046
+The installer runs the new task and reports success.
+
+25
+00:01:35,196 --> 00:01:40,032
+It prints the exact TuttiBot.Host.exe open command for this folder.
+
+26
+00:01:40,182 --> 00:01:43,994
+Run that command to open the local interface and check the host.
+
+27
+00:01:44,144 --> 00:01:48,425
+The install itself does not send work to Tutti or contact a service.
+
+28
+00:01:49,312 --> 00:01:53,359
+Suppose Node is missing or one package digest does not match.
+
+29
+00:01:53,509 --> 00:01:57,108
+The error names Node or the damaged file. Nothing changed.
+
+30
+00:01:57,258 --> 00:02:01,432
+Install Node 22 or later, or unpack a clean release package.
+
+31
+00:02:01,582 --> 00:02:04,584
+Then run the dry-run command again before installing.
+
+32
+00:02:05,479 --> 00:02:08,886
+For an installed copy, preview the shown upgrade command.
+
+33
+00:02:09,036 --> 00:02:12,421
+After the preview, run the same command without -DryRun.
+
+34
+00:02:12,571 --> 00:02:16,383
+The program folder is replaced after the new package is staged.
+
+35
+00:02:16,533 --> 00:02:19,406
+The separate data folder and settings stay in place.
+
+36
+00:02:19,556 --> 00:02:22,515
+The host migrates the database when it next starts.
+
+37
+00:02:23,438 --> 00:02:27,207
+Preview the shown uninstall command before removing the app.
+
+38
+00:02:27,357 --> 00:02:31,276
+Running without dry run removes the task and program folder.
+
+39
+00:02:31,426 --> 00:02:34,747
+Your data remains, including settings and the database.
+
+40
+00:02:34,897 --> 00:02:39,520
+Add -RemoveData only when you also intend to erase that data folder.
+
+41
+00:02:39,670 --> 00:02:43,567
+-RemoveData requires -Uninstall and cannot run by itself.
+
+42
+00:02:44,479 --> 00:02:48,184
+This is a per-user Windows install that starts after sign-in.
+
+43
+00:02:48,334 --> 00:02:51,058
+It is not a service that starts at the lock screen.
+
+44
+00:02:51,208 --> 00:02:54,380
+Tests use temporary paths and a recording scheduler.
+
+45
+00:02:54,530 --> 00:02:58,620
+Preview first. Keep data by default. Check the open command.

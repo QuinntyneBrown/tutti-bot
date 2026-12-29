@@ -1,0 +1,297 @@
+[
+  {
+    "chapter": "The obstacle",
+    "start": 0.0,
+    "out": 13.958333333333334,
+    "cues": [
+      [
+        0.7,
+        2.485333333333333,
+        "You have a Windows release folder."
+      ],
+      [
+        2.6353333333333335,
+        4.271333333333334,
+        "What will the install change?"
+      ],
+      [
+        4.421333333333333,
+        6.804,
+        "Preview it first with the dry-run switch."
+      ],
+      [
+        6.954,
+        10.488666666666667,
+        "This demo uses synthetic files and temporary folders."
+      ],
+      [
+        10.638666666666667,
+        13.469333333333333,
+        "No live Tutti task or user data is touched."
+      ]
+    ]
+  },
+  {
+    "chapter": "Preview the release",
+    "start": 13.958333333333334,
+    "out": 34.708333333333336,
+    "cues": [
+      [
+        14.395833333333334,
+        18.165166666666668,
+        "From the unpacked release, run the shown PowerShell preview command."
+      ],
+      [
+        18.315166666666666,
+        23.343166666666665,
+        "The installer checks Node.js 22 or later and finds Tutti's task."
+      ],
+      [
+        23.493166666666667,
+        27.475833333333334,
+        "It checks manifest.json and every listed file digest."
+      ],
+      [
+        27.625833333333333,
+        31.907166666666665,
+        "The output lists program files, data, Node and the Tutti Bot task."
+      ],
+      [
+        32.05716666666667,
+        34.2265,
+        "The last line says Nothing was changed."
+      ]
+    ]
+  },
+  {
+    "chapter": "Checks before changes",
+    "start": 34.708333333333336,
+    "out": 51.916666666666664,
+    "cues": [
+      [
+        35.145833333333336,
+        39.299166666666665,
+        "PowerShell checks that data is outside the replaced program folder."
+      ],
+      [
+        39.44916666666666,
+        43.26116666666667,
+        "It names missing Node, missing Tutti, or a damaged release file."
+      ],
+      [
+        43.41116666666667,
+        47.287166666666664,
+        "Each preflight failure exits before the scheduler changes anything."
+      ],
+      [
+        47.43716666666667,
+        51.44116666666667,
+        "Get a clean package or install the prerequisite, then preview again."
+      ]
+    ]
+  },
+  {
+    "chapter": "Install for this Windows user",
+    "start": 51.916666666666664,
+    "out": 69.45833333333333,
+    "cues": [
+      [
+        52.354166666666664,
+        56.3795,
+        "After reviewing the preview, rerun the same command without -DryRun."
+      ],
+      [
+        56.5295,
+        60.490833333333335,
+        "The script copies the complete package into a new staging folder."
+      ],
+      [
+        60.64083333333333,
+        65.02883333333334,
+        "It writes install.json with the Node executable path it checked."
+      ],
+      [
+        65.17883333333333,
+        68.9695,
+        "Only then does it stop the old task and swap program folders."
+      ]
+    ]
+  },
+  {
+    "chapter": "Start at sign-in",
+    "start": 69.45833333333333,
+    "out": 91.5,
+    "cues": [
+      [
+        69.89583333333333,
+        73.5585,
+        "Task Scheduler gets a task named Tutti Bot for this user."
+      ],
+      [
+        73.7085,
+        77.75516666666667,
+        "Its trigger is Logon, with InteractiveToken and LeastPrivilege."
+      ],
+      [
+        77.90516666666667,
+        82.39983333333333,
+        "It runs TuttiBot.Host.exe run --hidden with the separate data path."
+      ],
+      [
+        82.54983333333334,
+        87.21516666666666,
+        "At sign-in, the host serves the local UI and API from that data."
+      ],
+      [
+        87.36516666666667,
+        91.02783333333333,
+        "The task restarts the host after failure, without elevation."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check a successful install",
+    "start": 91.5,
+    "out": 108.875,
+    "cues": [
+      [
+        91.9375,
+        95.0455,
+        "The installer runs the new task and reports success."
+      ],
+      [
+        95.1955,
+        100.0315,
+        "It prints the exact TuttiBot.Host.exe open command for this folder."
+      ],
+      [
+        100.1815,
+        103.9935,
+        "Run that command to open the local interface and check the host."
+      ],
+      [
+        104.1435,
+        108.42483333333334,
+        "The install itself does not send work to Tutti or contact a service."
+      ]
+    ]
+  },
+  {
+    "chapter": "Recover from a failed preflight",
+    "start": 108.875,
+    "out": 125.04166666666667,
+    "cues": [
+      [
+        109.3125,
+        113.35916666666667,
+        "Suppose Node is missing or one package digest does not match."
+      ],
+      [
+        113.50916666666667,
+        117.10783333333333,
+        "The error names Node or the damaged file. Nothing changed."
+      ],
+      [
+        117.25783333333334,
+        121.4325,
+        "Install Node 22 or later, or unpack a clean release package."
+      ],
+      [
+        121.5825,
+        124.58383333333333,
+        "Then run the dry-run command again before installing."
+      ]
+    ]
+  },
+  {
+    "chapter": "Upgrade and preserve data",
+    "start": 125.04166666666667,
+    "out": 143.0,
+    "cues": [
+      [
+        125.47916666666667,
+        128.88583333333332,
+        "For an installed copy, preview the shown upgrade command."
+      ],
+      [
+        129.03583333333333,
+        132.42116666666666,
+        "After the preview, run the same command without -DryRun."
+      ],
+      [
+        132.57116666666667,
+        136.38316666666665,
+        "The program folder is replaced after the new package is staged."
+      ],
+      [
+        136.53316666666666,
+        139.4065,
+        "The separate data folder and settings stay in place."
+      ],
+      [
+        139.5565,
+        142.51516666666666,
+        "The host migrates the database when it next starts."
+      ]
+    ]
+  },
+  {
+    "chapter": "Uninstall with a choice",
+    "start": 143.0,
+    "out": 164.04166666666666,
+    "cues": [
+      [
+        143.4375,
+        147.20683333333332,
+        "Preview the shown uninstall command before removing the app."
+      ],
+      [
+        147.35683333333333,
+        151.2755,
+        "Running without dry run removes the task and program folder."
+      ],
+      [
+        151.4255,
+        154.74683333333334,
+        "Your data remains, including settings and the database."
+      ],
+      [
+        154.89683333333332,
+        159.5195,
+        "Add -RemoveData only when you also intend to erase that data folder."
+      ],
+      [
+        159.6695,
+        163.56683333333334,
+        "-RemoveData requires -Uninstall and cannot run by itself."
+      ]
+    ]
+  },
+  {
+    "chapter": "Remember the boundary",
+    "start": 164.04166666666666,
+    "out": 180.20833333333334,
+    "cues": [
+      [
+        164.47916666666666,
+        168.1845,
+        "This is a per-user Windows install that starts after sign-in."
+      ],
+      [
+        168.3345,
+        171.0585,
+        "It is not a service that starts at the lock screen."
+      ],
+      [
+        171.2085,
+        174.3805,
+        "Tests use temporary paths and a recording scheduler."
+      ],
+      [
+        174.5305,
+        178.61983333333333,
+        "Preview first. Keep data by default. Check the open command."
+      ]
+    ]
+  }
+]
