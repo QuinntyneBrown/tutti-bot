@@ -53,7 +53,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 45 | Have photos edited | [Watch](45-have-photos-edited/45-have-photos-edited.mp4) | [Outline](45-have-photos-edited/README.md) |
 | 46 | Approve a general job | - | - |
 | 47 | Use by keyboard or screen reader | - | - |
-| 48 | Use in a narrow or zoomed window | - | - |
+| 48 | Use in a narrow or zoomed window | [Watch](48-use-in-a-narrow-or-zoomed-window/48-use-in-a-narrow-or-zoomed-window.mp4) | [Outline](48-use-in-a-narrow-or-zoomed-window/README.md) |
 | 49 | Recover an expired sign-in | [Watch](49-recover-an-expired-sign-in/49-recover-an-expired-sign-in.mp4) | [Outline](49-recover-an-expired-sign-in/README.md) |
 | 50 | Replace a rejected Tutti token | [Watch](50-replace-a-rejected-tutti-token/50-replace-a-rejected-tutti-token.mp4) | [Outline](50-replace-a-rejected-tutti-token/README.md) |
 | 51 | Catch up after memory indexing fails | [Watch](51-catch-up-after-memory-indexing-fails/51-catch-up-after-memory-indexing-fails.mp4) | [Outline](51-catch-up-after-memory-indexing-fails/README.md) |
