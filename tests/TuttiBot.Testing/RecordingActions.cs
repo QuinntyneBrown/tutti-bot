@@ -17,7 +17,9 @@ public static class RecordingActions
             || service.ImplementationType == typeof(MoneySpendKind)
             || service.ImplementationType == typeof(MoneySpendHandler)
             || service.ImplementationType == typeof(AccountSignupKind)
-            || service.ImplementationType == typeof(AccountSignupHandler)).ToList())
+            || service.ImplementationType == typeof(AccountSignupHandler)
+            || service.ImplementationType == typeof(GeneralJobKind)
+            || service.ImplementationType == typeof(GeneralJobHandler)).ToList())
         {
             services.Remove(real);
         }

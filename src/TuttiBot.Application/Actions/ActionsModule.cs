@@ -12,12 +12,15 @@ public sealed class ActionsModule : IServiceModule
         services.AddSingleton<IActionKind, MoneySpendKind>();
         services.AddSingleton<IActionKind, AccountSignupKind>();
         services.AddSingleton<IActionKind, PhotosEditKind>();
+        services.AddSingleton<IActionKind, GeneralJobKind>();
         services.AddSingleton<ActionKindRegistry>();
         services.AddSingleton<IActionHandler, MessageOwnerHandler>();
         services.AddSingleton<IActionHandler, MoneySpendHandler>();
         services.AddSingleton<IActionHandler, AccountSignupHandler>();
         services.AddSingleton<IActionHandler, PhotosEditHandler>();
+        services.AddSingleton<IActionHandler, GeneralJobHandler>();
         services.AddSingleton<IJobResultHandler, PhotosEditResultHandler>();
+        services.AddSingleton<IJobResultHandler, GeneralJobResultHandler>();
         services.AddSingleton<ActionGate>();
         services.AddSingleton<PolicyService>();
         services.AddSingleton<ApprovalLifetime>();

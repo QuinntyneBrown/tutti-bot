@@ -78,3 +78,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [233 Normalize CRLF line endings in detailed-design checker](233-normalize-crlf-in-detailed-design-checker.md)
 - [234 Register money.spend and account.signup action kinds and refusal handler](234-register-money-spend-and-account-signup-kinds.md)
 - [235 Wire photos.edit action kind, staging copies, and hash verification](235-wire-photos-edit-action-and-hash-verification.md)
+- [236 Wire job.run general job action kind with exact approved prompt](236-wire-job-run-general-job-action.md)
