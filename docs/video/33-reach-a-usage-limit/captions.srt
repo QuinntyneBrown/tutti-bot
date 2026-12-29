@@ -1,0 +1,51 @@
+1
+00:00:00,700 --> 00:00:04,299
+Your first question got a reply. Why is the second waiting?
+
+2
+00:00:05,188 --> 00:00:07,080
+Choose Set up on the bot's card.
+
+3
+00:00:07,230 --> 00:00:10,316
+Open Schedule and limits and read the daily counter.
+
+4
+00:00:10,466 --> 00:00:14,129
+In this example the only call for today is already used.
+
+5
+00:00:15,021 --> 00:00:18,214
+The host checks the remaining allowance before sending work.
+
+6
+00:00:18,364 --> 00:00:21,174
+Your message stays saved when the budget runs out.
+
+7
+00:00:21,324 --> 00:00:24,176
+The bot can answer held messages after midnight.
+
+8
+00:00:24,326 --> 00:00:26,346
+You can leave the question where it is.
+
+9
+00:00:27,271 --> 00:00:30,528
+To change the allowance, edit Calls a day and choose Save.
+
+10
+00:00:30,678 --> 00:00:33,381
+If the save fails, the old limits still apply.
+
+11
+00:00:33,531 --> 00:00:36,106
+Correct any highlighted fields and try again.
+
+12
+00:00:37,021 --> 00:00:39,532
+Reopen Schedule and limits for that bot.
+
+13
+00:00:39,682 --> 00:00:43,046
+Read both the used count and the saved daily allowance.
