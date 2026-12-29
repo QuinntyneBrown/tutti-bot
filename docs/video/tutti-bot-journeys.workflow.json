@@ -1,0 +1,795 @@
+{
+  "format": "tutti.workflow",
+  "version": 1,
+  "definition": {
+    "title": "Tutti Bot · 60 journey explainers",
+    "localOnly": true,
+    "requiredAgent": "codex",
+    "cards": [
+      {
+        "id": 1,
+        "x": 28,
+        "y": 60,
+        "title": "Frontier · Design the film series and build the renderer",
+        "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. You are the Frontier creative director and engineer for 60 Tutti Bot explainer films. Build the complete reusable film template, slide layouts, animation system, voice synthesis, rendering and verification infrastructure. The individual episodes belong to subsequent Fast jobs. Build and inspect a short disposable end-to-end proof first. Use docs/video (singular). Keep the supplied original instrumental docs/video/assets/port-of-spain.mp3 and workflow JSON. No third-party music. Use free locally cached Hugging Face Kokoro-82M v1.0 ONNX with af_heart or af_bella, via installed python kokoro_onnx. Cache is under the user home .cache/huggingface/hub/models--onnx-community--Kokoro-82M-v1.0-ONNX/snapshots. Do not use other services. ffmpeg and ffprobe available. Install dependencies locally as needed without spending money. Read docs/architecture.md, design-system, the actual UI and journeys. Design a cinematic, exceptionally polished title sequence and motion graphics faithful to Tutti tokens and drawn lockup. Include animated architecture flows, real UI footage or high-resolution synthetic screen captures using the test double, guided zooms and focus, visual storytelling, chapter transitions, kinetic reveals and a distinct ending. Avoid generic text slides. 1080p H.264 AAC, legible timed captions, voiced narration, rhythmic original soca mixed quietly with ducking and tasteful fades. Optimize batch rendering on Windows. Define a clear data-driven interface for each Fast job to create its own script, slides, outline, visuals and video. Include validation, thumbnails, run sheets, captions, and file size checks. Keep each mp4 under 95 MiB. Write docs/video/PRODUCTION.md with precise runnable instructions for subsequent jobs, and docs/video/README.md with the ordered 60 journey index. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths.",
+        "after": [],
+        "pushBranch": false,
+        "modelTier": "frontier"
+      },
+      {
+        "id": 2,
+        "x": 322,
+        "y": 60,
+        "title": "Tutti Bot · Journeys 01–20",
+        "kind": "workflow",
+        "workflow": {
+          "title": "Tutti Bot · Journeys 01–20",
+          "localOnly": true,
+          "requiredAgent": "codex",
+          "modelTier": "fast",
+          "cards": [
+            {
+              "id": 1,
+              "x": 28,
+              "y": 60,
+              "title": "01 · Ask a bot for work",
+              "after": [],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 01 “Ask a bot for work” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/01-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 2,
+              "x": 322,
+              "y": 60,
+              "title": "02 · Approve an action",
+              "after": [
+                1
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 02 “Approve an action” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/02-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 3,
+              "x": 616,
+              "y": 60,
+              "title": "03 · Check how work is going",
+              "after": [
+                2
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 03 “Check how work is going” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/03-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 4,
+              "x": 910,
+              "y": 60,
+              "title": "04 · Get a job's result",
+              "after": [
+                3
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 04 “Get a job's result” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/04-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 5,
+              "x": 1204,
+              "y": 60,
+              "title": "05 · Install on macOS",
+              "after": [
+                4
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 05 “Install on macOS” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/05-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 6,
+              "x": 28,
+              "y": 295,
+              "title": "06 · Install on Windows",
+              "after": [
+                5
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 06 “Install on Windows” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/06-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 7,
+              "x": 322,
+              "y": 295,
+              "title": "07 · Sign in to Tutti Bot",
+              "after": [
+                6
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 07 “Sign in to Tutti Bot” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/07-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 8,
+              "x": 616,
+              "y": 295,
+              "title": "08 · Connect to Tutti",
+              "after": [
+                7
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 08 “Connect to Tutti” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/08-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 9,
+              "x": 910,
+              "y": 295,
+              "title": "09 · Set up restricted agent profiles",
+              "after": [
+                8
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 09 “Set up restricted agent profiles” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/09-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 10,
+              "x": 1204,
+              "y": 295,
+              "title": "10 · Create or rename a bot",
+              "after": [
+                9
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 10 “Create or rename a bot” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/10-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 11,
+              "x": 28,
+              "y": 530,
+              "title": "11 · Give a bot direction",
+              "after": [
+                10
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 11 “Give a bot direction” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/11-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 12,
+              "x": 322,
+              "y": 530,
+              "title": "12 · Get research at set times",
+              "after": [
+                11
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 12 “Get research at set times” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/12-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 13,
+              "x": 616,
+              "y": 530,
+              "title": "13 · Be remembered by a bot",
+              "after": [
+                12
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 13 “Be remembered by a bot” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/13-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 14,
+              "x": 910,
+              "y": 530,
+              "title": "14 · Withstand hostile content",
+              "after": [
+                13
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 14 “Withstand hostile content” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/14-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 15,
+              "x": 1204,
+              "y": 530,
+              "title": "15 · Decline an action",
+              "after": [
+                14
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 15 “Decline an action” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/15-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 16,
+              "x": 28,
+              "y": 765,
+              "title": "16 · Approve changed content again",
+              "after": [
+                15
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 16 “Approve changed content again” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/16-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 17,
+              "x": 322,
+              "y": 765,
+              "title": "17 · Find a request expired",
+              "after": [
+                16
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 17 “Find a request expired” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/17-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 18,
+              "x": 616,
+              "y": 765,
+              "title": "18 · Send an email",
+              "after": [
+                17
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 18 “Send an email” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/18-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 19,
+              "x": 910,
+              "y": 765,
+              "title": "19 · Resume after a restart",
+              "after": [
+                18
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 19 “Resume after a restart” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/19-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 20,
+              "x": 1204,
+              "y": 765,
+              "title": "20 · Ride out a Tutti outage",
+              "after": [
+                19
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 20 “Ride out a Tutti outage” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/20-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            }
+          ]
+        },
+        "prompt": "",
+        "after": [
+          1
+        ],
+        "pushBranch": false
+      },
+      {
+        "id": 3,
+        "x": 616,
+        "y": 60,
+        "title": "Tutti Bot · Journeys 21–40",
+        "kind": "workflow",
+        "workflow": {
+          "title": "Tutti Bot · Journeys 21–40",
+          "localOnly": true,
+          "requiredAgent": "codex",
+          "modelTier": "fast",
+          "cards": [
+            {
+              "id": 1,
+              "x": 28,
+              "y": 60,
+              "title": "21 · Restore a signed-out or limited agent",
+              "after": [],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 21 “Restore a signed-out or limited agent” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/21-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 2,
+              "x": 322,
+              "y": 60,
+              "title": "22 · Settle an unclear outcome",
+              "after": [
+                1
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 22 “Settle an unclear outcome” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/22-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 3,
+              "x": 616,
+              "y": 60,
+              "title": "23 · Watch a price or item",
+              "after": [
+                2
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 23 “Watch a price or item” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/23-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 4,
+              "x": 910,
+              "y": 60,
+              "title": "24 · Be reminded of follow-ups",
+              "after": [
+                3
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 24 “Be reminded of follow-ups” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/24-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 5,
+              "x": 1204,
+              "y": 60,
+              "title": "25 · Act on new files",
+              "after": [
+                4
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 25 “Act on new files” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/25-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 6,
+              "x": 28,
+              "y": 295,
+              "title": "26 · Set research times, folders and limits",
+              "after": [
+                5
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 26 “Set research times, folders and limits” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/26-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 7,
+              "x": 322,
+              "y": 295,
+              "title": "27 · Follow and cancel jobs",
+              "after": [
+                6
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 27 “Follow and cancel jobs” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/27-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 8,
+              "x": 616,
+              "y": 295,
+              "title": "28 · Correct a memory",
+              "after": [
+                7
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 28 “Correct a memory” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/28-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 9,
+              "x": 910,
+              "y": 295,
+              "title": "29 · Delete a memory",
+              "after": [
+                8
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 29 “Delete a memory” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/29-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 10,
+              "x": 1204,
+              "y": 295,
+              "title": "30 · Set what needs approval",
+              "after": [
+                9
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 30 “Set what needs approval” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/30-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 11,
+              "x": 28,
+              "y": 530,
+              "title": "31 · Review the action log",
+              "after": [
+                10
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 31 “Review the action log” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/31-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 12,
+              "x": 322,
+              "y": 530,
+              "title": "32 · Learn of an unusable model answer",
+              "after": [
+                11
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 32 “Learn of an unusable model answer” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/32-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 13,
+              "x": 616,
+              "y": 530,
+              "title": "33 · Reach a usage limit",
+              "after": [
+                12
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 33 “Reach a usage limit” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/33-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 14,
+              "x": 910,
+              "y": 530,
+              "title": "34 · Hear about a stalled job",
+              "after": [
+                13
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 34 “Hear about a stalled job” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/34-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 15,
+              "x": 1204,
+              "y": 530,
+              "title": "35 · Set up WhatsApp",
+              "after": [
+                14
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 35 “Set up WhatsApp” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/35-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 16,
+              "x": 28,
+              "y": 765,
+              "title": "36 · Chat on WhatsApp",
+              "after": [
+                15
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 36 “Chat on WhatsApp” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/36-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 17,
+              "x": 322,
+              "y": 765,
+              "title": "37 · Decide a request on WhatsApp",
+              "after": [
+                16
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 37 “Decide a request on WhatsApp” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/37-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 18,
+              "x": 616,
+              "y": 765,
+              "title": "38 · Set up email notices",
+              "after": [
+                17
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 38 “Set up email notices” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/38-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 19,
+              "x": 910,
+              "y": 765,
+              "title": "39 · Get notices when WhatsApp disconnects",
+              "after": [
+                18
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 39 “Get notices when WhatsApp disconnects” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/39-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 20,
+              "x": 1204,
+              "y": 765,
+              "title": "40 · Keep shared records",
+              "after": [
+                19
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 40 “Keep shared records” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/40-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            }
+          ]
+        },
+        "prompt": "",
+        "after": [
+          2
+        ],
+        "pushBranch": false
+      },
+      {
+        "id": 4,
+        "x": 910,
+        "y": 60,
+        "title": "Tutti Bot · Journeys 41–60",
+        "kind": "workflow",
+        "workflow": {
+          "title": "Tutti Bot · Journeys 41–60",
+          "localOnly": true,
+          "requiredAgent": "codex",
+          "modelTier": "fast",
+          "cards": [
+            {
+              "id": 1,
+              "x": 28,
+              "y": 60,
+              "title": "41 · Confirm details from untrusted sources",
+              "after": [],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 41 “Confirm details from untrusted sources” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/41-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 2,
+              "x": 322,
+              "y": 60,
+              "title": "42 · Hold a meeting with bots",
+              "after": [
+                1
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 42 “Hold a meeting with bots” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/42-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 3,
+              "x": 616,
+              "y": 60,
+              "title": "43 · Pause and resume a bot",
+              "after": [
+                2
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 43 “Pause and resume a bot” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/43-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 4,
+              "x": 910,
+              "y": 60,
+              "title": "44 · Check Tutti Bot's health",
+              "after": [
+                3
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 44 “Check Tutti Bot's health” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/44-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 5,
+              "x": 1204,
+              "y": 60,
+              "title": "45 · Have photos edited",
+              "after": [
+                4
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 45 “Have photos edited” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/45-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 6,
+              "x": 28,
+              "y": 295,
+              "title": "46 · Approve a general job",
+              "after": [
+                5
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 46 “Approve a general job” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/46-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 7,
+              "x": 322,
+              "y": 295,
+              "title": "47 · Use by keyboard or screen reader",
+              "after": [
+                6
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 47 “Use by keyboard or screen reader” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/47-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 8,
+              "x": 616,
+              "y": 295,
+              "title": "48 · Use in a narrow or zoomed window",
+              "after": [
+                7
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 48 “Use in a narrow or zoomed window” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/48-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 9,
+              "x": 910,
+              "y": 295,
+              "title": "49 · Recover an expired sign-in",
+              "after": [
+                8
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 49 “Recover an expired sign-in” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/49-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 10,
+              "x": 1204,
+              "y": 295,
+              "title": "50 · Replace a rejected Tutti token",
+              "after": [
+                9
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 50 “Replace a rejected Tutti token” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/50-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 11,
+              "x": 28,
+              "y": 530,
+              "title": "51 · Catch up after memory indexing fails",
+              "after": [
+                10
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 51 “Catch up after memory indexing fails” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/51-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 12,
+              "x": 322,
+              "y": 530,
+              "title": "52 · Resolve an uncertain job send",
+              "after": [
+                11
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 52 “Resolve an uncertain job send” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/52-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 13,
+              "x": 616,
+              "y": 530,
+              "title": "53 · Upgrade Tutti Bot",
+              "after": [
+                12
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 53 “Upgrade Tutti Bot” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/53-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 14,
+              "x": 910,
+              "y": 530,
+              "title": "54 · Fix a failed start",
+              "after": [
+                13
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 54 “Fix a failed start” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/54-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 15,
+              "x": 1204,
+              "y": 530,
+              "title": "55 · Delete a bot",
+              "after": [
+                14
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 55 “Delete a bot” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/55-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 16,
+              "x": 28,
+              "y": 765,
+              "title": "56 · Handle an unavailable credential store",
+              "after": [
+                15
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 56 “Handle an unavailable credential store” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/56-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 17,
+              "x": 322,
+              "y": 765,
+              "title": "57 · Choose a light or dark theme",
+              "after": [
+                16
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 57 “Choose a light or dark theme” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/57-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 18,
+              "x": 616,
+              "y": 765,
+              "title": "58 · Request spending or a sign-up",
+              "after": [
+                17
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 58 “Request spending or a sign-up” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/58-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 19,
+              "x": 910,
+              "y": 765,
+              "title": "59 · Uninstall Tutti Bot",
+              "after": [
+                18
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 59 “Uninstall Tutti Bot” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/59-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            },
+            {
+              "id": 20,
+              "x": 1204,
+              "y": 765,
+              "title": "60 · Let Tutti hold schedules and workflows",
+              "after": [
+                19
+              ],
+              "modelTier": "fast",
+              "pushBranch": false,
+              "prompt": "Work in the dedicated local checkout C:/projects/tutti-bot-films, branch main, origin https://github.com/QuinntyneBrown/tutti-bot.git. Use PowerShell Set-Location there. Read AGENTS.md and .agents/skills/creating-videos/SKILL.md. Only change docs/video and tools/video in this checkout. Never touch live services, send real messages, pay, read secrets, skip hooks, overwrite others or force push. Use synthetic examples. Produce, render and publish exactly one finished explainer, journey 60 “Let Tutti hold schedules and workflows” from docs/journeys.md. Follow docs/video/PRODUCTION.md and the Frontier template. Use docs/video/60-<slug>/. Inspect mapped issue files, detailed designs, docs/architecture.md, real implementation and tests. Write your own polished narration, timed slides and demonstrations. Show a concrete user task, exact labels and clicks, expected results and a recovery case. Animate the actual architecture, component responsibilities, API, events, storage and failure handling relevant to this journey. Accurately separate shipped behavior and limitations. For non-UI tasks show the real commands or observable system behavior safely. Use synthetic data only. Render actual captioned 1080p H.264 MP4 with free Hugging Face Kokoro narration and supplied original soca. Check sampled frames and audio, duration and size (<95 MiB per file), fix issues, add the episode to the index. Do not claim completion without an actual verified video. Stage only scoped deliverables and index, verify git diff --cached, commit with tracked .githooks enabled and push HEAD:main to origin now. If origin advanced, fetch and merge without losing work, check and retry. Verify remote commit. No cache files or secrets. On rerun skip only verified complete, pushed work. Report commit, validation and paths."
+            }
+          ]
+        },
+        "prompt": "",
+        "after": [
+          3
+        ],
+        "pushBranch": false
+      }
+    ]
+  }
+}
