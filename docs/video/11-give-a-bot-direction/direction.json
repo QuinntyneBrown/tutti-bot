@@ -1,0 +1,671 @@
+{
+  "id": "11",
+  "title": "Give a bot direction",
+  "disposition": "produce",
+  "rationale": "Missing in the audit and on fetched main, with neither index link nor an episode folder. Separate an enduring writing preference from a dated insurance goal.",
+  "approved": true,
+  "scriptMd": "# Give a bot direction\n\n## Opening\nWhy tell Scout to write plainly every time?\nGive that instruction once, then set a goal.\n\n## Profile\nChoose Set up for Scout.\nIn Standing instructions, type Write in plain English.\nChoose Save.\n\n## Saved\nThe next prompt will use your wording.\nNow open Goals and choose Add goal.\n\n## Draft\nCall it Renew the insurance.\nIn Description, ask for a quote under four hundred thirty pounds.\nSet the deadline for December thirty-first.\nSet the follow-up for December twenty-ninth.\nChoose Save goal.\n\n## Retry\nThe save failed, but the form kept our text.\nCheck the details and choose Save goal again.\n\n## List\nLook for Active beside the renewal.\nCheck the follow-up date in the same row.\n\n## Trace\nThe host stores your instructions and goals separately.\nIt includes active goals when Scout thinks.\nPause a goal to leave it out.\n\n## Source\nScout can have ten active goals.\nAt the limit, pause or finish one before adding another.\n\n## Check\nReload and check the wording in the profile.\nThen find the renewal under Goals.\n",
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Give a bot|direction",
+      "captions": false
+    },
+    {
+      "kind": "screen",
+      "title": "A rule for every reply",
+      "focus": [
+        0.73,
+        0.85,
+        1.48
+      ],
+      "image": "plain-english.png",
+      "note": "Agents file|Standing instructions",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Keep the instruction",
+      "focus": [
+        0.5,
+        0.19,
+        1.4
+      ],
+      "image": "profile-confirmed.png",
+      "note": "Profile|Next prompt",
+      "click": false
+    },
+    {
+      "kind": "screen",
+      "title": "A deadline and a budget",
+      "focus": [
+        0.6,
+        0.78,
+        1.7
+      ],
+      "image": "renewal-draft.png",
+      "note": "Active|Follow up 29 Dec",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Check the draft",
+      "focus": [
+        0.6,
+        0.81,
+        1.55
+      ],
+      "image": "renewal-retry.png",
+      "note": "Not saved|Draft retained",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Read the saved goal",
+      "focus": [
+        0.32,
+        0.36,
+        1.75
+      ],
+      "image": "renewal-active.png",
+      "note": "Renew the insurance|Active",
+      "click": false
+    },
+    {
+      "kind": "flow",
+      "title": "What Scout sees next",
+      "nodes": [
+        [
+          "Profile",
+          "Owner instructions"
+        ],
+        [
+          "Host",
+          "Stored goals"
+        ],
+        [
+          "Prompt",
+          "Active goals"
+        ]
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "Goals/GoalService.cs",
+      "lines": [
+        "if (!goals.TryAdd(goal))",
+        "{",
+        "throw TooMany(bot.Name);"
+      ]
+    },
+    {
+      "kind": "end",
+      "title": "Check both entries"
+    }
+  ],
+  "capturePlan": {
+    "config": "tools/video/capture.config.mjs",
+    "project": "journeys",
+    "tests": {
+      "goals": {
+        "path": "tests/e2e/journeys/goals.spec.ts",
+        "name": "goals are added, kept over a restart and refused beyond a limit"
+      }
+    },
+    "screens": [
+      {
+        "shot": 2,
+        "image": "plain-english.png",
+        "test": "goals",
+        "state": "After bots.create, insert the BotProfilePage steps from bot-edit.spec.ts before goals.open. Set up Scout, keep Name and Purpose, fill Standing instructions (Markdown) with Write in plain English. Scroll to the footer.",
+        "target": "profile.save (Save)",
+        "click": true,
+        "action": "Capture before activating profile.save (Save), then perform the test action."
+      },
+      {
+        "shot": 3,
+        "image": "profile-confirmed.png",
+        "test": "goals",
+        "state": "Wait for profile.saved containing next prompt uses the new text. Capture while visible. Reload and assert agentsFile retained. Return via bots.open before goals.open.",
+        "target": "profile.saved confirmation",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside profile.saved confirmation."
+      },
+      {
+        "shot": 4,
+        "image": "renewal-draft.png",
+        "test": "goals",
+        "state": "After the length check, fill Renew the insurance, keep By 31 December, under £430 and 2026-12-29, Status Active. Install the test POST failure before the click.",
+        "target": "goals.save (Save goal)",
+        "click": true,
+        "action": "Capture before activating goals.save (Save goal), then perform the test action."
+      },
+      {
+        "shot": 5,
+        "image": "renewal-retry.png",
+        "test": "goals",
+        "state": "Assert goals.refusal after POST 500. Keep alert and retained draft in frame. Remove the route before retry.",
+        "target": "goals.save (Save goal)",
+        "click": true,
+        "action": "Capture before activating goals.save (Save goal), then perform the test action."
+      },
+      {
+        "shot": 6,
+        "image": "renewal-active.png",
+        "test": "goals",
+        "state": "After dialog closes and before adding Goal 2, assert description, follow up 29 Dec 2026 and Active.",
+        "target": "Active renewal row",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside Active renewal row."
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 8,
+        "path": "src/TuttiBot.Application/Goals/GoalService.cs",
+        "startLine": 20,
+        "endLine": 22,
+        "context": "Add checks the store limit before publishing a bot change",
+        "outline": "Cite src/TuttiBot.Application/Goals/GoalService.cs L20–22 with this context in README.md."
+      }
+    ],
+    "request": "PUT /api/bots/{id} via BotService.Edit, then POST /api/bots/{botId}/goals via GoalEndpoints and GoalService.Add. SqliteGoalStore persists before the bots change. BotSection and GoalsSection build the next thinking prompt.",
+    "sources": [
+      "docs/issues/259-verify-give-a-bot-direction.md",
+      "docs/architecture.md#3-the-wake-cycle",
+      "docs/architecture.md#5-data",
+      "tests/e2e/journeys/bot-edit.spec.ts",
+      "tests/e2e/journeys/goal-edit.spec.ts",
+      "tests/TuttiBot.Host.Tests/GoalEditTests.cs",
+      "src/tutti-bot-web/projects/app/src/app/features/goals/goal-dialog/goal-dialog.html",
+      "src/TuttiBot.Application/Goals/GoalService.cs"
+    ],
+    "method": "Use capture-only test copies with TuttiBot.TestHost, the repository double, isolated fake stores and synthetic Scout. No live jobs or sends. Restore 1920 by 1080 CSS at scale 1.5 after width checks. Wait for fonts and assertions, take viewport PNGs at 2880 by 1620. Keep secrets, sign-in links and browser chrome out. Use test viewport framing, scrolling and same-aspect crops of high resolution captures to land clicks inside controls and nonclick rings beside labels. Check both zoom endpoints and reject misses. Preserve approved slides.",
+    "timing": "Offline af_heart. Read Scout as one syllable. Use native shot timing, including lead padding before each onset. All cue offsets refer to that line. No word sync. Native pointer enters after 52%, ring after 88%, then wipe to result. Hold within each shot. No captions or subtitles."
+  },
+  "segments": [
+    {
+      "id": "11-01-01",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 1,
+      "text": "Why tell Scout to write plainly every time?",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Conversational opening, let the problem land, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow five-node orbit and Give a bot direction lockup.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-01-02",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 2,
+      "text": "Give that instruction once, then set a goal.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Conversational opening, let the problem land, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with five-node orbit and Give a bot direction lockup.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-02-01",
+      "chapter": "Profile",
+      "shot": 2,
+      "line": 1,
+      "text": "Choose Set up for Scout.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow plain-english.png → profile.save (Save).",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "11-02-02",
+      "chapter": "Profile",
+      "shot": 2,
+      "line": 2,
+      "text": "In Standing instructions, type Write in plain English.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with plain-english.png → profile.save (Save).",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-02-03",
+      "chapter": "Profile",
+      "shot": 2,
+      "line": 3,
+      "text": "Choose Save.",
+      "emphasis": "Save",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye with a calm, direct reading, give Save a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 460
+      },
+      "visualCue": "At +0 ms, stay with plain-english.png → profile.save (Save). Let the pointer land on profile.save (Save) at shot end. Show the response only after the wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-03-01",
+      "chapter": "Saved",
+      "shot": 3,
+      "line": 1,
+      "text": "The next prompt will use your wording.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow profile-confirmed.png → profile.saved confirmation.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "11-03-02",
+      "chapter": "Saved",
+      "shot": 3,
+      "line": 2,
+      "text": "Now open Goals and choose Add goal.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with profile-confirmed.png → profile.saved confirmation.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-04-01",
+      "chapter": "Draft",
+      "shot": 4,
+      "line": 1,
+      "text": "Call it Renew the insurance.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow renewal-draft.png → goals.save (Save goal).",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "11-04-02",
+      "chapter": "Draft",
+      "shot": 4,
+      "line": 2,
+      "text": "In Description, ask for a quote under four hundred thirty pounds.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with renewal-draft.png → goals.save (Save goal).",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-04-03",
+      "chapter": "Draft",
+      "shot": 4,
+      "line": 3,
+      "text": "Set the deadline for December thirty-first.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with renewal-draft.png → goals.save (Save goal).",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-04-04",
+      "chapter": "Draft",
+      "shot": 4,
+      "line": 4,
+      "text": "Set the follow-up for December twenty-ninth.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with renewal-draft.png → goals.save (Save goal).",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-04-05",
+      "chapter": "Draft",
+      "shot": 4,
+      "line": 5,
+      "text": "Choose Save goal.",
+      "emphasis": "Save goal",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye with a calm, direct reading, give Save goal a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 460
+      },
+      "visualCue": "At +0 ms, stay with renewal-draft.png → goals.save (Save goal). Let the pointer land on goals.save (Save goal) at shot end. Show the response only after the wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-05-01",
+      "chapter": "Retry",
+      "shot": 5,
+      "line": 1,
+      "text": "The save failed, but the form kept our text.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow renewal-retry.png → goals.save (Save goal).",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "11-05-02",
+      "chapter": "Retry",
+      "shot": 5,
+      "line": 2,
+      "text": "Check the details and choose Save goal again.",
+      "emphasis": "Save goal",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye with a calm, direct reading, give Save goal a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 460
+      },
+      "visualCue": "At +0 ms, stay with renewal-retry.png → goals.save (Save goal). Let the pointer land on goals.save (Save goal) at shot end. Show the response only after the wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-06-01",
+      "chapter": "List",
+      "shot": 6,
+      "line": 1,
+      "text": "Look for Active beside the renewal.",
+      "emphasis": "Active",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye with a calm, direct reading, give Active a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 210
+      },
+      "visualCue": "At +0 ms, follow renewal-active.png → Active renewal row.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "11-06-02",
+      "chapter": "List",
+      "shot": 6,
+      "line": 2,
+      "text": "Check the follow-up date in the same row.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with renewal-active.png → Active renewal row.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-07-01",
+      "chapter": "Trace",
+      "shot": 7,
+      "line": 1,
+      "text": "The host stores your instructions and goals separately.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow the pulse through Profile → Host → Prompt. Keep node Profile as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "11-07-02",
+      "chapter": "Trace",
+      "shot": 7,
+      "line": 2,
+      "text": "It includes active goals when Scout thinks.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with the pulse through Profile → Host → Prompt. Keep node Host as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-07-03",
+      "chapter": "Trace",
+      "shot": 7,
+      "line": 3,
+      "text": "Pause a goal to leave it out.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with the pulse through Profile → Host → Prompt. Keep node Prompt as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-08-01",
+      "chapter": "Source",
+      "shot": 8,
+      "line": 1,
+      "text": "Scout can have ten active goals.",
+      "emphasis": "ten active goals",
+      "pacing": {
+        "wpm": 140,
+        "style": "Slow explanation in everyday language, give ten active goals a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 210
+      },
+      "visualCue": "At +0 ms, follow src/TuttiBot.Application/Goals/GoalService.cs L20–22, Add checks the store limit before publishing a bot change.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "11-08-02",
+      "chapter": "Source",
+      "shot": 8,
+      "line": 2,
+      "text": "At the limit, pause or finish one before adding another.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Slow explanation in everyday language, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with src/TuttiBot.Application/Goals/GoalService.cs L20–22, Add checks the store limit before publishing a bot change.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "11-09-01",
+      "chapter": "Check",
+      "shot": 9,
+      "line": 1,
+      "text": "Reload and check the wording in the profile.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Warm falling cadence on the final check, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow the closing ring around Check both entries.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "11-09-02",
+      "chapter": "Check",
+      "shot": 9,
+      "line": 2,
+      "text": "Then find the renewal under Goals.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Warm falling cadence on the final check, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with the closing ring around Check both entries.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    }
+  ]
+}

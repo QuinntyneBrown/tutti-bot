@@ -1,0 +1,180 @@
+[
+  {
+    "chapter": "Opening",
+    "start": 0.0,
+    "out": 6.333333333333333,
+    "cues": [
+      [
+        0.76,
+        3.1066666666666665,
+        "Why tell Scout to write plainly every time?"
+      ],
+      [
+        3.2666666666666666,
+        5.72,
+        "Give that instruction once, then set a goal."
+      ]
+    ]
+  },
+  {
+    "chapter": "Profile",
+    "start": 6.333333333333333,
+    "out": 13.375,
+    "cues": [
+      [
+        6.8308333333333335,
+        8.174833333333334,
+        "Choose Set up for Scout."
+      ],
+      [
+        8.334833333333334,
+        11.3855,
+        "In Standing instructions, type Write in plain English."
+      ],
+      [
+        11.5455,
+        12.612166666666667,
+        "Choose Save."
+      ]
+    ]
+  },
+  {
+    "chapter": "Saved",
+    "start": 13.375,
+    "out": 18.583333333333332,
+    "cues": [
+      [
+        13.8725,
+        15.685833333333333,
+        "The next prompt will use your wording."
+      ],
+      [
+        15.845833333333333,
+        17.979166666666668,
+        "Now open Goals and choose Add goal."
+      ]
+    ]
+  },
+  {
+    "chapter": "Draft",
+    "start": 18.583333333333332,
+    "out": 31.208333333333332,
+    "cues": [
+      [
+        19.080833333333334,
+        20.5955,
+        "Call it Renew the insurance."
+      ],
+      [
+        20.7555,
+        24.190166666666666,
+        "In Description, ask for a quote under four hundred thirty pounds."
+      ],
+      [
+        24.350166666666667,
+        26.696833333333334,
+        "Set the deadline for December thirty-first."
+      ],
+      [
+        26.856833333333334,
+        29.054166666666667,
+        "Set the follow-up for December twenty-ninth."
+      ],
+      [
+        29.214166666666667,
+        30.43016666666667,
+        "Choose Save goal."
+      ]
+    ]
+  },
+  {
+    "chapter": "Retry",
+    "start": 31.208333333333332,
+    "out": 38.041666666666664,
+    "cues": [
+      [
+        31.705833333333334,
+        34.3725,
+        "The save failed, but the form kept our text."
+      ],
+      [
+        34.5325,
+        37.24183333333333,
+        "Check the details and choose Save goal again."
+      ]
+    ]
+  },
+  {
+    "chapter": "List",
+    "start": 38.041666666666664,
+    "out": 43.5,
+    "cues": [
+      [
+        38.53916666666667,
+        40.52316666666667,
+        "Look for Active beside the renewal."
+      ],
+      [
+        40.73316666666667,
+        42.8665,
+        "Check the follow-up date in the same row."
+      ]
+    ]
+  },
+  {
+    "chapter": "Trace",
+    "start": 43.5,
+    "out": 51.625,
+    "cues": [
+      [
+        43.9975,
+        46.8775,
+        "The host stores your instructions and goals separately."
+      ],
+      [
+        47.0375,
+        49.320166666666665,
+        "It includes active goals when Scout thinks."
+      ],
+      [
+        49.48016666666667,
+        51.01616666666666,
+        "Pause a goal to leave it out."
+      ]
+    ]
+  },
+  {
+    "chapter": "Source",
+    "start": 51.625,
+    "out": 57.791666666666664,
+    "cues": [
+      [
+        52.1225,
+        53.999833333333335,
+        "Scout can have ten active goals."
+      ],
+      [
+        54.209833333333336,
+        57.15383333333333,
+        "At the limit, pause or finish one before adding another."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check",
+    "start": 57.791666666666664,
+    "out": 64.375,
+    "cues": [
+      [
+        58.28916666666667,
+        60.59316666666667,
+        "Reload and check the wording in the profile."
+      ],
+      [
+        60.753166666666665,
+        62.67316666666667,
+        "Then find the renewal under Goals."
+      ]
+    ]
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "kind": "title",
+    "title": "Give a bot|direction",
+    "captions": false
+  },
+  {
+    "kind": "screen",
+    "title": "A rule for every reply",
+    "focus": [
+      0.73,
+      0.97,
+      1.48
+    ],
+    "image": "plain-english.png",
+    "note": "Agents file|Standing instructions",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Keep the instruction",
+    "focus": [
+      0.89,
+      0.93,
+      1.4
+    ],
+    "image": "profile-confirmed.png",
+    "note": "Profile|Next prompt",
+    "click": false
+  },
+  {
+    "kind": "screen",
+    "title": "A deadline and a budget",
+    "focus": [
+      0.6,
+      0.7,
+      1.7
+    ],
+    "image": "renewal-draft.png",
+    "note": "Active|Follow up 29 Dec",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Check the draft",
+    "focus": [
+      0.6,
+      0.7,
+      1.55
+    ],
+    "image": "renewal-retry.png",
+    "note": "Not saved|Draft retained",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Read the saved goal",
+    "focus": [
+      0.53,
+      0.27,
+      1.75
+    ],
+    "image": "renewal-active.png",
+    "note": "Renew the insurance|Active",
+    "click": false
+  },
+  {
+    "kind": "flow",
+    "title": "What Scout sees next",
+    "nodes": [
+      [
+        "Profile",
+        "Owner instructions"
+      ],
+      [
+        "Host",
+        "Stored goals"
+      ],
+      [
+        "Prompt",
+        "Active goals"
+      ]
+    ]
+  },
+  {
+    "kind": "terminal",
+    "title": "Goals/GoalService.cs",
+    "lines": [
+      "if (!goals.TryAdd(goal))",
+      "{",
+      "throw TooMany(bot.Name);"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Check both entries"
+  }
+]
