@@ -18,7 +18,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 10 | Create or rename a bot | [Watch](10-create-or-rename-a-bot/10-create-or-rename-a-bot.mp4) | [Outline](10-create-or-rename-a-bot/README.md) |
 | 11 | Give a bot direction | [Watch](11-give-a-bot-direction/11-give-a-bot-direction.mp4) | [Outline](11-give-a-bot-direction/README.md) |
 | 12 | Get research at set times | [Watch](12-get-research-at-set-times/12-get-research-at-set-times.mp4) | [Outline](12-get-research-at-set-times/README.md) |
-| 13 | Be remembered by a bot | - | - |
+| 13 | Be remembered by a bot | [Watch](13-be-remembered-by-a-bot/13-be-remembered-by-a-bot.mp4) | [Outline](13-be-remembered-by-a-bot/README.md) |
 | 14 | Withstand hostile content | - | - |
 | 15 | Decline an action | - | - |
 | 16 | Approve changed content again | - | - |
