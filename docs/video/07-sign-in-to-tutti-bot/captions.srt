@@ -35,97 +35,101 @@ It saves the safe local route in this browser tab.
 The sign-in page says You were signed out.
 
 10
-00:00:30,812 --> 00:00:33,984
-Run tutti-bot open in a terminal on this computer.
+00:00:30,812 --> 00:00:34,539
+Use the open command printed when Tutti Bot was installed.
 
 11
-00:00:34,134 --> 00:00:37,306
-The command asks the running host through a same-user pipe.
+00:00:34,689 --> 00:00:38,437
+On Windows the host command names TuttiBot.Host.exe.
 
 12
-00:00:37,456 --> 00:00:41,226
-The host makes a random link that works once for 60 seconds.
+00:00:38,587 --> 00:00:41,226
+On macOS, it names TuttiBot.Host.
 
 13
-00:00:41,376 --> 00:00:44,121
-Only a hash of that link code is kept in memory.
+00:00:41,376 --> 00:00:45,145
+The host makes a random link that works once for 60 seconds.
 
 14
-00:00:44,271 --> 00:00:46,675
-The command opens the link in your browser.
+00:00:45,295 --> 00:00:48,040
+Only a hash of that link code is kept in memory.
 
 15
-00:00:47,604 --> 00:00:51,288
-The host checks the code and removes it so it cannot be reused.
+00:00:48,190 --> 00:00:50,594
+The command opens the link in your browser.
 
 16
-00:00:51,438 --> 00:00:54,973
-It stores session and token hashes in the local database.
+00:00:51,521 --> 00:00:55,205
+The host checks the code and removes it so it cannot be reused.
 
 17
-00:00:55,123 --> 00:00:59,404
-The browser receives an HttpOnly, same-site session cookie.
+00:00:55,355 --> 00:00:58,890
+It stores session and token hashes in the local database.
 
 18
-00:00:59,554 --> 00:01:03,153
-The host redirects with a token in the URL fragment.
+00:00:59,040 --> 00:01:03,321
+The browser receives an HttpOnly, same-site session cookie.
 
 19
-00:01:03,303 --> 00:01:06,987
-The app saves that token, then removes it from browser history.
+00:01:03,471 --> 00:01:07,070
+The host redirects with a token in the URL fragment.
 
 20
-00:01:07,896 --> 00:01:11,644
-The API guard checks the cookie and the token header together.
+00:01:07,220 --> 00:01:10,904
+The app saves that token, then removes it from browser history.
 
 21
-00:01:11,794 --> 00:01:15,414
-Angular adds the token header to each API request.
+00:01:11,812 --> 00:01:15,560
+The API guard checks the cookie and the token header together.
 
 22
-00:01:15,564 --> 00:01:18,309
-The app takes the saved route from session storage.
+00:01:15,710 --> 00:01:19,330
+Angular adds the token header to each API request.
 
 23
-00:01:18,459 --> 00:01:20,948
-It replaces the sign-in address with Settings.
+00:01:19,480 --> 00:01:22,226
+The app takes the saved route from session storage.
 
 24
-00:01:21,098 --> 00:01:24,036
-The Settings heading is back, and its data can load.
+00:01:22,376 --> 00:01:24,865
+It replaces the sign-in address with Settings.
 
 25
-00:01:24,938 --> 00:01:28,174
-A link that is more than 60 seconds old is rejected.
+00:01:25,015 --> 00:01:27,952
+The Settings heading is back, and its data can load.
 
 26
-00:01:28,324 --> 00:01:31,794
-A second use is rejected too; neither creates a session.
+00:01:28,854 --> 00:01:32,090
+A link that is more than 60 seconds old is rejected.
 
 27
-00:01:31,944 --> 00:01:35,820
-The page says That link has expired or That link has been used.
+00:01:32,240 --> 00:01:35,711
+A second use is rejected too; neither creates a session.
 
 28
-00:01:35,970 --> 00:01:38,438
-Run tutti-bot open again for a fresh link.
+00:01:35,861 --> 00:01:39,737
+The page says That link has expired or That link has been used.
 
 29
-00:01:38,588 --> 00:01:42,208
-If the host is not running, the page explains how to retry.
+00:01:39,887 --> 00:01:42,675
+Run the host open command again for a fresh link.
 
 30
-00:01:43,104 --> 00:01:47,044
-The UI and API listen on this computer's loopback address.
+00:01:42,825 --> 00:01:46,445
+If the host is not running, the page explains how to retry.
 
 31
-00:01:47,194 --> 00:01:50,409
-Every API route needs both parts of the session.
+00:01:47,354 --> 00:01:51,294
+The UI and API listen on this computer's loopback address.
 
 32
-00:01:50,559 --> 00:01:54,286
-Unsafe return addresses are ignored and fall back to Bots.
+00:01:51,444 --> 00:01:54,659
+Every API route needs both parts of the session.
 
 33
-00:01:54,436 --> 00:01:57,693
+00:01:54,809 --> 00:01:58,536
+Unsafe return addresses are ignored and fall back to Bots.
+
+34
+00:01:58,686 --> 00:02:01,943
 After 12 hours idle, sign in again to continue.

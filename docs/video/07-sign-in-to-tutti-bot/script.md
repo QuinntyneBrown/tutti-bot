@@ -16,8 +16,9 @@ It saves the safe local route in this browser tab.
 The sign-in page says You were signed out.
 
 ## Ask the host for a link
-Run tutti-bot open in a terminal on this computer.
-The command asks the running host through a same-user pipe.
+Use the open command printed when Tutti Bot was installed.
+On Windows the host command names TuttiBot.Host.exe.
+On macOS, it names TuttiBot.Host.
 The host makes a random link that works once for 60 seconds.
 Only a hash of that link code is kept in memory.
 The command opens the link in your browser.
@@ -40,7 +41,7 @@ The Settings heading is back, and its data can load.
 A link that is more than 60 seconds old is rejected.
 A second use is rejected too; neither creates a session.
 The page says That link has expired or That link has been used.
-Run tutti-bot open again for a fresh link.
+Run the host open command again for a fresh link.
 If the host is not running, the page explains how to retry.
 
 ## Keep the boundary clear

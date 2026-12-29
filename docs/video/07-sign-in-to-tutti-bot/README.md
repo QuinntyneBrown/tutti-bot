@@ -10,18 +10,18 @@ A session can expire while an owner is away. This walkthrough follows a real pro
 ## Learning objectives
 By the end, the viewer can:
 - Open Settings and recognize the signed-out recovery state.
-- Get and use a fresh link with `tutti-bot open`.
+- Get and use a fresh link with the installed host open command.
 - Explain how the host and browser guard API requests.
 - Recover from an expired or already-used link.
 
 ## Key questions
 | Question | What a strong answer includes |
 |---|---|
-| How do I start sign-in? | Run `tutti-bot open` on the same computer as the running host. |
+| How do I start sign-in? | Run the installed host open command on the same computer as the running host. |
 | How long does a link work? | Once, within 60 seconds. The code is stored as a hash in memory. |
 | Why do APIs need two values? | The host checks an HttpOnly cookie and `X-Tutti-Bot-Token`. |
 | How do I get back to Settings? | The app keeps a safe local return route in session storage and restores it after sign-in. |
-| What if the link is stale? | Run `tutti-bot open` again and use the new link promptly. |
+| What if the link is stale? | Run the host open command again and use the new link promptly. |
 
 ## Code / assets on screen
 | File | What to show |
@@ -42,10 +42,16 @@ By the end, the viewer can:
 See [run-sheet.md](run-sheet.md) for generated shot timings.
 
 ## Demo commands
-Open a fresh sign-in link from the same Windows or macOS user session:
+
+Open a fresh sign-in link from the same Windows or macOS user session. Use the command printed by the installer. From each default install folder:
+
+```powershell
+Set-Location "$env:LOCALAPPDATA\Programs\TuttiBot"
+.\TuttiBot.Host.exe open
+```
 
 ```sh
-tutti-bot open
+"$HOME/Applications/TuttiBot/TuttiBot.Host" open
 ```
 
 The project journey test uses a temporary host and Tutti test double:
