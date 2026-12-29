@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="You need a bot for sorting synthetic travel notes."><img src="frames/00.jpg" alt="Create or rename|a bot"></section>
+<section id="s1" data-part="1" data-cue="On Bots, choose New bot."><img src="frames/01.jpg" alt="Start from Bots"></section>
+<section id="s2" data-part="2" data-cue="The dialog sends the name and purpose to the local host."><img src="frames/02.jpg" alt="Host owns the save"></section>
+<section id="s3" data-part="3" data-cue="Rename updates this bot&#x27;s existing identifier."><img src="frames/03.jpg" alt="Keep the same bot"></section>
+<section id="s4" data-part="4" data-cue="On Atlas, choose Set up."><img src="frames/04.jpg" alt="Rename the same bot"></section>
+<section id="s5" data-part="5" data-cue="Try Finch, when another bot is already named Finch."><img src="frames/05.jpg" alt="Duplicate name refused"></section>
+<section id="s6" data-part="6" data-cue="If the host fails to save, the profile says Not saved."><img src="frames/06.jpg" alt="Save failed? Retry"></section>
+<section id="s7" data-part="7" data-cue="Names must contain one to sixty characters."><img src="frames/07.jpg" alt="Limits and outcomes"></section>
+<section id="s8" data-part="8" data-cue="Reload the profile and confirm Wayfinder remains."><img src="frames/08.jpg" alt="Reload and check the new name"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>

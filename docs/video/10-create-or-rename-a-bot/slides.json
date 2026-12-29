@@ -1,0 +1,11 @@
+[
+  {"kind":"title","title":"Create or rename|a bot"},
+  {"kind":"screen","title":"Start from Bots","image":"create-dialog.png","focus":[0.50,0.50,1.35],"note":"Name · Atlas|Purpose · travel notes|Create bot"},
+  {"kind":"flow","title":"Host owns the save","nodes":[["Bots UI","Enter fields"],["POST /api/bots","Create"],["BotService","Validate"],["SQLite + ChangeFeed","Store · refresh"]]},
+  {"kind":"exchange","title":"Keep the same bot","lines":["Rename the existing bot ID","Purpose and private data stay","Profile and list show new name"]},
+  {"kind":"flow","title":"Rename the same bot","nodes":[["Profile","Edit name"],["PUT /api/bots/{id}","Save fields"],["BotService","Check again"],["SQLite + ChangeFeed","Refresh list"]]},
+  {"kind":"screen","title":"Duplicate name refused","image":"profile-duplicate.png","focus":[0.47,0.37,1.32],"note":"Name · finch|Already called Finch|Choose another name"},
+  {"kind":"exchange","title":"Save failed? Retry","lines":["Not saved.","Your text is still here.","Check fields, then press Save again."]},
+  {"kind":"terminal","title":"Limits and outcomes","lines":["Name: 1 to 60 characters","Purpose: 1 to 2,000 characters","SQLite persists the owner’s profile"]},
+  {"kind":"end","title":"Reload and check the new name"}
+]
