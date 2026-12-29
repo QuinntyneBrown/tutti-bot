@@ -1,0 +1,55 @@
+1
+00:00:00,700 --> 00:00:03,936
+Your email might have gone through. Is it safe to retry?
+
+2
+00:00:04,854 --> 00:00:07,898
+In Approvals open the email marked outcome unclear.
+
+3
+00:00:08,048 --> 00:00:11,370
+Compare its recipient, body and time with your sent mail.
+
+4
+00:00:11,520 --> 00:00:14,116
+The host cannot tell you whether delivery happened.
+
+5
+00:00:14,266 --> 00:00:15,902
+It will leave this send alone.
+
+6
+00:00:16,812 --> 00:00:19,579
+If you find evidence it arrived, leave it there.
+
+7
+00:00:19,729 --> 00:00:22,304
+If another send is needed, choose Try again.
+
+8
+00:00:22,454 --> 00:00:25,519
+Check the recipient in the dialog before confirming.
+
+9
+00:00:25,669 --> 00:00:28,116
+This creates a new request for you to review.
+
+10
+00:00:29,021 --> 00:00:32,065
+A failed retry can say no new request was made.
+
+11
+00:00:32,215 --> 00:00:35,046
+That message describes only the latest attempt.
+
+12
+00:00:35,196 --> 00:00:37,664
+The original outcome can still be unclear.
+
+13
+00:00:38,562 --> 00:00:41,116
+Read the new request before choosing Approve.
+
+14
+00:00:41,266 --> 00:00:44,032
+Proceed only if another copy would be acceptable.

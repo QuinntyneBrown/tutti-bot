@@ -27,7 +27,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 19 | Resume after a restart | - | - |
 | 20 | Ride out a Tutti outage | - | - |
 | 21 | Restore a signed-out or limited agent | - | - |
-| 22 | Settle an unclear outcome | - | - |
+| 22 | Settle an unclear outcome | [Watch](22-settle-an-unclear-outcome/22-settle-an-unclear-outcome.mp4) | [Outline](22-settle-an-unclear-outcome/README.md) |
 | 23 | Watch a price or item | [Watch](23-watch-a-price-or-item/23-watch-a-price-or-item.mp4) | [Outline](23-watch-a-price-or-item/README.md) |
 | 24 | Be reminded of follow-ups | [Watch](24-be-reminded-of-follow-ups/24-be-reminded-of-follow-ups.mp4) | [Outline](24-be-reminded-of-follow-ups/README.md) |
 | 25 | Act on new files | [Watch](25-act-on-new-files/25-act-on-new-files.mp4) | [Outline](25-act-on-new-files/README.md) |
