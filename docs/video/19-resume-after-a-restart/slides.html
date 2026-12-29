@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="Your computer restarted during research. Is the job lost?"><img src="frames/00.jpg" alt="Resume after|a restart"></section>
+<section id="s1" data-part="1" data-cue="Open Jobs and find the original research title."><img src="frames/01.jpg" alt="Find the original work"></section>
+<section id="s2" data-part="2" data-cue="The host reads saved requests and unfinished work."><img src="frames/02.jpg" alt="Recovery at startup"></section>
+<section id="s3" data-part="3" data-cue="The app can respond even when Tutti is still down."><img src="frames/03.jpg" alt="If Tutti is still down"></section>
+<section id="s4" data-part="4" data-cue="Follow the original entry back to its latest state."><img src="frames/04.jpg" alt="Return to the same job"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>
