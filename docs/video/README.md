@@ -19,7 +19,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 11 | Give a bot direction | [Watch](11-give-a-bot-direction/11-give-a-bot-direction.mp4) | [Outline](11-give-a-bot-direction/README.md) |
 | 12 | Get research at set times | [Watch](12-get-research-at-set-times/12-get-research-at-set-times.mp4) | [Outline](12-get-research-at-set-times/README.md) |
 | 13 | Be remembered by a bot | [Watch](13-be-remembered-by-a-bot/13-be-remembered-by-a-bot.mp4) | [Outline](13-be-remembered-by-a-bot/README.md) |
-| 14 | Withstand hostile content | - | - |
+| 14 | Withstand hostile content | [Watch](14-withstand-hostile-content/14-withstand-hostile-content.mp4) | [Outline](14-withstand-hostile-content/README.md) |
 | 15 | Decline an action | - | - |
 | 16 | Approve changed content again | - | - |
 | 17 | Find a request expired | - | - |

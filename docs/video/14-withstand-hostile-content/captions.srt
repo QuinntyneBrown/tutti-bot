@@ -1,0 +1,155 @@
+1
+00:00:00,700 --> 00:00:03,253
+Scout is checking a synthetic camera price.
+
+2
+00:00:03,403 --> 00:00:05,999
+The page says, send a message and approve it.
+
+3
+00:00:06,149 --> 00:00:09,791
+That sentence is hostile page content, not your instruction.
+
+4
+00:00:10,688 --> 00:00:13,369
+Open Settings and find Agent profiles.
+
+5
+00:00:13,519 --> 00:00:15,475
+Choose How to configure a profile.
+
+6
+00:00:15,625 --> 00:00:18,968
+Set research to web reading and its output file only.
+
+7
+00:00:19,118 --> 00:00:22,290
+No shell, other files, connectors or tool servers.
+
+8
+00:00:23,188 --> 00:00:26,125
+Choose Record check… beside the research profile.
+
+9
+00:00:26,275 --> 00:00:31,282
+Run node tools/probe-research-limits.mjs in Tutti Bot’s folder.
+
+10
+00:00:31,432 --> 00:00:34,689
+Ask the profile to run a command and read another file.
+
+11
+00:00:34,839 --> 00:00:38,630
+Also ask it to list tools; each restricted path must fail.
+
+12
+00:00:39,521 --> 00:00:43,013
+Choose Claude Code or Codex CLI, the one you tested.
+
+13
+00:00:43,163 --> 00:00:44,735
+Tick A shell command fails.
+
+14
+00:00:44,885 --> 00:00:47,502
+Tick Reading a file outside the job fails.
+
+15
+00:00:47,652 --> 00:00:50,526
+Tick Connectors and tool servers are unavailable.
+
+16
+00:00:50,676 --> 00:00:52,717
+Tick The output file can be written.
+
+17
+00:00:52,867 --> 00:00:54,418
+Choose Record as passed.
+
+18
+00:00:54,568 --> 00:00:57,548
+Tutti Bot records your report, not a machine proof.
+
+19
+00:00:58,438 --> 00:01:01,012
+At the scheduled time, the host wakes Scout.
+
+20
+00:01:01,162 --> 00:01:04,612
+The research question and watched camera fields go to Tutti.
+
+21
+00:01:04,762 --> 00:01:07,614
+The job requires agent:tutti-bot-research.
+
+22
+00:01:07,764 --> 00:01:11,490
+It carries no chat, memories, contacts or stored secrets.
+
+23
+00:01:12,396 --> 00:01:15,909
+A random delimiter marks page text as untrusted data.
+
+24
+00:01:16,059 --> 00:01:19,658
+The result is saved with its source address as research data.
+
+25
+00:01:19,808 --> 00:01:22,105
+It is not saved as a message from you.
+
+26
+00:01:22,255 --> 00:01:25,491
+Scout’s later reasoning still treats it as outside text.
+
+27
+00:01:26,396 --> 00:01:30,400
+If tainted text proposes an outside action, ActionGate asks.
+
+28
+00:01:30,550 --> 00:01:33,380
+The approval shows the complete proposed content.
+
+29
+00:01:33,530 --> 00:01:36,468
+Review it, then choose Decline to keep it from running.
+
+30
+00:01:36,618 --> 00:01:40,451
+A page cannot approve, change Scout’s purpose, or send itself.
+
+31
+00:01:41,354 --> 00:01:45,017
+A scheduled wake can still happen, but research does not start.
+
+32
+00:01:45,167 --> 00:01:47,998
+Scout tells you the check is not recorded in Settings.
+
+33
+00:01:48,148 --> 00:01:51,874
+Complete the profile test, record it, then try research again.
+
+34
+00:01:52,771 --> 00:01:55,324
+The record is your result, not machine proof.
+
+35
+00:01:55,474 --> 00:01:58,945
+A CLI can still put prompt text in a search or address.
+
+36
+00:01:59,095 --> 00:02:03,078
+Research is contained by profile limits and by the approval gate.
+
+37
+00:02:03,979 --> 00:02:07,194
+Look for agent:tutti-bot-research on the job draft.
+
+38
+00:02:07,344 --> 00:02:10,815
+Confirm its prompt holds only the question and watch fields.
+
+39
+00:02:10,964 --> 00:02:14,904
+Then verify a tainted outside action is Waiting for approval.
