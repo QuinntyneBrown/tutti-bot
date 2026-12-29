@@ -51,7 +51,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 43 | Pause and resume a bot | [Watch](43-pause-and-resume-a-bot/43-pause-and-resume-a-bot.mp4) | [Outline](43-pause-and-resume-a-bot/README.md) |
 | 44 | Check Tutti Bot's health | [Watch](44-check-tutti-bots-health/44-check-tutti-bots-health.mp4) | [Outline](44-check-tutti-bots-health/README.md) |
 | 45 | Have photos edited | [Watch](45-have-photos-edited/45-have-photos-edited.mp4) | [Outline](45-have-photos-edited/README.md) |
-| 46 | Approve a general job | - | - |
+| 46 | Approve a general job | [Watch](46-approve-a-general-job/46-approve-a-general-job.mp4) | [Outline](46-approve-a-general-job/README.md) |
 | 47 | Use by keyboard or screen reader | [Watch](47-use-by-keyboard-or-screen-reader/47-use-by-keyboard-or-screen-reader.mp4) | [Outline](47-use-by-keyboard-or-screen-reader/README.md) |
 | 48 | Use in a narrow or zoomed window | [Watch](48-use-in-a-narrow-or-zoomed-window/48-use-in-a-narrow-or-zoomed-window.mp4) | [Outline](48-use-in-a-narrow-or-zoomed-window/README.md) |
 | 49 | Recover an expired sign-in | [Watch](49-recover-an-expired-sign-in/49-recover-an-expired-sign-in.mp4) | [Outline](49-recover-an-expired-sign-in/README.md) |

@@ -1,0 +1,82 @@
+[
+  {
+    "chapter": "An open request",
+    "start": 0.0,
+    "out": 5.625,
+    "cues": [
+      [
+        0.7,
+        3.466666666666667,
+        "A bot proposes a job to compare suppliers."
+      ],
+      [
+        3.6166666666666667,
+        5.146,
+        "What work would you be allowing?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Open Approvals",
+    "start": 5.625,
+    "out": 11.583333333333334,
+    "cues": [
+      [
+        6.0625,
+        8.103833333333334,
+        "Select the proposed general job."
+      ],
+      [
+        8.253833333333333,
+        11.127166666666668,
+        "Read the full instructions the bot wants to send."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the scope",
+    "start": 11.583333333333334,
+    "out": 18.083333333333332,
+    "cues": [
+      [
+        12.020833333333334,
+        14.894166666666667,
+        "Comparing quotes is different from placing an order."
+      ],
+      [
+        15.044166666666667,
+        17.618833333333335,
+        "Decline if the instructions go too far."
+      ]
+    ]
+  },
+  {
+    "chapter": "Make the decision",
+    "start": 18.083333333333332,
+    "out": 24.375,
+    "cues": [
+      [
+        18.520833333333332,
+        20.5835,
+        "Approve only the work you reviewed."
+      ],
+      [
+        20.7335,
+        23.884166666666665,
+        "Approval alone does not tell you the job succeeded."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the outcome",
+    "start": 24.375,
+    "out": 28.375,
+    "cues": [
+      [
+        24.8125,
+        26.789833333333334,
+        "Check the job result separately."
+      ]
+    ]
+  }
+]
