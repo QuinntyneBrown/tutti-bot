@@ -1,0 +1,97 @@
+[
+  {
+    "chapter": "Set research times, folders and limits",
+    "start": 0.0,
+    "out": 4.416666666666667,
+    "cues": [
+      [
+        0.7,
+        3.957333333333333,
+        "How do you schedule morning research and limit daily calls?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Start with one bot",
+    "start": 4.416666666666667,
+    "out": 14.666666666666666,
+    "cues": [
+      [
+        4.854166666666667,
+        8.2395,
+        "On the bot's card choose Set up, then Schedule and limits."
+      ],
+      [
+        8.3895,
+        11.2415,
+        "Enter eight in the morning under New research time."
+      ],
+      [
+        11.3915,
+        14.1795,
+        "Choose Add time and check the Every day entry."
+      ]
+    ]
+  },
+  {
+    "chapter": "Choose the inputs",
+    "start": 14.666666666666666,
+    "out": 25.291666666666668,
+    "cues": [
+      [
+        15.104166666666666,
+        17.742833333333333,
+        "Enter the folder path and choose Watch folder."
+      ],
+      [
+        17.892833333333332,
+        21.2995,
+        "In this example we set Calls a day to one hundred fifty."
+      ],
+      [
+        21.4495,
+        24.8135,
+        "Review the folder and time together before choosing Save."
+      ]
+    ]
+  },
+  {
+    "chapter": "A save can finish in part",
+    "start": 25.291666666666668,
+    "out": 35.958333333333336,
+    "cues": [
+      [
+        25.729166666666668,
+        28.7945,
+        "The host handles limits and research times separately."
+      ],
+      [
+        28.9445,
+        32.32983333333333,
+        "If the second request fails, some changes may be saved."
+      ],
+      [
+        32.47983333333333,
+        35.48116666666667,
+        "Read the warning, check the remaining edits and retry."
+      ]
+    ]
+  },
+  {
+    "chapter": "Reopen the saved settings",
+    "start": 35.958333333333336,
+    "out": 44.25,
+    "cues": [
+      [
+        36.395833333333336,
+        39.11983333333333,
+        "Reopen Schedule and limits for the same bot."
+      ],
+      [
+        39.26983333333333,
+        42.697833333333335,
+        "Verify the morning time, watched folder and daily total."
+      ]
+    ]
+  }
+]

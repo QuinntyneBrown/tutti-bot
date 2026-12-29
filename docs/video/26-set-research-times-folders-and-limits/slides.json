@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "title",
+    "title": "Set research times,|folders and limits"
+  },
+  {
+    "kind": "exchange",
+    "title": "Start with one bot",
+    "lines": [
+      "Bots → Set up",
+      "Schedule and limits",
+      "New research time → 08:00"
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Choose the inputs",
+    "lines": [
+      "Folder path → Watch folder",
+      "Calls a day → 150",
+      "Save"
+    ]
+  },
+  {
+    "kind": "flow",
+    "title": "A save can finish in part",
+    "nodes": [
+      [
+        "Limits",
+        "Save"
+      ],
+      [
+        "Research times",
+        "Separate request"
+      ],
+      [
+        "Form",
+        "Review warning"
+      ]
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Reopen the saved settings"
+  }
+]

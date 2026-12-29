@@ -1,0 +1,47 @@
+1
+00:00:00,700 --> 00:00:03,957
+How do you schedule morning research and limit daily calls?
+
+2
+00:00:04,854 --> 00:00:08,240
+On the bot's card choose Set up, then Schedule and limits.
+
+3
+00:00:08,390 --> 00:00:11,242
+Enter eight in the morning under New research time.
+
+4
+00:00:11,392 --> 00:00:14,180
+Choose Add time and check the Every day entry.
+
+5
+00:00:15,104 --> 00:00:17,743
+Enter the folder path and choose Watch folder.
+
+6
+00:00:17,893 --> 00:00:21,300
+In this example we set Calls a day to one hundred fifty.
+
+7
+00:00:21,450 --> 00:00:24,814
+Review the folder and time together before choosing Save.
+
+8
+00:00:25,729 --> 00:00:28,794
+The host handles limits and research times separately.
+
+9
+00:00:28,944 --> 00:00:32,330
+If the second request fails, some changes may be saved.
+
+10
+00:00:32,480 --> 00:00:35,481
+Read the warning, check the remaining edits and retry.
+
+11
+00:00:36,396 --> 00:00:39,120
+Reopen Schedule and limits for the same bot.
+
+12
+00:00:39,270 --> 00:00:42,698
+Verify the morning time, watched folder and daily total.
