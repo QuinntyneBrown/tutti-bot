@@ -25,7 +25,7 @@
 | Watch a price or item | Add an item and see dated prices with sources. | 0.25 d | 100% |
 | Be reminded of follow-ups | A due goal or record date wakes the right bot. | 0.25 d | 100% |
 | Act on new files | A new file in a watched folder wakes the bot. | 0.25 d | 100% |
-| Set research times, folders and limits | Choose when a bot looks and how much it may use. | 1 d | 0% |
+| Set research times, folders and limits | Choose when a bot looks and how much it may use. | 0.25 d | 100% |
 | Follow and cancel jobs | Watch job states and cancel an unwanted job. | 0.5 d | 100% |
 | Correct a memory | View what a bot remembers and fix wrong text. | 0.5 d | 100% |
 | Delete a memory | Erase a memory so the bot never recalls it again. | 0.25 d | 100% |

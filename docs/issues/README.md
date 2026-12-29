@@ -112,3 +112,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [267 Verify watch a price or item journey end to end](267-verify-watch-a-price-or-item.md)
 - [268 Verify be reminded of follow-ups journey end to end](268-verify-be-reminded-of-follow-ups.md)
 - [269 Verify act on new files journey end to end](269-verify-act-on-new-files.md)
+- [270 Verify set research times, folders and limits journey end to end](270-verify-set-research-times-folders-and-limits.md)
