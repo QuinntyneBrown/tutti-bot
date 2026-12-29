@@ -1,0 +1,82 @@
+[
+  {
+    "chapter": "A paid plan",
+    "start": 0.0,
+    "out": 5.25,
+    "cues": [
+      [
+        0.7,
+        2.997333333333333,
+        "A bot wants to sign up for a paid plan."
+      ],
+      [
+        3.1473333333333335,
+        4.783333333333333,
+        "What happens if you approve?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Review the request",
+    "start": 5.25,
+    "out": 11.041666666666666,
+    "cues": [
+      [
+        5.6875,
+        8.070166666666667,
+        "Read the proposed commitment in Approvals."
+      ],
+      [
+        8.220166666666668,
+        10.5815,
+        "Check the price and the account involved."
+      ]
+    ]
+  },
+  {
+    "chapter": "After approval",
+    "start": 11.041666666666666,
+    "out": 16.5,
+    "cues": [
+      [
+        11.479166666666666,
+        13.7125,
+        "The decision gives the bot permission."
+      ],
+      [
+        13.8625,
+        16.031833333333335,
+        "It still needs a way to make the purchase."
+      ]
+    ]
+  },
+  {
+    "chapter": "No available handler",
+    "start": 16.5,
+    "out": 22.333333333333332,
+    "cues": [
+      [
+        16.9375,
+        19.448166666666665,
+        "Tutti Bot cannot complete this transaction."
+      ],
+      [
+        19.598166666666668,
+        21.874166666666667,
+        "The same limit applies to signing up."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check the outcome",
+    "start": 22.333333333333332,
+    "out": 26.708333333333332,
+    "cues": [
+      [
+        22.770833333333332,
+        25.132166666666667,
+        "Check the outcome before assuming you paid."
+      ]
+    ]
+  }
+]
