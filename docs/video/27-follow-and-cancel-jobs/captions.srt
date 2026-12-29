@@ -1,0 +1,51 @@
+1
+00:00:00,700 --> 00:00:04,256
+Can you stop a running job without losing track of its files?
+
+2
+00:00:05,146 --> 00:00:07,827
+Open Jobs and select the running request.
+
+3
+00:00:07,977 --> 00:00:11,832
+Check its title and recent progress before choosing Cancel job.
+
+4
+00:00:11,982 --> 00:00:14,962
+Read the warning about anything already written to disk.
+
+5
+00:00:15,854 --> 00:00:18,450
+Choose Keep running if you still need the result.
+
+6
+00:00:18,600 --> 00:00:21,474
+To stop the agent, confirm with Cancel job.
+
+7
+00:00:21,624 --> 00:00:23,665
+Files already written stay on disk.
+
+8
+00:00:23,815 --> 00:00:26,390
+Inspect them separately before starting over.
+
+9
+00:00:27,312 --> 00:00:29,802
+The app waits for Tutti to confirm the stop.
+
+10
+00:00:29,952 --> 00:00:32,846
+A failed cancellation can leave the job running.
+
+11
+00:00:32,996 --> 00:00:35,507
+Check its current status before trying again.
+
+12
+00:00:36,396 --> 00:00:39,120
+Wait for Job cancelled and return to the list.
+
+13
+00:00:39,270 --> 00:00:41,652
+Check that the same row now says Cancelled.

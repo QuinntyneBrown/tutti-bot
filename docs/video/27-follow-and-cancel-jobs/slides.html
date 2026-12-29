@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Tutti Bot</title>
+<style>body{background:#0e0d12;margin:0}section{display:none}section:target{display:block}img{width:100%;height:100vh;object-fit:contain}</style>
+<section id="s0" data-part="0" data-cue="Can you stop a running job without losing track of its files?"><img src="frames/00.jpg" alt="Follow and|cancel jobs"></section>
+<section id="s1" data-part="1" data-cue="Open Jobs and select the running request."><img src="frames/01.jpg" alt="Find the running job"></section>
+<section id="s2" data-part="2" data-cue="Choose Keep running if you still need the result."><img src="frames/02.jpg" alt="Choose what happens next"></section>
+<section id="s3" data-part="3" data-cue="The app waits for Tutti to confirm the stop."><img src="frames/03.jpg" alt="Wait for confirmation"></section>
+<section id="s4" data-part="4" data-cue="Wait for Job cancelled and return to the list."><img src="frames/04.jpg" alt="Verify the final state"></section>
+<script>
+if(!location.hash) location.hash='s0';
+onkeydown=e=>{let n=Number(location.hash.slice(2))+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+if(document.getElementById('s'+n))location.hash='s'+n}
+</script>
