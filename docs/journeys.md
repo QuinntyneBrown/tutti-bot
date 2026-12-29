@@ -33,7 +33,7 @@
 | Review the action log | Filter actions to see why each ran and its outcome. | 0.5 d | 100% |
 | Learn of an unusable model answer | One retry happens, then you are told and nothing runs. | 0.25 d | 100% |
 | Reach a usage limit | Learn why work stopped; held work resumes after midnight. | 0.25 d | 100% |
-| Hear about a stalled job | A stuck job wakes the bot with Tutti's reason. | 1 d | 0% |
+| Hear about a stalled job | A stuck job wakes the bot with Tutti's reason. | 0.25 d | 100% |
 | Set up WhatsApp | Scan a code; choose your number and default bot. | 1.5 d | 0% |
 | Chat on WhatsApp | Message any bot from your phone and get replies. | 3 d | 0% |
 | Decide a request on WhatsApp | Reply YES or NO with its code; wrong codes pause. | 2 d | 100% |
