@@ -16,6 +16,8 @@ export async function startControl(double) {
     requests: () => double.requests,
     streams: () => double.streams(),
     say: ({ id, line }) => double.say(id, line),
+    permissions: (flags) => double.setPermissions(flags),
+    seedExternal: (items) => double.seedExternal(items),
     undocumented: () => double.undocumented(),
   };
   const server = http.createServer(async (request, response) => {

@@ -31,6 +31,32 @@ public sealed class GatedEngineClient(IEngineClient inner, EngineGate gate) : IE
             return true;
         });
 
+    public Task<NativeScheduleInfo> CreateScheduleAsync(NativeScheduleSpec spec, CancellationToken cancellation) =>
+        CallAsync(() => inner.CreateScheduleAsync(spec, cancellation));
+
+    public Task<IReadOnlyList<NativeScheduleInfo>> ListSchedulesAsync(CancellationToken cancellation) =>
+        CallAsync(() => inner.ListSchedulesAsync(cancellation));
+
+    public Task DeleteScheduleAsync(Guid scheduleId, CancellationToken cancellation) =>
+        CallAsync(async () =>
+        {
+            await inner.DeleteScheduleAsync(scheduleId, cancellation);
+            return true;
+        });
+
+    public Task<NativeWorkflowInfo> CreateWorkflowAsync(NativeWorkflowSpec spec, CancellationToken cancellation) =>
+        CallAsync(() => inner.CreateWorkflowAsync(spec, cancellation));
+
+    public Task<IReadOnlyList<NativeWorkflowInfo>> ListWorkflowsAsync(CancellationToken cancellation) =>
+        CallAsync(() => inner.ListWorkflowsAsync(cancellation));
+
+    public Task DeleteWorkflowAsync(Guid workflowId, CancellationToken cancellation) =>
+        CallAsync(async () =>
+        {
+            await inner.DeleteWorkflowAsync(workflowId, cancellation);
+            return true;
+        });
+
     public async IAsyncEnumerable<JobEvent> FollowAsync(
         Guid jobId, string? lastEventId, [EnumeratorCancellation] CancellationToken cancellation)
     {

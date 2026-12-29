@@ -33,6 +33,24 @@ internal sealed class ScriptedEngine : IEngineClient
 
     public Task CancelJobAsync(Guid jobId, CancellationToken cancellation) => throw new NotSupportedException();
 
+    public Task<NativeScheduleInfo> CreateScheduleAsync(NativeScheduleSpec spec, CancellationToken cancellation) =>
+        throw new NotSupportedException();
+
+    public Task<IReadOnlyList<NativeScheduleInfo>> ListSchedulesAsync(CancellationToken cancellation) =>
+        throw new NotSupportedException();
+
+    public Task DeleteScheduleAsync(Guid scheduleId, CancellationToken cancellation) =>
+        throw new NotSupportedException();
+
+    public Task<NativeWorkflowInfo> CreateWorkflowAsync(NativeWorkflowSpec spec, CancellationToken cancellation) =>
+        throw new NotSupportedException();
+
+    public Task<IReadOnlyList<NativeWorkflowInfo>> ListWorkflowsAsync(CancellationToken cancellation) =>
+        throw new NotSupportedException();
+
+    public Task DeleteWorkflowAsync(Guid workflowId, CancellationToken cancellation) =>
+        throw new NotSupportedException();
+
     public IAsyncEnumerable<JobEvent> FollowAsync(Guid jobId, string? lastEventId, CancellationToken cancellation) =>
         throw new NotSupportedException();
 }

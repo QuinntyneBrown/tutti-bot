@@ -74,6 +74,14 @@ public sealed class TuttiDoubleProcess : IAsyncDisposable
     /// <summary>Lets Tutti's own time pass, such as the 24 hours of an idempotency key.</summary>
     public Task AdvanceAsync(TimeSpan by) => SendAsync("advance", new { seconds = by.TotalSeconds });
 
+    /// <summary>Enables or disables opt-in native schedule and workflow permissions on the double.</summary>
+    public Task PermissionsAsync(bool schedules, bool workflows) =>
+        SendAsync("permissions", new { schedules, workflows });
+
+    /// <summary>Seeds schedules and workflows owned by another client for isolation tests.</summary>
+    public Task SeedExternalAsync(object[]? schedules = null, object[]? workflows = null) =>
+        SendAsync("seedExternal", new { schedules = schedules ?? [], workflows = workflows ?? [] });
+
     /// <summary>The calls so far that Tutti's client API does not document.</summary>
     public async Task<IReadOnlyList<string>> UndocumentedAsync() =>
         [.. (await SendAsync("undocumented", new { })).EnumerateArray().Select(call => call.GetString()!)];

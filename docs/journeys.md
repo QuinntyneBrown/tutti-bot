@@ -59,4 +59,4 @@
 | Choose a light or dark theme | Follow the system theme or keep your own choice. | 3 d | 100% |
 | Request spending or a sign-up | Approve it, then learn nothing can carry it out. | 1.25 d | 100% |
 | Uninstall Tutti Bot | Remove the program, keeping your data unless asked otherwise. | 2 d | 100% |
-| Let Tutti hold schedules and workflows | Grant Tutti's permission; bots behave as before (full release). | 2 d | 100% |
+| Let Tutti hold schedules and workflows | Grant Tutti's permission; bots behave as before (full release). | 2.5 d | 100% |

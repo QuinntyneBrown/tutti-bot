@@ -77,6 +77,38 @@ public sealed class TuttiEngineClient(HttpClient http, ISettingStore settings, I
         using var json = await ReadAsync(HttpMethod.Post, $"api/jobs/{jobId:D}/cancel", null, null, cancellation);
     }
 
+    public async Task<NativeScheduleInfo> CreateScheduleAsync(NativeScheduleSpec spec, CancellationToken cancellation)
+    {
+        var body = JsonSerializer.Serialize(new { name = spec.Name, cron = spec.Cron, prompt = spec.Prompt });
+        using var json = await ReadAsync(HttpMethod.Post, "api/client/schedules", body, null, cancellation);
+        return Schedule(json.RootElement);
+    }
+
+    public async Task<IReadOnlyList<NativeScheduleInfo>> ListSchedulesAsync(CancellationToken cancellation)
+    {
+        using var json = await ReadAsync(HttpMethod.Get, "api/client/schedules", null, null, cancellation);
+        return json.RootElement.EnumerateArray().Select(Schedule).ToList();
+    }
+
+    public Task DeleteScheduleAsync(Guid scheduleId, CancellationToken cancellation) =>
+        SendNoContentAsync(HttpMethod.Delete, $"api/client/schedules/{scheduleId:D}", cancellation);
+
+    public async Task<NativeWorkflowInfo> CreateWorkflowAsync(NativeWorkflowSpec spec, CancellationToken cancellation)
+    {
+        var body = JsonSerializer.Serialize(new { name = spec.Name, steps = spec.Steps });
+        using var json = await ReadAsync(HttpMethod.Post, "api/client/workflows", body, null, cancellation);
+        return Workflow(json.RootElement);
+    }
+
+    public async Task<IReadOnlyList<NativeWorkflowInfo>> ListWorkflowsAsync(CancellationToken cancellation)
+    {
+        using var json = await ReadAsync(HttpMethod.Get, "api/client/workflows", null, null, cancellation);
+        return json.RootElement.EnumerateArray().Select(Workflow).ToList();
+    }
+
+    public Task DeleteWorkflowAsync(Guid workflowId, CancellationToken cancellation) =>
+        SendNoContentAsync(HttpMethod.Delete, $"api/client/workflows/{workflowId:D}", cancellation);
+
     public async IAsyncEnumerable<JobEvent> FollowAsync(
         Guid jobId, string? lastEventId, [EnumeratorCancellation] CancellationToken cancellation)
     {
@@ -151,8 +183,29 @@ public sealed class TuttiEngineClient(HttpClient http, ISettingStore settings, I
             .ToList();
     }
 
-    private static EngineClientInfo Client(JsonElement client) =>
-        new(client.GetProperty("id").GetGuid(), client.GetProperty("name").GetString()!);
+    private static EngineClientInfo Client(JsonElement client)
+    {
+        var schedules = false;
+        var workflows = false;
+        if (client.TryGetProperty("permissions", out var permissions) && permissions.ValueKind == JsonValueKind.Object)
+        {
+            schedules = permissions.TryGetProperty("schedules", out var s) && s.GetBoolean();
+            workflows = permissions.TryGetProperty("workflows", out var w) && w.GetBoolean();
+        }
+
+        return new(client.GetProperty("id").GetGuid(), client.GetProperty("name").GetString()!, schedules, workflows);
+    }
+
+    private static NativeScheduleInfo Schedule(JsonElement item) => new(
+        item.GetProperty("id").GetGuid(),
+        item.GetProperty("name").GetString()!,
+        item.GetProperty("cron").GetString()!,
+        item.GetProperty("prompt").GetString()!);
+
+    private static NativeWorkflowInfo Workflow(JsonElement item) => new(
+        item.GetProperty("id").GetGuid(),
+        item.GetProperty("name").GetString()!,
+        item.GetProperty("steps").EnumerateArray().Select(s => s.GetString()!).ToList());
 
     private static JobStatus Status(JsonElement job) => Enum.Parse<JobStatus>(job.GetProperty("status").GetString()!);
 
@@ -270,5 +323,11 @@ public sealed class TuttiEngineClient(HttpClient http, ISettingStore settings, I
 
         using var response = await SendAsync(request, HttpCompletionOption.ResponseContentRead, cancellation);
         return JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellation));
+    }
+
+    private async Task SendNoContentAsync(HttpMethod method, string path, CancellationToken cancellation)
+    {
+        using var request = Request(method, path);
+        using var response = await SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellation);
     }
 }

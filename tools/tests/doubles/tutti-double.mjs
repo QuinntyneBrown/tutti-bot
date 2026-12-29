@@ -16,6 +16,8 @@ const KEY = /^[A-Za-z0-9._:-]{1,128}$/;
 const SIGN_INS = 10;
 const JOB = /^\/api\/jobs\/([^/]+)(?:\/(cancel|events|output|artifacts)(?:\/([^/]+))?)?$/;
 const WORKFLOW = /^\/api\/client\/(workflows\/[^/]+\/runs|runs\/[^/]+(\/events)?)$/;
+const CLIENT_SCHEDULES = /^\/api\/client\/schedules(?:\/([^/]+))?$/;
+const CLIENT_WORKFLOWS = /^\/api\/client\/workflows(?:\/([^/]+))?$/;
 
 export async function startTuttiDouble({ token = 'tutti_test_token', waiting, control = false, times } = {}) {
   const client = { id: randomUUID(), name: 'Test client' };
@@ -24,6 +26,9 @@ export async function startTuttiDouble({ token = 'tutti_test_token', waiting, co
   const requests = [];
   const undocumented = [];
   const faults = [];
+  const permissions = { schedules: false, workflows: false };
+  const schedules = new Map();
+  const workflows = new Map();
   let refusedAt = [];
   let stopped = false;
 
@@ -62,8 +67,61 @@ export async function startTuttiDouble({ token = 'tutti_test_token', waiting, co
     }
 
     const reads = request.method === 'GET';
-    if (reads && url.pathname === '/api/client') return send(200, client);
-    if (reads && url.pathname === '/api/client/workflows') return send(200, []);
+    if (reads && url.pathname === '/api/client') {
+      const info = permissions.schedules || permissions.workflows ? { ...client, permissions: { ...permissions } } : client;
+      return send(200, info);
+    }
+    const scheduleMatch = CLIENT_SCHEDULES.exec(url.pathname);
+    if (scheduleMatch) {
+      if (!permissions.schedules) return problem(403, 'This client does not have schedule permission');
+      const [, scheduleId] = scheduleMatch;
+      if (reads && !scheduleId) {
+        return send(200, [...schedules.values()].filter((s) => s.clientId === client.id).map(({ clientId: _, ...item }) => item));
+      }
+      if (request.method === 'POST' && !scheduleId) {
+        const id = randomUUID();
+        const item = { id, name: String(body?.name ?? ''), cron: String(body?.cron ?? ''), prompt: String(body?.prompt ?? ''), clientId: client.id };
+        schedules.set(id, item);
+        const { clientId: _, ...view } = item;
+        return send(201, view);
+      }
+      if (request.method === 'DELETE' && scheduleId) {
+        const existing = schedules.get(scheduleId);
+        if (!existing) return problem(404, 'No such schedule');
+        if (existing.clientId !== client.id) return problem(403, 'Schedule belongs to another client');
+        schedules.delete(scheduleId);
+        response.writeHead(204);
+        return response.end();
+      }
+      return problem(405, 'Method not allowed');
+    }
+    const workflowMatch = CLIENT_WORKFLOWS.exec(url.pathname);
+    if (workflowMatch) {
+      const [, workflowId] = workflowMatch;
+      if (reads && !workflowId) {
+        if (!permissions.workflows) return send(200, []);
+        return send(200, [...workflows.values()].filter((w) => w.clientId === client.id).map(({ clientId: _, ...item }) => item));
+      }
+      if (request.method === 'POST' && !workflowId) {
+        if (!permissions.workflows) return problem(403, 'This client does not have workflow permission');
+        const id = randomUUID();
+        const steps = Array.isArray(body?.steps) ? body.steps.map(String) : [];
+        const item = { id, name: String(body?.name ?? ''), steps, clientId: client.id };
+        workflows.set(id, item);
+        const { clientId: _, ...view } = item;
+        return send(201, view);
+      }
+      if (request.method === 'DELETE' && workflowId) {
+        if (!permissions.workflows) return problem(403, 'This client does not have workflow permission');
+        const existing = workflows.get(workflowId);
+        if (!existing) return problem(404, 'No such workflow');
+        if (existing.clientId !== client.id) return problem(403, 'Workflow belongs to another client');
+        workflows.delete(workflowId);
+        response.writeHead(204);
+        return response.end();
+      }
+      return problem(405, 'Method not allowed');
+    }
     // The owner has let this token start no workflow.
     const [, workflow] = WORKFLOW.exec(url.pathname) ?? [];
     if (workflow && reads !== workflow.startsWith('workflows')) return problem(404, 'This token has no such workflow or run');
@@ -144,6 +202,21 @@ export async function startTuttiDouble({ token = 'tutti_test_token', waiting, co
     undocumented: () => undocumented,
     /** `{ kind: 'lose-reply' }` drops the next create's answer; `{ kind: 'status', status }` answers the next request so. */
     fault: (fault) => { faults.push(fault); },
+    setPermissions({ schedules: allowSchedules = false, workflows: allowWorkflows = false } = {}) {
+      permissions.schedules = Boolean(allowSchedules);
+      permissions.workflows = Boolean(allowWorkflows);
+    },
+    seedExternal({ schedules: extSchedules = [], workflows: extWorkflows = [] } = {}) {
+      const otherClient = randomUUID();
+      for (const s of extSchedules) {
+        const id = s.id ?? randomUUID();
+        schedules.set(id, { id, name: String(s.name ?? 'External'), cron: String(s.cron ?? '0 * * * *'), prompt: String(s.prompt ?? 'External'), clientId: otherClient });
+      }
+      for (const w of extWorkflows) {
+        const id = w.id ?? randomUUID();
+        workflows.set(id, { id, name: String(w.name ?? 'External'), steps: Array.isArray(w.steps) ? w.steps.map(String) : [], clientId: otherClient });
+      }
+    },
     async close() {
       await controls?.close();
       server.closeAllConnections();

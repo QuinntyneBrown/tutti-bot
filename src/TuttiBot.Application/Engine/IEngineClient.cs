@@ -18,5 +18,17 @@ public interface IEngineClient
 
     Task CancelJobAsync(Guid jobId, CancellationToken cancellation);
 
+    Task<NativeScheduleInfo> CreateScheduleAsync(NativeScheduleSpec spec, CancellationToken cancellation);
+
+    Task<IReadOnlyList<NativeScheduleInfo>> ListSchedulesAsync(CancellationToken cancellation);
+
+    Task DeleteScheduleAsync(Guid scheduleId, CancellationToken cancellation);
+
+    Task<NativeWorkflowInfo> CreateWorkflowAsync(NativeWorkflowSpec spec, CancellationToken cancellation);
+
+    Task<IReadOnlyList<NativeWorkflowInfo>> ListWorkflowsAsync(CancellationToken cancellation);
+
+    Task DeleteWorkflowAsync(Guid workflowId, CancellationToken cancellation);
+
     IAsyncEnumerable<JobEvent> FollowAsync(Guid jobId, string? lastEventId, CancellationToken cancellation);
 }
