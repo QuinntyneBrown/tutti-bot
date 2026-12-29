@@ -1,0 +1,250 @@
+[
+  {
+    "chapter": "The changed-content rule",
+    "start": 0.0,
+    "out": 4.0,
+    "cues": [
+      [
+        0.7,
+        3.2533333333333334,
+        "A new version needs a new decision from you."
+      ]
+    ]
+  },
+  {
+    "chapter": "The exact request",
+    "start": 4.0,
+    "out": 13.625,
+    "cues": [
+      [
+        4.4375,
+        7.268166666666667,
+        "Approvals lists two synthetic email requests."
+      ],
+      [
+        7.418166666666667,
+        9.630166666666666,
+        "Choose First and read the full message."
+      ],
+      [
+        9.780166666666666,
+        13.1655,
+        "Click Approve; it shows Approved, and one request remains."
+      ]
+    ]
+  },
+  {
+    "chapter": "The second request",
+    "start": 13.625,
+    "out": 35.75,
+    "cues": [
+      [
+        14.0625,
+        16.637166666666666,
+        "Now the remaining request is named Second."
+      ],
+      [
+        16.787166666666668,
+        21.303166666666666,
+        "The body names policy HB-204-118."
+      ],
+      [
+        21.453166666666668,
+        24.3905,
+        "It quotes four hundred twelve pounds and sixty pence."
+      ],
+      [
+        24.5405,
+        28.2245,
+        "Review recipient, subject, body, reason and expiry."
+      ],
+      [
+        28.3745,
+        31.4825,
+        "Click Approve only after checking the complete message."
+      ],
+      [
+        31.6325,
+        35.29516666666667,
+        "The page sends the request ID and its content digest."
+      ]
+    ]
+  },
+  {
+    "chapter": "Content changed",
+    "start": 35.75,
+    "out": 51.625,
+    "cues": [
+      [
+        36.1875,
+        39.018166666666666,
+        "While Mira was reading, the saved body changed."
+      ],
+      [
+        39.168166666666664,
+        42.40416666666667,
+        "It now says four hundred thirty-one pounds and ten pence."
+      ],
+      [
+        42.55416666666667,
+        46.664833333333334,
+        "The host recalculates the digest before allowing the action to run."
+      ],
+      [
+        46.81483333333333,
+        48.9415,
+        "The old approval no longer matches."
+      ],
+      [
+        49.0915,
+        51.15416666666667,
+        "The email handler is not called."
+      ]
+    ]
+  },
+  {
+    "chapter": "Review the new request",
+    "start": 51.625,
+    "out": 68.54166666666667,
+    "cues": [
+      [
+        52.0625,
+        55.277166666666666,
+        "The response says, Nothing was done. The body changed."
+      ],
+      [
+        55.427166666666665,
+        56.849833333333336,
+        "Check this new request."
+      ],
+      [
+        56.999833333333335,
+        59.48916666666667,
+        "The page opens the replacement request."
+      ],
+      [
+        59.63916666666667,
+        61.95783333333333,
+        "Its complete updated body is visible."
+      ],
+      [
+        62.10783333333333,
+        64.85316666666667,
+        "Read it again, then click Approve for this version."
+      ],
+      [
+        65.00316666666667,
+        68.0685,
+        "The test confirms each approved version runs once."
+      ]
+    ]
+  },
+  {
+    "chapter": "The records behind the screen",
+    "start": 68.54166666666667,
+    "out": 85.41666666666667,
+    "cues": [
+      [
+        68.97916666666667,
+        72.72716666666666,
+        "ApprovalService compares the shown digest with current content."
+      ],
+      [
+        72.87716666666667,
+        75.4945,
+        "A mismatch marks the old request Superseded."
+      ],
+      [
+        75.6445,
+        77.6005,
+        "It saves a fresh Pending request."
+      ],
+      [
+        77.7505,
+        81.66916666666667,
+        "The action stays Waiting; an approvals event refreshes the page."
+      ],
+      [
+        81.81916666666666,
+        84.9485,
+        "SQLite keeps both records through a host restart."
+      ]
+    ]
+  },
+  {
+    "chapter": "When the answer cannot be saved",
+    "start": 85.41666666666667,
+    "out": 102.16666666666667,
+    "cues": [
+      [
+        85.85416666666667,
+        89.15416666666667,
+        "If the answer request fails, the action stays Waiting."
+      ],
+      [
+        89.30416666666666,
+        90.42816666666667,
+        "Nothing runs."
+      ],
+      [
+        90.57816666666666,
+        93.02483333333333,
+        "The page says, Your answer wasn’t saved."
+      ],
+      [
+        93.17483333333334,
+        95.66416666666667,
+        "The request is still waiting. Try again."
+      ],
+      [
+        95.81416666666667,
+        98.83683333333333,
+        "Reconnect, check the request, then retry Approve."
+      ],
+      [
+        98.98683333333334,
+        101.71083333333333,
+        "The host checks the digest again before running."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check before finishing",
+    "start": 102.16666666666667,
+    "out": 112.95833333333333,
+    "cues": [
+      [
+        102.60416666666667,
+        105.9895,
+        "Confirm the updated body is the one you meant to approve."
+      ],
+      [
+        106.1395,
+        109.41816666666666,
+        "Then look for the Approved result and action log entry."
+      ],
+      [
+        109.56816666666667,
+        112.48416666666667,
+        "A changed message needs its own fresh review."
+      ]
+    ]
+  },
+  {
+    "chapter": "The final check",
+    "start": 112.95833333333333,
+    "out": 121.125,
+    "cues": [
+      [
+        113.39583333333333,
+        116.82383333333334,
+        "The second approval is for the updated message you reviewed."
+      ],
+      [
+        116.97383333333333,
+        119.56983333333334,
+        "Check the action log to confirm its outcome."
+      ]
+    ]
+  }
+]

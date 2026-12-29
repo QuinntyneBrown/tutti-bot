@@ -21,7 +21,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 13 | Be remembered by a bot | [Watch](13-be-remembered-by-a-bot/13-be-remembered-by-a-bot.mp4) | [Outline](13-be-remembered-by-a-bot/README.md) |
 | 14 | Withstand hostile content | [Watch](14-withstand-hostile-content/14-withstand-hostile-content.mp4) | [Outline](14-withstand-hostile-content/README.md) |
 | 15 | Decline an action | [Watch](15-decline-an-action/15-decline-an-action.mp4) | [Outline](15-decline-an-action/README.md) |
-| 16 | Approve changed content again | - | - |
+| 16 | Approve changed content again | [Watch](16-approve-changed-content-again/16-approve-changed-content-again.mp4) | [Outline](16-approve-changed-content-again/README.md) |
 | 17 | Find a request expired | - | - |
 | 18 | Send an email | - | - |
 | 19 | Resume after a restart | - | - |
