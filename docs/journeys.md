@@ -6,7 +6,7 @@
 | Get a job's result | A finished job wakes the bot, which reports back. | 0.25 d | 100% |
 | Install on macOS | Preview and install; Tutti Bot then starts at sign-in. | 2 d | 0% |
 | Install on Windows | Preview and install; Tutti Bot then starts at sign-in. | 1 d | 0% |
-| Sign in to Tutti Bot | Open a single-use link and reach every screen. | 1 d | 0% |
+| Sign in to Tutti Bot | Open a single-use link and reach every screen. | 0.25 d | 100% |
 | Connect to Tutti | Enter Tutti's token and accept where your data goes. | 3 d | 0% |
 | Set up restricted agent profiles | Configure both Tutti profiles and record the containment check. | 2 d | 100% |
 | Create or rename a bot | Name a bot, say what it is for, rename later. | 1 d | 0% |

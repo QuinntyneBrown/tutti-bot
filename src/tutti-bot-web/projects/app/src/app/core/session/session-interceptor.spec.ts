@@ -43,6 +43,21 @@ describe('sessionInterceptor', () => {
     expect(navigate).toHaveBeenCalledWith(['/sign-in'], { fragment: 'expired' });
   });
 
+  it('ends the session and preserves the current route when the host refuses it', async () => {
+    const router = TestBed.inject(Router);
+    vi.spyOn(router, 'url', 'get').mockReturnValue('/policy');
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    http.get('/api/bots').subscribe({ error: () => undefined });
+
+    server.expectOne('/api/bots').flush(null, { status: 401, statusText: 'Unauthorized' });
+
+    expect(TestBed.inject(Session).signedIn()).toBe(false);
+    expect(navigate).toHaveBeenCalledWith(['/sign-in'], {
+      fragment: 'expired',
+      queryParams: { returnUrl: '/policy' },
+    });
+  });
+
   it('says that a change was refused, and keeps the session', () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     http.post('/api/bots', {}).subscribe({ error: () => undefined });

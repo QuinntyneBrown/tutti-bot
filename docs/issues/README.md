@@ -82,3 +82,4 @@ Record a blocker in Notes and leave the issue open until its criteria pass.
 - [237 Add Pause/Resume bot controls and verify paused chat notice](237-pause-resume-bots-ui-and-paused-chat-notice.md)
 - [238 Add bot deletion dialog and verify redacted action log](238-add-bot-delete-dialog-and-redacted-log-e2e.md)
 - [239 Verify research-time containment gate and minimal research prompts](239-verify-research-time-containment-gate-and-minimal-prompt.md)
+- [240 Preserve current screen across expired sign-in recovery](240-preserve-current-screen-on-session-recovery.md)

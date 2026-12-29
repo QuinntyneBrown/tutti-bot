@@ -10,6 +10,7 @@ import {
   ThemeToggle,
   TopBar,
 } from '@tutti/components';
+import { rememberReturnUrl, takeReturnUrl } from '../../../core/session/return-url';
 import { Session } from '../../../core/session/session';
 import { HostWatch } from '../host-watch';
 import { SIGN_IN, SIGN_IN_MESSAGES } from '../sign-in-messages';
@@ -34,12 +35,14 @@ export class SignInPage {
 
   constructor() {
     effect(() => {
+      rememberReturnUrl(this.route.snapshot.queryParamMap.get('returnUrl'));
       const fragment = this.fragment();
       if (!fragment?.startsWith('token=')) return;
       this.session.adopt(fragment.slice('token='.length));
       // Replacing the address takes the token out of it and out of the history.
+      const saved = takeReturnUrl();
       const first = this.route.snapshot.queryParamMap.get('next') === 'setup';
-      void this.router.navigateByUrl(first ? '/setup' : '/bots', { replaceUrl: true });
+      void this.router.navigateByUrl(saved ?? (first ? '/setup' : '/bots'), { replaceUrl: true });
     });
   }
 }
