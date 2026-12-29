@@ -10,6 +10,7 @@ import numpy as np
 import soundfile as sf
 from PIL import Image
 from audio import WORK, FPS, RATE, speech, encode
+from direction import journey, apply_direction
 from visuals import frame, jobs, font
 
 
@@ -48,6 +49,7 @@ def read(folder):
             require(0<=x<=1 and 0<=y<=1 and 1<=z<=3 and len(s['note'].split('|'))<=4,'Camera or note')
         screen = capture(folder,s)
         frame(s,folder.name[:2],i,3,.85,lines[0],screen)
+    apply_direction(folder, script, scenes)
     print(folder.name,len(scenes),'shots, approx',round(len(script.split())/2.5),'spoken seconds')
     return scenes
 
@@ -70,6 +72,9 @@ def fingerprint(folder):
         if scene['kind']=='screen':
             paths.append(scene['image'])
     result = {}
+    if journey(folder):
+        paths.append('direction.json')
+        require(not (folder/'captions.srt').exists(), 'No journey subtitles')
     if (folder/'captions.srt').exists():
         paths.append('captions.srt')
     for path in paths:
@@ -118,13 +123,21 @@ def build(folder,mode,voice):
         start = cursor
         cursor += 16800 if i==0 else 10500
         cues = []
-        for line in s['cues']:
-            samples = speech(line,voice)
+        for line_no, line in enumerate(s['cues']):
+            direction = s['directions'][line_no] if 'directions' in s else None
+            if direction:
+                cursor += direction['pauses']['beforeMs'] * RATE // 1000
+                samples = speech(line,voice,round(direction['pacing']['wpm']/150,3))
+                if direction['emphasis'] != 'neutral':
+                    samples = samples * 1.12
+                end = cursor+len(samples)
+            else:
+                samples = speech(line,voice)
+                end = cursor+max(len(samples)+2400,int(RATE*len(line)/22))
             clips.append((cursor,samples))
-            end = cursor+max(len(samples)+2400,int(RATE*len(line)/22))
             cues.append((cursor/RATE,end/RATE,line))
             subs.append(f'{len(subs)+1}\n{stamp(cursor/RATE)} --> {stamp(end/RATE)}\n{line}\n')
-            cursor = end+3600
+            cursor = end+(direction['pauses']['afterMs'] * RATE // 1000 if direction else 3600)
         cursor += 33600 if i==len(scenes)-1 else 7200
         cursor = max(start+4*RATE,((cursor+999)//1000)*1000)
         require(cursor-start<=90*RATE,'Split long scene')
@@ -136,7 +149,7 @@ def build(folder,mode,voice):
     wav = work/'voice.wav'
     sf.write(wav,voiceover*(.84/np.max(abs(voiceover))),RATE)
     (folder/'timing.json').write_text(json.dumps(sheet,indent=2,ensure_ascii=False)+'\n','utf8')
-    captions = scenes[0].get('captions', True)
+    captions = not journey(folder) and scenes[0].get('captions', True)
     if not captions:
         (folder/'captions.srt').unlink(missing_ok=True)
     else:

@@ -22,11 +22,11 @@ def engine(voice):
     return Kokoro(str(model), str(bank))
 
 
-def speech(line, voice='af_heart'):
-    key = hashlib.sha256((voice+'-1.0-'+line).encode()).hexdigest()
+def speech(line, voice='af_heart', speed=1.0):
+    key = hashlib.sha256((voice+'-'+str(speed)+'-'+line).encode()).hexdigest()
     wav = WORK/(key+'.wav')
     if not wav.exists():
-        samples, rate = engine(voice).create(line, voice=voice, lang='en-us')
+        samples, rate = engine(voice).create(line, voice=voice, speed=speed, lang='en-us')
         if rate != RATE or np.max(abs(samples)) < .01:
             raise ValueError(line)
         sf.write(wav, samples, rate)

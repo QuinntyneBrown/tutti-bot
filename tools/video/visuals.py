@@ -179,8 +179,8 @@ def frame(scene, number, index, t, p, caption, screen):
         width = font(43,550).getlength(caption)+76
         d.rounded_rectangle((960-width/2,942,960+width/2,1028),18,surface,rule,2)
         label(d,960,984,caption,43,paper,550,1740,'mm')
-    if index and t < .32:
-        edge = round(1920*ease(t/.32))
+    if index and t < scene.get('wipe', .32):
+        edge = round(1920*ease(t/scene.get('wipe', .32)))
         d.rectangle((edge,0,1920,1080),night)
         d.rectangle((edge,0,edge+48,1080),red)
     if kind=='end' and p>.88:
