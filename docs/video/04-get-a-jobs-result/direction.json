@@ -1,0 +1,453 @@
+{
+  "id": "04",
+  "title": "Get a job's result",
+  "slug": "04-get-a-jobs-result",
+  "disposition": "produce",
+  "rationale": "Missing on both audit and fetched main. Neither index link nor an episode folder exists. Follow a real notification back to the originating conversation and distinguish job completion from reading the answer.",
+  "approved": true,
+  "scriptMd": "# Get a job's result\n\n## Opening\nYou asked Scout for a price, then left the chat.\nWhere did the answer go?\n\n## Notice\nOn the Bots page, look for Job succeeded.\nCheck that the notice names Scout.\nChoose Open chat.\n\n## Answer\nThere’s our original request to find a price.\nScout puts today’s price at ninety-nine euros.\n\n## Inside the host\nTutti reports that the research job has finished.\nThe host matches the job to a saved request by its ID.\nThat tells the host which bot the research belongs to.\nScout’s reply goes into your chat.\n\n## Source\nThe dispatcher hands the request to its handler.\nThen it records when the handler finished.\n\n## Recover\nIf the host was down, it checks unfinished jobs on restart.\nIf the notice is gone, open Bots and choose Chat with Scout.\n\n## Check\nMatch the price to the question you asked.\n",
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Get a job’s|result",
+      "captions": false
+    },
+    {
+      "kind": "screen",
+      "title": "A result while you’re away",
+      "image": "price-notice.png",
+      "focus": [
+        0.85,
+        0.86,
+        1.85
+      ],
+      "note": "Job succeeded|Open chat",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "The original conversation",
+      "image": "price-answer.png",
+      "focus": [
+        0.49,
+        0.48,
+        1.55
+      ],
+      "note": "Find a price|99 EUR",
+      "click": false
+    },
+    {
+      "kind": "flow",
+      "title": "How the answer finds you",
+      "nodes": [
+        [
+          "Tutti",
+          "Job event"
+        ],
+        [
+          "Host",
+          "Saved job ID"
+        ],
+        [
+          "Scout",
+          "Research result"
+        ],
+        [
+          "Chat",
+          "Owner reply"
+        ]
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "src/TuttiBot.Application/Engine/JobResultDispatcher.cs",
+      "lines": [
+        "entry.Handler.Handle(request);",
+        "crash.Reach(CrashPoints.AfterHandling);",
+        "requests.MarkHandled(request.Id, clock.GetUtcNow());"
+      ]
+    },
+    {
+      "kind": "exchange",
+      "title": "If you miss the notice",
+      "lines": [
+        "Host restart",
+        "Unfinished jobs",
+        "Bots → Chat with Scout"
+      ]
+    },
+    {
+      "kind": "end",
+      "title": "Find the original request"
+    }
+  ],
+  "capturePlan": {
+    "test": "tests/e2e/journeys/job-result.spec.ts",
+    "setup": "the result of a job lands in the chat that asked and is announced elsewhere. Keep the synthetic containment setting and scripted research, summary and owner reply. Hold the double, send Find a price, navigate to Bots while pending, focus New bot, then release.",
+    "method": "Use a capture-only copy of this journey with tools/video/capture.config.mjs, TuttiBot.TestHost, synthetic fixtures and the repository double. Take viewport PNGs at the specified assertions, 1920 by 1080 CSS at scale 1.5 before any width sweep. No chrome, links for sign-in, tokens or real accounts. Measure focus against actual PNGs, centering clicks on controls and placing result rings beside text. Inspect both crop endpoints.",
+    "screens": [
+      {
+        "shot": 2,
+        "image": "price-notice.png",
+        "target": "shell.toast(\"Job succeeded\").getByRole(\"button\", { name: \"Open chat\" })",
+        "state": "Capture immediately at the first Job succeeded toast on Bots after release. Require Research: What does it cost? and posted to your chat with Scout. Capture before accessibility checks or dismissal.",
+        "click": true
+      },
+      {
+        "shot": 3,
+        "image": "price-answer.png",
+        "target": "chat.message(\"It costs 99 EUR today.\")",
+        "state": "Click Open chat in the toast, wait for the exact answer in Chat with Scout. Capture before sending Hello, including Find a price and the answer.",
+        "click": false
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 5,
+        "path": "src/TuttiBot.Application/Engine/JobResultDispatcher.cs",
+        "startLine": 65,
+        "endLine": 67,
+        "context": "Handling an ended engine request. The crash checkpoint tests interruption between handling and recording completion."
+      }
+    ],
+    "references": "JobResultTests.cs, shell/new-replies.ts, chat-transcript.html, architecture section 4, issue 232"
+  },
+  "segments": [
+    {
+      "id": "04-01-01",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 1,
+      "text": "You asked Scout for a price, then left the chat.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational question or problem, let the need register. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show Get a job’s|result. Bring up the orbit beside the title.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "04-01-02",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 2,
+      "text": "Where did the answer go?",
+      "emphasis": "answer",
+      "pacing": {
+        "wpm": 148,
+        "style": "Conversational question or problem, let the need register. Give answer a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on Get a job’s|result. Keep the question on the title beat.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "04-02-01",
+      "chapter": "Notice",
+      "shot": 2,
+      "line": 1,
+      "text": "On the Bots page, look for Job succeeded.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show price-notice.png. Frame the toast within the Bots page.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "04-02-02",
+      "chapter": "Notice",
+      "shot": 2,
+      "line": 2,
+      "text": "Check that the notice names Scout.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on price-notice.png. Keep the research title visible.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "04-02-03",
+      "chapter": "Notice",
+      "shot": 2,
+      "line": 3,
+      "text": "Choose Open chat.",
+      "emphasis": "Open chat",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Give Open chat a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 450
+      },
+      "visualCue": "At +0 ms from line onset, stay on price-notice.png. Center on the toast action. Use the native pointer arrival and click ring after 88% of this shot. Change state only at the next wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "04-03-01",
+      "chapter": "Answer",
+      "shot": 3,
+      "line": 1,
+      "text": "There’s our original request to find a price.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show price-answer.png. Frame the owner message with the answer.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "04-03-02",
+      "chapter": "Answer",
+      "shot": 3,
+      "line": 2,
+      "text": "Scout puts today’s price at ninety-nine euros.",
+      "emphasis": "ninety-nine euros",
+      "pacing": {
+        "wpm": 139,
+        "style": "Guide the eye slowly across the visible labels. Give ninety-nine euros a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on price-answer.png. Hold beside 99 EUR.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "04-04-01",
+      "chapter": "Inside the host",
+      "shot": 4,
+      "line": 1,
+      "text": "Tutti reports that the research job has finished.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Connect each step in a steady explanatory voice. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show How the answer finds you. Begin with the job event.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "04-04-02",
+      "chapter": "Inside the host",
+      "shot": 4,
+      "line": 2,
+      "text": "The host matches the job to a saved request by its ID.",
+      "emphasis": "saved request",
+      "pacing": {
+        "wpm": 148,
+        "style": "Connect each step in a steady explanatory voice. Give saved request a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on How the answer finds you. Follow the saved job ID node.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "04-04-03",
+      "chapter": "Inside the host",
+      "shot": 4,
+      "line": 3,
+      "text": "That tells the host which bot the research belongs to.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Connect each step in a steady explanatory voice. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, stay on How the answer finds you. Follow the pulse toward Scout.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "04-04-04",
+      "chapter": "Inside the host",
+      "shot": 4,
+      "line": 4,
+      "text": "Scout’s reply goes into your chat.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 148,
+        "style": "Connect each step in a steady explanatory voice. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on How the answer finds you. Let the pulse settle at Chat.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "04-05-01",
+      "chapter": "Source",
+      "shot": 5,
+      "line": 1,
+      "text": "The dispatcher hands the request to its handler.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show src/TuttiBot.Application/Engine/JobResultDispatcher.cs. Keep source range 65–67 in the native row reveal. Start on Handle.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "04-05-02",
+      "chapter": "Source",
+      "shot": 5,
+      "line": 2,
+      "text": "Then it records when the handler finished.",
+      "emphasis": "when the handler finished",
+      "pacing": {
+        "wpm": 136,
+        "style": "Explain the operation plainly, leave time to read. Give when the handler finished a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on src/TuttiBot.Application/Engine/JobResultDispatcher.cs. Keep source range 65–67 in the native row reveal. Land on MarkHandled below the crash checkpoint.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "04-06-01",
+      "chapter": "Recover",
+      "shot": 6,
+      "line": 1,
+      "text": "If the host was down, it checks unfinished jobs on restart.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 142,
+        "style": "Calm troubleshooting, give each option room. Keep level for context"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 190
+      },
+      "visualCue": "At +0 ms from line onset, show If you miss the notice. Reveal the restart and job check.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "04-06-02",
+      "chapter": "Recover",
+      "shot": 6,
+      "line": 2,
+      "text": "If the notice is gone, open Bots and choose Chat with Scout.",
+      "emphasis": "Chat with Scout",
+      "pacing": {
+        "wpm": 142,
+        "style": "Calm troubleshooting, give each option room. Give Chat with Scout a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, stay on If you miss the notice. Hold on the direct route.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "04-07-01",
+      "chapter": "Check",
+      "shot": 7,
+      "line": 1,
+      "text": "Match the price to the question you asked.",
+      "emphasis": "question",
+      "pacing": {
+        "wpm": 137,
+        "style": "Warm falling cadence on the final check. Give question a clear, gentle stress"
+      },
+      "pauses": {
+        "beforeMs": 100,
+        "afterMs": 320
+      },
+      "visualCue": "At +0 ms from line onset, show Find the original request. Hold the closing ring on the check through the built-in fade.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    }
+  ]
+}

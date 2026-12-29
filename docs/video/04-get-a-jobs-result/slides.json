@@ -1,0 +1,75 @@
+[
+  {
+    "kind": "title",
+    "title": "Get a job’s|result",
+    "captions": false
+  },
+  {
+    "kind": "screen",
+    "title": "A result while you’re away",
+    "image": "price-notice.png",
+    "focus": [
+      0.84,
+      0.87,
+      1.85
+    ],
+    "note": "Job succeeded|Open chat",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "The original conversation",
+    "image": "price-answer.png",
+    "focus": [
+      0.45,
+      0.2,
+      1.55
+    ],
+    "note": "Find a price|99 EUR",
+    "click": false
+  },
+  {
+    "kind": "flow",
+    "title": "How the answer finds you",
+    "nodes": [
+      [
+        "Tutti",
+        "Job event"
+      ],
+      [
+        "Host",
+        "Saved job ID"
+      ],
+      [
+        "Scout",
+        "Research result"
+      ],
+      [
+        "Chat",
+        "Owner reply"
+      ]
+    ]
+  },
+  {
+    "kind": "terminal",
+    "title": "src/TuttiBot.Application/Engine/JobResultDispatcher.cs",
+    "lines": [
+      "entry.Handler.Handle(request);",
+      "crash.Reach(CrashPoints.AfterHandling);",
+      "requests.MarkHandled(request.Id, clock.GetUtcNow());"
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "If you miss the notice",
+    "lines": [
+      "Host restart",
+      "Unfinished jobs",
+      "Bots → Chat with Scout"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Find the original request"
+  }
+]
