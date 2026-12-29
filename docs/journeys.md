@@ -35,7 +35,7 @@
 | Reach a usage limit | Learn why work stopped; held work resumes after midnight. | 0.25 d | 100% |
 | Hear about a stalled job | A stuck job wakes the bot with Tutti's reason. | 0.25 d | 100% |
 | Set up WhatsApp | Scan a code; choose your number and default bot. | 0.25 d | 100% |
-| Chat on WhatsApp | Message any bot from your phone and get replies. | 3 d | 0% |
+| Chat on WhatsApp | Message any bot from your phone and get replies. | 0.25 d | 100% |
 | Decide a request on WhatsApp | Reply YES or NO with its code; wrong codes pause. | 2 d | 100% |
 | Set up email notices | Save secure mail settings and receive notices by email. | 1 d | 100% |
 | Get notices when WhatsApp disconnects | See the disconnection; notices arrive by email or wait onscreen. | 2 d | 100% |
