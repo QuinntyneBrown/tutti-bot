@@ -61,7 +61,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 53 | Upgrade Tutti Bot | - | - |
 | 54 | Fix a failed start | - | - |
 | 55 | Delete a bot | - | - |
-| 56 | Handle an unavailable credential store | - | - |
+| 56 | Handle an unavailable credential store | [Watch](56-handle-an-unavailable-credential-store/56-handle-an-unavailable-credential-store.mp4) | [Outline](56-handle-an-unavailable-credential-store/README.md) |
 | 57 | Choose a light or dark theme | [Watch](57-choose-a-light-or-dark-theme/57-choose-a-light-or-dark-theme.mp4) | [Outline](57-choose-a-light-or-dark-theme/README.md) |
 | 58 | Request spending or a sign-up | [Watch](58-request-spending-or-a-sign-up/58-request-spending-or-a-sign-up.mp4) | [Outline](58-request-spending-or-a-sign-up/README.md) |
 | 59 | Uninstall Tutti Bot | [Watch](59-uninstall-tutti-bot/59-uninstall-tutti-bot.mp4) | [Outline](59-uninstall-tutti-bot/README.md) |

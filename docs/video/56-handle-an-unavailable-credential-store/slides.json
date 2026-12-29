@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "title",
+    "captions": false,
+    "title": "When secrets|are unavailable"
+  },
+  {
+    "kind": "exchange",
+    "title": "Read the reason",
+    "lines": [
+      "Look for the feature that stopped.",
+      "Check whether the credential store is available."
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Protect the secret",
+    "lines": [
+      "The error should explain what failed.",
+      "Keep the secret itself out of support messages."
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "Restore access",
+    "lines": [
+      "Restore access to the computer’s credential store.",
+      "Retry the affected feature."
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Check that the feature works again"
+  }
+]
