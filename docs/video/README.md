@@ -34,7 +34,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 26 | Set research times, folders and limits | - | - |
 | 27 | Follow and cancel jobs | - | - |
 | 28 | Correct a memory | - | - |
-| 29 | Delete a memory | - | - |
+| 29 | Delete a memory | [Watch](29-delete-a-memory/29-delete-a-memory.mp4) | [Outline](29-delete-a-memory/README.md) |
 | 30 | Set what needs approval | [Watch](30-set-what-needs-approval/30-set-what-needs-approval.mp4) | [Outline](30-set-what-needs-approval/README.md) |
 | 31 | Review the action log | [Watch](31-review-the-action-log/31-review-the-action-log.mp4) | [Outline](31-review-the-action-log/README.md) |
 | 32 | Learn of an unusable model answer | [Watch](32-learn-of-an-unusable-model-answer/32-learn-of-an-unusable-model-answer.mp4) | [Outline](32-learn-of-an-unusable-model-answer/README.md) |
