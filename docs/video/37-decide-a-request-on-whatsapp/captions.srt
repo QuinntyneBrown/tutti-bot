@@ -1,0 +1,51 @@
+1
+00:00:00,700 --> 00:00:04,107
+Two requests arrive together. How do you decline just one?
+
+2
+00:00:05,021 --> 00:00:07,254
+Read the entire request from the bot.
+
+3
+00:00:07,404 --> 00:00:10,960
+Compare the details and expiry with the action you expect.
+
+4
+00:00:11,110 --> 00:00:13,578
+If the details cannot fit in one message,
+
+5
+00:00:13,728 --> 00:00:16,260
+open Approvals in the app to read and decide.
+
+6
+00:00:17,188 --> 00:00:20,744
+For this example, reply no followed by the six characters.
+
+7
+00:00:20,894 --> 00:00:24,023
+To approve instead, use yes with that request's code.
+
+8
+00:00:24,173 --> 00:00:27,046
+Send just one decision from the linked owner number.
+
+9
+00:00:27,938 --> 00:00:30,832
+The host matches the code to an open request.
+
+10
+00:00:30,982 --> 00:00:34,453
+A used or expired code cannot run the action again.
+
+11
+00:00:34,603 --> 00:00:38,180
+Repeated wrong guesses can pause decisions for ten minutes.
+
+12
+00:00:39,104 --> 00:00:42,298
+If the code fails, stop guessing and open Approvals.
+
+13
+00:00:42,448 --> 00:00:44,980
+Verify the state of that exact request.

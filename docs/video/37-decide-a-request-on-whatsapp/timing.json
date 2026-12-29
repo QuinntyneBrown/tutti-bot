@@ -1,0 +1,102 @@
+[
+  {
+    "chapter": "Decide a request on WhatsApp",
+    "start": 0.0,
+    "out": 4.583333333333333,
+    "cues": [
+      [
+        0.7,
+        4.1066666666666665,
+        "Two requests arrive together. How do you decline just one?"
+      ]
+    ]
+  },
+  {
+    "chapter": "Read one request in full",
+    "start": 4.583333333333333,
+    "out": 16.75,
+    "cues": [
+      [
+        5.020833333333333,
+        7.254166666666666,
+        "Read the entire request from the bot."
+      ],
+      [
+        7.404166666666667,
+        10.960166666666666,
+        "Compare the details and expiry with the action you expect."
+      ],
+      [
+        11.110166666666666,
+        13.578166666666666,
+        "If the details cannot fit in one message,"
+      ],
+      [
+        13.728166666666667,
+        16.260166666666667,
+        "open Approvals in the app to read and decide."
+      ]
+    ]
+  },
+  {
+    "chapter": "Use the code on that request",
+    "start": 16.75,
+    "out": 27.5,
+    "cues": [
+      [
+        17.1875,
+        20.7435,
+        "For this example, reply no followed by the six characters."
+      ],
+      [
+        20.8935,
+        24.022833333333335,
+        "To approve instead, use yes with that request's code."
+      ],
+      [
+        24.172833333333333,
+        27.046166666666668,
+        "Send just one decision from the linked owner number."
+      ]
+    ]
+  },
+  {
+    "chapter": "Why a repeat fails",
+    "start": 27.5,
+    "out": 38.666666666666664,
+    "cues": [
+      [
+        27.9375,
+        30.832166666666666,
+        "The host matches the code to an open request."
+      ],
+      [
+        30.982166666666668,
+        34.45283333333333,
+        "A used or expired code cannot run the action again."
+      ],
+      [
+        34.602833333333336,
+        38.180166666666665,
+        "Repeated wrong guesses can pause decisions for ten minutes."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check Approvals",
+    "start": 38.666666666666664,
+    "out": 46.541666666666664,
+    "cues": [
+      [
+        39.104166666666664,
+        42.2975,
+        "If the code fails, stop guessing and open Approvals."
+      ],
+      [
+        42.4475,
+        44.9795,
+        "Verify the state of that exact request."
+      ]
+    ]
+  }
+]
