@@ -92,6 +92,33 @@ public sealed class ResearchTimesTests : HostTest
         Assert.Equal(HttpStatusCode.NotFound, (await SetTimesAsync(host, Guid.NewGuid(), "08:00")).StatusCode);
     }
 
+    // Traces to: L2-008, L2-051
+    [Fact]
+    public async Task A_research_time_without_a_containment_check_sends_no_research_job_and_tells_the_owner()
+    {
+        await using var host = await HostTimeAsync("2027-05-03T06:59:00Z");
+        var bot = await host.CreateBotAsync();
+        Assert.Equal(HttpStatusCode.OK, (await SetTimesAsync(host, bot, "08:00")).StatusCode);
+        await Tutti.ScriptAsync(new
+        {
+            output = new
+            {
+                actions = new[] { new { kind = "research.run", values = new { question = "Morning news?" }, reason = "Scheduled" } },
+                more = false,
+            },
+        });
+
+        PassTo(host, "2027-05-03T07:01:00Z");
+        await Poll.UntilAsync(() => WakeUps(host).Count == 1);
+        await host.TranscriptAsync(bot, messages => messages.Any(m => m.Text.Contains("is not recorded in Settings")));
+
+        var jobs = (await Tutti.JobsAsync()).EnumerateArray().ToList();
+        Assert.DoesNotContain(jobs, job => job.GetProperty("draft").GetProperty("title").GetString()!.Contains("tutti-bot research"));
+        var state = host.App.Services.GetRequiredService<Database>()
+            .Query("SELECT state FROM actions WHERE kind = 'research.run'", row => row.GetString(0)).Single();
+        Assert.Equal("Failed", state);
+    }
+
     private async Task<RunningHost> HostTimeAsync(string at)
     {
         var clock = new FakeTimeProvider(Time(at));
