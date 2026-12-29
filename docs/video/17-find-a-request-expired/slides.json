@@ -1,0 +1,11 @@
+[
+  {"kind":"title","title":"When a request|expires"},
+  {"kind":"flow","title":"One deadline, two records","nodes":[["ActionGate","Ask owner"],["ApprovalExpiry","Check time"],["SQLite","Close both"],["ChangeFeed","Refresh UI"]]},
+  {"kind":"exchange","title":"Find the expired request","lines":["Open Approvals · choose the renewal row","Read Expired and the full request","No Approve or Decline remains"]},
+  {"kind":"exchange","title":"A stale tab may lag","lines":["Switch to a tab that missed the update","It may still show Approve for a moment","Click sends the request ID and digest"]},
+  {"kind":"flow","title":"The host checks again","nodes":[["Stale tab","POST approve"],["ApprovalService","Check deadline"],["409 conflict","Return Expired"],["No handler","Nothing ran"]]},
+  {"kind":"screen","title":"Read the expired response","image":"expired-state.png","focus":[0.65,0.53,1.30],"note":"Expired request|Nothing was done|No answer buttons"},
+  {"kind":"exchange","title":"What survives","lines":["Startup check plus one check per minute","Answer-time check closes the race","Recent Expired rows stay visible seven days"]},
+  {"kind":"exchange","title":"A new request means a new review","lines":["Stop using the stale Approve button","Ask Scout again if the email is still needed","Review the new content from the start"]},
+  {"kind":"end","title":"Expired means nothing ran"}
+]
