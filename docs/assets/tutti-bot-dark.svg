@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="76" viewBox="0 0 460 76" role="img" aria-label="Tutti Bot">
+  <svg x="0" y="2" width="72" height="72" viewBox="0 0 64 64">
+    <circle fill="none" stroke="#f6f3ee" cx="32" cy="32" r="20" stroke-width="5"/>
+    <circle fill="#e8432a" stroke="#0e0d12" cx="32" cy="12" r="7.5" stroke-width="3"/>
+    <circle fill="#e8432a" stroke="#0e0d12" cx="51.0211" cy="25.8197" r="7.5" stroke-width="3"/>
+    <circle fill="#e8432a" stroke="#0e0d12" cx="43.7557" cy="48.1803" r="7.5" stroke-width="3"/>
+    <circle fill="#e8432a" stroke="#0e0d12" cx="20.2443" cy="48.1803" r="7.5" stroke-width="3"/>
+    <circle fill="#e8432a" stroke="#0e0d12" cx="12.9789" cy="25.8197" r="7.5" stroke-width="3"/>
+  </svg>
+  <svg x="96" y="0" width="364" height="76" viewBox="-4 12 356 76">
+    <g fill="none" stroke="#f6f3ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 22 V64 A16 16 0 0 0 26 80"/>
+      <path d="M2 40 H26"/>
+      <path d="M44 40 V60 A18 18 0 0 0 80 60"/>
+      <path d="M80 40 V80"/>
+      <path d="M102 22 V64 A16 16 0 0 0 118 80"/>
+      <path d="M136 22 V64 A16 16 0 0 0 152 80"/>
+      <path d="M94 40 H152"/>
+      <path d="M172 40 V80"/>
+      <path d="M212 22 V80"/>
+      <circle cx="231" cy="60" r="19"/>
+      <circle cx="287" cy="60" r="19"/>
+      <path d="M328 22 V64 A16 16 0 0 0 344 80"/>
+      <path d="M320 40 H344"/>
+    </g>
+    <circle fill="#e8432a" cx="172" cy="23" r="7"/>
+  </svg>
+</svg>
