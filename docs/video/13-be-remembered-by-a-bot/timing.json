@@ -1,0 +1,194 @@
+[
+  {
+    "chapter": "Opening",
+    "start": 0.0,
+    "out": 5.625,
+    "cues": [
+      [
+        0.76,
+        3.042666666666667,
+        "Scout still thinks Ana parks at the harbour."
+      ],
+      [
+        3.2026666666666666,
+        5.016,
+        "She parks behind the bakery now."
+      ]
+    ]
+  },
+  {
+    "chapter": "Conversation",
+    "start": 5.625,
+    "out": 14.458333333333334,
+    "cues": [
+      [
+        6.1225,
+        8.5545,
+        "Tell Scout what you want it to remember in chat."
+      ],
+      [
+        8.7145,
+        12.255833333333333,
+        "After ten quiet minutes, it can pick out facts and preferences."
+      ],
+      [
+        12.415833333333333,
+        13.845166666666668,
+        "You can check what it kept."
+      ]
+    ]
+  },
+  {
+    "chapter": "Find",
+    "start": 14.458333333333334,
+    "out": 21.416666666666668,
+    "cues": [
+      [
+        14.955833333333333,
+        17.707833333333333,
+        "Open Memories and select Scout in the bot list."
+      ],
+      [
+        17.867833333333333,
+        20.619833333333332,
+        "Find the harbour entry and choose the pencil."
+      ]
+    ]
+  },
+  {
+    "chapter": "Edit",
+    "start": 21.416666666666668,
+    "out": 26.291666666666668,
+    "cues": [
+      [
+        21.914166666666667,
+        23.7275,
+        "In the Memory field, type this."
+      ],
+      [
+        23.8875,
+        25.6795,
+        "Ana parks behind the bakery."
+      ]
+    ]
+  },
+  {
+    "chapter": "Correction",
+    "start": 26.291666666666668,
+    "out": 31.125,
+    "cues": [
+      [
+        26.789166666666667,
+        28.77316666666667,
+        "Check that the new location is right."
+      ],
+      [
+        28.933166666666665,
+        30.341166666666666,
+        "Choose Save correction."
+      ]
+    ]
+  },
+  {
+    "chapter": "Retry",
+    "start": 31.125,
+    "out": 38.833333333333336,
+    "cues": [
+      [
+        31.6225,
+        34.715833333333336,
+        "The save failed, so Scout still has the old location."
+      ],
+      [
+        34.87583333333333,
+        38.0545,
+        "The new wording is here, so choose Save correction again."
+      ]
+    ]
+  },
+  {
+    "chapter": "Result",
+    "start": 38.833333333333336,
+    "out": 43.5,
+    "cues": [
+      [
+        39.33083333333333,
+        40.95216666666666,
+        "Look for Corrected by you."
+      ],
+      [
+        41.162166666666664,
+        42.868833333333335,
+        "The tea preference stayed the same."
+      ]
+    ]
+  },
+  {
+    "chapter": "Trace",
+    "start": 43.5,
+    "out": 52.375,
+    "cues": [
+      [
+        43.9975,
+        45.5975,
+        "Ask Scout where Ana parks."
+      ],
+      [
+        45.7575,
+        48.530833333333334,
+        "A local model turns the question into numbers."
+      ],
+      [
+        48.69083333333333,
+        51.7415,
+        "Scout can use similar memories in its next reply."
+      ]
+    ]
+  },
+  {
+    "chapter": "Source",
+    "start": 52.375,
+    "out": 58.333333333333336,
+    "cues": [
+      [
+        52.8725,
+        55.389833333333335,
+        "The search stays inside one bot’s memories."
+      ],
+      [
+        55.54983333333333,
+        57.725833333333334,
+        "It returns up to eight close matches."
+      ]
+    ]
+  },
+  {
+    "chapter": "Delay",
+    "start": 58.333333333333336,
+    "out": 65.58333333333333,
+    "cues": [
+      [
+        58.83083333333333,
+        62.308166666666665,
+        "If the local model goes offline, your correction still saves."
+      ],
+      [
+        62.46816666666667,
+        64.94283333333334,
+        "Indexing catches up when the model returns."
+      ]
+    ]
+  },
+  {
+    "chapter": "Check",
+    "start": 65.58333333333333,
+    "out": 71.75,
+    "cues": [
+      [
+        66.08083333333333,
+        70.04883333333333,
+        "Check the bakery entry in Memories before relying on a reply."
+      ]
+    ]
+  }
+]

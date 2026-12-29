@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "title",
+    "title": "Be remembered|by a bot",
+    "captions": false
+  },
+  {
+    "kind": "exchange",
+    "title": "From chat to memory",
+    "lines": [
+      "Owner message",
+      "10 quiet minutes",
+      "Facts and preferences"
+    ]
+  },
+  {
+    "kind": "screen",
+    "title": "Choose the right bot",
+    "focus": [
+      0.7,
+      0.27,
+      1.65
+    ],
+    "image": "harbour-memory.png",
+    "note": "Scout|Correct",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Correct this memory",
+    "focus": [
+      0.5,
+      0.46,
+      1.85
+    ],
+    "image": "memory-editor.png",
+    "note": "Memory|Replace the text",
+    "click": false
+  },
+  {
+    "kind": "screen",
+    "title": "Set the new location",
+    "focus": [
+      0.6,
+      0.69,
+      1.8
+    ],
+    "image": "bakery-draft.png",
+    "note": "Bakery|Save correction",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Keep the new wording",
+    "focus": [
+      0.6,
+      0.69,
+      1.8
+    ],
+    "image": "bakery-retry.png",
+    "note": "Not saved|Original unchanged",
+    "click": true
+  },
+  {
+    "kind": "screen",
+    "title": "Verify the correction",
+    "focus": [
+      0.66,
+      0.27,
+      1.7
+    ],
+    "image": "bakery-saved.png",
+    "note": "Bakery|Corrected by you",
+    "click": false
+  },
+  {
+    "kind": "flow",
+    "title": "How a fact comes back",
+    "nodes": [
+      [
+        "Chat",
+        "New question"
+      ],
+      [
+        "Local index",
+        "Similar memories"
+      ],
+      [
+        "Prompt",
+        "Relevant context"
+      ]
+    ]
+  },
+  {
+    "kind": "terminal",
+    "title": "Memory/RecallService.cs",
+    "lines": [
+      "public const int MostRecalled = 8;"
+    ]
+  },
+  {
+    "kind": "exchange",
+    "title": "When recall is incomplete",
+    "lines": [
+      "Saved correction",
+      "Indexing delayed",
+      "Model returns"
+    ]
+  },
+  {
+    "kind": "end",
+    "title": "Check the source"
+  }
+]

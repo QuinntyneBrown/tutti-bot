@@ -1,0 +1,685 @@
+{
+  "id": "13",
+  "title": "Be remembered by a bot",
+  "disposition": "produce",
+  "rationale": "Missing in the audit and on fetched main, with neither index link nor an episode folder. Trace a saved correction into bot-specific recall without implying that every fact resurfaces.",
+  "approved": true,
+  "scriptMd": "# Be remembered by a bot\n\n## Opening\nScout still thinks Ana parks at the harbour.\nShe parks behind the bakery now.\n\n## Conversation\nTell Scout what you want it to remember in chat.\nAfter ten quiet minutes, it can pick out facts and preferences.\nYou can check what it kept.\n\n## Find\nOpen Memories and select Scout in the bot list.\nFind the harbour entry and choose the pencil.\n\n## Edit\nIn the Memory field, type this.\nAna parks behind the bakery.\n\n## Correction\nCheck that the new location is right.\nChoose Save correction.\n\n## Retry\nThe save failed, so Scout still has the old location.\nThe new wording is here, so choose Save correction again.\n\n## Result\nLook for Corrected by you.\nThe tea preference stayed the same.\n\n## Trace\nAsk Scout where Ana parks.\nA local model turns the question into numbers.\nScout can use similar memories in its next reply.\n\n## Source\nThe search stays inside one bot’s memories.\nIt returns up to eight close matches.\n\n## Delay\nIf the local model goes offline, your correction still saves.\nIndexing catches up when the model returns.\n\n## Check\nCheck the bakery entry in Memories before relying on a reply.\n",
+  "slides": [
+    {
+      "kind": "title",
+      "title": "Be remembered|by a bot",
+      "captions": false
+    },
+    {
+      "kind": "exchange",
+      "title": "From chat to memory",
+      "lines": [
+        "Owner message",
+        "10 quiet minutes",
+        "Facts and preferences"
+      ]
+    },
+    {
+      "kind": "screen",
+      "title": "Choose the right bot",
+      "focus": [
+        0.83,
+        0.37,
+        1.65
+      ],
+      "image": "harbour-memory.png",
+      "note": "Scout|Correct",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Correct this memory",
+      "focus": [
+        0.47,
+        0.48,
+        1.85
+      ],
+      "image": "memory-editor.png",
+      "note": "Memory|Replace the text",
+      "click": false
+    },
+    {
+      "kind": "screen",
+      "title": "Set the new location",
+      "focus": [
+        0.6,
+        0.65,
+        1.8
+      ],
+      "image": "bakery-draft.png",
+      "note": "Bakery|Save correction",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Keep the new wording",
+      "focus": [
+        0.6,
+        0.65,
+        1.8
+      ],
+      "image": "bakery-retry.png",
+      "note": "Not saved|Original unchanged",
+      "click": true
+    },
+    {
+      "kind": "screen",
+      "title": "Verify the correction",
+      "focus": [
+        0.69,
+        0.37,
+        1.7
+      ],
+      "image": "bakery-saved.png",
+      "note": "Bakery|Corrected by you",
+      "click": false
+    },
+    {
+      "kind": "flow",
+      "title": "How a fact comes back",
+      "nodes": [
+        [
+          "Chat",
+          "New question"
+        ],
+        [
+          "Local index",
+          "Similar memories"
+        ],
+        [
+          "Prompt",
+          "Relevant context"
+        ]
+      ]
+    },
+    {
+      "kind": "terminal",
+      "title": "Memory/RecallService.cs",
+      "lines": [
+        "public const int MostRecalled = 8;"
+      ]
+    },
+    {
+      "kind": "exchange",
+      "title": "When recall is incomplete",
+      "lines": [
+        "Saved correction",
+        "Indexing delayed",
+        "Model returns"
+      ]
+    },
+    {
+      "kind": "end",
+      "title": "Check the source"
+    }
+  ],
+  "capturePlan": {
+    "config": "tools/video/capture.config.mjs",
+    "project": "journeys",
+    "tests": {
+      "fix": {
+        "path": "tests/e2e/journeys/memory-correct.spec.ts",
+        "name": "the owner corrects a memory, also after an empty text and a failed save"
+      }
+    },
+    "screens": [
+      {
+        "shot": 3,
+        "image": "harbour-memory.png",
+        "test": "fix",
+        "state": "Seed the exact WRONG and Tea at four. via remember. Open Memories, verify Scout in Bot and frame the harbour row before memories.correct.",
+        "target": "memories.correctButton(WRONG), the Correct pencil",
+        "click": true,
+        "action": "Capture before activating memories.correctButton(WRONG), the Correct pencil, then perform the test action."
+      },
+      {
+        "shot": 4,
+        "image": "memory-editor.png",
+        "test": "fix",
+        "state": "Inside memories.correct after opening the dialog, before clearing, verify Memory contains Ana parks at the harbour.",
+        "target": "Memory textbox",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside Memory textbox."
+      },
+      {
+        "shot": 5,
+        "image": "bakery-draft.png",
+        "test": "fix",
+        "state": "Run the empty validation off camera. After filling RIGHT with the one-shot failure route armed, capture before the first nonempty save.",
+        "target": "memories.save (Save correction)",
+        "click": true,
+        "action": "Capture before activating memories.save (Save correction), then perform the test action."
+      },
+      {
+        "shot": 6,
+        "image": "bakery-retry.png",
+        "test": "fix",
+        "state": "Fail the first nonempty PUT once and assert the unchanged warning, retained bakery text and original row.",
+        "target": "memories.save (Save correction)",
+        "click": true,
+        "action": "Capture before activating memories.save (Save correction), then perform the test action."
+      },
+      {
+        "shot": 7,
+        "image": "bakery-saved.png",
+        "test": "fix",
+        "state": "Wait for hidden dialog, Memory corrected toast, RIGHT with badge and no WRONG. Include the unbadged Tea at four. row.",
+        "target": "Corrected by you badge on bakery row",
+        "click": false,
+        "action": "Hold the asserted view with the ring beside Corrected by you badge on bakery row."
+      }
+    ],
+    "codeShots": [
+      {
+        "shot": 9,
+        "path": "src/TuttiBot.Application/Memory/RecallService.cs",
+        "startLine": 8,
+        "endLine": 8,
+        "context": "Recall caps nearest matches within one bot above the similarity floor",
+        "outline": "Cite src/TuttiBot.Application/Memory/RecallService.cs L8–8 with this context in README.md."
+      }
+    ],
+    "request": "GET /api/bots/{botId}/memories reads the list. PUT /api/bots/{botId}/memories/{memoryId} calls MemoryService.Correct, saves text and available vector and publishes memories. DeferredIndexer handles missing vectors. RecallSection uses RecallService before thinking.",
+    "sources": [
+      "docs/issues/242-backend-deferred-memory-indexing.md",
+      "docs/architecture.md#6-memory",
+      "tests/e2e/journeys/memories.spec.ts",
+      "tests/TuttiBot.Host.Tests/ExtractionTests.cs",
+      "src/tutti-bot-web/projects/app/src/app/features/memories/memories-page/memories-page.html",
+      "src/TuttiBot.Application/Memory/RecallService.cs"
+    ],
+    "method": "Use capture-only test copies with TuttiBot.TestHost, the repository double, isolated fake stores and synthetic Scout. No live jobs or sends. Restore 1920 by 1080 CSS at scale 1.5 after width checks. Wait for fonts and assertions, take viewport PNGs at 2880 by 1620. Keep secrets, sign-in links and browser chrome out. Use test viewport framing, scrolling and same-aspect crops of high resolution captures to land clicks inside controls and nonclick rings beside labels. Check both zoom endpoints and reject misses. Preserve approved slides.",
+    "timing": "Offline af_heart. Read Scout as one syllable. Use native shot timing, including lead padding before each onset. All cue offsets refer to that line. No word sync. Native pointer enters after 52%, ring after 88%, then wipe to result. Hold within each shot. No captions or subtitles. Pronounce Ana as AH-nuh throughout."
+  },
+  "segments": [
+    {
+      "id": "13-01-01",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 1,
+      "text": "Scout still thinks Ana parks at the harbour.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Conversational opening, let the problem land, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow five-node orbit and Be remembered by a bot lockup.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "13-01-02",
+      "chapter": "Opening",
+      "shot": 1,
+      "line": 2,
+      "text": "She parks behind the bakery now.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Conversational opening, let the problem land, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with five-node orbit and Be remembered by a bot lockup.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "13-02-01",
+      "chapter": "Conversation",
+      "shot": 2,
+      "line": 1,
+      "text": "Tell Scout what you want it to remember in chat.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Measured comparison with room to read, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow the staggered From chat to memory rows in order, Owner message / 10 quiet minutes / Facts and preferences.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "13-02-02",
+      "chapter": "Conversation",
+      "shot": 2,
+      "line": 2,
+      "text": "After ten quiet minutes, it can pick out facts and preferences.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Measured comparison with room to read, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with the staggered From chat to memory rows in order, Owner message / 10 quiet minutes / Facts and preferences.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "13-02-03",
+      "chapter": "Conversation",
+      "shot": 2,
+      "line": 3,
+      "text": "You can check what it kept.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Measured comparison with room to read, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with the staggered From chat to memory rows in order, Owner message / 10 quiet minutes / Facts and preferences.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "13-03-01",
+      "chapter": "Find",
+      "shot": 3,
+      "line": 1,
+      "text": "Open Memories and select Scout in the bot list.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow harbour-memory.png → memories.correctButton(WRONG), the Correct pencil.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "13-03-02",
+      "chapter": "Find",
+      "shot": 3,
+      "line": 2,
+      "text": "Find the harbour entry and choose the pencil.",
+      "emphasis": "pencil",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye with a calm, direct reading, give pencil a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 460
+      },
+      "visualCue": "At +0 ms, stay with harbour-memory.png → memories.correctButton(WRONG), the Correct pencil. Let the pointer land on memories.correctButton(WRONG), the Correct pencil at shot end. Show the response only after the wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "13-04-01",
+      "chapter": "Edit",
+      "shot": 4,
+      "line": 1,
+      "text": "In the Memory field, type this.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow memory-editor.png → Memory textbox.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "13-04-02",
+      "chapter": "Edit",
+      "shot": 4,
+      "line": 2,
+      "text": "Ana parks behind the bakery.",
+      "emphasis": "behind the bakery",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye with a calm, direct reading, give behind the bakery a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with memory-editor.png → Memory textbox.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "13-05-01",
+      "chapter": "Correction",
+      "shot": 5,
+      "line": 1,
+      "text": "Check that the new location is right.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow bakery-draft.png → memories.save (Save correction).",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "13-05-02",
+      "chapter": "Correction",
+      "shot": 5,
+      "line": 2,
+      "text": "Choose Save correction.",
+      "emphasis": "Save correction",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye with a calm, direct reading, give Save correction a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 460
+      },
+      "visualCue": "At +0 ms, stay with bakery-draft.png → memories.save (Save correction). Let the pointer land on memories.save (Save correction) at shot end. Show the response only after the wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "13-06-01",
+      "chapter": "Retry",
+      "shot": 6,
+      "line": 1,
+      "text": "The save failed, so Scout still has the old location.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow bakery-retry.png → memories.save (Save correction).",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "13-06-02",
+      "chapter": "Retry",
+      "shot": 6,
+      "line": 2,
+      "text": "The new wording is here, so choose Save correction again.",
+      "emphasis": "Save correction",
+      "pacing": {
+        "wpm": 136,
+        "style": "Guide the eye with a calm, direct reading, give Save correction a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 460
+      },
+      "visualCue": "At +0 ms, stay with bakery-retry.png → memories.save (Save correction). Let the pointer land on memories.save (Save correction) at shot end. Show the response only after the wipe.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "13-07-01",
+      "chapter": "Result",
+      "shot": 7,
+      "line": 1,
+      "text": "Look for Corrected by you.",
+      "emphasis": "Corrected by you",
+      "pacing": {
+        "wpm": 140,
+        "style": "Guide the eye with a calm, direct reading, give Corrected by you a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 210
+      },
+      "visualCue": "At +0 ms, follow bakery-saved.png → Corrected by you badge on bakery row.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "13-07-02",
+      "chapter": "Result",
+      "shot": 7,
+      "line": 2,
+      "text": "The tea preference stayed the same.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Guide the eye with a calm, direct reading, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with bakery-saved.png → Corrected by you badge on bakery row.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "13-08-01",
+      "chapter": "Trace",
+      "shot": 8,
+      "line": 1,
+      "text": "Ask Scout where Ana parks.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow the pulse through Chat → Local index → Prompt. Keep node Chat as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "13-08-02",
+      "chapter": "Trace",
+      "shot": 8,
+      "line": 2,
+      "text": "A local model turns the question into numbers.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, stay with the pulse through Chat → Local index → Prompt. Keep node Local index as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "13-08-03",
+      "chapter": "Trace",
+      "shot": 8,
+      "line": 3,
+      "text": "Scout can use similar memories in its next reply.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Explain evenly, separating the steps, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with the pulse through Chat → Local index → Prompt. Keep node Prompt as the reading target without retiming the pulse.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "13-09-01",
+      "chapter": "Source",
+      "shot": 9,
+      "line": 1,
+      "text": "The search stays inside one bot’s memories.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Slow explanation in everyday language, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow src/TuttiBot.Application/Memory/RecallService.cs L8–8, Recall caps nearest matches within one bot above the similarity floor.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "13-09-02",
+      "chapter": "Source",
+      "shot": 9,
+      "line": 2,
+      "text": "It returns up to eight close matches.",
+      "emphasis": "up to eight",
+      "pacing": {
+        "wpm": 140,
+        "style": "Slow explanation in everyday language, give up to eight a clear lift"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with src/TuttiBot.Application/Memory/RecallService.cs L8–8, Recall caps nearest matches within one bot above the similarity floor.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "13-10-01",
+      "chapter": "Delay",
+      "shot": 10,
+      "line": 1,
+      "text": "If the local model goes offline, your correction still saves.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Measured comparison with room to read, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 160
+      },
+      "visualCue": "At +0 ms, follow the staggered When recall is incomplete rows in order, Saved correction / Indexing delayed / Model returns.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    },
+    {
+      "id": "13-10-02",
+      "chapter": "Delay",
+      "shot": 10,
+      "line": 2,
+      "text": "Indexing catches up when the model returns.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 149,
+        "style": "Measured comparison with room to read, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 0,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, stay with the staggered When recall is incomplete rows in order, Saved correction / Indexing delayed / Model returns.",
+      "transition": {
+        "effect": "hold",
+        "durationMs": 0
+      }
+    },
+    {
+      "id": "13-11-01",
+      "chapter": "Check",
+      "shot": 11,
+      "line": 1,
+      "text": "Check the bakery entry in Memories before relying on a reply.",
+      "emphasis": "neutral",
+      "pacing": {
+        "wpm": 140,
+        "style": "Warm falling cadence on the final check, keep the context level so the visual leads"
+      },
+      "pauses": {
+        "beforeMs": 60,
+        "afterMs": 300
+      },
+      "visualCue": "At +0 ms, follow the closing ring around Check the source.",
+      "transition": {
+        "effect": "wipe",
+        "durationMs": 320
+      }
+    }
+  ]
+}
