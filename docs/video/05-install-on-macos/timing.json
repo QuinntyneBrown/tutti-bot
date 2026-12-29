@@ -1,0 +1,280 @@
+[
+  {
+    "chapter": "Before you install",
+    "start": 0.0,
+    "out": 13.333333333333334,
+    "cues": [
+      [
+        0.7,
+        2.5493333333333332,
+        "Your Mac has a release package."
+      ],
+      [
+        2.699333333333333,
+        4.399333333333334,
+        "You want to know what it will change."
+      ],
+      [
+        4.549333333333333,
+        6.569333333333334,
+        "Preview it with the dry-run option."
+      ],
+      [
+        6.719333333333333,
+        9.614,
+        "We use synthetic files and temporary paths here."
+      ],
+      [
+        9.764,
+        12.850666666666667,
+        "No real service or personal data is involved."
+      ]
+    ]
+  },
+  {
+    "chapter": "Preview the package",
+    "start": 13.333333333333334,
+    "out": 35.583333333333336,
+    "cues": [
+      [
+        13.770833333333334,
+        18.350833333333334,
+        "From the unpacked release, run installer/install.sh --dry-run."
+      ],
+      [
+        18.500833333333333,
+        21.992833333333333,
+        "The installer checks for Node.js 22 or later."
+      ],
+      [
+        22.142833333333332,
+        24.674833333333332,
+        "It checks that Tutti is installed for this user."
+      ],
+      [
+        24.824833333333334,
+        29.020833333333332,
+        "It verifies the macOS package manifest and file digests."
+      ],
+      [
+        29.170833333333334,
+        32.42816666666667,
+        "Then it lists program, data, agent and Node paths."
+      ],
+      [
+        32.57816666666667,
+        35.1315,
+        "The final line says, Nothing was changed."
+      ]
+    ]
+  },
+  {
+    "chapter": "Follow the install",
+    "start": 35.583333333333336,
+    "out": 50.875,
+    "cues": [
+      [
+        36.020833333333336,
+        39.51283333333333,
+        "The script copies the release into a staging folder first."
+      ],
+      [
+        39.66283333333333,
+        43.026833333333336,
+        "It records the checked Node path in install.json."
+      ],
+      [
+        43.176833333333335,
+        46.92483333333333,
+        "It fills the LaunchAgent template with host and data paths."
+      ],
+      [
+        47.07483333333333,
+        50.396166666666666,
+        "Program files and owner data stay in separate folders."
+      ]
+    ]
+  },
+  {
+    "chapter": "Start at sign-in",
+    "start": 50.875,
+    "out": 69.95833333333333,
+    "cues": [
+      [
+        51.3125,
+        54.057833333333335,
+        "The agent label is to.tuttibot.host."
+      ],
+      [
+        54.20783333333333,
+        56.18516666666667,
+        "It loads in your gui user domain."
+      ],
+      [
+        56.335166666666666,
+        59.4005,
+        "RunAtLoad starts it when your desktop session loads."
+      ],
+      [
+        59.5505,
+        63.063833333333335,
+        "KeepAlive restarts it after an unsuccessful exit."
+      ],
+      [
+        63.21383333333333,
+        66.3005,
+        "It runs as you, without sudo or a system daemon."
+      ],
+      [
+        66.4505,
+        69.47316666666667,
+        "That session can reach Tutti's sign-in and your Keychain."
+      ]
+    ]
+  },
+  {
+    "chapter": "Complete and check",
+    "start": 69.95833333333333,
+    "out": 88.91666666666667,
+    "cues": [
+      [
+        70.39583333333333,
+        74.80516666666666,
+        "After previewing, run installer/install.sh for this user."
+      ],
+      [
+        74.95516666666667,
+        78.5325,
+        "The installer stages files before stopping the old agent."
+      ],
+      [
+        78.6825,
+        81.6625,
+        "Then it swaps the program and bootstraps the new agent."
+      ],
+      [
+        81.8125,
+        84.4725,
+        "It prints that Tutti Bot is installed and runs."
+      ],
+      [
+        84.6225,
+        88.4345,
+        "Check manually with the printed TuttiBot.Host open command."
+      ]
+    ]
+  },
+  {
+    "chapter": "If preflight fails",
+    "start": 88.91666666666667,
+    "out": 104.5,
+    "cues": [
+      [
+        89.35416666666667,
+        93.6995,
+        "Missing Node.js 22 or Tutti's agent is named clearly."
+      ],
+      [
+        93.8495,
+        97.68283333333333,
+        "The installer exits before changing files or calling launchctl."
+      ],
+      [
+        97.83283333333334,
+        100.94083333333333,
+        "Install the missing prerequisite, then preview again."
+      ],
+      [
+        101.09083333333334,
+        104.02816666666666,
+        "If a digest fails, get a clean release package."
+      ]
+    ]
+  },
+  {
+    "chapter": "Upgrade without losing data",
+    "start": 104.5,
+    "out": 120.79166666666667,
+    "cues": [
+      [
+        104.9375,
+        108.96283333333334,
+        "Preview with installer/install.sh --upgrade --dry-run."
+      ],
+      [
+        109.11283333333333,
+        113.9275,
+        "Then run installer/install.sh --upgrade to replace the program."
+      ],
+      [
+        114.0775,
+        117.33483333333334,
+        "The separate Application Support folder and settings remain."
+      ],
+      [
+        117.48483333333333,
+        120.33683333333333,
+        "Database migration happens when the host starts."
+      ]
+    ]
+  },
+  {
+    "chapter": "Remove the app, keep its data",
+    "start": 120.79166666666667,
+    "out": 137.54166666666666,
+    "cues": [
+      [
+        121.22916666666667,
+        125.42516666666667,
+        "Preview with installer/install.sh --uninstall --dry-run."
+      ],
+      [
+        125.57516666666666,
+        130.1125,
+        "Then run installer/install.sh --uninstall to remove the app."
+      ],
+      [
+        130.2625,
+        133.41316666666665,
+        "Your data stays in Application Support by default."
+      ],
+      [
+        133.56316666666666,
+        137.0765,
+        "Use --remove-data only when you want that folder deleted."
+      ]
+    ]
+  },
+  {
+    "chapter": "Remember the boundary",
+    "start": 137.54166666666666,
+    "out": 155.20833333333334,
+    "cues": [
+      [
+        137.97916666666666,
+        141.70583333333335,
+        "The agent starts after desktop sign-in, not at the lock screen."
+      ],
+      [
+        141.85583333333332,
+        145.4545,
+        "If launchd cannot start it, the installer reports that clearly."
+      ],
+      [
+        145.6045,
+        147.34716666666668,
+        "It will start at your next sign-in."
+      ],
+      [
+        147.49716666666666,
+        150.4985,
+        "Check the data folder's launchd.log if needed."
+      ],
+      [
+        150.6485,
+        153.64983333333333,
+        "Preview first, then check the host's open command."
+      ]
+    ]
+  }
+]

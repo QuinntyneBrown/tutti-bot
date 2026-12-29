@@ -1,0 +1,11 @@
+[
+  {"kind":"title","title":"Install|on macOS"},
+  {"kind":"terminal","title":"Preview before changing anything","lines":["installer/install.sh --dry-run","Node.js 22+ · Tutti agent · package digests","Nothing was changed."]},
+  {"kind":"flow","title":"Check, stage, then swap","nodes":[["install.sh","Check prerequisites"],["manifest.json","Verify package"],["Staging folder","Copy complete release"],["Install folder","Swap after checks"]]},
+  {"kind":"flow","title":"The agent starts in your session","nodes":[["macOS sign-in","gui/<uid>"],["LaunchAgent","RunAtLoad"],["TuttiBot.Host","Saved Node path"],["Application Support","Separate data"]]},
+  {"kind":"exchange","title":"See what the preview lists","lines":["~/Applications/TuttiBot","~/Library/Application Support/TuttiBot","~/Library/LaunchAgents/to.tuttibot.host.plist"]},
+  {"kind":"exchange","title":"If a prerequisite is missing","lines":["Node.js 22 or Tutti agent missing","Name the problem · Nothing was changed","Fix it, then preview again"]},
+  {"kind":"exchange","title":"Upgrade the program, keep data","lines":["--upgrade --dry-run","Replace program after staging","Database migration runs at host start"]},
+  {"kind":"exchange","title":"Uninstall keeps data by default","lines":["--uninstall --dry-run","Remove the LaunchAgent + program","--remove-data · opt in to deleting data"]},
+  {"kind":"end","title":"Preview first. Check the host after sign-in."}
+]

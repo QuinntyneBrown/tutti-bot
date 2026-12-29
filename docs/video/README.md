@@ -10,7 +10,7 @@ The series follows [the journey table](../journeys.md) in order. Each published 
 | 02 | Approve an action | [Watch](02-approve-an-action/02-approve-an-action.mp4) | [Outline](02-approve-an-action/README.md) |
 | 03 | Check how work is going | [Watch](03-check-how-work-is-going/03-check-how-work-is-going.mp4) | [Outline](03-check-how-work-is-going/README.md) |
 | 04 | Get a job's result | [Watch](04-get-a-jobs-result/04-get-a-jobs-result.mp4) | [Outline](04-get-a-jobs-result/README.md) |
-| 05 | Install on macOS | - | - |
+| 05 | Install on macOS | [Watch](05-install-on-macos/05-install-on-macos.mp4) | [Outline](05-install-on-macos/README.md) |
 | 06 | Install on Windows | - | - |
 | 07 | Sign in to Tutti Bot | - | - |
 | 08 | Connect to Tutti | - | - |
